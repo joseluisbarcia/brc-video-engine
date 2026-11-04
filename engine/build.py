@@ -147,7 +147,7 @@ for i, s in enumerate(cfg["scenes"]):
     place(pop(), s["start"] + 0.2, 0.18)
     if i > 0:
         prev = cfg["scenes"][i - 1]
-        place(glitch() if prev["theme"] != s["theme"] else whoosh(0.35), s["start"] - 0.18, 0.28)
+        place(whoosh(0.7), s["start"] - 0.5, 0.22)
 
 def write_wav(path, x):
     x = np.clip(x, -1, 1)
@@ -163,51 +163,32 @@ JS = []  # timeline lines
 def js(line): JS.append(line)
 e = html.escape
 
-def pixels(sid, theme):
-    out = []
-    for k in range(46):
-        x = R.randrange(0, 30) * 36; y = R.randrange(0, 54) * 36
-        size = R.choice([36, 36, 36, 72])
-        col = B["accent"] if R.random() < 0.28 else ("#ffffff" if theme == "dark" else "#1C1D21")
-        op = R.uniform(0.04, 0.16) if col != B["accent"] else R.uniform(0.25, 0.7)
-        out.append(f'<i id="{sid}-px{k}" class="px" style="left:{x}px;top:{y}px;width:{size}px;height:{size}px;background:{col};--o:{op:.2f}"></i>')
-    return "".join(out)
-
 def headline(s, sid):
     spans = []
     for k, w in enumerate(s["words"]):
         cls = "w hero" if k in s["hero_idx"] else "w"
         spans.append(f'<span id="{sid}-w{k}" class="{cls}">{e(w)}</span>')
-    hero_txt = " ".join(s["words"][k] for k in s["hero_idx"]).rstrip(",.?")
-    size = min(300, int(980 / max(1, len(hero_txt) * 0.5)))
-    giant = f'<div id="{sid}-giant" class="giant" style="font-size:{size}px">{e(hero_txt)}</div>'
-    return f'<h1 id="{sid}-hl" class="hl">{" ".join(spans)}</h1>{giant}'
+    return f'<h1 id="{sid}-hl" class="hl">{" ".join(spans)}</h1>'
 
 def anim_headline(s, sid):
+    """Bottom captions: word by word in sync with the voice; the hero word lands in the accent with a pop."""
     st = s["start"]
     for k, wt in enumerate(s["wtimes"]):
-        if k in s["hero_idx"]: continue
+        if k in s["hero_idx"]:
+            continue
         if wt == 0.0:
             js(f'tl.set("#{sid}-w{k}",{{opacity:1}},0);'); continue
         js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,filter:"blur(8px)"}},{{opacity:1,filter:"blur(0px)",duration:0.14,ease:"power4.out"}},{wt});')
-    ht, he = s["hero_t"], s["hero_end"]
-    pre = ",".join(f'"#{sid}-w{k}"' for k in range(s["hero_idx"][0]))
-    if pre:
-        js(f'tl.to([{pre}],{{opacity:0.14,duration:0.12,ease:"power2.out"}},{ht});')
-        js(f'tl.to([{pre}],{{opacity:1,duration:0.18,ease:"power2.out"}},{he});')
-    js(f'tl.fromTo("#{sid}-giant",{{opacity:0,scale:0.82,filter:"blur(14px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.2,ease:"expo.out"}},{ht});')
-    js(f'tl.to("#{sid}-giant",{{opacity:0,scale:0.45,y:-60,filter:"blur(10px)",duration:0.2,ease:"power3.in"}},{he - 0.05});')
-    for k in s["hero_idx"]:
-        js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,scale:1.6,filter:"blur(8px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.22,ease:"expo.out"}},{he});')
-    # exit
+    ht = s["hero_t"]
+    for n, k in enumerate(s["hero_idx"]):
+        js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,scale:1.45,filter:"blur(10px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.3,ease:"back.out(2.2)"}},{ht + 0.06 * n:.3f});')
     end = st + s["dur"]
     js(f'tl.to("#{sid}-hl",{{opacity:0,filter:"blur(8px)",duration:0.16,ease:"power2.in"}},{end - 0.17});')
 
 def card_in(sid, at):
     js(f'tl.fromTo("#{sid}-card",{{opacity:0,y:60,scale:0.94,filter:"blur(12px)"}},{{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:0.5,ease:"expo.out"}},{at});')
 def card_out(s, sid):
-    end = s["start"] + s["dur"]
-    js(f'tl.to("#{sid}-card",{{opacity:0,scale:0.92,filter:"blur(10px)",duration:0.17,ease:"power3.in"}},{end - 0.18});')
+    pass  # one take: a card stays where it lives; the camera leaves it
 def counter(sel, a, b, at, dur, fmt="v"):
     js(f'(function(){{const o={{v:{a}}};tl.to(o,{{v:{b},duration:{dur},ease:"power2.out",onUpdate:()=>{{document.querySelector("{sel}").textContent=Math.round(o.v)}}}},{at});}})();')
 
@@ -225,10 +206,10 @@ def card_maps(s, sid):
         <div class="grow"><b>{e(name)}</b><small>★ {4.9 - k * 0.2:.1f} · Abierto</small></div><span class="chip good">Top {k + 1}</span></div>'''
     rows += f'''<div id="{sid}-you" class="row you"><span class="badge ghost">?</span>
       <div class="grow"><b>{e(d["you"])}</b><small>No aparece en el mapa</small></div><span class="chip bad">✕ Fuera</span></div>'''
-    pins = "".join(f'<span id="{sid}-pin{k}" class="pin" style="left:{[180, 470, 690][k]}px;top:{[70, 120, 40][k]}px;color:{B["accent"]}">{ICON_PIN}</span>' for k in range(3))
+    pins = "".join(f'<span id="{sid}-pin{k}" class="pin" style="left:{[180, 470, 690][k]}px;top:{[30, 70, 10][k]}px;color:{B["accent"]}">{ICON_PIN}</span>' for k in range(3))
     html_ = f'''<div id="{sid}-card" class="card lightcard">
       <div class="search">{ICON_SEARCH}<div class="q">{q}<span id="{sid}-caret" class="caret"></span></div></div>
-      <div class="map"><svg width="100%" height="100%" viewBox="0 0 860 220" preserveAspectRatio="none"><path d="M0 150 C200 120 300 190 520 130 S760 60 860 90" stroke="#dfe2e2" stroke-width="22" fill="none"/><path d="M300 0 L360 220 M640 0 L600 220" stroke="#e6e8e8" stroke-width="14"/></svg>{pins}</div>
+      <div class="map"><svg width="100%" height="100%" viewBox="0 0 860 150" preserveAspectRatio="none"><path d="M0 100 C200 80 300 130 520 90 S760 40 860 60" stroke="#dfe2e2" stroke-width="22" fill="none"/><path d="M300 0 L360 150 M640 0 L600 150" stroke="#e6e8e8" stroke-width="14"/></svg>{pins}</div>
       {rows}</div>'''
     js(f'tl.set("#{sid}-card",{{opacity:1}},0);') if st == 0 else card_in(sid, st + 0.08)
     for k in range(len(d["query"])):
@@ -334,36 +315,53 @@ def card_follow(s, sid):
 
 CARDS = {"maps-search": card_maps, "ranking": card_ranking, "score": card_score, "checklist": card_checklist, "follow": card_follow}
 
-# ---------------------------------------------------------------- scenes
-scenes_html = []
+# ---------------------------------------------------------------- one take
+# Every card lives on one big world. A camera rides a thread that grows from each card to the next,
+# so nothing is replaced: each beat comes out of the one before (no cuts, no wipes).
+CARD_TOP = 230                       # card top inside its stop, in screen px
+CARD_H = {"maps-search": 760, "ranking": 640, "score": 720, "checklist": 600, "follow": 760}
+STEP_Y = 1500
+XS = [0, 430, -40, 470, 30, 400, -60, 450]
+MOVE = 0.78                          # camera travel per boundary (s)
+stops = [(XS[i % len(XS)], i * STEP_Y) for i in range(len(cfg["scenes"]))]
+bgcol = lambda th: B["dark"] if th == "dark" else B["light"]
+
+stops_html, caps_html, threads = [], [], []
 for i, s in enumerate(cfg["scenes"]):
     sid = f"s{i}"
-    body = headline(s, sid) + CARDS[s["card"]](s, sid)
+    X, Y = stops[i]
+    stops_html.append(f'<div id="{sid}" class="stop {s["theme"]}" style="left:{X}px;top:{Y}px">{CARDS[s["card"]](s, sid)}</div>')
+    caps_html.append(f'<div id="{sid}-cap" class="clip cap {s["theme"]}" data-start="{s["start"]}" data-duration="{s["dur"]}" data-track-index="{2 + i % 2}">{headline(s, sid)}</div>')
     anim_headline(s, sid)
-    scenes_html.append(f'''<section id="{sid}" class="clip scene {s["theme"]}" data-start="{s["start"]}" data-duration="{s["dur"]}" data-track-index="{1 + i % 2}">
-      <div class="glow"></div><div class="pxl">{pixels(sid, s["theme"])}</div>{body}</section>''')
     if i == 0:
-        js(f'tl.set("#{sid} .px",{{opacity:(k,el)=>parseFloat(el.style.getPropertyValue("--o"))}},0);')
-    else:
-        js(f'tl.fromTo("#{sid} .px",{{opacity:0}},{{opacity:(k,el)=>parseFloat(el.style.getPropertyValue("--o")),duration:0.25,stagger:{{each:0.012,from:"random"}}}},{s["start"]});')
-
-# pixel-dissolve transitions where the theme flips
-COLS, ROWS, T = 12, 22, 90
-tiles = []
-for i in range(1, len(cfg["scenes"])):
-    a, b = cfg["scenes"][i - 1], cfg["scenes"][i]
-    if a["theme"] == b["theme"]: continue
-    T0 = b["start"]
-    bg = B["dark"] if b["theme"] == "dark" else B["light"]
-    order = list(range(COLS * ROWS)); R.shuffle(order)
-    for n, idx in enumerate(order):
-        cx, cy = idx % COLS, idx // COLS
-        col = B["accent"] if R.random() < 0.12 else (bg if R.random() < 0.8 else ("#3a3b41" if b["theme"] == "dark" else "#d9dcdc"))
-        tid = f"t{i}_{idx}"
-        tiles.append(f'<i id="{tid}" class="tile" style="left:{cx * T}px;top:{cy * T}px;background:{col}"></i>')
-        on = T0 - 0.24 + 0.22 * n / len(order)
-        off = T0 + 0.02 + 0.26 * R.random()
-        js(f'tl.set("#{tid}",{{opacity:1}},{on:.3f});tl.set("#{tid}",{{opacity:0}},{off:.3f});')
+        continue
+    # thread from the bottom of the previous card to the top of this one
+    pX, pY = stops[i - 1]
+    x0, y0 = pX + 540, pY + CARD_TOP + CARD_H[cfg["scenes"][i - 1]["card"]] + 10
+    x1, y1 = X + 540, Y + CARD_TOP - 24
+    c0, c1 = (x0, y0 + (y1 - y0) * 0.55), (x1, y1 - (y1 - y0) * 0.55)
+    threads.append(f'<path id="th{i}" d="M{x0} {y0} C{c0[0]} {c0[1]} {c1[0]} {c1[1]} {x1} {y1}" pathLength="1" class="thread"/>')
+    threads.append(f'<circle id="dot{i}" r="14" class="tdot" cx="0" cy="0"/>')
+    t0 = s["start"] - MOVE * 0.62
+    js(f'tl.fromTo("#th{i}",{{strokeDashoffset:1}},{{strokeDashoffset:0,duration:{MOVE},ease:"power2.inOut"}},{t0:.3f});')
+    pts = []
+    for n in range(13):
+        u = n / 12
+        bx = (1-u)**3*x0 + 3*(1-u)**2*u*c0[0] + 3*(1-u)*u**2*c1[0] + u**3*x1
+        by = (1-u)**3*y0 + 3*(1-u)**2*u*c0[1] + 3*(1-u)*u**2*c1[1] + u**3*y1
+        pts.append(f'{{x:{bx:.1f},y:{by:.1f},duration:{MOVE/12:.4f}}}')
+    js(f'tl.set("#dot{i}",{{x:{x0},y:{y0},opacity:0}},{t0 - 0.01:.3f});tl.to("#dot{i}",{{opacity:1,duration:0.08}},{t0:.3f});')
+    js(f'tl.to("#dot{i}",{{keyframes:[{",".join(pts)}],ease:"power2.inOut"}},{t0:.3f});')
+    js(f'tl.to("#dot{i}",{{opacity:0,scale:2.4,duration:0.25,ease:"power2.out"}},{t0 + MOVE:.3f});')
+    # camera: travel + a slight pull-back mid move
+    js(f'tl.to("#world",{{x:{-X},y:{-Y},duration:{MOVE},ease:"power3.inOut"}},{t0:.3f});')
+    js(f'tl.to("#cam",{{keyframes:[{{scale:0.86,duration:{MOVE/2:.3f},ease:"power2.out"}},{{scale:1,duration:{MOVE/2:.3f},ease:"power2.in"}}]}},{t0:.3f});')
+    if cfg["scenes"][i - 1]["theme"] != s["theme"]:
+        js(f'tl.to("#bg",{{backgroundColor:"{bgcol(s["theme"])}",duration:{MOVE},ease:"power2.inOut"}},{t0:.3f});')
+        js(f'tl.to("#glow",{{opacity:{1 if s["theme"] == "dark" else 0},duration:{MOVE},ease:"power2.inOut"}},{t0:.3f});')
+first = cfg["scenes"][0]["theme"]
+js(f'tl.set("#world",{{x:{-stops[0][0]},y:{-stops[0][1]}}},0);')
+WORLD_H = stops[-1][1] + H + 400
 
 page = f'''<!doctype html>
 <html lang="es" data-resolution="portrait">
@@ -380,22 +378,25 @@ page = f'''<!doctype html>
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--dark)}}
 #root{{position:relative;width:100%;height:100%;font-family:"BRC Inter",sans-serif;}}
-.scene{{position:absolute;inset:0;overflow:hidden}}
-.scene.dark{{background:var(--dark);color:#fff}}
-.scene.light{{background:var(--light);color:#141518}}
-.glow{{position:absolute;inset:0}}
-.dark .glow{{background:radial-gradient(1100px 700px at 50% 108%, color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%),radial-gradient(900px 500px at 50% -10%, #ffffff10,transparent 70%)}}
-.light .glow{{background:radial-gradient(1000px 700px at 50% 100%, #ffffff,transparent 70%),linear-gradient(#e9ebeb,#f6f7f7 40%)}}
-.pxl{{position:absolute;inset:0}}
-.px{{position:absolute;opacity:0}}
-.hl{{position:absolute;left:60px;right:60px;top:200px;text-align:center;font-family:"Cal Sans";font-weight:400;font-size:96px;line-height:1.0;letter-spacing:-0.035em;}}
+#bg{{position:absolute;inset:0;background:{bgcol(first)}}}
+#glow{{position:absolute;inset:0;opacity:{1 if first == "dark" else 0};background:radial-gradient(1100px 760px at 50% 112%, color-mix(in srgb,var(--accent) 34%,transparent),transparent 70%),radial-gradient(900px 500px at 50% -10%, #ffffff0d,transparent 70%)}}
+#cam{{position:absolute;inset:0;transform-origin:540px 760px}}
+#world{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}
+.dotgrid{{position:absolute;left:-1600px;top:-1200px;width:4300px;height:{WORLD_H + 2400}px;background-image:radial-gradient(circle, #8a8f96 2.2px, transparent 2.6px);background-size:64px 64px;opacity:.16}}
+.stop{{position:absolute;width:{W}px;height:{H}px}}
+.stop.dark{{color:#fff}} .stop.light{{color:#141518}}
+#threads{{position:absolute;left:0;top:0;overflow:visible}}
+.thread{{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85}}
+.tdot{{fill:var(--accent);opacity:0}}
+.cap{{position:absolute;inset:0}}
+.cap.dark{{color:#fff}} .cap.light{{color:#141518}}
+.hl{{position:absolute;left:70px;right:70px;top:1150px;text-align:center;font-family:"Cal Sans";font-weight:400;font-size:76px;line-height:1.04;letter-spacing:-0.03em;}}
 .w{{display:inline-block;opacity:0;margin:0 0.035em}}
 .w.hero{{color:var(--accent)}}
-.giant{{position:absolute;left:0;right:0;top:230px;text-align:center;font-family:"Cal Sans";line-height:1;letter-spacing:-0.045em;color:var(--accent);opacity:0;white-space:nowrap}}
-.card{{position:absolute;left:80px;right:80px;top:640px;border-radius:40px;padding:36px;opacity:0}}
+.card{{position:absolute;left:80px;right:80px;top:{CARD_TOP}px;border-radius:40px;padding:36px;opacity:0}}
 .lightcard{{background:#fff;box-shadow:0 30px 80px #0000001f,0 0 0 2px #00000008}}
 .darkcard{{background:#26272cee;box-shadow:0 30px 80px #00000066,inset 0 0 0 2px #ffffff12;color:#fff}}
-.card.plain{{background:none;text-align:center;top:660px}}
+.card.plain{{background:none;text-align:center;top:{CARD_TOP - 30}px}}
 .mono{{font-family:"BRC Mono";font-size:28px;letter-spacing:.05em;opacity:.6}}
 .hdr{{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}}
 .chip{{display:inline-flex;align-items:center;gap:6px;font:700 28px "BRC Inter";padding:10px 20px;border-radius:999px}}
@@ -414,11 +415,11 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--dark)}}
 .search{{display:flex;align-items:center;gap:18px;height:96px;padding:0 30px;border-radius:999px;background:#f1f2f2;color:#555;font:500 36px "BRC Inter"}}
 .q{{display:flex;align-items:center;color:#111}} .ch{{opacity:0;white-space:pre}}
 .caret{{width:3px;height:40px;background:var(--accent);margin-left:4px}}
-.map{{position:relative;height:220px;margin:22px 0 8px;border-radius:26px;background:#f6f7f7;overflow:hidden}}
+.map{{position:relative;height:150px;margin:22px 0 8px;border-radius:26px;background:#f6f7f7;overflow:hidden}}
 .pin{{position:absolute;opacity:0}} .pin svg{{width:54px;height:54px}}
 .pos{{width:78px;height:78px;border-radius:22px;display:grid;place-items:center;font:400 40px "Cal Sans"}}
 .pos.good{{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}}
-.pos.bad{{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad);width:140px;white-space:nowrap}}
+.pos.bad{{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad);width:140px;white-space:nowrap;display:flex;justify-content:center;align-items:center}}
 .bar{{height:12px;border-radius:99px;background:#ffffff10;margin-top:12px;overflow:hidden}}
 .bar i{{display:block;height:100%;border-radius:99px;transform-origin:left}}
 .dots{{text-align:center;font:700 40px "BRC Inter";opacity:.35;margin:8px 0 -4px}}
@@ -448,14 +449,18 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--dark)}}
 .btn{{font:700 30px "BRC Inter";padding:20px 38px;border-radius:20px;background:var(--accent);color:#fff;text-align:center}}
 .btn.on{{background:#eceeee;color:#141518}}
 .cursor{{position:absolute;left:780px;top:880px;opacity:0}}
-.tile{{position:absolute;width:{T}px;height:{T}px;opacity:0}}
-#tiles{{position:absolute;inset:0;z-index:50;pointer-events:none}}
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
-{"".join(scenes_html)}
-<div id="tiles" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="5" data-layout-allow-overlap>{"".join(tiles)}</div>
+<div id="stage" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
+  <div id="bg"></div><div id="glow"></div>
+  <div id="cam"><div id="world"><div class="dotgrid"></div>
+    <svg id="threads" width="1" height="1">{"".join(threads)}</svg>
+    {"".join(stops_html)}
+  </div></div>
+</div>
+{"".join(caps_html)}
 <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
 <audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="0.9"></audio>
 </div>

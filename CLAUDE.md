@@ -30,13 +30,15 @@ El entorno de Claude en la nube no llega a ElevenLabs: la voz de producción se 
 - Frame 0 = miniatura: el hook ya está en pantalla.
 - Una idea por reel, frases de 5 a 9 palabras y una palabra héroe por frase.
 - Escena nueva cada 2–3 s; reels de producto de 20 a 45 s, educativos con método con nombre hasta 60–90 s.
-- Alternar claro/oscuro solo cuando cambia el "mundo" (la disolución de píxeles se dispara en ese cambio).
+- **Una sola toma**: no hay cortes ni transiciones de píxeles. Todas las tarjetas viven en un mismo lienzo y la cámara viaja de una a otra siguiendo un hilo de color acento que se dibuja desde la tarjeta anterior. Cada momento sale del anterior.
+- Cambiar `theme` entre claro y oscuro solo cuando cambia el "mundo" del guion: el fondo se funde de color durante el viaje de cámara.
+- Subtítulos abajo (franja 1150–1320 px), palabra a palabra, con la palabra héroe en color acento.
 - La última escena es siempre `follow`, con un CTA "Comenta PALABRA…".
 - Nada de cifras inventadas: los datos de las tarjetas son ilustrativos o reales y comprobados.
 - Texto dentro de la franja 168–1330 px y nada bajo el rail derecho de la app.
 
 ## Añadir un tipo de tarjeta
-`engine/build.py`: escribir `card_<tipo>(s, sid)` (devuelve el HTML y añade tweens con `js(...)`), registrarla en `CARDS` y en `NEED` (segundos mínimos tras la palabra héroe). Animación determinista, con `fromTo` y nada de `Math.random`.
+`engine/build.py`: escribir `card_<tipo>(s, sid)` (devuelve el HTML y añade tweens con `js(...)`), registrarla en `CARDS`, en `NEED` (segundos mínimos tras la palabra héroe) y en `CARD_H` (alto aproximado, para el hilo). La tarjeta ocupa la zona 230–1100 px de la pantalla; nunca la franja de subtítulos. Animación determinista, con `fromTo` y nada de `Math.random`.
 Antes de construir algo a mano, mirar el registro: `npx hyperframes catalog --json`.
 
 ## Local
