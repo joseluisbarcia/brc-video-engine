@@ -8,7 +8,7 @@ Documento maestro de estrategia: Google Drive → carpeta "BRC Video" (Google Do
 2. Push a `main` → GitHub Actions `render.yml` renderiza los JSON nuevos o modificados → MP4 en la release `renders` y en el artifact del run.
 3. Revisión humana del MP4 → programación en Metricool (marca BRC Studio, antes "PsyMorph").
 
-Referencias: no se descargan reels de IG/TikTok automáticamente (términos de Instagram). Jose sube el vídeo desde el iPhone a Drive → BRC Video → Referencias o al chat; se analiza con ffmpeg + `hyperframes measure` + transcripción y se guarda la ficha con la skill brc-reel-analyze en el proyecto (swipe/). Patrones y plantillas de guion: swipe/PATRONES.md del proyecto.
+Referencias: no se descargan reels de IG/TikTok automáticamente (términos de Instagram). Dos vías: las referencias de guion van al chat *Analizador de reels* (skill brc-reel-analyze → ficha en swipe/ del proyecto); las referencias visuales, a Drive → BRC Video → Referencias visuales, y se analizan aquí con ffmpeg + `hyperframes measure` para sacar paleta, tipografía y movimiento. Patrones y plantillas de guion: swipe/PATRONES.md del proyecto.
 
 El entorno de Claude en la nube no llega a ElevenLabs: la voz de producción se genera en Actions.
 
