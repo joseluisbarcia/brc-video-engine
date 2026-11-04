@@ -1,0 +1,462 @@
+#!/usr/bin/env python3
+"""BRC Studio reel generator: script.json -> TTS voice + SFX/music bed + HyperFrames index.html.
+
+Usage: python3 build.py script.json   (then: npx hyperframes render -o out.mp4)
+"""
+import json, sys, subprocess, wave, math, random, html, os
+import numpy as np
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+W, H, FPS = 1080, 1920, 30
+SR = 24000
+
+cfg = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "script.json")))
+B = cfg["brand"]
+os.makedirs(os.path.join(ROOT, "assets/audio"), exist_ok=True)
+
+# ---------------------------------------------------------------- voice
+def tts(text, out):
+    """ElevenLabs if ELEVENLABS_API_KEY + voice id are set, else local Kokoro (free, draft quality)."""
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    el_voice = cfg.get("elevenlabs_voice_id") or os.environ.get("ELEVENLABS_VOICE_ID")
+    if not os.path.exists(out) or os.environ.get("REBUILD_TTS"):
+        if key and el_voice:
+            import urllib.request
+            req = urllib.request.Request(
+                f"https://api.elevenlabs.io/v1/text-to-speech/{el_voice}?output_format=pcm_24000",
+                data=json.dumps({"text": text, "model_id": cfg.get("elevenlabs_model", "eleven_multilingual_v2"),
+                                 "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3}}).encode(),
+                headers={"xi-api-key": key, "Content-Type": "application/json"})
+            pcm = urllib.request.urlopen(req, timeout=120).read()
+            with wave.open(out, "w") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+        else:
+            subprocess.run(["npx", "--yes", "hyperframes@0.9.10", "tts", text, "--voice", cfg.get("voice", "ef_dora"),
+                            "--speed", str(cfg.get("speed", 1.0)), "-o", out], cwd=ROOT, check=True, capture_output=True)
+    with wave.open(out) as w:
+        return w.getnframes() / w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768, w.getframerate()
+
+def trim_silence(x, thr=0.01):
+    idx = np.where(np.abs(x) > thr)[0]
+    if len(idx) == 0: return x
+    return x[max(0, idx[0] - 240): idx[-1] + 600]
+
+LEAD, TAIL, END_HOLD = 0.12, 0.30, 2.4
+NEED = {"maps-search": 1.0, "ranking": 1.1, "score": 1.9, "checklist": 1.7, "follow": 2.9}
+voices = []
+for i, s in enumerate(cfg["scenes"]):
+    import hashlib
+    h = hashlib.sha1((s["tts"] + str(cfg.get("voice")) + str(cfg.get("elevenlabs_voice_id")) + str(cfg.get("speed"))).encode()).hexdigest()[:12]
+    os.makedirs(os.path.join(ROOT, "assets/audio/cache"), exist_ok=True)
+    _, x, sr = tts(s["tts"], os.path.join(ROOT, f"assets/audio/cache/{h}.wav"))
+    x = trim_silence(x)
+    voices.append((x, sr)); s["vo_dur"] = len(x) / sr
+    words = s["text"].split(); hero = s["hero"].split()
+    hi = next(k for k in range(len(words)) if words[k:k + len(hero)] == hero)
+    s["words"], s["hero_idx"] = words, list(range(hi, hi + len(hero)))
+    weights = [len(w) + 2 for w in words]; tot = sum(weights); acc = 0; rel = []
+    for w_ in weights:
+        rel.append(s["vo_dur"] * 0.9 * acc / tot); acc += w_
+    s["_rel"], s["_hi"] = rel, hi
+
+t = 0.0
+vo_parts = []
+for i, s in enumerate(cfg["scenes"]):
+    lead = 0.0 if i == 0 else LEAD
+    s["start"] = round(t, 3); s["vo_start"] = round(t + lead, 3)
+    hi = s["_hi"]
+    s["hero_t"] = s["vo_start"] + s["_rel"][hi]
+    s["hero_end"] = s["hero_t"] + 0.62
+    wt = []
+    for k, r in enumerate(s["_rel"]):
+        tt = s["vo_start"] + r
+        if i == 0 and k < hi: tt = 0.0
+        if k > s["hero_idx"][-1]: tt = max(tt, s["hero_end"] + 0.03 * (k - hi))
+        wt.append(round(tt, 3))
+    s["wtimes"] = wt
+    dur = max(lead + s["vo_dur"] + TAIL, s["hero_end"] - s["start"] + NEED[s["card"]])
+    if i == len(cfg["scenes"]) - 1: dur = max(dur, s["hero_end"] - s["start"] + NEED[s["card"]] + END_HOLD)
+    s["dur"] = round(dur, 3)
+    vo_parts.append((s["vo_start"],) + voices[i])
+    t += s["dur"]
+TOTAL = round(t, 3)
+
+vo = np.zeros(int(TOTAL * SR) + SR)
+for st, x, sr in vo_parts:
+    if sr != SR:
+        x = np.interp(np.linspace(0, len(x), int(len(x) * SR / sr)), np.arange(len(x)), x)
+    a = int(st * SR); vo[a:a + len(x)] += x
+
+# ---------------------------------------------------------------- SFX + music bed (procedural, deterministic)
+rng = np.random.default_rng(7)
+mix = np.zeros_like(vo)
+def place(sig, at, gain):
+    a = int(at * SR); b = min(len(mix), a + len(sig)); mix[a:b] += sig[:b - a] * gain
+def env(n, attack=0.002, decay=0.05):
+    tt = np.arange(n) / SR
+    return np.minimum(tt / attack, 1) * np.exp(-tt / decay)
+def tick():
+    n = int(0.05 * SR); tt = np.arange(n) / SR
+    return np.sin(2 * np.pi * 2400 * tt) * env(n, 0.0005, 0.008)
+def pop():
+    n = int(0.12 * SR); tt = np.arange(n) / SR
+    f = 700 * np.exp(-tt * 18) + 180
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.001, 0.04)
+def whoosh(d=0.45):
+    n = int(d * SR); noise = rng.standard_normal(n)
+    k = np.linspace(0, 1, n); shape = np.sin(np.pi * k) ** 2
+    lp = np.convolve(noise, np.ones(24) / 24, mode="same")
+    return (noise * 0.25 + lp) * shape * 0.6
+def glitch():
+    n = int(0.28 * SR); g = np.zeros(n)
+    for _ in range(14):
+        a = rng.integers(0, n - 400); g[a:a + 300] += np.sign(np.sin(np.arange(300) * rng.uniform(0.2, 0.9))) * rng.uniform(0.2, 0.5)
+    return g
+def kick():
+    n = int(0.3 * SR); tt = np.arange(n) / SR
+    return np.sin(2 * np.pi * (52 + 90 * np.exp(-tt * 30)) * tt) * env(n, 0.001, 0.12)
+def hat():
+    n = int(0.04 * SR); return rng.standard_normal(n) * env(n, 0.0005, 0.01)
+
+BPM = 116; beat = 60 / BPM
+for k in range(int(TOTAL / beat)):
+    bt = k * beat
+    if bt > TOTAL - 1.0: break
+    if k % 2 == 0: place(kick(), bt, 0.22)
+    place(hat(), bt + beat / 2, 0.035)
+# soft pad (Am7-ish), slow swell
+tt = np.arange(len(mix)) / SR
+pad = sum(np.sin(2 * np.pi * f * tt) for f in (110, 164.8, 196, 261.6)) / 4
+pad *= (0.5 + 0.5 * np.sin(2 * np.pi * tt / 8)) * np.minimum(tt / 1.5, 1) * np.clip((TOTAL - tt) / 1.5, 0, 1)
+mix += pad * 0.03
+
+for i, s in enumerate(cfg["scenes"]):
+    for k, wt in enumerate(s["wtimes"]):
+        place(tick(), wt, 0.10)
+    place(pop(), s["hero_t"], 0.35)
+    place(pop(), s["start"] + 0.2, 0.18)
+    if i > 0:
+        prev = cfg["scenes"][i - 1]
+        place(glitch() if prev["theme"] != s["theme"] else whoosh(0.35), s["start"] - 0.18, 0.28)
+
+def write_wav(path, x):
+    x = np.clip(x, -1, 1)
+    with wave.open(path, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((x * 32767).astype(np.int16).tobytes())
+write_wav(os.path.join(ROOT, "assets/audio/voice.wav"), vo * 0.95)
+write_wav(os.path.join(ROOT, "assets/audio/fx.wav"), mix)
+
+# ---------------------------------------------------------------- HTML builders
+R = random.Random(11)
+JS = []  # timeline lines
+def js(line): JS.append(line)
+e = html.escape
+
+def pixels(sid, theme):
+    out = []
+    for k in range(46):
+        x = R.randrange(0, 30) * 36; y = R.randrange(0, 54) * 36
+        size = R.choice([36, 36, 36, 72])
+        col = B["accent"] if R.random() < 0.28 else ("#ffffff" if theme == "dark" else "#1C1D21")
+        op = R.uniform(0.04, 0.16) if col != B["accent"] else R.uniform(0.25, 0.7)
+        out.append(f'<i id="{sid}-px{k}" class="px" style="left:{x}px;top:{y}px;width:{size}px;height:{size}px;background:{col};--o:{op:.2f}"></i>')
+    return "".join(out)
+
+def headline(s, sid):
+    spans = []
+    for k, w in enumerate(s["words"]):
+        cls = "w hero" if k in s["hero_idx"] else "w"
+        spans.append(f'<span id="{sid}-w{k}" class="{cls}">{e(w)}</span>')
+    hero_txt = " ".join(s["words"][k] for k in s["hero_idx"]).rstrip(",.?")
+    size = min(300, int(980 / max(1, len(hero_txt) * 0.5)))
+    giant = f'<div id="{sid}-giant" class="giant" style="font-size:{size}px">{e(hero_txt)}</div>'
+    return f'<h1 id="{sid}-hl" class="hl">{" ".join(spans)}</h1>{giant}'
+
+def anim_headline(s, sid):
+    st = s["start"]
+    for k, wt in enumerate(s["wtimes"]):
+        if k in s["hero_idx"]: continue
+        if wt == 0.0:
+            js(f'tl.set("#{sid}-w{k}",{{opacity:1}},0);'); continue
+        js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,filter:"blur(8px)"}},{{opacity:1,filter:"blur(0px)",duration:0.14,ease:"power4.out"}},{wt});')
+    ht, he = s["hero_t"], s["hero_end"]
+    pre = ",".join(f'"#{sid}-w{k}"' for k in range(s["hero_idx"][0]))
+    if pre:
+        js(f'tl.to([{pre}],{{opacity:0.14,duration:0.12,ease:"power2.out"}},{ht});')
+        js(f'tl.to([{pre}],{{opacity:1,duration:0.18,ease:"power2.out"}},{he});')
+    js(f'tl.fromTo("#{sid}-giant",{{opacity:0,scale:0.82,filter:"blur(14px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.2,ease:"expo.out"}},{ht});')
+    js(f'tl.to("#{sid}-giant",{{opacity:0,scale:0.45,y:-60,filter:"blur(10px)",duration:0.2,ease:"power3.in"}},{he - 0.05});')
+    for k in s["hero_idx"]:
+        js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,scale:1.6,filter:"blur(8px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.22,ease:"expo.out"}},{he});')
+    # exit
+    end = st + s["dur"]
+    js(f'tl.to("#{sid}-hl",{{opacity:0,filter:"blur(8px)",duration:0.16,ease:"power2.in"}},{end - 0.17});')
+
+def card_in(sid, at):
+    js(f'tl.fromTo("#{sid}-card",{{opacity:0,y:60,scale:0.94,filter:"blur(12px)"}},{{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:0.5,ease:"expo.out"}},{at});')
+def card_out(s, sid):
+    end = s["start"] + s["dur"]
+    js(f'tl.to("#{sid}-card",{{opacity:0,scale:0.92,filter:"blur(10px)",duration:0.17,ease:"power3.in"}},{end - 0.18});')
+def counter(sel, a, b, at, dur, fmt="v"):
+    js(f'(function(){{const o={{v:{a}}};tl.to(o,{{v:{b},duration:{dur},ease:"power2.out",onUpdate:()=>{{document.querySelector("{sel}").textContent=Math.round(o.v)}}}},{at});}})();')
+
+ICON_PIN = '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>'
+ICON_SEARCH = '<svg viewBox="0 0 24 24" width="34" height="34"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+CHECK = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+CURSOR = '<svg viewBox="0 0 24 24" width="64" height="64"><path d="M4 2l15 11-6.5 1.2 3.8 7.3-2.7 1.4-3.8-7.4L5 20z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+
+def card_maps(s, sid):
+    d = s["data"]; st = s["start"]
+    q = "".join(f'<span id="{sid}-q{k}" class="ch">{e(c)}</span>' for k, c in enumerate(d["query"]))
+    rows = ""
+    for k, name in enumerate(d["results"]):
+        rows += f'''<div id="{sid}-r{k}" class="row"><span class="badge" style="background:{B["accent"]}">{"ABC"[k]}</span>
+        <div class="grow"><b>{e(name)}</b><small>★ {4.9 - k * 0.2:.1f} · Abierto</small></div><span class="chip good">Top {k + 1}</span></div>'''
+    rows += f'''<div id="{sid}-you" class="row you"><span class="badge ghost">?</span>
+      <div class="grow"><b>{e(d["you"])}</b><small>No aparece en el mapa</small></div><span class="chip bad">✕ Fuera</span></div>'''
+    pins = "".join(f'<span id="{sid}-pin{k}" class="pin" style="left:{[180, 470, 690][k]}px;top:{[70, 120, 40][k]}px;color:{B["accent"]}">{ICON_PIN}</span>' for k in range(3))
+    html_ = f'''<div id="{sid}-card" class="card lightcard">
+      <div class="search">{ICON_SEARCH}<div class="q">{q}<span id="{sid}-caret" class="caret"></span></div></div>
+      <div class="map"><svg width="100%" height="100%" viewBox="0 0 860 220" preserveAspectRatio="none"><path d="M0 150 C200 120 300 190 520 130 S760 60 860 90" stroke="#dfe2e2" stroke-width="22" fill="none"/><path d="M300 0 L360 220 M640 0 L600 220" stroke="#e6e8e8" stroke-width="14"/></svg>{pins}</div>
+      {rows}</div>'''
+    js(f'tl.set("#{sid}-card",{{opacity:1}},0);') if st == 0 else card_in(sid, st + 0.08)
+    for k in range(len(d["query"])):
+        js(f'tl.fromTo("#{sid}-q{k}",{{opacity:0}},{{opacity:1,duration:0.01}},{st + 0.25 + k * 0.028:.3f});')
+    t0 = st + 0.3 + len(d["query"]) * 0.028
+    for k in range(3):
+        js(f'tl.fromTo("#{sid}-pin{k}",{{opacity:0,y:-30,scale:0.6}},{{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(2)"}},{t0 + k * 0.07:.3f});')
+        js(f'tl.fromTo("#{sid}-r{k}",{{opacity:0,x:-40,filter:"blur(6px)"}},{{opacity:1,x:0,filter:"blur(0px)",duration:0.35,ease:"expo.out"}},{t0 + 0.1 + k * 0.07:.3f});')
+    ty = s["hero_end"] + 0.05
+    js(f'tl.fromTo("#{sid}-you",{{opacity:0,y:40}},{{opacity:1,y:0,duration:0.35,ease:"expo.out"}},{ty:.3f});')
+    js(f'tl.fromTo("#{sid}-you",{{x:0}},{{keyframes:[{{x:-14,duration:0.05}},{{x:12,duration:0.05}},{{x:-8,duration:0.05}},{{x:0,duration:0.05}}]}},{ty + 0.35:.3f});')
+    card_out(s, sid)
+    return html_
+
+def card_ranking(s, sid):
+    d = s["data"]; st = s["start"]
+    names = ["Fontanería Ruiz", "Aguas Express", "Tubos Martín"]
+    rows = "".join(f'''<div id="{sid}-r{k}" class="row dk"><span class="pos good">{k + 1}</span><div class="grow"><b>{names[k]}</b>
+      <div class="bar"><i id="{sid}-b{k}" style="width:{[92, 80, 71][k]}%;background:{B["good"]}"></i></div></div><span class="mono">{[312, 204, 166][k]} clics/mes</span></div>''' for k in range(3))
+    html_ = f'''<div id="{sid}-card" class="card darkcard">
+      <div class="hdr"><span class="mono">POSICIÓN EN MAPS · RADIO 3 KM</span><span class="chip live">● LIVE</span></div>
+      {rows}<div class="dots">· · ·</div>
+      <div id="{sid}-you" class="row dk youdk"><span class="pos bad">#<span id="{sid}-n">1</span></span><div class="grow"><b>Tu negocio</b>
+      <div class="bar"><i id="{sid}-by" style="width:6%;background:{B["bad"]}"></i></div></div><span class="mono">4 clics/mes</span></div></div>'''
+    card_in(sid, st + 0.05)
+    for k in range(3):
+        js(f'tl.fromTo("#{sid}-r{k}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.35,ease:"expo.out"}},{st + 0.2 + k * 0.07:.3f});')
+        js(f'tl.fromTo("#{sid}-b{k}",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"expo.out"}},{st + 0.3 + k * 0.07:.3f});')
+    ty = s["hero_end"]
+    js(f'tl.fromTo("#{sid}-you",{{opacity:0,y:120}},{{opacity:1,y:0,duration:0.5,ease:"expo.out"}},{ty:.3f});')
+    counter(f"#{sid}-n", 1, d["rank"], ty, 0.7)
+    card_out(s, sid)
+    return html_
+
+def card_score(s, sid):
+    d = s["data"]; st = s["start"]
+    R_ = 260; L = math.pi * R_
+    html_ = f'''<div id="{sid}-card" class="card darkcard">
+      <div class="hdr"><span class="brandchip"><span class="logo sm">brc</span>BRC Local · Diagnóstico</span><span class="chip live">ANALIZANDO</span></div>
+      <div class="gauge"><svg width="620" height="330" viewBox="0 0 620 330">
+        <path d="M50 300 A260 260 0 0 1 570 300" stroke="#ffffff14" stroke-width="34" fill="none" stroke-linecap="round"/>
+        <path id="{sid}-arc" d="M50 300 A260 260 0 0 1 570 300" stroke="{B["accent"]}" stroke-width="34" fill="none" stroke-linecap="round" stroke-dasharray="{L:.1f}" stroke-dashoffset="{L:.1f}"/>
+        </svg>
+        <div class="gnum"><span id="{sid}-n">0</span><small>/100</small></div></div>
+      <div class="lbl"><span class="mono">VISIBILIDAD LOCAL</span><span id="{sid}-verdict" class="chip bad">Mejorable</span></div>
+      <div class="minis">{"".join(f'<div id="{sid}-m{k}" class="mini"><span class="mono">{a}</span><b>{b}</b></div>' for k, (a, b) in enumerate([("RESEÑAS", "12"), ("FOTOS", "3"), ("WEB", "—")]))}</div></div>'''
+    card_in(sid, st + 0.05)
+    at = s["hero_end"] - 0.1
+    frac = d["score"] / 100
+    js(f'tl.fromTo("#{sid}-arc",{{strokeDashoffset:{L:.1f}}},{{strokeDashoffset:{L * (1 - frac):.1f},duration:1.1,ease:"power3.out"}},{at:.3f});')
+    counter(f"#{sid}-n", 0, d["score"], at, 1.1)
+    js(f'tl.fromTo("#{sid}-verdict",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"}},{at + 1.0:.3f});')
+    for k in range(3):
+        js(f'tl.fromTo("#{sid}-m{k}",{{opacity:0,y:24}},{{opacity:1,y:0,duration:0.3,ease:"expo.out"}},{at + 0.3 + k * 0.07:.3f});')
+    card_out(s, sid)
+    return html_
+
+def card_checklist(s, sid):
+    d = s["data"]; st = s["start"]
+    rows = ""
+    for k, (a, b) in enumerate(d["items"]):
+        done = k == 3
+        rows += f'''<div id="{sid}-r{k}" class="row"><span class="ibox">{k + 1:02d}</span><div class="grow"><b>{e(a)}</b><small>{e(b)}</small></div>
+          <span class="chipwrap"><span id="{sid}-bad{k}" class="chip bad">{"OK" if done else "Arreglar"}</span><span id="{sid}-ok{k}" class="chip good abs">{CHECK} Hecho</span></span></div>'''
+    html_ = f'''<div id="{sid}-card" class="card lightcard">
+      <div class="hdr lt"><span class="mono">PLAN DE ACCIÓN · POR IMPACTO</span><span id="{sid}-pill" class="scorepill"><span id="{sid}-n">{d["from"]}</span>/100</span></div>{rows}</div>'''
+    card_in(sid, st + 0.05)
+    for k in range(4):
+        js(f'tl.fromTo("#{sid}-r{k}",{{opacity:0,x:50}},{{opacity:1,x:0,duration:0.35,ease:"expo.out"}},{st + 0.18 + k * 0.06:.3f});')
+        js(f'tl.set("#{sid}-ok{k}",{{opacity:0}},{st:.3f});')
+    t0 = s["hero_end"] + 0.05
+    for k in range(4):
+        tk = t0 + k * 0.22
+        js(f'tl.to("#{sid}-bad{k}",{{opacity:0,scale:0.7,duration:0.12}},{tk:.3f});')
+        js(f'tl.fromTo("#{sid}-ok{k}",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"}},{tk:.3f});')
+    counter(f"#{sid}-n", d["from"], d["to"], t0, 0.95)
+    js(f'tl.to("#{sid}-pill",{{backgroundColor:"{B["good"]}",color:"#fff",duration:0.25}},{t0 + 0.8:.3f});')
+    card_out(s, sid)
+    return html_
+
+def card_follow(s, sid):
+    d = s["data"]; st = s["start"]
+    html_ = f'''<div id="{sid}-card" class="card plain">
+      <div id="{sid}-logo" class="logo big">brc</div>
+      <div id="{sid}-name" class="bname">{e(d["name"])}</div><div class="mono site">{e(d["site"])}</div>
+      <div id="{sid}-comment" class="comment"><span class="av"></span><div><b>tu_negocio</b><p>MAPS</p></div></div>
+      <div id="{sid}-prof" class="prof"><span class="logo av2">brc</span><div class="grow"><b>{e(cfg["handle"].lstrip("@"))}</b><small>Webs · SEO local · IA</small></div>
+        <span class="btnwrap"><span id="{sid}-btn" class="btn">Seguir</span><span id="{sid}-btn2" class="btn on">Siguiendo</span></span></div>
+      <span id="{sid}-cur" class="cursor">{CURSOR}</span></div>'''
+    js(f'tl.fromTo("#{sid}-logo",{{opacity:0,scale:0.4,rotation:-12,filter:"blur(12px)"}},{{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.55,ease:"back.out(1.8)"}},{st + 0.05:.3f});')
+    js(f'tl.fromTo(["#{sid}-name",".site"],{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.35,ease:"expo.out",stagger:0.06}},{st + 0.2:.3f});')
+    js(f'tl.set("#{sid}-card",{{opacity:1}},{st:.3f});')
+    ht = s["hero_end"]
+    js(f'tl.fromTo("#{sid}-comment",{{opacity:0,y:30,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(1.7)"}},{s["hero_t"]:.3f});')
+    js(f'tl.fromTo("#{sid}-prof",{{opacity:0,y:50}},{{opacity:1,y:0,duration:0.45,ease:"expo.out"}},{ht + 0.2:.3f});')
+    tc = st + s["dur"] - 1.6
+    js(f'tl.fromTo("#{sid}-cur",{{opacity:0,x:260,y:260}},{{opacity:1,x:0,y:0,duration:0.6,ease:"power3.out"}},{tc - 0.6:.3f});')
+    js(f'tl.to("#{sid}-cur",{{scale:0.85,duration:0.08,yoyo:true,repeat:1}},{tc:.3f});')
+    js(f'tl.set("#{sid}-btn2",{{opacity:0}},{st:.3f});')
+    js(f'tl.to("#{sid}-btn",{{opacity:0,duration:0.1}},{tc + 0.1:.3f});')
+    js(f'tl.fromTo("#{sid}-btn2",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"}},{tc + 0.1:.3f});')
+    return html_
+
+CARDS = {"maps-search": card_maps, "ranking": card_ranking, "score": card_score, "checklist": card_checklist, "follow": card_follow}
+
+# ---------------------------------------------------------------- scenes
+scenes_html = []
+for i, s in enumerate(cfg["scenes"]):
+    sid = f"s{i}"
+    body = headline(s, sid) + CARDS[s["card"]](s, sid)
+    anim_headline(s, sid)
+    scenes_html.append(f'''<section id="{sid}" class="clip scene {s["theme"]}" data-start="{s["start"]}" data-duration="{s["dur"]}" data-track-index="{1 + i % 2}">
+      <div class="glow"></div><div class="pxl">{pixels(sid, s["theme"])}</div>{body}</section>''')
+    if i == 0:
+        js(f'tl.set("#{sid} .px",{{opacity:(k,el)=>parseFloat(el.style.getPropertyValue("--o"))}},0);')
+    else:
+        js(f'tl.fromTo("#{sid} .px",{{opacity:0}},{{opacity:(k,el)=>parseFloat(el.style.getPropertyValue("--o")),duration:0.25,stagger:{{each:0.012,from:"random"}}}},{s["start"]});')
+
+# pixel-dissolve transitions where the theme flips
+COLS, ROWS, T = 12, 22, 90
+tiles = []
+for i in range(1, len(cfg["scenes"])):
+    a, b = cfg["scenes"][i - 1], cfg["scenes"][i]
+    if a["theme"] == b["theme"]: continue
+    T0 = b["start"]
+    bg = B["dark"] if b["theme"] == "dark" else B["light"]
+    order = list(range(COLS * ROWS)); R.shuffle(order)
+    for n, idx in enumerate(order):
+        cx, cy = idx % COLS, idx // COLS
+        col = B["accent"] if R.random() < 0.12 else (bg if R.random() < 0.8 else ("#3a3b41" if b["theme"] == "dark" else "#d9dcdc"))
+        tid = f"t{i}_{idx}"
+        tiles.append(f'<i id="{tid}" class="tile" style="left:{cx * T}px;top:{cy * T}px;background:{col}"></i>')
+        on = T0 - 0.24 + 0.22 * n / len(order)
+        off = T0 + 0.02 + 0.26 * R.random()
+        js(f'tl.set("#{tid}",{{opacity:1}},{on:.3f});tl.set("#{tid}",{{opacity:0}},{off:.3f});')
+
+page = f'''<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
+<script src="assets/js/gsap.min.js"></script>
+<style>
+@font-face{{font-family:"Cal Sans";src:url("assets/fonts/calsans.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}}
+@font-face{{font-family:"Cal Sans";src:url("assets/fonts/calsans-ext.woff2") format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF;}}
+@font-face{{font-family:"BRC Mono";src:url("assets/fonts/jbmono.woff2") format("woff2");}}
+@font-face{{font-family:"BRC Inter";src:url("assets/fonts/inter500.woff2") format("woff2");font-weight:500;}}
+@font-face{{font-family:"BRC Inter";src:url("assets/fonts/inter700.woff2") format("woff2");font-weight:700;}}
+:root{{--accent:{B["accent"]};--good:{B["good"]};--bad:{B["bad"]};--dark:{B["dark"]};--light:{B["light"]};}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--dark)}}
+#root{{position:relative;width:100%;height:100%;font-family:"BRC Inter",sans-serif;}}
+.scene{{position:absolute;inset:0;overflow:hidden}}
+.scene.dark{{background:var(--dark);color:#fff}}
+.scene.light{{background:var(--light);color:#141518}}
+.glow{{position:absolute;inset:0}}
+.dark .glow{{background:radial-gradient(1100px 700px at 50% 108%, color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%),radial-gradient(900px 500px at 50% -10%, #ffffff10,transparent 70%)}}
+.light .glow{{background:radial-gradient(1000px 700px at 50% 100%, #ffffff,transparent 70%),linear-gradient(#e9ebeb,#f6f7f7 40%)}}
+.pxl{{position:absolute;inset:0}}
+.px{{position:absolute;opacity:0}}
+.hl{{position:absolute;left:60px;right:60px;top:200px;text-align:center;font-family:"Cal Sans";font-weight:400;font-size:96px;line-height:1.0;letter-spacing:-0.035em;}}
+.w{{display:inline-block;opacity:0;margin:0 0.035em}}
+.w.hero{{color:var(--accent)}}
+.giant{{position:absolute;left:0;right:0;top:230px;text-align:center;font-family:"Cal Sans";line-height:1;letter-spacing:-0.045em;color:var(--accent);opacity:0;white-space:nowrap}}
+.card{{position:absolute;left:80px;right:80px;top:640px;border-radius:40px;padding:36px;opacity:0}}
+.lightcard{{background:#fff;box-shadow:0 30px 80px #0000001f,0 0 0 2px #00000008}}
+.darkcard{{background:#26272cee;box-shadow:0 30px 80px #00000066,inset 0 0 0 2px #ffffff12;color:#fff}}
+.card.plain{{background:none;text-align:center;top:660px}}
+.mono{{font-family:"BRC Mono";font-size:28px;letter-spacing:.05em;opacity:.6}}
+.hdr{{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}}
+.chip{{display:inline-flex;align-items:center;gap:6px;font:700 28px "BRC Inter";padding:10px 20px;border-radius:999px}}
+.chip.good{{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}}
+.chip.bad{{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}}
+.chip.live{{background:color-mix(in srgb,var(--accent) 22%,transparent);color:color-mix(in srgb,var(--accent) 60%,#fff);font-family:"BRC Mono";font-size:26px}}
+.row{{display:flex;align-items:center;gap:22px;padding:20px 18px;border-radius:24px;margin-top:12px;background:#f4f5f5}}
+.row b{{display:block;font:700 34px "BRC Inter";letter-spacing:-.01em}}
+.row small{{display:block;font:500 28px "BRC Inter";opacity:.55;margin-top:4px}}
+.row.dk{{background:#ffffff0a}}
+.row.you{{background:color-mix(in srgb,var(--bad) 8%,#fff);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--bad) 35%,transparent)}}
+.row.youdk{{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 10%,transparent)}}
+.grow{{flex:1;min-width:0}}
+.badge{{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;font:700 28px "BRC Inter"}}
+.badge.ghost{{background:#d9dcdc;color:#777}}
+.search{{display:flex;align-items:center;gap:18px;height:96px;padding:0 30px;border-radius:999px;background:#f1f2f2;color:#555;font:500 36px "BRC Inter"}}
+.q{{display:flex;align-items:center;color:#111}} .ch{{opacity:0;white-space:pre}}
+.caret{{width:3px;height:40px;background:var(--accent);margin-left:4px}}
+.map{{position:relative;height:220px;margin:22px 0 8px;border-radius:26px;background:#f6f7f7;overflow:hidden}}
+.pin{{position:absolute;opacity:0}} .pin svg{{width:54px;height:54px}}
+.pos{{width:78px;height:78px;border-radius:22px;display:grid;place-items:center;font:400 40px "Cal Sans"}}
+.pos.good{{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}}
+.pos.bad{{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad);width:140px;white-space:nowrap}}
+.bar{{height:12px;border-radius:99px;background:#ffffff10;margin-top:12px;overflow:hidden}}
+.bar i{{display:block;height:100%;border-radius:99px;transform-origin:left}}
+.dots{{text-align:center;font:700 40px "BRC Inter";opacity:.35;margin:8px 0 -4px}}
+.brandchip{{display:flex;align-items:center;gap:14px;font:700 28px "BRC Inter"}}
+.logo{{display:grid;place-items:center;background:#141518;color:#fff;font-family:"Cal Sans";letter-spacing:-.04em;box-shadow:inset 0 0 0 2px #ffffff22}}
+.logo.sm{{width:52px;height:52px;border-radius:15px;font-size:24px;background:var(--accent)}}
+.logo.big{{width:210px;height:210px;border-radius:58px;font-size:92px;margin:0 auto;opacity:0}}
+.logo.av2{{width:96px;height:96px;border-radius:50%;font-size:38px}}
+.gauge{{position:relative;width:620px;height:380px;margin:0 auto}}
+.gnum{{position:absolute;left:0;right:0;top:165px;text-align:center;font:400 130px "Cal Sans";letter-spacing:-.04em}}
+.gnum small{{font-size:44px;opacity:.45;margin-left:6px}}
+.lbl{{display:flex;justify-content:space-between;align-items:center;margin-top:-6px}}
+.minis{{display:flex;gap:16px;margin-top:24px}}
+.mini{{flex:1;background:#ffffff0a;border-radius:22px;padding:20px 22px}} .mini b{{display:block;font:400 54px "Cal Sans";margin-top:6px}}
+.hdr.lt .mono{{color:#141518}}
+.scorepill{{font:400 40px "Cal Sans";padding:10px 22px;border-radius:999px;background:color-mix(in srgb,var(--bad) 14%,#fff);color:var(--bad)}}
+.ibox{{width:64px;height:64px;border-radius:18px;background:#141518;color:#fff;display:grid;place-items:center;font:500 28px "BRC Mono"}}
+.chipwrap{{position:relative;display:inline-grid}} .chipwrap>*{{grid-area:1/1;justify-self:end}}
+.bname{{font:400 84px "Cal Sans";letter-spacing:-.03em;margin-top:26px;opacity:0}}
+.site{{margin-top:6px;opacity:0;color:#141518}}
+.comment{{display:flex;gap:20px;align-items:center;text-align:left;margin:46px auto 0;width:620px;padding:22px 28px;border-radius:30px;background:#fff;box-shadow:0 20px 60px #0000001a;opacity:0}}
+.comment .av{{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff6a8a)}}
+.comment b{{font:700 28px "BRC Inter";opacity:.6}} .comment p{{font:400 60px "Cal Sans";color:var(--accent);letter-spacing:-.02em}}
+.prof{{display:flex;align-items:center;gap:22px;text-align:left;margin:26px auto 0;width:840px;padding:26px;border-radius:34px;background:#fff;box-shadow:0 20px 60px #0000001a;opacity:0}}
+.prof b{{font:700 36px "BRC Inter"}} .prof small{{display:block;font:500 28px "BRC Inter";opacity:.55}}
+.btnwrap{{display:inline-grid}} .btnwrap>*{{grid-area:1/1}}
+.btn{{font:700 30px "BRC Inter";padding:20px 38px;border-radius:20px;background:var(--accent);color:#fff;text-align:center}}
+.btn.on{{background:#eceeee;color:#141518}}
+.cursor{{position:absolute;left:780px;top:880px;opacity:0}}
+.tile{{position:absolute;width:{T}px;height:{T}px;opacity:0}}
+#tiles{{position:absolute;inset:0;z-index:50;pointer-events:none}}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
+{"".join(scenes_html)}
+<div id="tiles" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="5" data-layout-allow-overlap>{"".join(tiles)}</div>
+<audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
+<audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="0.9"></audio>
+</div>
+<script>
+const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(JS)}
+window.__timelines = window.__timelines || {{}};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body></html>'''
+open(os.path.join(ROOT, "index.html"), "w").write(page)
+json.dump({"total": TOTAL, "scenes": [{k: s[k] for k in ("start", "dur", "hero_t")} for s in cfg["scenes"]]}, open(os.path.join(ROOT, "timing.json"), "w"), indent=1)
+print("built", TOTAL, "s")

@@ -1,0 +1,10 @@
+node_modules/
+renders/
+engine/assets/audio/
+engine/index.html
+engine/timing.json
+engine/.hyperframes/
+__pycache__/
+*.wav
+ref.mp4
+tx/

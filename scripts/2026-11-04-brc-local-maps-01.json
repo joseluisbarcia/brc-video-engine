@@ -1,0 +1,55 @@
+{
+  "id": "brc-local-maps-01",
+  "handle": "@brcstudio",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "brand": {
+    "accent": "#7C5CFF",
+    "good": "#2FBF71",
+    "bad": "#E5484D",
+    "dark": "#1C1D21",
+    "light": "#F2F3F3"
+  },
+  "scenes": [
+    {
+      "theme": "light",
+      "text": "¿Tu negocio sale en Google Maps?",
+      "tts": "¿Tu negocio sale en Google Maps?",
+      "hero": "Maps?",
+      "card": "maps-search",
+      "data": { "query": "fontanero cerca de mí", "results": ["Fontanería Ruiz", "Aguas Express", "Tubos Martín"], "you": "Tu negocio" }
+    },
+    {
+      "theme": "dark",
+      "text": "Si no estás en el top 3, para tus clientes no existes.",
+      "tts": "Si no estás en el top tres, para tus clientes no existes.",
+      "hero": "top 3,",
+      "card": "ranking",
+      "data": { "rank": 14 }
+    },
+    {
+      "theme": "dark",
+      "text": "BRC Local analiza tu ficha y la puntúa de 0 a 100,",
+      "tts": "B R C Local analiza tu ficha y la puntúa de cero a cien,",
+      "hero": "BRC Local",
+      "card": "score",
+      "data": { "score": 42 }
+    },
+    {
+      "theme": "light",
+      "text": "y te dice qué arreglar primero.",
+      "tts": "y te dice qué arreglar primero.",
+      "hero": "arreglar",
+      "card": "checklist",
+      "data": { "items": [["Reseñas", "12 · objetivo 50"], ["Fotos", "3 · objetivo 20"], ["Web", "sin enlazar"], ["Horario", "completo"]], "from": 42, "to": 87 }
+    },
+    {
+      "theme": "light",
+      "text": "Comenta MAPS y te envío tu diagnóstico gratis.",
+      "tts": "Comenta MAPS, y te envío tu diagnóstico gratis.",
+      "hero": "MAPS",
+      "card": "follow",
+      "data": { "name": "BRC Studio", "site": "brcstudio.es" }
+    }
+  ]
+}

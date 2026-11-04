@@ -1,0 +1,97 @@
+name: Render reels
+
+# Renders every scripts/*.json that changed in the push (or the one passed by hand)
+# and publishes the MP4s as a workflow artifact + assets of the "renders" release.
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/*.json"]
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Ruta del guion (p. ej. scripts/2026-11-04-brc-local-maps-01.json). Vacío = todos."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+      HYPERFRAMES_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache models and voice
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hyperframes
+            ~/.npm
+            engine/assets/audio/cache
+          key: hf-${{ runner.os }}-${{ hashFiles('engine/package.json') }}-${{ github.run_id }}
+          restore-keys: hf-${{ runner.os }}-
+
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy kokoro-onnx soundfile
+          echo "HYPERFRAMES_BROWSER_PATH=$(which google-chrome || which chromium)" >> $GITHUB_ENV
+
+      - name: Pick scripts
+        id: pick
+        run: |
+          if [ -n "${{ inputs.script }}" ]; then
+            echo "${{ inputs.script }}" > list.txt
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'scripts/*.json' > list.txt || true
+          else
+            ls scripts/*.json > list.txt
+          fi
+          echo "Guiones:"; cat list.txt
+
+      - name: Build and render
+        run: |
+          mkdir -p renders
+          while read -r f; do
+            [ -z "$f" ] && continue
+            name=$(basename "$f" .json)
+            echo "::group::$name"
+            python engine/build.py "$f"
+            (cd engine && npx --yes hyperframes@0.9.10 render -o "../renders/$name.mp4")
+            cp engine/timing.json "renders/$name.timing.json"
+            echo "::endgroup::"
+          done < list.txt
+          ls -la renders
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renders-${{ github.run_number }}
+          path: renders/
+          retention-days: 30
+
+      - name: Publish to "renders" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view renders >/dev/null 2>&1 || gh release create renders --title "Renders" --notes "MP4 generados por el motor. Se sobrescriben al re-renderizar."
+          ls renders/*.mp4 >/dev/null 2>&1 && gh release upload renders renders/*.mp4 --clobber || echo "nada que subir"
