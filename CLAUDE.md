@@ -17,7 +17,7 @@ El entorno de Claude en la nube no llega a ElevenLabs: la voz de producción se 
 {
   "id": "slug", "handle": "@brcstudio",
   "voice": "ef_dora", "speed": 1.08,            // Kokoro local (borrador gratis)
-  "elevenlabs_voice_id": "",                       // si hay voz + secret ELEVENLABS_API_KEY → ElevenLabs
+  "elevenlabs_voice_id": "",                       // opcional: por defecto el de config.json; con el secret ELEVENLABS_API_KEY → ElevenLabs
   "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F2F3F3"},
   "scenes": [
     {"theme": "light|dark", "text": "Lo que se ve", "tts": "Lo que se dice (números en letra, siglas deletreadas)",

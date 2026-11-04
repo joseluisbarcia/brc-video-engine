@@ -11,6 +11,15 @@ W, H, FPS = 1080, 1920, 30
 SR = 24000
 
 cfg = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "script.json")))
+# repo-wide defaults (voice etc.); a script can override any key
+_conf = os.path.join(ROOT, "..", "config.json")
+if os.path.exists(_conf):
+    for k, v in json.load(open(_conf)).items():
+        cfg.setdefault(k, v)
+USE_EL = bool(os.environ.get("ELEVENLABS_API_KEY")) and bool(cfg.get("elevenlabs_voice_id") or os.environ.get("ELEVENLABS_VOICE_ID"))
+if os.environ.get("DRAFT_VOICE"):
+    USE_EL = False  # force free Kokoro for drafts
+
 B = cfg["brand"]
 os.makedirs(os.path.join(ROOT, "assets/audio"), exist_ok=True)
 
@@ -20,7 +29,7 @@ def tts(text, out):
     key = os.environ.get("ELEVENLABS_API_KEY")
     el_voice = cfg.get("elevenlabs_voice_id") or os.environ.get("ELEVENLABS_VOICE_ID")
     if not os.path.exists(out) or os.environ.get("REBUILD_TTS"):
-        if key and el_voice:
+        if USE_EL:
             import urllib.request
             req = urllib.request.Request(
                 f"https://api.elevenlabs.io/v1/text-to-speech/{el_voice}?output_format=pcm_24000",
@@ -46,7 +55,8 @@ NEED = {"maps-search": 1.0, "ranking": 1.1, "score": 1.9, "checklist": 1.7, "fol
 voices = []
 for i, s in enumerate(cfg["scenes"]):
     import hashlib
-    h = hashlib.sha1((s["tts"] + str(cfg.get("voice")) + str(cfg.get("elevenlabs_voice_id")) + str(cfg.get("speed"))).encode()).hexdigest()[:12]
+    engine_id = ("el:" + str(cfg.get("elevenlabs_voice_id") or os.environ.get("ELEVENLABS_VOICE_ID")) + str(cfg.get("elevenlabs_model"))) if USE_EL else ("kokoro:" + str(cfg.get("voice")) + str(cfg.get("speed")))
+    h = hashlib.sha1((s["tts"] + engine_id).encode()).hexdigest()[:12]
     os.makedirs(os.path.join(ROOT, "assets/audio/cache"), exist_ok=True)
     _, x, sr = tts(s["tts"], os.path.join(ROOT, f"assets/audio/cache/{h}.wav"))
     x = trim_silence(x)

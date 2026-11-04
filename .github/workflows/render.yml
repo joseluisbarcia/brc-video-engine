@@ -12,6 +12,10 @@ on:
         description: "Ruta del guion (p. ej. scripts/2026-11-04-brc-local-maps-01.json). Vacío = todos."
         required: false
         default: ""
+      draft:
+        description: "Borrador con voz gratis (Kokoro) en lugar de ElevenLabs"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,6 +32,7 @@ jobs:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
       HYPERFRAMES_TELEMETRY_DISABLED: "1"
+      DRAFT_VOICE: ${{ inputs.draft && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
