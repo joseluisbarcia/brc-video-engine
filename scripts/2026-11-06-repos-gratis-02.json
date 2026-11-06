@@ -1,0 +1,87 @@
+{
+ "id": "2026-11-06-repos-gratis-02",
+ "template": "base",
+ "handle": "@brcstudio",
+ "voice": "ef_dora",
+ "speed": 1.08,
+ "checklist_title": "5 REPOS GRATIS",
+ "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+ "scenes": [
+  {
+   "label": "// gratis en github",
+   "text": "Pagas cada mes por cinco programas que tienen versión gratis.",
+   "tts": "Pagas cada mes por cinco programas que tienen versión gratis.",
+   "hero": "gratis.",
+   "card": "subs",
+   "stamp": {"text": "GRATIS", "at": "hero", "color": "good", "rot": -7, "hold": 1.0},
+   "poses": [["start", "señalar"], ["hero", "sorpresa"]],
+   "data": {"items": [
+     {"t": "Calendly", "sub": "Citas"}, {"t": "HubSpot", "sub": "CRM"}, {"t": "Intercom", "sub": "Atención"},
+     {"t": "DocuSign", "sub": "Firmas"}, {"t": "Airtable", "sub": "Tablas"}]}
+  },
+  {
+   "block": "step", "label": "// 01 · citas", "title": "Citas", "check": "Citas",
+   "text": "Para citas, en vez de Calendly: Cal.com.",
+   "tts": "Para citas, en vez de Calendly: Cal punto com.",
+   "hero": "Cal.com.",
+   "card": "repo2",
+   "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pulgar"]],
+   "data": {"owner": "calcom", "name": "cal.com", "desc": "Agenda online para que tus clientes reserven solos.", "stars": 40000, "license": "AGPL-3.0", "lang": "TypeScript", "alt": "Calendly"}
+  },
+  {
+   "block": "step", "label": "// 02 · clientes", "title": "CRM", "check": "CRM",
+   "text": "Para clientes y ventas, en vez de HubSpot: Twenty.",
+   "tts": "Para clientes y ventas, en vez de HubSpot: Twenty.",
+   "hero": "Twenty.",
+   "card": "repo2",
+   "poses": [["start", "pensar"], ["hero", "señalar"], ["end", "pulgar"]],
+   "data": {"owner": "twentyhq", "name": "twenty", "desc": "CRM para seguir clientes, ventas y correos.", "stars": 40000, "license": "AGPL-3.0", "lang": "TypeScript", "alt": "HubSpot"}
+  },
+  {
+   "block": "step", "label": "// 03 · atención", "title": "Atención", "check": "Atención",
+   "text": "WhatsApp, web y correo en una sola bandeja: Chatwoot.",
+   "tts": "WhatsApp, web y correo en una sola bandeja: Chatwoot.",
+   "hero": "Chatwoot.",
+   "card": "repo2",
+   "poses": [["start", "encoger"], ["hero", "señalar"], ["end", "pulgar"]],
+   "data": {"owner": "chatwoot", "name": "chatwoot", "desc": "Una bandeja para el chat de tu web, WhatsApp y el correo.", "stars": 27000, "license": "MIT", "lang": "Ruby", "alt": "Intercom"}
+  },
+  {
+   "block": "step", "label": "// 04 · firmas", "title": "Firmas", "check": "Firmas",
+   "text": "Mi favorito: firmar contratos sin pagar por firma. Documenso.",
+   "tts": "Mi favorito: firmar contratos sin pagar por firma. Documenso.",
+   "hero": "Documenso.",
+   "card": "repo2",
+   "stamp": {"text": "MI FAVORITO", "at": 0.75, "rot": 6, "hold": 1.2},
+   "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
+   "data": {"owner": "documenso", "name": "documenso", "desc": "Firma digital de documentos, sin pagar por firma.", "stars": 13000, "license": "AGPL-3.0", "lang": "TypeScript", "alt": "DocuSign"}
+  },
+  {
+   "block": "step", "label": "// 05 · tablas", "title": "Tablas", "check": "Tablas",
+   "text": "Y el que más estrellas tiene: NocoDB, tu Airtable gratis.",
+   "tts": "Y el que más estrellas tiene: Noco D B, tu Airtable gratis.",
+   "hero": "NocoDB,",
+   "card": "repo2",
+   "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pulgar"]],
+   "data": {"owner": "nocodb", "name": "nocodb", "desc": "Convierte cualquier base de datos en una hoja inteligente.", "stars": 60000, "license": "Sustainable Use", "lang": "TypeScript", "alt": "Airtable"}
+  },
+  {
+   "block": "alert", "theme": "dark", "label": "// ojo", "title": "La trampa",
+   "text": "La trampa: son gratis si los instalas tú, en tu servidor.",
+   "tts": "La trampa: son gratis si los instalas tú, en tu servidor.",
+   "hero": "servidor.",
+   "card": "term",
+   "poses": [["start", "encoger"], ["end", "pulgar"]],
+   "data": {"file": "tu servidor", "cmd": "docker compose up -d", "lines": ["cal.com", "twenty", "chatwoot", "documenso", "nocodb"], "ok": "Funcionando en tu servidor"}
+  },
+  {
+   "block": "end", "label": "// la lista",
+   "text": "Comenta REPOS y te paso la lista con los cinco enlaces.",
+   "tts": "Comenta REPOS y te paso la lista con los cinco enlaces.",
+   "hero": "REPOS",
+   "card": "cta",
+   "poses": [["start", "arriba"], ["end", "pulgar"], ["3.2", "saludo"]],
+   "data": {"keyword": "REPOS", "commenter": "tu_negocio", "doc": "5 repos gratis", "doc_sub": "Con enlaces y para qué sirve cada uno", "tagline": "IA para negocios"}
+  }
+ ]
+}

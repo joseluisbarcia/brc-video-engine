@@ -54,6 +54,9 @@ LEAD, TAIL, END_HOLD = 0.12, 0.30, 2.4
 NEED = {"maps-search": 1.0, "ranking": 1.1, "score": 1.9, "checklist": 1.7, "follow": 2.9}
 exec(open(os.path.join(ROOT, "cards_extra.py")).read())  # extra card library
 NEED.update(NEED_EXTRA)
+BASE = cfg.get("template") == "base"
+if BASE:  # cream + mascot template (tpl_base.py)
+    exec(open(os.path.join(ROOT, "tpl_base.py")).read()); NEED.update(NEED_BASE)
 voices = []
 for i, s in enumerate(cfg["scenes"]):
     import hashlib
@@ -74,7 +77,7 @@ for i, s in enumerate(cfg["scenes"]):
 t = 0.0
 vo_parts = []
 for i, s in enumerate(cfg["scenes"]):
-    lead = 0.0 if i == 0 else LEAD
+    lead = 0.0 if i == 0 else (HT_LEAD if BASE and s.get("block") in ("step", "alert", "end") else LEAD)
     s["start"] = round(t, 3); s["vo_start"] = round(t + lead, 3)
     hi = s["_hi"]
     s["hero_t"] = s["vo_start"] + s["_rel"][hi]
@@ -158,6 +161,9 @@ def write_wav(path, x):
         w.writeframes((x * 32767).astype(np.int16).tobytes())
 write_wav(os.path.join(ROOT, "assets/audio/voice.wav"), vo * 0.95)
 write_wav(os.path.join(ROOT, "assets/audio/fx.wav"), mix)
+
+if BASE:
+    build_base(); sys.exit(0)
 
 # ---------------------------------------------------------------- HTML builders
 R = random.Random(11)

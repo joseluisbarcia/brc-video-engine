@@ -66,3 +66,10 @@ Requiere Node 22, ffmpeg, Chrome y `pip install numpy kokoro-onnx soundfile`.
 - `funnel`: embudo de 5 niveles con barra NIVEL y dos personajes (`speaker` A/B).
 - `follow`: cierre con logo, comentario con `keyword` y botón Seguir → Siguiendo.
 Código de las tarjetas nuevas: `engine/cards_extra.py`.
+
+## Plantilla "base" (desde el 6 nov 2026)
+`"template": "base"` en el guion → `engine/tpl_base.py` + `engine/mascot.py`.
+- Fondo papel crema, frase arriba con la palabra clave en serif itálica de acento, mascota BRC (robot SVG con 8 poses: idle, señalar, arriba, pensar, encoger, pulgar, sorpresa, saludo) abajo a la derecha, checklist persistente abajo a la izquierda.
+- Bloques: `"block": "step"` (halftone + chip con número que se queda como badge), `"alert"` (halftone, título en rojo), `"end"`. `"theme": "dark"` cambia el fondo en el corte.
+- Por escena: `title`, `label`, `check` (fila del checklist), `stamp` {text, at: "hero"|segundos, color, rot, hold}, `poses` [[start|hero|end|segundos, pose]].
+- Tarjetas: subs, repo2, term, cta. Catálogo de efectos: doc del proyecto `claude/catalogo-visual.md`.

@@ -1,0 +1,365 @@
+# BRC base template ("template": "base" in the script).
+# Cream paper + one accent, sentence on top with the key word in serif italic, BRC robot bottom right,
+# a persistent checklist bottom left, halftone wipes + a numbered chip between blocks, stamps.
+# exec'd by build.py: uses its globals (cfg, B, W, H, TOTAL, mix, place, pop, whoosh, kick, write_wav, e...).
+import mascot as _mascot
+
+NEED_BASE = {"subs": 1.5, "repo2": 1.5, "term": 1.6, "cta": 3.0}
+HT_LEAD = 0.45     # voice starts this long after a halftone block boundary (dots must clear first)
+
+
+def build_base():
+    CREAM, INK = cfg.get("paper", "#F4F0E8"), "#141518"
+    ACC, GOOD, BAD, DARK = B["accent"], B["good"], B["bad"], B["dark"]
+    scenes = cfg["scenes"]
+    JS = []
+    js = JS.append
+    esc = html.escape
+
+    # ------------------------------------------------------------ helpers
+    def words_html(s, sid):
+        out = []
+        for k, w in enumerate(s["words"]):
+            cls = "w kw" if k in s["hero_idx"] else "w"
+            out.append(f'<span id="{sid}-w{k}" class="{cls}">{esc(w)}</span>')
+        return " ".join(out)
+
+    def wtime(s, k):
+        return round(s["vo_start"] + s["_rel"][k], 3)
+
+    def counter(sel, a, b, at, dur):
+        js(f'(function(){{const o={{v:{a}}};tl.to(o,{{v:{b},duration:{dur},ease:"power2.out",onUpdate:()=>{{document.querySelector("{sel}").textContent=Math.round(o.v).toString().replace(/\\B(?=(\\d{{3}})+(?!\\d))/g,".")}}}},{at:.3f});}})();')
+
+    def typed(sel_prefix, n, at, step=0.03):
+        for k in range(n):
+            js(f'tl.set("#{sel_prefix}{k}",{{opacity:1}},{at + k * step:.3f});')
+
+    def chars(text, pid):
+        return "".join(f'<span id="{pid}{k}" class="ch">{esc(c)}</span>' for k, c in enumerate(text))
+
+    def stamp_html(sid, st):
+        col = {"good": GOOD, "bad": BAD}.get(st.get("color"), ACC)
+        return f'<div id="{sid}-stamp" class="stamp" style="--c:{col};transform:rotate({st.get("rot", -8)}deg)"><span>{esc(st["text"])}</span></div>'
+
+    # ------------------------------------------------------------ cards
+    def card_subs(s, sid):
+        d = s["data"]; st = s["start"]
+        tiles = ""
+        for k, it in enumerate(d["items"]):
+            col = ["#E2552F", "#2D5BD8", "#1270C4", "#B8860B", "#0B83B5"][k % 5]
+            tiles += f'''<div id="{sid}-t{k}" class="tile"><span class="ini" style="background:{col}">{esc(it["t"][0])}</span>
+              <b>{esc(it["t"])}</b><small>{esc(it["sub"])}</small>
+              <span class="chipwrap"><span id="{sid}-p{k}" class="chip bad">de pago</span><span id="{sid}-f{k}" class="chip good">gratis</span></span></div>'''
+        h = f'<div id="{sid}-card" class="stagecard tiles">{tiles}</div>'
+        for k in range(len(d["items"])):
+            rot = [-6, 4, -3, 5, -4][k]
+            js(f'tl.fromTo("#{sid}-t{k}",{{opacity:0,y:-140,rotation:{rot * 3}}},{{opacity:1,y:0,rotation:{rot},duration:0.5,ease:"back.out(1.5)"}},{st + 0.05 + k * 0.13:.3f});')
+            js(f'tl.set("#{sid}-f{k}",{{opacity:0}},0);')
+        ht = s["hero_t"]
+        for k in range(len(d["items"])):
+            js(f'tl.to("#{sid}-p{k}",{{opacity:0,scale:0.6,duration:0.1}},{ht + 0.12 + k * 0.06:.3f});')
+            js(f'tl.fromTo("#{sid}-f{k}",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2.5)"}},{ht + 0.12 + k * 0.06:.3f});')
+        return h
+
+    def card_repo2(s, sid):
+        d = s["data"]; st = s["start"]
+        url = f'github.com/{d["owner"]}/{d["name"]}'
+        h = f'''<div id="{sid}-card" class="stagecard repo">
+          <div class="url"><span class="gh">{GH}</span><span class="mono">{chars(url, sid + "-u")}</span></div>
+          <div class="rname"><span id="{sid}-rn">{esc(d["name"])}</span><i id="{sid}-ul"></i></div>
+          <p class="rdesc">{esc(d["desc"])}</p>
+          <div class="pills"><span id="{sid}-pa" class="pill star">★ <b id="{sid}-n">0</b></span>
+            <span id="{sid}-pb" class="pill">{esc(d["license"])}</span>
+            <span id="{sid}-pc" class="pill"><i class="dot"></i>{esc(d["lang"])}</span></div>
+          <div class="swap"><span class="alt"><span>{esc(d["alt"])}</span><i id="{sid}-st"></i></span>
+            <span id="{sid}-ar" class="arrow">→</span><span id="{sid}-new" class="newpill">{esc(d["name"])}<small>código abierto</small></span></div>
+        </div>'''
+        js(f'tl.fromTo("#{sid}-card",{{opacity:0,y:90,rotation:2}},{{opacity:1,y:0,rotation:0,duration:0.55,ease:"expo.out"}},{st + 0.3:.3f});')
+        typed(f"{sid}-u", len(url), st + 0.5, 0.018)
+        for k, p in enumerate("abc"):
+            js(f'tl.fromTo("#{sid}-p{p}",{{opacity:0,y:20,scale:0.8}},{{opacity:1,y:0,scale:1,duration:0.3,ease:"back.out(2)"}},{st + 0.75 + k * 0.08:.3f});')
+        counter(f"#{sid}-n", 0, d["stars"], st + 0.8, 1.2)
+        ht, he = s["hero_t"], s["hero_end"]
+        js(f'tl.fromTo("#{sid}-rn",{{color:"{INK}"}},{{color:"{ACC}",duration:0.2}},{ht:.3f});')
+        js(f'tl.fromTo("#{sid}-ul",{{scaleX:0}},{{scaleX:1,duration:0.35,ease:"power3.out"}},{ht:.3f});')
+        js(f'tl.fromTo("#{sid}-st",{{scaleX:0}},{{scaleX:1,duration:0.28,ease:"power2.inOut"}},{he:.3f});')
+        js(f'tl.to("#{sid}-card .alt span",{{opacity:0.35,duration:0.2}},{he + 0.2:.3f});')
+        js(f'tl.fromTo("#{sid}-ar",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:0.25,ease:"power2.out"}},{he + 0.25:.3f});')
+        js(f'tl.fromTo("#{sid}-new",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2.4)"}},{he + 0.35:.3f});')
+        return h
+
+    def card_term(s, sid):
+        d = s["data"]; st = s["start"]
+        rows = ""
+        for k, ln in enumerate(d["lines"]):
+            rows += f'<div id="{sid}-l{k}" class="tl"><span class="ok">✓</span>{esc(ln)}<span class="okt">ok</span></div>'
+        cmd = d["cmd"]
+        h = f'''<div id="{sid}-card" class="stagecard term"><div class="bar"><i></i><i></i><i></i><span class="mono">{esc(d.get("file", "tu servidor"))}</span></div>
+          <div class="cmd">$ {chars(cmd, sid + "-c")}</div>{rows}
+          <div id="{sid}-pill" class="tpill">✓ {esc(d["ok"])}</div></div>'''
+        js(f'tl.fromTo("#{sid}-card",{{opacity:0,y:90}},{{opacity:1,y:0,duration:0.55,ease:"expo.out"}},{st + 0.3:.3f});')
+        typed(f"{sid}-c", len(cmd), st + 0.6, 0.035)
+        t0 = st + 0.7 + len(cmd) * 0.035
+        for k in range(len(d["lines"])):
+            js(f'tl.fromTo("#{sid}-l{k}",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:0.22,ease:"power2.out"}},{t0 + k * 0.22:.3f});')
+        js(f'tl.fromTo("#{sid}-pill",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2.4)"}},{max(s["hero_end"], t0 + len(d["lines"]) * 0.22 + 0.1):.3f});')
+        return h
+
+    def card_cta(s, sid):
+        d = s["data"]; st = s["start"]
+        kw = d["keyword"]
+        h = f'''<div id="{sid}-card" class="stagecard ctacard">
+          <div id="{sid}-cm" class="cm"><span class="av"></span><div><b>{esc(d.get("commenter", "tu_negocio"))}</b><p>{chars(kw, sid + "-k")}<span class="caret"></span></p></div></div>
+          <div id="{sid}-doc" class="doc"><span class="dicon">PDF</span><div><b>{esc(d["doc"])}</b><small>{esc(d["doc_sub"])}</small></div><span class="send">Enviado ✓</span></div>
+          <div id="{sid}-prof" class="prof"><span class="logo av2">brc</span><div class="grow"><b>{esc(cfg["handle"].lstrip("@"))}</b><small>{esc(d["tagline"])}</small></div>
+            <span class="btnwrap"><span id="{sid}-b1" class="btn">Seguir</span><span id="{sid}-b2" class="btn on">Siguiendo</span></span></div>
+          <span id="{sid}-cur" class="cursor">{CURSOR}</span></div>'''
+        js(f'tl.fromTo("#{sid}-cm",{{opacity:0,y:40,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(1.8)"}},{st + 0.3:.3f});')
+        typed(f"{sid}-k", len(kw), s["hero_t"], 0.07)
+        js(f'tl.fromTo("#{sid}-doc",{{opacity:0,x:-260,rotation:-6}},{{opacity:1,x:0,rotation:-2,duration:0.5,ease:"expo.out"}},{s["hero_end"] + 0.3:.3f});')
+        js(f'tl.fromTo("#{sid}-prof",{{opacity:0,y:50}},{{opacity:1,y:0,duration:0.45,ease:"expo.out"}},{s["hero_end"] + 0.7:.3f});')
+        tc = st + s["dur"] - 2.4
+        js(f'tl.set("#{sid}-b2",{{opacity:0}},0);')
+        js(f'tl.fromTo("#{sid}-cur",{{opacity:0,x:240,y:240}},{{opacity:1,x:0,y:0,duration:0.6,ease:"power3.out"}},{tc - 0.6:.3f});')
+        js(f'tl.to("#{sid}-cur",{{scale:0.85,duration:0.08,yoyo:true,repeat:1}},{tc:.3f});')
+        js(f'tl.to("#{sid}-b1",{{opacity:0,duration:0.1}},{tc + 0.1:.3f});')
+        js(f'tl.fromTo("#{sid}-b2",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"}},{tc + 0.1:.3f});')
+        return h
+
+    CARDSB = {"subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
+
+    # ------------------------------------------------------------ halftone wipe (one shared dot field)
+    SP = 72; COLS, ROWS = W // SP + 1, H // SP + 1
+    dots = "".join(f'<circle class="htc" cx="{c * SP + SP / 2}" cy="{r * SP + SP / 2}" r="0"/>' for r in range(ROWS) for c in range(COLS))
+
+    def halftone(at, color, frm):
+        """Dots grow from one corner to cover the frame by `at`, then shrink away from the same corner."""
+        js(f'tl.set("#ht",{{attr:{{fill:"{color}"}}}},{at - 0.5:.3f});')
+        js(f'tl.fromTo(".htc",{{attr:{{r:0}}}},{{attr:{{r:{SP * 0.74:.1f}}},duration:0.2,ease:"power2.in",stagger:{{grid:[{ROWS},{COLS}],from:"{frm}",amount:0.26}},immediateRender:false}},{at - 0.46:.3f});')
+        js(f'tl.to(".htc",{{attr:{{r:0}},duration:0.22,ease:"power2.out",stagger:{{grid:[{ROWS},{COLS}],from:"{frm}",amount:0.26}}}},{at + 0.04:.3f});')
+
+    # ------------------------------------------------------------ build scenes
+    stage, tops, chips, stamps = [], [], [], []
+    ck_items = [s for s in scenes if "check" in s]
+    step_n = sum(1 for s in scenes if s.get("block") == "step")
+    step_i = 0
+    corners = ["end", "start", "edges", "end", "start", "edges", "end", "start"]
+    bgnow = CREAM
+    for i, s in enumerate(scenes):
+        sid = f"s{i}"; st = s["start"]; en = st + s["dur"]
+        dark = s.get("theme") == "dark"
+        # sentence on top
+        tops.append(f'<div id="{sid}-top" class="top {"dk" if dark else ""}"><div class="lbl mono">{esc(s.get("label", ""))}</div><h1 class="hl">{words_html(s, sid)}</h1></div>')
+        for k in range(len(s["words"])):
+            t = wtime(s, k)
+            if k in s["hero_idx"]:
+                js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,scale:1.5,filter:"blur(10px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.32,ease:"back.out(2.2)"}},{s["hero_t"] + 0.05 * (k - s["hero_idx"][0]):.3f});')
+            else:
+                js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,y:14,filter:"blur(8px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:0.2,ease:"power3.out"}},{t:.3f});')
+        js(f'tl.set("#{sid}-top",{{opacity:1}},{st:.3f});tl.set("#{sid}-top",{{opacity:0}},{en:.3f});')
+        js(f'tl.set("#{sid}-top .lbl",{{opacity:0}},0);tl.fromTo("#{sid}-top .lbl",{{opacity:0,x:-20}},{{opacity:0.55,x:0,duration:0.3}},{st + 0.1:.3f});')
+        # stage block
+        title = s.get("title")
+        th = ""
+        if title:
+            th = f'<div id="{sid}-ttl" class="ttl {"red" if s.get("block") == "alert" else ""}">{esc(title)}</div>'
+            js(f'tl.fromTo("#{sid}-ttl",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:0.45,ease:"power3.out"}},{st + 0.55:.3f});')
+        stage.append(f'<div id="{sid}-blk" class="blk {"withbadge" if s.get("block") == "step" else ""}">{th}{CARDSB[s["card"]](s, sid)}</div>')
+        js(f'tl.set("#{sid}-blk",{{opacity:0}},0);tl.set("#{sid}-blk",{{opacity:1}},{st:.3f});tl.set("#{sid}-blk",{{opacity:0}},{en:.3f});')
+        # transition into this block
+        if i > 0 and s.get("block") in ("step", "alert", "end"):
+            nb = DARK if dark else CREAM
+            halftone(st, INK if nb == CREAM else (CREAM if bgnow == DARK else INK), corners[i % len(corners)])
+            place(whoosh(0.6), st - 0.45, 0.25)
+            if nb != bgnow:
+                js(f'tl.set("#bg",{{backgroundColor:"{nb}"}},{st:.3f});tl.set("#brand",{{color:"{"#fff" if nb == DARK else INK}"}},{st:.3f});tl.set("#grid",{{opacity:{0.3 if nb == DARK else 1}}},{st:.3f});')
+                bgnow = nb
+        if s.get("block") == "step":
+            step_i += 1
+            dots_ = "".join(f'<i class="{"on" if k < step_i else ""}"></i>' for k in range(step_n))
+            chips.append(f'<div id="{sid}-chip" class="chip0"><b>{step_i}</b><div class="cdots">{dots_}</div></div>')
+            js(f'tl.set("#{sid}-chip",{{opacity:0}},0);')
+            js(f'tl.fromTo("#{sid}-chip",{{opacity:1,scale:0}},{{scale:1,duration:0.32,ease:"back.out(2.2)"}},{st - 0.12:.3f});')
+            js(f'tl.to("#{sid}-chip",{{x:-425,y:-415,scale:0.42,duration:0.45,ease:"power3.inOut"}},{st + 0.45:.3f});')
+            js(f'tl.to("#{sid}-chip .cdots",{{opacity:0,duration:0.15}},{st + 0.45:.3f});')
+            js(f'tl.set("#{sid}-chip",{{opacity:0}},{en:.3f});')
+            place(pop(), st - 0.1, 0.4)
+        if "stamp" in s:
+            sp = s["stamp"]
+            at = s["hero_t"] + 0.1 if sp.get("at") == "hero" else st + float(sp.get("at", 0.6))
+            stamps.append(stamp_html(sid, sp))
+            js(f'tl.set("#{sid}-stamp",{{opacity:0}},0);')
+            js(f'tl.fromTo("#{sid}-stamp",{{opacity:0,scale:2.2}},{{opacity:1,scale:1,duration:0.26,ease:"expo.in"}},{at:.3f});')
+            js(f'tl.to("#stage",{{keyframes:[{{x:-10,y:6,duration:0.04}},{{x:8,y:-5,duration:0.04}},{{x:-4,y:2,duration:0.04}},{{x:0,y:0,duration:0.04}}]}},{at + 0.26:.3f});')
+            js(f'tl.to("#{sid}-stamp",{{opacity:0,scale:0.9,duration:0.2}},{min(en - 0.05, at + float(sp.get("hold", 1.3))):.3f});')
+            place(kick(), at + 0.24, 0.55); place(whoosh(0.25), at, 0.15)
+
+    # ------------------------------------------------------------ persistent checklist
+    ck_rows = "".join(f'''<div id="ck{k}" class="ckr"><span class="box"><svg viewBox="0 0 24 24"><path id="ckp{k}" d="M5 12.5l4.2 4.2L19 7" pathLength="1"/></svg></span>{esc(s["check"])}</div>''' for k, s in enumerate(ck_items))
+    first_ck = next((s for s in scenes if "check" in s), None)
+    if first_ck:
+        js(f'tl.fromTo("#ck",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.5,ease:"expo.out"}},{first_ck["start"] + 0.4:.3f});')
+        for k, s in enumerate(ck_items):
+            at = s["hero_end"] + 0.55
+            js(f'tl.set("#ckp{k}",{{strokeDashoffset:1}},0);')
+            js(f'tl.to("#ck{k} .box",{{backgroundColor:"{ACC}",borderColor:"{ACC}",scale:1.25,duration:0.12}},{at:.3f});tl.to("#ck{k} .box",{{scale:1,duration:0.2}},{at + 0.12:.3f});')
+            js(f'tl.to("#ckp{k}",{{strokeDashoffset:0,duration:0.25,ease:"power2.out"}},{at + 0.04:.3f});')
+            js(f'tl.to("#ck{k}",{{color:"{INK}",duration:0.2}},{at:.3f});')
+            js(f'tl.set("#ckn",{{textContent:"{k + 1}/{len(ck_items)}"}},{at:.3f});')
+            place(pop(), at, 0.22)
+        last = ck_items[-1]["hero_end"] + 0.6
+        js(f'tl.to("#ckn",{{backgroundColor:"{GOOD}",color:"#06240f",duration:0.25}},{last:.3f});')
+
+    # ------------------------------------------------------------ mascot: poses, talking, blinking, bob
+    P = _mascot.POSES
+    cur = dict(P["idle"])
+    def to_pose(name, at, dur=0.24):
+        nonlocal cur
+        nxt = dict(P[name])
+        frm = ",".join(f"{k}:{v}" for k, v in cur.items()); too = ",".join(f"{k}:{v}" for k, v in nxt.items())
+        js(f'tl.fromTo(R,{{{frm}}},{{{too},duration:{dur},ease:"back.out(1.7)",onUpdate:rig,immediateRender:false}},{at:.3f});')
+        cur = nxt
+    sched = []
+    for s in scenes:
+        for when, name in s.get("poses", []):
+            t = {"start": s["start"] + 0.05, "hero": s["hero_t"], "end": s["hero_end"] + 0.35}.get(when)
+            if t is None: t = s["start"] + float(when)
+            sched.append((t, name))
+    for t, name in sorted(sched):
+        to_pose(name, t)
+        if name == "saludo":  # wave the raised hand a few times
+            a = cur["aF"]
+            js(f'tl.fromTo(R,{{aF:{a}}},{{aF:{a + 34},duration:0.22,ease:"sine.inOut",yoyo:true,repeat:5,onUpdate:rig,immediateRender:false}},{t + 0.3:.3f});')
+    for s in scenes:  # mouth flaps on each word while the voice runs
+        ts = [wtime(s, k) for k in range(len(s["words"]))] + [s["vo_start"] + s["vo_dur"]]
+        for k in range(len(s["words"])):
+            a, b = ts[k], ts[k + 1]
+            if b - a < 0.05: continue
+            js(f'tl.fromTo(R,{{mouth:0}},{{mouth:1,duration:{min(0.08, (b - a) / 2):.3f},yoyo:true,repeat:1,ease:"power1.inOut",onUpdate:rig,immediateRender:false}},{a:.3f});')
+    t = 1.7
+    while t < TOTAL - 0.3:
+        js(f'tl.fromTo(R,{{blink:0}},{{blink:1,duration:0.06,yoyo:true,repeat:1,onUpdate:rig,immediateRender:false}},{t:.3f});')
+        t += 2.9 if int(t * 10) % 2 else 3.4
+    reps = int(TOTAL / 0.9) + 1
+    js(f'tl.fromTo(R,{{bob:0}},{{bob:-9,duration:0.9,ease:"sine.inOut",yoyo:true,repeat:{reps},onUpdate:rig}},0);')
+
+    # ------------------------------------------------------------ audio (template SFX are on top of the shared bed)
+    write_wav(os.path.join(ROOT, "assets/audio/fx.wav"), mix)
+
+    page = f'''<!doctype html>
+<html lang="es" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
+<script src="assets/js/gsap.min.js"></script>
+<style>
+@font-face{{font-family:"Cal Sans";src:url("assets/fonts/calsans.woff2") format("woff2");}}
+@font-face{{font-family:"BRC Mono";src:url("assets/fonts/jbmono.woff2") format("woff2");}}
+@font-face{{font-family:"BRC Inter";src:url("assets/fonts/inter500.woff2") format("woff2");font-weight:500;}}
+@font-face{{font-family:"BRC Inter";src:url("assets/fonts/inter700.woff2") format("woff2");font-weight:700;}}
+@font-face{{font-family:"BRC Serif";src:url("assets/fonts/iserif-it.woff2") format("woff2");font-style:italic;}}
+@font-face{{font-family:"BRC Serif";src:url("assets/fonts/iserif-it-ext.woff2") format("woff2");font-style:italic;unicode-range:U+0100-02AF;}}
+@font-face{{font-family:"BRC Display";src:url("assets/fonts/anton.woff2") format("woff2");}}
+@font-face{{font-family:"BRC Display";src:url("assets/fonts/anton-ext.woff2") format("woff2");unicode-range:U+0100-02AF;}}
+:root{{--acc:{ACC};--good:{GOOD};--bad:{BAD};--ink:{INK};--paper:{CREAM}}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
+#root{{position:relative;width:100%;height:100%;font-family:"BRC Inter",sans-serif;color:var(--ink)}}
+#bg{{position:absolute;inset:0;background:var(--paper)}}
+#grid{{position:absolute;inset:0;background-image:linear-gradient(#14151809 2px,transparent 2px),linear-gradient(90deg,#14151809 2px,transparent 2px);background-size:90px 90px}}
+.mono{{font-family:"BRC Mono";font-size:26px;letter-spacing:.04em}}
+#brand{{position:absolute;right:56px;top:52px;display:flex;align-items:center;gap:12px;font:700 28px "BRC Mono";letter-spacing:.08em;opacity:.8}}
+#brand .logo{{width:44px;height:44px;border-radius:13px;font-size:21px;background:var(--acc)}}
+.logo{{display:grid;place-items:center;color:#fff;font-family:"Cal Sans";letter-spacing:-.04em;background:var(--ink)}}
+.top{{position:absolute;left:60px;right:60px;top:52px;opacity:0}}
+.top .lbl{{opacity:.55;margin-bottom:26px}}
+.top.dk{{color:#fff}}
+.hl{{font:700 64px/1.12 "BRC Inter";letter-spacing:-.025em}}
+.w{{display:inline-block;opacity:0}}
+.w.kw{{font-family:"BRC Serif";font-style:italic;font-weight:400;font-size:84px;letter-spacing:-.01em;color:var(--acc);line-height:.9}}
+#stage{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}
+.blk{{position:absolute;inset:0;opacity:0}}
+.ttl{{position:absolute;left:70px;top:420px;font:400 104px/1 "BRC Display";letter-spacing:.005em;text-transform:uppercase}}
+.blk.withbadge .ttl{{left:180px}}
+.ttl.red{{color:var(--bad)}}
+.stagecard{{position:absolute;left:70px;right:70px;top:560px}}
+.tiles{{top:500px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px}}
+.tile{{background:#fff;border:3px solid var(--ink);border-radius:30px;padding:30px 24px;box-shadow:8px 10px 0 var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:8px;opacity:0}}
+.tile .ini{{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;color:#fff;font:400 44px "Cal Sans";border:3px solid var(--ink)}}
+.tile b{{font:700 34px "BRC Inter";margin-top:6px}} .tile small{{font:500 28px "BRC Inter";opacity:.7}}
+.chipwrap{{display:inline-grid;margin-top:6px}} .chipwrap>*{{grid-area:1/1}}
+.chip{{font:700 28px "BRC Inter";padding:8px 16px;border-radius:99px;white-space:nowrap}}
+.chip.bad{{background:color-mix(in srgb,var(--bad) 15%,#fff);color:var(--bad)}}
+.chip.good{{background:color-mix(in srgb,var(--good) 18%,#fff);color:#13803f}}
+.repo{{background:#fff;border:3px solid var(--ink);border-radius:36px;padding:36px 38px;box-shadow:10px 12px 0 var(--ink);opacity:0}}
+.url{{display:flex;align-items:center;gap:14px;opacity:.7}} .gh svg{{width:38px;height:38px}}
+.ch{{opacity:0;white-space:pre}}
+.rname{{position:relative;display:inline-block;font:400 92px/1.05 "Cal Sans";letter-spacing:-.03em;margin-top:18px}}
+.rname i{{position:absolute;left:0;right:0;bottom:-4px;height:10px;border-radius:9px;background:var(--acc);transform-origin:left;transform:scaleX(0)}}
+.rdesc{{font:500 34px/1.3 "BRC Inter";opacity:.72;margin-top:16px}}
+.pills{{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}}
+.pill{{display:inline-flex;align-items:center;gap:10px;font:700 28px "BRC Inter";padding:12px 22px;border-radius:99px;background:#F1EEE7;border:2px solid #1415181a;opacity:0}}
+.pill.star{{background:#FFF4CF;border-color:#E9B400}} .pill .dot{{width:16px;height:16px;border-radius:50%;background:#3178C6}}
+.swap{{display:flex;align-items:center;gap:22px;margin-top:30px;padding-top:28px;border-top:3px dashed #1415182a}}
+.alt{{position:relative;font:700 44px "BRC Inter"}} .alt i{{position:absolute;left:-6px;right:-6px;top:52%;height:6px;background:var(--bad);transform-origin:left;transform:scaleX(0);border-radius:4px}}
+.arrow{{font:700 48px "BRC Inter";opacity:0}}
+.newpill{{display:flex;flex-direction:column;font:400 44px/1 "Cal Sans";background:var(--acc);color:#fff;padding:16px 24px;border-radius:22px;border:3px solid var(--ink);opacity:0}}
+.newpill small{{font:700 24px "BRC Mono";opacity:.8;margin-top:6px;letter-spacing:.05em}}
+.term{{background:#0E0F12;color:#E8E8E8;border:3px solid #ffffff22;border-radius:30px;padding:0 0 30px;overflow:hidden;font:500 32px "BRC Mono";box-shadow:0 30px 80px #0008;opacity:0}}
+.term .bar{{display:flex;align-items:center;gap:10px;padding:20px 24px;background:#ffffff0c;margin-bottom:22px}} .term .bar i{{width:18px;height:18px;border-radius:50%;background:#ffffff30}} .term .bar span{{margin-left:12px;opacity:.75;font-size:28px}}
+.cmd{{padding:0 30px 14px;color:#fff}} .tl{{padding:6px 30px;display:flex;gap:16px;opacity:0}} .tl .ok{{color:var(--good)}} .tl .okt{{margin-left:auto;color:var(--good)}}
+.tpill{{margin:24px 30px 0;display:inline-block;font:700 30px "BRC Inter";background:var(--good);color:#06240f;padding:16px 26px;border-radius:99px;opacity:0}}
+.ctacard{{top:470px}}
+.cm{{display:flex;gap:22px;align-items:center;width:700px;padding:26px 30px;border-radius:32px;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);opacity:0}}
+.cm .av{{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff6a8a);border:3px solid var(--ink)}}
+.cm b{{font:700 28px "BRC Inter";opacity:.55}} .cm p{{font:400 72px "Cal Sans";color:var(--acc);display:flex;align-items:center}}
+.caret{{width:5px;height:64px;background:var(--acc);margin-left:6px}}
+.doc{{display:flex;gap:22px;align-items:center;margin:34px 0 0 120px;width:720px;padding:24px 28px;border-radius:28px;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);opacity:0}}
+.doc .dicon{{width:80px;height:96px;border-radius:14px;background:var(--bad);color:#fff;display:grid;place-items:center;font:700 28px "BRC Mono";border:3px solid var(--ink)}}
+.doc b{{font:700 34px "BRC Inter"}} .doc small{{display:block;font:500 26px "BRC Inter";opacity:.6;margin-top:4px}} .doc .send{{margin-left:auto;font:700 28px "BRC Inter";color:#13803f}}
+.prof{{display:flex;align-items:center;gap:22px;margin-top:34px;width:940px;padding:24px;border-radius:32px;background:#fff;border:3px solid var(--ink);opacity:0}}
+.prof .av2{{width:92px;height:92px;border-radius:50%;font-size:36px;background:var(--acc)}}
+.prof b{{font:700 34px "BRC Inter"}} .prof small{{display:block;font:500 26px "BRC Inter";opacity:.55}} .grow{{flex:1}}
+.btnwrap{{display:inline-grid}} .btnwrap>*{{grid-area:1/1}}
+.btn{{font:700 30px "BRC Inter";padding:18px 34px;border-radius:18px;background:var(--acc);color:#fff;text-align:center}} .btn.on{{background:#ECE9E2;color:var(--ink)}}
+.cursor{{position:absolute;left:770px;top:520px;opacity:0}}
+.chip0{{position:absolute;left:430px;top:850px;width:220px;height:240px;border-radius:52px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #ffffff,0 30px 60px #0005;opacity:0;z-index:45}}
+.chip0 b{{font:400 150px/1 "BRC Display"}} .cdots{{display:flex;gap:10px;margin-top:12px}} .cdots i{{width:14px;height:14px;border-radius:50%;background:#ffffff40}} .cdots i.on{{background:var(--bad)}}
+.stamp{{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;opacity:0;z-index:25;pointer-events:none}}
+.stamp span{{font:400 170px/1 "BRC Display";color:var(--c);padding:10px 34px 16px;border:12px solid var(--c);border-radius:26px;background:#ffffffe6;letter-spacing:.01em;box-shadow:0 20px 50px #0003}}
+#ck{{position:absolute;left:52px;top:1318px;width:470px;background:#fff;border:3px solid var(--ink);border-radius:30px;padding:22px 26px 14px;box-shadow:8px 10px 0 var(--ink);opacity:0;z-index:20}}
+#ck .h{{display:flex;justify-content:space-between;align-items:center;font:700 26px "BRC Mono";letter-spacing:.06em;margin-bottom:8px}}
+#ckn{{font:700 28px "BRC Mono";padding:4px 14px;border-radius:99px;background:#F1EEE7}}
+.ckr{{display:flex;align-items:center;gap:16px;font:700 30px "BRC Inter";height:50px;color:#141518a6}}
+.box{{width:34px;height:34px;border-radius:10px;border:3px solid #14151855;display:grid;place-items:center}}
+.box svg{{width:26px;height:26px}} .box path{{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}}
+#masc{{position:absolute;left:652px;top:1226px;width:414px;height:702px;z-index:22}} #masc svg{{width:414px;height:702px}}
+#ht{{position:absolute;inset:0;z-index:40;pointer-events:none}}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
+<div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
+  <div id="bg"></div><div id="grid"></div>
+  <div id="brand"><span class="logo">brc</span>BRC STUDIO</div>
+  {"".join(tops)}
+  <div id="stage">{"".join(stage)}{"".join(stamps)}</div>
+  <div id="ck"><div class="h"><span>{esc(cfg.get("checklist_title", ""))}</span><span id="ckn">0/{len(ck_items)}</span></div>{ck_rows}</div>
+  <div id="masc">{_mascot.svg(ACC)}</div>
+  {"".join(chips)}
+  <svg id="ht" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{dots}</svg>
+</div>
+<audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
+<audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="0.9"></audio>
+</div>
+<script>
+{_mascot.render_js()}
+const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(JS)}
+rig();
+window.__timelines = window.__timelines || {{}};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script></body></html>'''
+    open(os.path.join(ROOT, "index.html"), "w").write(page)
+    json.dump({"total": TOTAL, "scenes": [{k: s[k] for k in ("start", "dur", "hero_t")} for s in scenes]}, open(os.path.join(ROOT, "timing.json"), "w"), indent=1)
+    print("built (base)", TOTAL, "s")
+
+
+GH = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>'
+CURSOR = '<svg viewBox="0 0 24 24" width="64" height="64"><path d="M4 2l15 11-6.5 1.2 3.8 7.3-2.7 1.4-3.8-7.4L5 20z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>'
