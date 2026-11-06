@@ -144,7 +144,7 @@ mix += pad * 0.03
 
 for i, s in enumerate(cfg["scenes"]):
     for k, wt in enumerate(s["wtimes"]):
-        place(tick(), wt, 0.10)
+        pass  # sin tic por palabra (feedback 6 nov)
     place(pop(), s["hero_t"], 0.35)
     place(pop(), s["start"] + 0.2, 0.18)
     if i > 0:
