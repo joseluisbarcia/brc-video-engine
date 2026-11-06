@@ -1,0 +1,129 @@
+{
+ "id": "2026-11-06-resenas-3r-01",
+ "handle": "@brcstudio",
+ "voice": "ef_dora",
+ "speed": 1.08,
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F2F3F3"
+ },
+ "scenes": [
+  {
+   "theme": "light",
+   "text": "Si tardas más de diez segundos en responder una reseña, haces el trabajo de una IA.",
+   "tts": "Si tardas más de diez segundos en responder una reseña, haces el trabajo de una IA.",
+   "hero": "IA.",
+   "card": "review",
+   "data": {
+    "author": "Marta G.",
+    "stars": 2,
+    "text": "Tardaron 40 minutos en atendernos y nadie se disculpó."
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Usa el método 3R: reconoce, resuelve y reinvita.",
+   "tts": "Usa el método tres erres: reconoce, resuelve y reinvita.",
+   "hero": "3R:",
+   "card": "list",
+   "data": {
+    "header": "MÉTODO 3R",
+    "items": [
+     {
+      "badge": "R1",
+      "t": "Reconoce",
+      "sub": "Nombra el problema, sin excusas"
+     },
+     {
+      "badge": "R2",
+      "t": "Resuelve",
+      "sub": "Di qué has cambiado"
+     },
+     {
+      "badge": "R3",
+      "t": "Reinvita",
+      "sub": "Invítale a volver y comprobarlo"
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "text": "El tercero es el que casi nadie hace.",
+   "tts": "El tercero es el que casi nadie hace.",
+   "hero": "tercero",
+   "card": "list",
+   "data": {
+    "header": "MÉTODO 3R",
+    "items": [
+     {
+      "badge": "R1",
+      "t": "Reconoce",
+      "sub": "Nombra el problema, sin excusas"
+     },
+     {
+      "badge": "R2",
+      "t": "Resuelve",
+      "sub": "Di qué has cambiado"
+     },
+     {
+      "badge": "R3",
+      "t": "Reinvita",
+      "sub": "Invítale a volver y comprobarlo"
+     }
+    ],
+    "highlight": 2
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Pégale la reseña a Claude o ChatGPT con este prompt.",
+   "tts": "Pégale la reseña a Claude o ChatGPT con este prompt.",
+   "hero": "prompt.",
+   "card": "chat",
+   "data": {
+    "title": "Asistente IA",
+    "msgs": [
+     [
+      "user",
+      "Responde esta reseña con el método 3R, tono cercano, máximo 3 frases."
+     ],
+     [
+      "ai",
+      "Hola Marta, tienes razón: 40 minutos es demasiado. Ya hemos reforzado el equipo en hora punta. Vuelve cuando quieras y pregunta por mí."
+     ]
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Diez segundos y respondida, como recomienda Google.",
+   "tts": "Diez segundos y respondida, como recomienda Google.",
+   "hero": "respondida,",
+   "card": "review",
+   "data": {
+    "author": "Marta G.",
+    "stars": 2,
+    "text": "Tardaron 40 minutos en atendernos y nadie se disculpó.",
+    "reply": "Hola Marta, tienes razón: 40 minutos es demasiado. Ya hemos reforzado el equipo en hora punta. Vuelve cuando quieras y pregunta por mí."
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Comenta RESEÑAS y te paso el prompt.",
+   "tts": "Comenta RESEÑAS y te paso el prompt.",
+   "hero": "RESEÑAS",
+   "card": "follow",
+   "data": {
+    "name": "BRC Studio",
+    "site": "brcstudio.es",
+    "keyword": "RESEÑAS",
+    "tagline": "IA para negocios",
+    "commenter": "tu_negocio"
+   }
+  }
+ ]
+}

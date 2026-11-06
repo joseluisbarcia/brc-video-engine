@@ -52,6 +52,8 @@ def trim_silence(x, thr=0.01):
 
 LEAD, TAIL, END_HOLD = 0.12, 0.30, 2.4
 NEED = {"maps-search": 1.0, "ranking": 1.1, "score": 1.9, "checklist": 1.7, "follow": 2.9}
+exec(open(os.path.join(ROOT, "cards_extra.py")).read())  # extra card library
+NEED.update(NEED_EXTRA)
 voices = []
 for i, s in enumerate(cfg["scenes"]):
     import hashlib
@@ -295,8 +297,8 @@ def card_follow(s, sid):
     html_ = f'''<div id="{sid}-card" class="card plain">
       <div id="{sid}-logo" class="logo big">brc</div>
       <div id="{sid}-name" class="bname">{e(d["name"])}</div><div class="mono site">{e(d["site"])}</div>
-      <div id="{sid}-comment" class="comment"><span class="av"></span><div><b>tu_negocio</b><p>MAPS</p></div></div>
-      <div id="{sid}-prof" class="prof"><span class="logo av2">brc</span><div class="grow"><b>{e(cfg["handle"].lstrip("@"))}</b><small>Webs · SEO local · IA</small></div>
+      <div id="{sid}-comment" class="comment"><span class="av"></span><div><b>{e(d.get("commenter", "tu_negocio"))}</b><p>{e(d.get("keyword", "MAPS"))}</p></div></div>
+      <div id="{sid}-prof" class="prof"><span class="logo av2">brc</span><div class="grow"><b>{e(cfg["handle"].lstrip("@"))}</b><small>{e(d.get("tagline", "Webs · SEO local · IA"))}</small></div>
         <span class="btnwrap"><span id="{sid}-btn" class="btn">Seguir</span><span id="{sid}-btn2" class="btn on">Siguiendo</span></span></div>
       <span id="{sid}-cur" class="cursor">{CURSOR}</span></div>'''
     js(f'tl.fromTo("#{sid}-logo",{{opacity:0,scale:0.4,rotation:-12,filter:"blur(12px)"}},{{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.55,ease:"back.out(1.8)"}},{st + 0.05:.3f});')
@@ -314,12 +316,14 @@ def card_follow(s, sid):
     return html_
 
 CARDS = {"maps-search": card_maps, "ranking": card_ranking, "score": card_score, "checklist": card_checklist, "follow": card_follow}
+CARDS.update(CARDS_EXTRA)
 
 # ---------------------------------------------------------------- one take
 # Every card lives on one big world. A camera rides a thread that grows from each card to the next,
 # so nothing is replaced: each beat comes out of the one before (no cuts, no wipes).
 CARD_TOP = 230                       # card top inside its stop, in screen px
 CARD_H = {"maps-search": 760, "ranking": 640, "score": 720, "checklist": 600, "follow": 760}
+CARD_H.update(CARD_H_EXTRA)
 STEP_Y = 1500
 XS = [0, 430, -40, 470, 30, 400, -60, 450]
 MOVE = 0.78                          # camera travel per boundary (s)
@@ -449,6 +453,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--dark)}}
 .btn{{font:700 30px "BRC Inter";padding:20px 38px;border-radius:20px;background:var(--accent);color:#fff;text-align:center}}
 .btn.on{{background:#eceeee;color:#141518}}
 .cursor{{position:absolute;left:780px;top:880px;opacity:0}}
+{CSS_EXTRA}
 </style>
 </head>
 <body>

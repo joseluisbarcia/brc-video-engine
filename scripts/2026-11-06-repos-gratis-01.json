@@ -1,0 +1,169 @@
+{
+ "id": "2026-11-06-repos-gratis-01",
+ "handle": "@brcstudio",
+ "voice": "ef_dora",
+ "speed": 1.08,
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F2F3F3"
+ },
+ "scenes": [
+  {
+   "theme": "light",
+   "text": "Pagas cada mes por cinco programas que existen gratis.",
+   "tts": "Pagas cada mes por cinco programas que existen gratis.",
+   "hero": "gratis.",
+   "card": "list",
+   "data": {
+    "header": "TUS SUSCRIPCIONES",
+    "items": [
+     {
+      "t": "Calendly",
+      "sub": "Citas",
+      "chip": "De pago",
+      "chip_to": "Gratis"
+     },
+     {
+      "t": "HubSpot",
+      "sub": "CRM",
+      "chip": "De pago",
+      "chip_to": "Gratis"
+     },
+     {
+      "t": "Intercom",
+      "sub": "Atención al cliente",
+      "chip": "De pago",
+      "chip_to": "Gratis"
+     },
+     {
+      "t": "DocuSign",
+      "sub": "Firmas",
+      "chip": "De pago",
+      "chip_to": "Gratis"
+     },
+     {
+      "t": "Airtable",
+      "sub": "Tablas",
+      "chip": "De pago",
+      "chip_to": "Gratis"
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Citas como Calendly: Cal.com.",
+   "tts": "Citas como Calendly: Cal punto com.",
+   "hero": "Cal.com.",
+   "card": "repo",
+   "data": {
+    "owner": "calcom",
+    "name": "cal.com",
+    "desc": "Agenda online para que tus clientes reserven solos.",
+    "stars": 40000,
+    "license": "AGPL-3.0",
+    "alt": "Calendly",
+    "lang": "TypeScript"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "CRM como HubSpot: Twenty.",
+   "tts": "CRM como HubSpot: Twenty.",
+   "hero": "Twenty.",
+   "card": "repo",
+   "data": {
+    "owner": "twentyhq",
+    "name": "twenty",
+    "desc": "CRM para seguir clientes, ventas y correos.",
+    "stars": 40000,
+    "license": "AGPL-3.0",
+    "alt": "HubSpot",
+    "lang": "TypeScript"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Atención al cliente en web y WhatsApp: Chatwoot.",
+   "tts": "Atención al cliente en web y WhatsApp: Chatwoot.",
+   "hero": "Chatwoot.",
+   "card": "repo",
+   "data": {
+    "owner": "chatwoot",
+    "name": "chatwoot",
+    "desc": "Una bandeja para el chat de tu web, WhatsApp y el correo.",
+    "stars": 27000,
+    "license": "MIT",
+    "alt": "Intercom",
+    "lang": "Ruby"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Mi favorito: firmar contratos con Documenso.",
+   "tts": "Mi favorito: firmar contratos con Documenso.",
+   "hero": "Documenso.",
+   "card": "repo",
+   "data": {
+    "owner": "documenso",
+    "name": "documenso",
+    "desc": "Firma digital de documentos, sin pagar por firma.",
+    "stars": 13000,
+    "license": "AGPL-3.0",
+    "alt": "DocuSign",
+    "lang": "TypeScript"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Y tus tablas tipo Airtable: NocoDB.",
+   "tts": "Y tus tablas tipo Airtable: Noco D B.",
+   "hero": "NocoDB.",
+   "card": "repo",
+   "data": {
+    "owner": "nocodb",
+    "name": "nocodb",
+    "desc": "Convierte cualquier base de datos en una hoja inteligente.",
+    "stars": 60000,
+    "license": "Sustainable Use",
+    "alt": "Airtable",
+    "lang": "TypeScript"
+   }
+  },
+  {
+   "theme": "dark",
+   "text": "Son gratis si los instalas tú en tu servidor.",
+   "tts": "Son gratis si los instalas tú en tu servidor.",
+   "hero": "gratis",
+   "card": "code",
+   "data": {
+    "kind": "terminal",
+    "file": "tu servidor",
+    "lines": [
+     "docker compose up -d",
+     "  cal.com ......... ok",
+     "  twenty .......... ok",
+     "  chatwoot ........ ok"
+    ],
+    "ok": "Todo funcionando en tu servidor"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Comenta REPOS y te paso la lista con enlaces.",
+   "tts": "Comenta REPOS y te paso la lista con enlaces.",
+   "hero": "REPOS",
+   "card": "follow",
+   "data": {
+    "name": "BRC Studio",
+    "site": "brcstudio.es",
+    "keyword": "REPOS",
+    "tagline": "IA para negocios",
+    "commenter": "tu_negocio"
+   }
+  }
+ ]
+}

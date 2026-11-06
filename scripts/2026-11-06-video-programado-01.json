@@ -1,0 +1,130 @@
+{
+ "id": "2026-11-06-video-programado-01",
+ "handle": "@brcstudio",
+ "voice": "ef_dora",
+ "speed": 1.08,
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F2F3F3"
+ },
+ "scenes": [
+  {
+   "theme": "dark",
+   "text": "Este vídeo no lo ha grabado nadie. Lo ha programado una IA.",
+   "tts": "Este vídeo no lo ha grabado nadie. Lo ha programado una IA.",
+   "hero": "programado",
+   "card": "code",
+   "data": {
+    "file": "reel.json",
+    "lines": [
+     "{",
+     "  \"hook\": \"Nadie lo ha grabado\",",
+     "  \"estilo\": \"una sola toma\",",
+     "  \"voz\": \"IA\"",
+     "}"
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Claude escribe el guion.",
+   "tts": "Claude escribe el guion.",
+   "hero": "Claude",
+   "card": "chat",
+   "data": {
+    "title": "Claude",
+    "msgs": [
+     [
+      "user",
+      "Escríbeme un reel de 30 s sobre programas gratis"
+     ],
+     [
+      "ai",
+      "Hook: pagas cada mes por cinco programas que existen gratis."
+     ]
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "text": "El guion es un simple archivo de texto.",
+   "tts": "El guion es un simple archivo de texto.",
+   "hero": "archivo",
+   "card": "code",
+   "data": {
+    "file": "reel.json",
+    "lines": [
+     "\"escenas\": [",
+     "  {\"texto\": \"Pagas cada mes…\",",
+     "   \"tarjeta\": \"lista\"},",
+     "  {\"texto\": \"Citas: Cal.com\",",
+     "   \"tarjeta\": \"repo\"}",
+     "]"
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "text": "HyperFrames lo convierte en vídeo en menos de dos minutos.",
+   "tts": "Háiper Freims lo convierte en vídeo en menos de dos minutos.",
+   "hero": "minutos.",
+   "card": "render",
+   "data": {
+    "file": "reel.json",
+    "label": "menos de 2 min"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Y lo mejor: es código abierto y gratis.",
+   "tts": "Y lo mejor: es código abierto y gratis.",
+   "hero": "gratis.",
+   "card": "list",
+   "data": {
+    "header": "EL MOTOR",
+    "items": [
+     {
+      "t": "HyperFrames",
+      "sub": "Motor de vídeo de HeyGen",
+      "chip": "Código abierto",
+      "kind": "good"
+     },
+     {
+      "t": "Licencia",
+      "sub": "Apache 2.0, permite uso comercial",
+      "chip": "Gratis",
+      "kind": "good"
+     }
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "text": "La voz también la pone la IA.",
+   "tts": "La voz también la pone la IA.",
+   "hero": "voz",
+   "card": "wave",
+   "data": {
+    "label": "Voz con IA",
+    "sub": "LOCUCIÓN"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Comenta MOTOR y te enseño cómo lo monto.",
+   "tts": "Comenta MOTOR y te enseño cómo lo monto.",
+   "hero": "MOTOR",
+   "card": "follow",
+   "data": {
+    "name": "BRC Studio",
+    "site": "brcstudio.es",
+    "keyword": "MOTOR",
+    "tagline": "IA para negocios",
+    "commenter": "tu_negocio"
+   }
+  }
+ ]
+}

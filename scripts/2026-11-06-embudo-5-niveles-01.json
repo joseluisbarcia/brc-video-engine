@@ -1,0 +1,181 @@
+{
+ "id": "2026-11-06-embudo-5-niveles-01",
+ "handle": "@brcstudio",
+ "voice": "ef_dora",
+ "speed": 1.08,
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F2F3F3"
+ },
+ "scenes": [
+  {
+   "theme": "light",
+   "text": "Publico todos los días y me escriben tres: mi madre y dos bots.",
+   "tts": "Publico todos los días y me escriben tres: mi madre y dos bots.",
+   "hero": "dos bots.",
+   "card": "funnel",
+   "data": {
+    "level": 0,
+    "labels": [
+     "Contenido",
+     "Captura",
+     "Seguimiento",
+     "Confianza",
+     "Cita"
+    ],
+    "speaker": "A",
+    "a_face": "sad"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Porque publicar no es un embudo. Es el nivel uno de cinco.",
+   "tts": "Porque publicar no es un embudo. Es el nivel uno de cinco.",
+   "hero": "embudo.",
+   "card": "funnel",
+   "data": {
+    "level": 1,
+    "labels": [
+     "Contenido",
+     "Captura",
+     "Seguimiento",
+     "Confianza",
+     "Cita"
+    ],
+    "speaker": "B",
+    "a_face": "sad"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Nivel uno: enseña algo útil a tu cliente, no el café de la oficina.",
+   "tts": "Nivel uno: enseña algo útil a tu cliente, no el café de la oficina.",
+   "hero": "útil",
+   "card": "funnel",
+   "data": {
+    "level": 1,
+    "labels": [
+     "Contenido",
+     "Captura",
+     "Seguimiento",
+     "Confianza",
+     "Cita"
+    ],
+    "speaker": "B",
+    "a_face": "sad"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Nivel dos: cada vídeo pide un paso, como comentar una palabra.",
+   "tts": "Nivel dos: cada vídeo pide un paso, como comentar una palabra.",
+   "hero": "comentar",
+   "card": "funnel",
+   "data": {
+    "level": 2,
+    "labels": [
+     "Contenido",
+     "Captura",
+     "Seguimiento",
+     "Confianza",
+     "Cita"
+    ],
+    "speaker": "B",
+    "a_face": "sad"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Espera… ¿esto es lo que está haciendo este vídeo?",
+   "tts": "Espera… ¿esto es lo que está haciendo este vídeo?",
+   "hero": "este vídeo?",
+   "card": "funnel",
+   "data": {
+    "level": 2,
+    "labels": [
+     "Contenido",
+     "Captura",
+     "Seguimiento",
+     "Confianza",
+     "Cita"
+    ],
+    "speaker": "A",
+    "a_face": "happy"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Exacto. Nivel tres: envía lo que prometiste, y rápido.",
+   "tts": "Exacto. Nivel tres: envía lo que prometiste, y rápido.",
+   "hero": "rápido.",
+   "card": "funnel",
+   "data": {
+    "level": 3,
+    "labels": [
+     "Contenido",
+     "Captura",
+     "Seguimiento",
+     "Confianza",
+     "Cita"
+    ],
+    "speaker": "B",
+    "a_face": "happy"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Nivel cuatro: el vídeo corto te descubre, la guía larga te da confianza.",
+   "tts": "Nivel cuatro: el vídeo corto te descubre, la guía larga te da confianza.",
+   "hero": "confianza.",
+   "card": "funnel",
+   "data": {
+    "level": 4,
+    "labels": [
+     "Contenido",
+     "Captura",
+     "Seguimiento",
+     "Confianza",
+     "Cita"
+    ],
+    "speaker": "B",
+    "a_face": "happy"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Nivel cinco: el que llega aquí ya quiere hablar contigo.",
+   "tts": "Nivel cinco: el que llega aquí ya quiere hablar contigo.",
+   "hero": "hablar",
+   "card": "funnel",
+   "data": {
+    "level": 5,
+    "labels": [
+     "Contenido",
+     "Captura",
+     "Seguimiento",
+     "Confianza",
+     "Cita"
+    ],
+    "speaker": "B",
+    "a_face": "happy"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Comenta EMBUDO y te mando la guía de los cinco niveles.",
+   "tts": "Comenta EMBUDO y te mando la guía de los cinco niveles.",
+   "hero": "EMBUDO",
+   "card": "follow",
+   "data": {
+    "name": "BRC Studio",
+    "site": "brcstudio.es",
+    "keyword": "EMBUDO",
+    "tagline": "IA para negocios",
+    "commenter": "tu_negocio"
+   }
+  }
+ ]
+}

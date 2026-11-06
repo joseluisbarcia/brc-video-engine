@@ -21,7 +21,7 @@ El entorno de Claude en la nube no llega a ElevenLabs: la voz de producción se 
   "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F2F3F3"},
   "scenes": [
     {"theme": "light|dark", "text": "Lo que se ve", "tts": "Lo que se dice (números en letra, siglas deletreadas)",
-     "hero": "palabra(s) héroe tal cual aparecen en text", "card": "maps-search|ranking|score|checklist|follow", "data": {}}
+     "hero": "palabra(s) héroe tal cual aparecen en text", "card": "<tipo>", "data": {}}
   ]
 }
 ```
@@ -50,3 +50,19 @@ npx hyperframes snapshot --at 0,2,5
 npx hyperframes render -o ../renders/X.mp4
 ```
 Requiere Node 22, ffmpeg, Chrome y `pip install numpy kokoro-onnx soundfile`.
+
+## Tarjetas disponibles
+- `maps-search`, `ranking`, `score`, `checklist`: BRC Local (datos ilustrativos; ver claude/brc-local-para-guiones.md en el proyecto).
+- `list`: filas con chip que puede cambiar (`chip` → `chip_to`), `badge`, `highlight`.
+- `repo`: tarjeta tipo GitHub con contador de estrellas y "en vez de" tachado. Estrellas verificadas en fuente pública el día del guion.
+- `code`: editor o terminal (`kind`) que escribe solo; `ok` = línea final en verde.
+- `chat`: conversación con un asistente; la IA escribe palabra a palabra.
+- `review`: reseña con estrellas y respuesta opcional del propietario.
+- `stat`: número grande con contador y etiquetas.
+- `ai-answer`: respuesta de IA con un bloque "Patrocinado".
+- `toggles`: interruptores que se encienden solos.
+- `render`: barra de render de archivo a vídeo.
+- `wave`: onda de voz.
+- `funnel`: embudo de 5 niveles con barra NIVEL y dos personajes (`speaker` A/B).
+- `follow`: cierre con logo, comentario con `keyword` y botón Seguir → Siguiendo.
+Código de las tarjetas nuevas: `engine/cards_extra.py`.

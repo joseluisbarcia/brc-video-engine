@@ -1,0 +1,142 @@
+{
+ "id": "2026-11-06-google-ai-mode-ads-01",
+ "handle": "@brcstudio",
+ "voice": "ef_dora",
+ "speed": 1.08,
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F2F3F3"
+ },
+ "scenes": [
+  {
+   "theme": "light",
+   "text": "Google ya mete anuncios dentro de sus respuestas con IA.",
+   "tts": "Google ya mete anuncios dentro de sus respuestas con IA.",
+   "hero": "anuncios",
+   "card": "ai-answer",
+   "data": {
+    "query": "¿qué CRM uso para mi tienda?",
+    "answer": [
+     "Para una tienda pequeña, lo más práctico",
+     "es un CRM sencillo con agenda y correo."
+    ],
+    "ad_title": "CRM para tiendas · Prueba gratis",
+    "ad_url": "anuncio-de-ejemplo.com"
+   }
+  },
+  {
+   "theme": "dark",
+   "text": "El 28 de octubre lo amplió a diez países más.",
+   "tts": "El veintiocho de octubre lo amplió a diez países más.",
+   "hero": "diez",
+   "card": "stat",
+   "data": {
+    "value": 10,
+    "prefix": "+",
+    "label": "países",
+    "tags": [
+     "Australia",
+     "Canadá",
+     "India",
+     "Kenia",
+     "Malasia",
+     "Nueva Zelanda",
+     "Nigeria",
+     "Pakistán",
+     "Filipinas",
+     "Singapur"
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "text": "España todavía no está. México y Reino Unido, antes de fin de año.",
+   "tts": "España todavía no está. México y Reino Unido, antes de fin de año.",
+   "hero": "España",
+   "card": "list",
+   "data": {
+    "header": "PRÓXIMOS MERCADOS",
+    "items": [
+     {
+      "t": "España",
+      "sub": "Sin fecha anunciada",
+      "chip": "Todavía no",
+      "kind": "bad"
+     },
+     {
+      "t": "México",
+      "sub": "Previsto en el cuarto trimestre",
+      "chip": "Antes de 2027",
+      "kind": "neutral"
+     },
+     {
+      "t": "Reino Unido",
+      "sub": "Previsto en el cuarto trimestre",
+      "chip": "Antes de 2027",
+      "kind": "neutral"
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Y si haces campañas, entran solas, sin pedirte permiso.",
+   "tts": "Y si haces campañas, entran solas, sin pedirte permiso.",
+   "hero": "solas,",
+   "card": "toggles",
+   "data": {
+    "header": "TUS CAMPAÑAS · ANUNCIOS EN MODO IA",
+    "items": [
+     "Búsqueda",
+     "Shopping",
+     "Performance Max"
+    ],
+    "note": "Sin campaña nueva ni presupuesto aparte"
+   }
+  },
+  {
+   "theme": "light",
+   "text": "No hay botón para salir. Lo que sí funciona: palabras clave negativas.",
+   "tts": "No hay botón para salir. Lo que sí funciona: palabras clave negativas.",
+   "hero": "negativas.",
+   "card": "list",
+   "data": {
+    "header": "QUÉ PUEDES CONTROLAR",
+    "items": [
+     {
+      "t": "Excluirte del Modo IA",
+      "chip": "No existe",
+      "kind": "bad"
+     },
+     {
+      "t": "Palabras clave negativas",
+      "chip": "Funcionan",
+      "kind": "good"
+     },
+     {
+      "t": "Exclusiones de marca",
+      "chip": "Funcionan",
+      "kind": "good"
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "text": "Comenta NEWS y cada semana te cuento lo que cambia en IA para tu negocio.",
+   "tts": "Comenta NIUS y cada semana te cuento lo que cambia en IA para tu negocio.",
+   "hero": "NEWS",
+   "card": "follow",
+   "data": {
+    "name": "BRC Studio",
+    "site": "brcstudio.es",
+    "keyword": "NEWS",
+    "tagline": "IA para negocios",
+    "commenter": "tu_negocio"
+   }
+  }
+ ]
+}
