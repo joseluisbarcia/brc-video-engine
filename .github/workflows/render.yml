@@ -86,7 +86,10 @@ jobs:
             name=$(basename "$f" .json)
             echo "::group::$name"
             python engine/build.py "$f"
-            (cd engine && npx --yes hyperframes@0.9.10 render -o "../renders/$name.mp4")
+            (cd engine && npx --yes hyperframes@0.9.10 render -o "../renders/$name.raw.mp4")
+            # re-encode for TikTok/IG uploads (standard H.264 High 4.1, faststart, no custom tags)
+            ffmpeg -v error -y -i "renders/$name.raw.mp4" -c:v libx264 -profile:v high -level 4.1 -pix_fmt yuv420p -preset slow -crf 18 -r 30 -g 60 \
+              -c:a aac -b:a 192k -ar 44100 -movflags +faststart -map_metadata -1 "renders/$name.mp4" && rm "renders/$name.raw.mp4"
             cp engine/timing.json "renders/$name.timing.json"
             echo "::endgroup::"
           done < list.txt
