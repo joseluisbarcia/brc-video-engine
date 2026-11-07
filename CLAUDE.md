@@ -74,3 +74,7 @@ Código de las tarjetas nuevas: `engine/cards_extra.py`.
 - Por escena: `title`, `label`, `check` (fila del checklist), `stamp` {text, at: "hero"|segundos, color, rot, hold}, `poses` [[start|hero|end|segundos, pose]].
 - Tarjetas: subs, repo2, term, cta. Catálogo de efectos: doc del proyecto `claude/catalogo-visual.md`.
 - **Zona segura TikTok** (TikTok recorta ~97 px por lado y tapa arriba, iconos a la derecha y el texto abajo): contenido importante dentro de x 110–970, y 250–1480; nada clave a la derecha de x 970 por debajo de y 1000.
+
+## Plantilla "dark" (formato 2, desde el 7 nov 2026)
+`"template": "dark"` → `engine/tpl_dark.py`. Navy + dorado, sin mascota. Subtítulos por páginas (≤6 palabras) con caja dorada sobre la palabra que se dice (timestamps reales de ElevenLabs), pills de progreso persistentes (`"pills"`, `"pill": k` en la escena número, `"pills_in"`, `"pills_done"`), transición push con desenfoque entre tarjetas y barrido dorado antes de cada número.
+Tarjetas: machine, three, num, ficha, diff, render, human, cta. Para noticias de IA y contenido "cómo lo hago".

@@ -1,0 +1,323 @@
+# BRC "editor oscuro" template ("template": "dark").
+# Navy + gold, word-synced captions in pages with an editor-style selection box on the spoken word,
+# persistent 01/02/03 progress pills, push transitions between cards and a gold razor wipe before each numbered step.
+# exec'd by build.py; uses its globals (cfg, B, W, H, TOTAL, mix, place, pop, whoosh, kick, write_wav...).
+
+NEED_DARK = {"machine": 1.6, "three": 1.3, "num": 0.35, "ficha": 1.8, "diff": 1.7, "render": 2.2, "human": 1.6, "cta": 3.0}
+DK_LEAD = {"num": 0.3}
+
+GH = '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>'
+CUR = '<svg viewBox="0 0 24 24" width="60" height="60"><path d="M4 2l15 11-6.5 1.2 3.8 7.3-2.7 1.4-3.8-7.4L5 20z" fill="#fff" stroke="#0B1020" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+
+
+def build_dark():
+    NAVY, NAVY2, GOLD = "#0B1020", "#141C33", cfg.get("gold", "#F5B841")
+    GOOD, BAD = B["good"], B["bad"]
+    scenes = cfg["scenes"]
+    JS = []; js = JS.append; esc = html.escape
+
+    def wt(s, k): return round(s["vo_start"] + s["_rel"][k], 3)
+
+    def chars(text, pid): return "".join(f'<span id="{pid}{k}" class="ch">{esc(c)}</span>' for k, c in enumerate(text))
+
+    def typed(pfx, n, at, step=0.03):
+        for k in range(n): js(f'tl.set("#{pfx}{k}",{{opacity:1}},{at + k * step:.3f});')
+
+    def counter(sel, a, b, at, dur, suf=""):
+        js(f'(function(){{const o={{v:{a}}};tl.to(o,{{v:{b},duration:{dur},ease:"power2.inOut",onUpdate:()=>{{document.querySelector("{sel}").textContent=Math.round(o.v)+"{suf}"}}}},{at:.3f});}})();')
+
+    def inn(sel, at, dy=40, d=0.4):
+        js(f'tl.fromTo("{sel}",{{opacity:0,y:{dy}}},{{opacity:1,y:0,duration:{d},ease:"expo.out"}},{at:.3f});')
+
+    def popin(sel, at):
+        js(f'tl.fromTo("{sel}",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.34,ease:"back.out(2.4)"}},{at:.3f});')
+
+    # ------------------------------------------------------------ cards
+    def card_machine(s, sid):
+        d = s["data"]; st = s["start"]; p = d["prompt"]
+        mini = "".join(f'<i id="{sid}-m{k}" class="mini m{k}"></i>' for k in range(6))
+        h = f'''<div class="ccard prompt" id="{sid}-pr"><span class="clogo">✳</span><span class="mono pt">{chars(p, sid + "-p")}</span><span id="{sid}-go" class="go">↵</span></div>
+        <div class="phone" id="{sid}-ph"><div class="scr">{mini}</div><div class="bar"><i id="{sid}-pb"></i></div><div class="pct mono" id="{sid}-pc">0%</div></div>'''
+        js(f'tl.set("#{sid}-pr",{{opacity:1}},0);')
+        typed(f"{sid}-p", len(p), st + 0.15, 0.035)
+        t1 = st + 0.2 + len(p) * 0.035
+        popin(f"#{sid}-go", t1)
+        inn(f"#{sid}-ph", t1 + 0.1, 80, 0.5)
+        for k in range(6): js(f'tl.fromTo("#{sid}-m{k}",{{opacity:0,scale:0.6,y:20}},{{opacity:1,scale:1,y:0,duration:0.3,ease:"back.out(2)"}},{t1 + 0.35 + k * 0.22:.3f});')
+        js(f'tl.fromTo("#{sid}-pb",{{scaleX:0}},{{scaleX:1,duration:{1.6:.2f},ease:"none"}},{t1 + 0.3:.3f});')
+        counter(f"#{sid}-pc", 0, 100, t1 + 0.3, 1.6, "%")
+        js(f'tl.to("#{sid}-ph",{{boxShadow:"0 0 0 6px {GOLD}, 0 0 90px {GOLD}88",duration:0.3}},{s["hero_t"]:.3f});')
+        return h
+
+    def card_three(s, sid):
+        d = s["data"]; st = s["start"]
+        rows = "".join(f'''<div class="trow" id="{sid}-r{k}"><b class="tn">0{k + 1}</b><div><h3>{esc(it["t"])}</h3><p>{esc(it["sub"])}</p></div></div>''' for k, it in enumerate(d["items"]))
+        h = f'<div class="three">{rows}</div>'
+        for k in range(len(d["items"])):
+            js(f'tl.fromTo("#{sid}-r{k}",{{opacity:0,x:160,filter:"blur(10px)"}},{{opacity:1,x:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"}},{st + 0.15 + k * 0.25:.3f});')
+        js(f'tl.to("#{sid} .tn",{{color:"{GOLD}",duration:0.2,stagger:0.12}},{s["hero_t"]:.3f});')
+        return h
+
+    def card_num(s, sid):
+        d = s["data"]; st = s["start"]
+        h = f'<div class="numc"><div class="big" id="{sid}-n">{esc(d["n"])}</div><div class="nm" id="{sid}-t">{esc(d["name"])}</div><div class="nsub mono" id="{sid}-u">{esc(d.get("sub", ""))}</div></div>'
+        js(f'tl.fromTo("#{sid}-n",{{opacity:0,y:120,scale:0.8}},{{opacity:1,y:0,scale:1,duration:0.45,ease:"expo.out"}},{st + 0.12:.3f});')
+        js(f'tl.fromTo("#{sid}-t",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:0.4,ease:"power3.out"}},{st + 0.3:.3f});')
+        inn(f"#{sid}-u", st + 0.5, 20)
+        place(kick(), st + 0.12, 0.5)
+        return h
+
+    def card_ficha(s, sid):
+        d = s["data"]; st = s["start"]
+        rows = "".join(f'''<div class="frow" id="{sid}-f{k}"><span class="fl mono">{esc(r[0])}</span><span class="fv">{chars(r[1], f"{sid}-v{k}-")}</span></div>''' for k, r in enumerate(d["rows"]))
+        h = f'''<div class="fwrap"><div class="mph" id="{sid}-ph"><div class="mscr"><i></i><i></i><i></i><i class="w"></i></div><div class="scan" id="{sid}-sc"></div><span class="vtag mono">VIRAL</span></div>
+          <div class="ccard ficha" id="{sid}-fc"><div class="fh mono"><span>ficha.md</span><span class="ok" id="{sid}-ok">✓ analizado</span></div>{rows}</div></div>'''
+        inn(f"#{sid}-ph", st + 0.05, 60)
+        js(f'tl.fromTo("#{sid}-sc",{{y:0,opacity:1}},{{y:330,duration:0.9,ease:"sine.inOut",yoyo:true,repeat:1}},{st + 0.3:.3f});')
+        js(f'tl.to("#{sid}-sc",{{opacity:0,duration:0.2}},{st + 2.1:.3f});')
+        inn(f"#{sid}-fc", st + 0.25, 50)
+        t = st + 0.6
+        for k, r in enumerate(d["rows"]):
+            inn(f"#{sid}-f{k}", t, 16, 0.25)
+            typed(f"{sid}-v{k}-", len(r[1]), t + 0.12, 0.022)
+            t += 0.25 + len(r[1]) * 0.022 + 0.08
+        popin(f"#{sid}-ok", max(t, s["hero_end"]))
+        return h
+
+    def card_diff(s, sid):
+        d = s["data"]; st = s["start"]
+        rows = ""
+        for k, (a, b) in enumerate(d["pairs"]):
+            rows += f'<div class="dl del" id="{sid}-a{k}"><b>−</b><span>{esc(a)}</span><i id="{sid}-s{k}"></i></div>'
+            rows += f'<div class="dl add" id="{sid}-b{k}"><b>+</b><span>{chars(b, f"{sid}-c{k}-")}</span></div>'
+        h = f'''<div class="ccard diff" id="{sid}-dc"><div class="fh mono"><span>guion.json</span><span class="tag">{esc(d.get("tag", "misma estructura"))}</span></div>{rows}
+          <div class="beats" id="{sid}-bt">{"".join(f'<span>{esc(x)}</span>' for x in d["beats"])}</div></div>'''
+        inn(f"#{sid}-dc", st + 0.05, 50)
+        t = st + 0.35
+        for k, (a, b) in enumerate(d["pairs"]):
+            inn(f"#{sid}-a{k}", t, 10, 0.2)
+            js(f'tl.fromTo("#{sid}-s{k}",{{scaleX:0}},{{scaleX:1,duration:0.3,ease:"power2.inOut"}},{t + 0.35:.3f});')
+            inn(f"#{sid}-b{k}", t + 0.55, 10, 0.2)
+            typed(f"{sid}-c{k}-", len(b), t + 0.6, 0.02)
+            t += 0.75 + len(b) * 0.02
+        js(f'tl.fromTo("#{sid}-bt span",{{opacity:0,y:14}},{{opacity:1,y:0,duration:0.25,stagger:0.1,ease:"back.out(2)"}},{max(t, s["hero_t"]):.3f});')
+        return h
+
+    def card_render(s, sid):
+        d = s["data"]; st = s["start"]; cmd = d["cmd"]
+        bars = "".join(f'<i style="height:{12 + int(abs(math.sin(k * 0.9) * 46 + math.sin(k * 0.37) * 20))}px"></i>' for k in range(46))
+        blocks = "".join(f'<i style="left:{x}%;width:{w}%"></i>' for x, w in ((0, 14), (16, 18), (36, 12), (50, 20), (72, 12), (86, 14)))
+        dots = "".join(f'<i style="left:{x}%"></i>' for x in (3, 15, 27, 35, 49, 61, 70, 84, 90))
+        steps = "".join(f'<span id="{sid}-k{k}" class="stp"><b>✓</b>{esc(x)}</span>' for k, x in enumerate(d["steps"]))
+        h = f'''<div class="ccard term" id="{sid}-tm"><div class="fh mono"><span>terminal</span></div><div class="mono cmd">$ {chars(cmd, sid + "-c")}</div>
+          <div class="pgb"><i id="{sid}-pg"></i></div><div class="mono pgt"><span id="{sid}-pt">0</span>% · <span>1080×1920 · 30 fps</span></div></div>
+          <div class="ccard tracks" id="{sid}-tr"><div class="lane"><span class="mono">VOZ</span><div class="wv">{bars}</div></div>
+            <div class="lane"><span class="mono">TARJETAS</span><div class="bk">{blocks}</div></div><div class="lane"><span class="mono">SFX</span><div class="dt">{dots}</div></div>
+            <i class="ph" id="{sid}-ph"></i></div>
+          <div class="steps">{steps}</div><div class="okp" id="{sid}-ok">✓ {esc(d["ok"])}</div>'''
+        inn(f"#{sid}-tm", st + 0.05, 40)
+        typed(f"{sid}-c", len(cmd), st + 0.25, 0.03)
+        t0 = st + 0.35 + len(cmd) * 0.03
+        inn(f"#{sid}-tr", t0 - 0.1, 40)
+        dur = max(1.6, s["hero_end"] + 0.6 - t0)
+        js(f'tl.fromTo("#{sid}-pg",{{scaleX:0}},{{scaleX:1,duration:{dur:.2f},ease:"power1.inOut"}},{t0:.3f});')
+        counter(f"#{sid}-pt", 0, 100, t0, dur)
+        js(f'tl.fromTo("#{sid}-ph",{{x:103}},{{x:843,duration:{dur:.2f},ease:"none"}},{t0:.3f});')
+        for k in range(len(d["steps"])): popin(f"#{sid}-k{k}", t0 + dur * (k + 1) / (len(d["steps"]) + 0.3))
+        popin(f"#{sid}-ok", t0 + dur + 0.1)
+        return h
+
+    def card_human(s, sid):
+        d = s["data"]; st = s["start"]
+        rows = "".join(f'<div class="hrow" id="{sid}-r{k}"><span>{esc(t)}</span><b class="{"you" if who == "TÚ" else "ai"}" id="{sid}-hw{k}">{esc(who)}</b></div>' for k, (t, who) in enumerate(d["rows"]))
+        h = f'<div class="ccard human"><div class="fh mono"><span>quién hace qué</span></div>{rows}</div>'
+        for k in range(len(d["rows"])):
+            inn(f"#{sid}-r{k}", st + 0.15 + k * 0.32, 20, 0.3)
+            popin(f"#{sid}-hw{k}", st + 0.35 + k * 0.32)
+        js(f'tl.to("#{sid} .you",{{scale:1.15,duration:0.15,yoyo:true,repeat:1,stagger:0.08}},{s["hero_t"]:.3f});')
+        return h
+
+    def card_cta(s, sid):
+        d = s["data"]; st = s["start"]; kw = d["keyword"]
+        h = f'''<div class="ccard cm" id="{sid}-cm"><span class="av"></span><div><b>{esc(d.get("commenter", "tu_negocio"))}</b><p>{chars(kw, sid + "-k")}<i class="caret"></i></p></div></div>
+          <div class="ccard doc" id="{sid}-doc"><span class="dicon">PDF</span><div><b>{esc(d["doc"])}</b><small>{esc(d["doc_sub"])}</small></div><span class="send">Enviado ✓</span></div>
+          <div class="ccard prof" id="{sid}-pf"><span class="lg">brc</span><div class="grow"><b>{esc(cfg["handle"].lstrip("@"))}</b><small>{esc(d["tagline"])}</small></div>
+            <span class="bw"><span id="{sid}-b1" class="btn">Seguir</span><span id="{sid}-b2" class="btn on">Siguiendo</span></span></div><span id="{sid}-cu" class="cur">{CUR}</span>'''
+        inn(f"#{sid}-cm", st + 0.1, 40)
+        typed(f"{sid}-k", len(kw), s["hero_t"], 0.07)
+        js(f'tl.fromTo("#{sid}-doc",{{opacity:0,x:-220,rotation:-5}},{{opacity:1,x:0,rotation:-2,duration:0.5,ease:"expo.out"}},{s["hero_end"] + 0.3:.3f});')
+        inn(f"#{sid}-pf", s["hero_end"] + 0.7, 40)
+        tc = st + s["dur"] - 2.3
+        js(f'tl.set("#{sid}-b2",{{opacity:0}},0);')
+        js(f'tl.fromTo("#{sid}-cu",{{opacity:0,x:200,y:220}},{{opacity:1,x:0,y:0,duration:0.6,ease:"power3.out"}},{tc - 0.6:.3f});')
+        js(f'tl.to("#{sid}-cu",{{scale:0.85,duration:0.08,yoyo:true,repeat:1}},{tc:.3f});')
+        js(f'tl.to("#{sid}-b1",{{opacity:0,duration:0.1}},{tc + 0.1:.3f});')
+        popin(f"#{sid}-b2", tc + 0.1)
+        place(pop(), tc, 0.4)
+        return h
+
+    CARDS_D = {"machine": card_machine, "three": card_three, "num": card_num, "ficha": card_ficha, "diff": card_diff,
+               "render": card_render, "human": card_human, "cta": card_cta}
+
+    # ------------------------------------------------------------ captions: pages of <=6 words, gold box on the spoken word
+    def pages(words):
+        out, cur, ln = [], [], 0
+        for k, w in enumerate(words):
+            cur.append(k); ln += len(w) + 1
+            if len(cur) >= 6 or ln > 26 or w[-1] in ".:,?!":
+                if len(cur) >= 2 or w[-1] in ".:?!": out.append(cur); cur, ln = [], 0
+        if cur: out.append(cur)
+        return out
+
+    caps, blocks = [], []
+    pills = cfg.get("pills", [])
+    for i, s in enumerate(scenes):
+        sid = f"s{i}"; st = s["start"]; en = st + s["dur"]
+        pg = pages(s["words"])
+        for p_i, ks in enumerate(pg):
+            pid = f"{sid}-cp{p_i}"
+            caps.append(f'<div class="cap" id="{pid}">' + " ".join(f'<span id="{sid}-w{k}" class="w {"kw" if k in s["hero_idx"] else ""}">{esc(s["words"][k])}</span>' for k in ks) + '</div>')
+            t_on = max(0.02, wt(s, ks[0]) - 0.04)
+            t_off = wt(s, pg[p_i + 1][0]) - 0.04 if p_i + 1 < len(pg) else en - 0.05
+            js(f'tl.set("#{pid}",{{opacity:0}},0);tl.set("#{pid}",{{opacity:1}},{t_on:.3f});tl.set("#{pid}",{{opacity:0}},{t_off:.3f});')
+            for j, k in enumerate(ks):
+                a = wt(s, k)
+                b = wt(s, ks[j + 1]) if j + 1 < len(ks) else min(t_off, a + 0.45)
+                hero = k in s["hero_idx"]
+                js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.14,ease:"power3.out"}},{a - 0.02:.3f});')
+                js(f'tl.fromTo("#{sid}-w{k}",{{backgroundColor:"rgba(245,184,65,0)",color:"#ffffff"}},{{backgroundColor:"{GOLD}",color:"{NAVY}",duration:0.06}},{a:.3f});')
+                js(f'tl.to("#{sid}-w{k}",{{backgroundColor:"rgba(245,184,65,0)",color:"{GOLD if hero else "#ffffff"}",duration:0.08}},{max(a + 0.1, b - 0.02):.3f});')
+        # block with push in / push out (num blocks use the razor wipe instead)
+        body = CARDS_D[s["card"]](s, sid)
+        blocks.append(f'<div class="blk" id="{sid}">{body}</div>')
+        js(f'tl.set("#{sid}",{{opacity:0}},0);')
+        if s["card"] == "num" or (i > 0 and scenes[i - 1]["card"] == "num"):
+            js(f'tl.set("#{sid}",{{opacity:1,x:0}},{st:.3f});')
+        else:
+            js(f'tl.fromTo("#{sid}",{{opacity:0,x:200,filter:"blur(14px)"}},{{opacity:1,x:0,filter:"blur(0px)",duration:0.42,ease:"expo.out"}},{st:.3f});')
+        nxt = scenes[i + 1]["card"] if i + 1 < len(scenes) else None
+        if nxt is None: pass
+        elif nxt == "num" or s["card"] == "num":
+            js(f'tl.set("#{sid}",{{opacity:0}},{en:.3f});')
+        else:
+            js(f'tl.to("#{sid}",{{opacity:0,x:-200,filter:"blur(14px)",duration:0.26,ease:"power2.in"}},{en - 0.24:.3f});')
+            place(whoosh(0.45), en - 0.28, 0.2)
+        if s["card"] == "num":  # gold razor wipe ending exactly at the block start
+            js(f'tl.fromTo("#wipe",{{scaleX:0,transformOrigin:"0% 50%"}},{{scaleX:1,duration:0.2,ease:"power3.in"}},{st - 0.2:.3f});')
+            js(f'tl.set("#wipe",{{transformOrigin:"100% 50%"}},{st:.3f});tl.to("#wipe",{{scaleX:0,duration:0.24,ease:"power3.out"}},{st + 0.02:.3f});')
+            place(whoosh(0.35), st - 0.25, 0.3)
+        # progress pills
+        if "pill" in s:
+            k = s["pill"]
+            js(f'tl.to("#pl{k}",{{backgroundColor:"{GOLD}",color:"{NAVY}",borderColor:"{GOLD}",duration:0.25}},{st + 0.2:.3f});')
+            if k > 0: js(f'tl.to("#pl{k - 1}",{{backgroundColor:"rgba(255,255,255,.06)",color:"{GOLD}",borderColor:"{GOLD}",duration:0.25}},{st + 0.2:.3f});tl.set("#plc{k - 1}",{{opacity:1}},{st + 0.2:.3f});')
+            if k == len(pills) - 1:
+                after = next((x for x in scenes[i + 1:] if x["card"] != "num" and x is not scenes[i + 1]), None)
+        if s.get("pills_done"):
+            k = len(pills) - 1
+            js(f'tl.to("#pl{k}",{{backgroundColor:"rgba(255,255,255,.06)",color:"{GOLD}",borderColor:"{GOLD}",duration:0.25}},{st + 0.2:.3f});tl.set("#plc{k}",{{opacity:1}},{st + 0.2:.3f});')
+        if s.get("pills_in"):
+            js(f'tl.fromTo("#pills span",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:0.35,stagger:0.12,ease:"back.out(2)"}},{s["hero_t"] - 0.1:.3f});')
+    pills_html = "".join(f'<span id="pl{k}" class="pl"><i id="plc{k}">✓ </i>{esc(p)}</span>' for k, p in enumerate(pills))
+    js('tl.set(".pl",{opacity:0},0);tl.set(".pl i",{opacity:0},0);tl.set("#wipe",{scaleX:0},0);')
+
+    write_wav(os.path.join(ROOT, "assets/audio/fx.wav"), mix)
+    page = f'''<!doctype html>
+<html lang="es" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
+<script src="assets/js/gsap.min.js"></script>
+<style>
+@font-face{{font-family:"Cal Sans";src:url("assets/fonts/calsans.woff2") format("woff2");}}
+@font-face{{font-family:"BRC Mono";src:url("assets/fonts/jbmono.woff2") format("woff2");}}
+@font-face{{font-family:"BRC Inter";src:url("assets/fonts/inter500.woff2") format("woff2");font-weight:500;}}
+@font-face{{font-family:"BRC Inter";src:url("assets/fonts/inter700.woff2") format("woff2");font-weight:700;}}
+@font-face{{font-family:"BRC Display";src:url("assets/fonts/anton.woff2") format("woff2");}}
+@font-face{{font-family:"BRC Display";src:url("assets/fonts/anton-ext.woff2") format("woff2");unicode-range:U+0100-02AF;}}
+:root{{--gold:{GOLD};--navy:{NAVY};--good:{GOOD};--bad:{BAD}}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--navy)}}
+#root{{position:relative;width:100%;height:100%;font-family:"BRC Inter";color:#fff}}
+#bg{{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,{NAVY2} 0%,{NAVY} 60%)}}
+#dots{{position:absolute;inset:0;background-image:radial-gradient(#ffffff14 2px,transparent 2.5px);background-size:44px 44px;opacity:.6}}
+.mono{{font-family:"BRC Mono"}}
+#pills{{position:absolute;left:110px;right:110px;top:262px;display:flex;gap:14px;justify-content:center;z-index:5}}
+.pl{{font:700 28px "BRC Inter";padding:12px 20px;border-radius:99px;border:2px solid #ffffff30;color:#ffffffaa;background:#ffffff08;white-space:nowrap}}
+.blk{{position:absolute;inset:0;opacity:0}}
+.ccard{{background:#111830;border:2px solid #ffffff1f;border-radius:30px;box-shadow:0 30px 80px #0009}}
+.fh{{display:flex;justify-content:space-between;align-items:center;font-size:28px;color:#ffffff99;padding:20px 28px;border-bottom:2px solid #ffffff12}}
+.ch{{opacity:0;white-space:pre-wrap}}
+.prompt{{position:absolute;left:110px;right:110px;top:380px;display:flex;align-items:center;gap:20px;padding:26px 30px;font-size:34px}}
+.clogo{{color:#E8875B;font-size:52px;line-height:1}} .pt{{flex:1}} .go{{width:64px;height:64px;border-radius:18px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font:700 34px "BRC Inter";opacity:0}}
+.phone{{position:absolute;left:350px;top:540px;width:380px;height:600px;border-radius:52px;background:#060912;border:6px solid #2A3557;padding:22px;opacity:0}}
+.scr{{position:relative;width:100%;height:470px;border-radius:30px;background:#F4F0E8;overflow:hidden}}
+.mini{{position:absolute;border-radius:12px;opacity:0;border:3px solid #141518}}
+.m0{{left:20px;top:22px;width:230px;height:26px;background:#141518;border:none}} .m1{{left:20px;top:60px;width:150px;height:26px;background:#7C5CFF;border:none}}
+.m2{{left:20px;top:110px;width:280px;height:150px;background:#fff}} .m3{{left:20px;top:280px;width:150px;height:160px;border-radius:40px;background:#fff}}
+.m4{{left:186px;top:290px;width:114px;height:120px;background:#fff}} .m5{{left:40px;top:300px;width:110px;height:70px;border-radius:24px;background:#1C1D21;border:none}}
+.phone .bar{{margin-top:22px;height:14px;border-radius:9px;background:#ffffff1a;overflow:hidden}} .phone .bar i{{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}}
+.pct{{text-align:center;margin-top:12px;font-size:30px;color:var(--gold)}}
+.three{{position:absolute;left:110px;right:110px;top:400px;display:flex;flex-direction:column;gap:26px}}
+.trow{{display:flex;align-items:center;gap:26px;background:#111830;border:2px solid #ffffff1f;border-radius:30px;padding:30px;opacity:0}}
+.tn{{font:400 84px/1 "BRC Display";color:#ffffff55;width:110px}} .ti{{font-size:64px}} .trow h3{{font:400 52px "Cal Sans"}} .trow p{{font:500 30px "BRC Inter";color:#ffffffaa;margin-top:4px}}
+.numc{{position:absolute;left:110px;right:110px;top:420px;text-align:center}}
+.numc .big{{font:400 420px/0.9 "BRC Display";color:var(--gold)}} .numc .nm{{font:400 110px/1 "Cal Sans";letter-spacing:-.02em;margin-top:24px}} .numc .nsub{{font-size:32px;color:#ffffffaa;margin-top:26px}}
+.fwrap{{position:absolute;left:110px;right:110px;top:380px;display:flex;gap:26px;align-items:flex-start}}
+.mph{{position:relative;flex:0 0 230px;height:410px;border-radius:38px;background:#060912;border:5px solid #2A3557;padding:14px;overflow:hidden;opacity:0}}
+.mscr{{height:100%;border-radius:26px;background:linear-gradient(160deg,#FF7A59,#7C5CFF);padding:18px;display:flex;flex-direction:column;gap:12px}}
+.mscr i{{display:block;height:20px;border-radius:8px;background:#ffffffcc;width:80%}} .mscr i.w{{height:150px;width:100%;background:#ffffff55;margin-top:20px}}
+.scan{{position:absolute;left:0;right:0;top:20px;height:6px;background:var(--gold);box-shadow:0 0 30px 10px {GOLD}99}}
+.vtag{{position:absolute;right:18px;bottom:22px;font-size:24px;background:var(--bad);padding:6px 12px;border-radius:10px}}
+.ficha{{flex:1;opacity:0;padding-bottom:12px}} .ficha .ok{{color:var(--good);opacity:0}}
+.frow{{padding:16px 26px;border-bottom:2px solid #ffffff0c;opacity:0}} .fl{{display:block;font-size:24px;color:var(--gold);letter-spacing:.08em}} .fv{{display:block;font:700 32px/1.25 "BRC Inter";margin-top:6px}}
+.diff{{position:absolute;left:110px;right:110px;top:380px;opacity:0;padding-bottom:26px}} .diff .tag{{color:var(--gold)}}
+.dl{{position:relative;display:flex;gap:18px;padding:14px 28px;font:500 31px/1.3 "BRC Mono";opacity:0}} .dl b{{flex:0 0 26px}}
+.del{{background:#E5484D1c;color:#FF9A9D}} .add{{background:#2FBF711c;color:#8BF0B6}}
+.del i{{position:absolute;left:70px;right:28px;top:50%;height:4px;background:#FF6B70;transform-origin:left;transform:scaleX(0)}}
+.beats{{display:flex;flex-wrap:wrap;gap:12px;padding:22px 28px 0}} .beats span{{font:700 26px "BRC Inter";padding:10px 18px;border-radius:99px;border:2px solid var(--gold);color:var(--gold);opacity:0}}
+.term{{position:absolute;left:110px;right:110px;top:380px;padding-bottom:26px;opacity:0}} .cmd{{padding:24px 28px 18px;font-size:34px}}
+.pgb{{margin:0 28px;height:18px;border-radius:10px;background:#ffffff14;overflow:hidden}} .pgb i{{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}}
+.pgt{{padding:14px 28px 0;font-size:28px;color:#ffffffaa}} .pgt span:first-child{{color:var(--gold)}}
+.tracks{{position:absolute;left:110px;right:110px;top:690px;padding:20px 0;opacity:0;overflow:hidden}}
+.lane{{display:flex;align-items:center;height:78px;padding:0 24px;gap:16px}} .lane>span{{flex:0 0 140px;font-size:24px;color:#ffffff88}}
+.wv{{flex:1;display:flex;align-items:center;gap:4px;height:70px}} .wv i{{flex:1;border-radius:4px;background:#7C5CFF}}
+.bk,.dt{{position:relative;flex:1;height:54px}} .bk i{{position:absolute;top:0;height:54px;border-radius:12px;background:#2FBF71aa;border:2px solid #2FBF71}}
+.dt i{{position:absolute;top:16px;width:22px;height:22px;border-radius:50%;background:var(--gold)}}
+.ph{{position:absolute;left:0;top:10px;bottom:10px;width:4px;background:#fff;box-shadow:0 0 14px #fff}}
+.steps{{position:absolute;left:110px;right:110px;top:990px;display:flex;gap:14px;justify-content:center}} .stp{{font:700 28px "BRC Inter";padding:12px 20px;border-radius:99px;background:#ffffff10;opacity:0}} .stp b{{color:var(--good);margin-right:8px}}
+.okp{{position:absolute;left:0;right:0;margin:auto;top:1080px;width:max-content;font:700 32px "BRC Inter";background:var(--good);color:#06240f;padding:16px 28px;border-radius:99px;opacity:0}}
+.human{{position:absolute;left:110px;right:110px;top:400px;padding-bottom:10px}}
+.hrow{{display:flex;justify-content:space-between;align-items:center;padding:26px 30px;border-bottom:2px solid #ffffff0c;font:700 38px "BRC Inter";opacity:0}}
+.hrow b{{font:700 30px "BRC Mono";padding:10px 20px;border-radius:14px;opacity:0}} .hrow .you{{background:var(--gold);color:var(--navy)}} .hrow .ai{{background:#ffffff14;color:#E8875B}}
+.cm{{position:absolute;left:110px;top:400px;width:640px;display:flex;gap:22px;align-items:center;padding:26px 30px;opacity:0}}
+.cm .av{{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff6a8a)}} .cm b{{font:700 28px "BRC Inter";color:#ffffff88}}
+.cm p{{font:400 72px "Cal Sans";color:var(--gold);display:flex;align-items:center}} .caret{{width:5px;height:62px;background:var(--gold);margin-left:6px}}
+.doc{{position:absolute;left:170px;top:600px;width:760px;display:flex;gap:22px;align-items:center;padding:24px 28px;opacity:0}}
+.dicon{{width:80px;height:96px;border-radius:14px;background:var(--bad);display:grid;place-items:center;font:700 26px "BRC Mono"}} .doc b{{font:700 34px "BRC Inter"}} .doc small{{display:block;font:500 28px "BRC Inter";color:#ffffffaa;margin-top:4px}} .send{{margin-left:auto;font:700 28px "BRC Inter";color:var(--good)}}
+.prof{{position:absolute;left:110px;right:110px;top:790px;display:flex;align-items:center;gap:22px;padding:24px;opacity:0}}
+.lg{{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:#7C5CFF;font:400 36px "Cal Sans"}} .prof b{{font:700 34px "BRC Inter"}} .prof small{{display:block;font:500 28px "BRC Inter";color:#ffffffaa}} .grow{{flex:1}}
+.bw{{display:inline-grid}} .bw>*{{grid-area:1/1}} .btn{{font:700 30px "BRC Inter";padding:18px 32px;border-radius:18px;background:var(--gold);color:var(--navy);text-align:center}} .btn.on{{background:#ffffff1a;color:#fff}}
+.cur{{position:absolute;left:770px;top:860px;opacity:0;z-index:9}}
+.cap{{position:absolute;left:110px;right:110px;top:1225px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;opacity:0;z-index:6}}
+.cap .w{{font:700 66px/1.15 "BRC Inter";letter-spacing:-.02em;padding:2px 12px;border-radius:14px;opacity:0;text-shadow:0 4px 20px #0008}}
+#wipe{{position:absolute;inset:0;background:var(--gold);z-index:30}}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
+<div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
+  <div id="bg"></div><div id="dots"></div>
+  <div id="pills">{pills_html}</div>
+  {"".join(blocks)}
+  {"".join(caps)}
+  <div id="wipe"></div>
+</div>
+<audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
+<audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="0.9"></audio>
+</div>
+<script>
+const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(JS)}
+window.__timelines = window.__timelines || {{}};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script></body></html>'''
+    open(os.path.join(ROOT, "index.html"), "w").write(page)
+    json.dump({"total": TOTAL, "scenes": [{k: s[k] for k in ("start", "dur", "hero_t")} for s in scenes]}, open(os.path.join(ROOT, "timing.json"), "w"), indent=1)
+    print("built (dark)", TOTAL, "s")

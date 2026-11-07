@@ -31,12 +31,15 @@ def tts(text, out):
     if not os.path.exists(out) or os.environ.get("REBUILD_TTS"):
         if USE_EL:
             import urllib.request
+            import base64
             req = urllib.request.Request(
-                f"https://api.elevenlabs.io/v1/text-to-speech/{el_voice}?output_format=pcm_24000",
+                f"https://api.elevenlabs.io/v1/text-to-speech/{el_voice}/with-timestamps?output_format=pcm_24000",
                 data=json.dumps({"text": text, "model_id": cfg.get("elevenlabs_model", "eleven_multilingual_v2"),
                                  "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3}}).encode(),
                 headers={"xi-api-key": key, "Content-Type": "application/json"})
-            pcm = urllib.request.urlopen(req, timeout=120).read()
+            res = json.loads(urllib.request.urlopen(req, timeout=120).read())
+            pcm = base64.b64decode(res["audio_base64"])
+            json.dump(res.get("alignment") or {}, open(out[:-4] + ".json", "w"))
             with wave.open(out, "w") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
         else:
@@ -46,38 +49,61 @@ def tts(text, out):
         return w.getnframes() / w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768, w.getframerate()
 
 def trim_silence(x, thr=0.01):
+    """Returns (trimmed audio, samples cut from the start)."""
     idx = np.where(np.abs(x) > thr)[0]
-    if len(idx) == 0: return x
-    return x[max(0, idx[0] - 240): idx[-1] + 600]
+    if len(idx) == 0: return x, 0
+    a = max(0, idx[0] - 240)
+    return x[a: idx[-1] + 600], a
+
+def word_starts(path):
+    """Word start times (s) from an ElevenLabs alignment file, or None."""
+    if not os.path.exists(path): return None
+    al = json.load(open(path))
+    ch, st = al.get("characters") or [], al.get("character_start_times_seconds") or []
+    out, prev = [], " "
+    for c, t in zip(ch, st):
+        if not c.isspace() and prev.isspace(): out.append(t)
+        prev = c
+    return out or None
 
 LEAD, TAIL, END_HOLD = 0.12, 0.30, 2.4
 NEED = {"maps-search": 1.0, "ranking": 1.1, "score": 1.9, "checklist": 1.7, "follow": 2.9}
 exec(open(os.path.join(ROOT, "cards_extra.py")).read())  # extra card library
 NEED.update(NEED_EXTRA)
 BASE = cfg.get("template") == "base"
+DARK = cfg.get("template") == "dark"
 if BASE:  # cream + mascot template (tpl_base.py)
     exec(open(os.path.join(ROOT, "tpl_base.py")).read()); NEED.update(NEED_BASE)
+if DARK:  # navy editor template (tpl_dark.py)
+    exec(open(os.path.join(ROOT, "tpl_dark.py")).read()); NEED.update(NEED_DARK)
 voices = []
 for i, s in enumerate(cfg["scenes"]):
     import hashlib
     engine_id = ("el:" + str(cfg.get("elevenlabs_voice_id") or os.environ.get("ELEVENLABS_VOICE_ID")) + str(cfg.get("elevenlabs_model"))) if USE_EL else ("kokoro:" + str(cfg.get("voice")) + str(cfg.get("speed")))
     h = hashlib.sha1((s["tts"] + engine_id).encode()).hexdigest()[:12]
     os.makedirs(os.path.join(ROOT, "assets/audio/cache"), exist_ok=True)
-    _, x, sr = tts(s["tts"], os.path.join(ROOT, f"assets/audio/cache/{h}.wav"))
-    x = trim_silence(x)
+    wav = os.path.join(ROOT, f"assets/audio/cache/{h}.wav")
+    _, x, sr = tts(s["tts"], wav)
+    x, cut = trim_silence(x)
     voices.append((x, sr)); s["vo_dur"] = len(x) / sr
     words = s["text"].split(); hero = s["hero"].split()
     hi = next(k for k in range(len(words)) if words[k:k + len(hero)] == hero)
     s["words"], s["hero_idx"] = words, list(range(hi, hi + len(hero)))
-    weights = [len(w) + 2 for w in words]; tot = sum(weights); acc = 0; rel = []
-    for w_ in weights:
-        rel.append(s["vo_dur"] * 0.9 * acc / tot); acc += w_
+    ws = word_starts(wav[:-4] + ".json")
+    if ws:  # real timing from ElevenLabs; map on-screen words onto spoken words proportionally
+        n, m = len(words), len(ws)
+        rel = [max(0.0, ws[min(m - 1, round(k * (m - 1) / max(1, n - 1)) if n == m else int(k * m / n))] - cut / sr) for k in range(n)]
+    else:
+        weights = [len(w) + 2 for w in words]; tot = sum(weights); acc = 0; rel = []
+        for w_ in weights:
+            rel.append(s["vo_dur"] * 0.9 * acc / tot); acc += w_
     s["_rel"], s["_hi"] = rel, hi
 
 t = 0.0
 vo_parts = []
 for i, s in enumerate(cfg["scenes"]):
     lead = 0.0 if i == 0 else (HT_LEAD if BASE and s.get("block") in ("step", "alert", "end") else LEAD)
+    if DARK and i > 0: lead = DK_LEAD.get(s["card"], LEAD)
     s["start"] = round(t, 3); s["vo_start"] = round(t + lead, 3)
     hi = s["_hi"]
     s["hero_t"] = s["vo_start"] + s["_rel"][hi]
@@ -164,6 +190,8 @@ write_wav(os.path.join(ROOT, "assets/audio/fx.wav"), mix)
 
 if BASE:
     build_base(); sys.exit(0)
+if DARK:
+    build_dark(); sys.exit(0)
 
 # ---------------------------------------------------------------- HTML builders
 R = random.Random(11)

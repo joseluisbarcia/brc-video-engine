@@ -1,0 +1,32 @@
+{
+ "id": "2026-11-07-claude-workflows-01",
+ "template": "dark",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.08,
+ "pills": ["01 Analizador", "02 Guionista", "03 Motor"],
+ "brand": {"accent": "#F5B841", "good": "#2FBF71", "bad": "#E5484D", "dark": "#0B1020", "light": "#ffffff"},
+ "source": "calco de @kallawaymarketing '3 workflows de Claude' (swipe/kallawaymarketing-claude-workflows.md)",
+ "scenes": [
+  {"card": "machine", "text": "Así convierto Claude en una máquina de vídeos.", "tts": "Así convierto Claude en una máquina de vídeos.", "hero": "máquina",
+   "data": {"prompt": "/reel 5 repos gratis de GitHub"}},
+  {"card": "three", "pills_in": true, "text": "Estos son los tres workflows que uso yo.", "tts": "Estos son los tres workflows que uso yo.", "hero": "tres",
+   "data": {"items": [{"t": "El Analizador", "sub": "desmonta reels virales"}, {"t": "El Guionista", "sub": "calca su estructura"}, {"t": "El Motor", "sub": "convierte el guion en vídeo"}]}},
+  {"card": "num", "pill": 0, "text": "Uno: el Analizador.", "tts": "Uno: el Analizador.", "hero": "Analizador.",
+   "data": {"n": "01", "name": "El Analizador", "sub": "reel viral → ficha"}},
+  {"card": "ficha", "text": "Le paso un reel viral y me lo desmonta en una ficha: gancho, cortes, re-hooks y CTA.", "tts": "Le paso un reel viral y me lo desmonta en una ficha: gancho, cortes, re-hooks y CTA.", "hero": "ficha:",
+   "data": {"rows": [["GANCHO 0–3 s", "“This is how to use Claude…”"], ["RITMO", "1 corte cada 4,9 s"], ["RE-HOOKS", "workflow 1, 2, 3… cada ~14 s"], ["CTA", "comentar palabra → DM"]]}},
+  {"card": "num", "pill": 1, "text": "Dos: el Guionista.", "tts": "Dos: el Guionista.", "hero": "Guionista.",
+   "data": {"n": "02", "name": "El Guionista", "sub": "ficha → guion nuevo"}},
+  {"card": "diff", "text": "Coge esa estructura y la calca con mi tema. Mismo ritmo, otro contenido.", "tts": "Coge esa estructura y la calca con mi tema. Mismo ritmo, otro contenido.", "hero": "calca",
+   "data": {"pairs": [["This is how to use Claude as a viral content machine", "Así convierto Claude en una máquina de vídeos"], ["These are the three best AI workflows I run", "Estos son los tres workflows que uso yo"]], "beats": ["hook", "3 pasos", "giro", "CTA"]}},
+  {"card": "num", "pill": 2, "text": "Tres: el Motor.", "tts": "Tres: el Motor.", "hero": "Motor.",
+   "data": {"n": "03", "name": "El Motor", "sub": "guion → vídeo"}},
+  {"card": "render", "text": "Convierte el guion en vídeo con código: voz, animaciones y listo para TikTok.", "tts": "Convierte el guion en vídeo con código: voz, animaciones y listo para TikTok.", "hero": "código:",
+   "data": {"cmd": "npx hyperframes render", "steps": ["Voz", "Animaciones", "Vertical 9:16"], "ok": "Listo para TikTok"}},
+  {"card": "human", "pills_done": true, "text": "Ojo: no lo hace de un clic. El criterio sigue siendo tuyo.", "tts": "Ojo: no lo hace de un clic. El criterio sigue siendo tuyo.", "hero": "tuyo.",
+   "data": {"rows": [["Elegir el tema", "TÚ"], ["Analizar y calcar", "CLAUDE"], ["Revisar el guion", "TÚ"], ["Animar y exportar", "CLAUDE"], ["Aprobar y publicar", "TÚ"]]}},
+  {"card": "cta", "text": "Comenta CLAUDE y te mando los tres prompts.", "tts": "Comenta Claude y te mando los tres prompts.", "hero": "CLAUDE",
+   "data": {"keyword": "CLAUDE", "commenter": "tu_negocio", "doc": "3 prompts para Claude", "doc_sub": "Analizador, Guionista y Motor", "tagline": "IA para negocios"}}
+ ]
+}
