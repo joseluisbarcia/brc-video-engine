@@ -39,9 +39,12 @@ def svg(accent, mid="m"):
             <circle r="33" fill="#fff"/></g>'''
         return f'''<g id="{mid}-{n}U{k}" transform="translate({sx} {sy}) rotate(0)">{seg(112)}
         <g id="{mid}-{n}F{k}" transform="translate(0 112) rotate(0)">{seg(96)}{hand}</g></g>'''
-    return f'''<svg viewBox="0 0 460 780" width="460" height="780" overflow="visible">
+    legs = "".join(f'''<rect x="{x - 26}" y="770" width="52" height="118" rx="24" fill="#fff" stroke="{INK}" stroke-width="7"/>
+      <rect x="{x - 26 + dx}" y="868" width="92" height="50" rx="24" fill="{accent}" stroke="{INK}" stroke-width="7"/>''' for x, dx in ((178, -36), (282, -30)))
+    return f'''<svg viewBox="0 0 460 930" width="460" height="930" overflow="visible">
+  <ellipse cx="230" cy="920" rx="170" ry="18" fill="{INK}" opacity=".09"/>
+  {legs}
   <g id="{mid}-all" transform="translate(0 0)">
-    <ellipse cx="230" cy="780" rx="200" ry="22" fill="{INK}" opacity=".08"/>
     <rect x="96" y="430" width="268" height="380" rx="74" fill="#fff" stroke="{INK}" stroke-width="7"/>
     <rect x="158" y="492" width="144" height="86" rx="24" fill="{accent}" stroke="{INK}" stroke-width="6"/>
     <text x="230" y="551" text-anchor="middle" font-family="Cal Sans" font-size="46" fill="#fff" letter-spacing="-2">brc</text>

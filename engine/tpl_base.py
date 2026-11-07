@@ -330,7 +330,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 .ckr{{display:flex;align-items:center;gap:16px;font:700 30px "BRC Inter";height:44px;color:#141518a6}}
 .box{{width:34px;height:34px;border-radius:10px;border:3px solid #14151855;display:grid;place-items:center}}
 .box svg{{width:26px;height:26px}} .box path{{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}}
-#masc{{position:absolute;left:96px;top:1150px;width:330px;height:560px;z-index:22}} #masc svg{{width:330px;height:560px}}
+#masc{{position:absolute;left:96px;top:1150px;width:330px;height:667px;z-index:22}} #masc svg{{width:330px;height:667px}}
 #ht{{position:absolute;inset:0;z-index:40;pointer-events:none}} #brand{{display:none !important}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
