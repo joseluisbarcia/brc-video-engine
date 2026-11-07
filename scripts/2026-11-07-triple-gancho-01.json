@@ -1,0 +1,185 @@
+{
+  "id": "2026-11-07-triple-gancho-01",
+  "template": "dark",
+  "handle": "@brcstudio.es",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "brand": {
+    "accent": "#F5B841",
+    "good": "#2FBF71",
+    "bad": "#E5484D",
+    "dark": "#0B1020",
+    "light": "#ffffff"
+  },
+  "pills": [
+    "01 Contexto",
+    "02 Interés",
+    "03 Giro"
+  ],
+  "scenes": [
+    {
+      "text": "¿Tus reels empiezan con hola? Prueba este gancho.",
+      "hero": "reels",
+      "card": "machine",
+      "data": {
+        "prompt": "Un gancho para tu negocio"
+      },
+      "tts": "¿Tus reels empiezan con hola? Prueba este gancho."
+    },
+    {
+      "text": "Método triple gancho: contexto, interés y giro.",
+      "hero": "triple",
+      "card": "three",
+      "pills_in": true,
+      "data": {
+        "items": [
+          {
+            "t": "Contexto",
+            "sub": "Aclara el tema al empezar"
+          },
+          {
+            "t": "Interés",
+            "sub": "Un problema reconocible"
+          },
+          {
+            "t": "Giro",
+            "sub": "Cambia la expectativa"
+          }
+        ]
+      },
+      "tts": "Método triple gancho: contexto, interés y giro."
+    },
+    {
+      "text": "Uno: contexto. Di de qué hablas.",
+      "hero": "contexto.",
+      "card": "num",
+      "pill": 0,
+      "data": {
+        "n": "01",
+        "name": "Contexto",
+        "sub": "El tema, al principio"
+      },
+      "tts": "Uno: contexto. Di de qué hablas."
+    },
+    {
+      "text": "Por ejemplo: tu pelo se encrespa al secarlo.",
+      "hero": "encrespa",
+      "card": "diff",
+      "data": {
+        "pairs": [
+          [
+            "Hola, hoy os quiero contar…",
+            "Tu pelo se encrespa al secarlo."
+          ]
+        ],
+        "beats": [
+          "TEMA",
+          "VOZ",
+          "TEXTO"
+        ],
+        "tag": "Ejemplo: peluquería"
+      },
+      "tts": "Por ejemplo: tu pelo se encrespa al secarlo."
+    },
+    {
+      "text": "Dos: interés. Ojo, concreta el problema.",
+      "hero": "interés.",
+      "card": "num",
+      "pill": 1,
+      "data": {
+        "n": "02",
+        "name": "Interés",
+        "sub": "Haz visible el problema"
+      },
+      "tts": "Dos: interés. Ojo, concreta el problema."
+    },
+    {
+      "text": "¿Te pasa incluso usando una buena mascarilla?",
+      "hero": "mascarilla?",
+      "card": "diff",
+      "data": {
+        "pairs": [
+          [
+            "Cuida mejor tu pelo.",
+            "¿Incluso usando una buena mascarilla?"
+          ]
+        ],
+        "beats": [
+          "DOLOR",
+          "DETALLE",
+          "PREGUNTA"
+        ],
+        "tag": "Añade tensión"
+      },
+      "tts": "¿Te pasa incluso usando una buena mascarilla?"
+    },
+    {
+      "text": "Tres: giro. Aquí cambia la expectativa.",
+      "hero": "giro.",
+      "card": "num",
+      "pill": 2,
+      "data": {
+        "n": "03",
+        "name": "Giro",
+        "sub": "Una salida inesperada"
+      },
+      "tts": "Tres: giro. Aquí cambia la expectativa."
+    },
+    {
+      "text": "Antes de comprar otra, revisa cómo lo secas.",
+      "hero": "revisa",
+      "card": "diff",
+      "data": {
+        "pairs": [
+          [
+            "Necesitas comprar otra mascarilla.",
+            "Antes, revisa cómo lo secas."
+          ]
+        ],
+        "beats": [
+          "EXPECTATIVA",
+          "GIRO",
+          "CONSEJO"
+        ],
+        "tag": "Sin promesas mágicas"
+      },
+      "tts": "Antes de comprar otra, revisa cómo lo secas."
+    },
+    {
+      "text": "Ojo: despierta curiosidad, pero cumple lo que prometes.",
+      "hero": "cumple",
+      "card": "human",
+      "pills_done": true,
+      "data": {
+        "rows": [
+          [
+            "Explicar el tema",
+            "TÚ"
+          ],
+          [
+            "Crear curiosidad",
+            "TÚ"
+          ],
+          [
+            "Cumplir la promesa",
+            "TÚ"
+          ]
+        ]
+      },
+      "tts": "Ojo: despierta curiosidad, pero cumple lo que prometes."
+    },
+    {
+      "text": "Comenta GANCHO y te mando el PDF.",
+      "tts": "Comenta GANCHO y te mando el pe de efe.",
+      "hero": "GANCHO",
+      "card": "cta",
+      "data": {
+        "keyword": "GANCHO",
+        "commenter": "tu_negocio",
+        "doc": "El método triple gancho",
+        "doc_sub": "Fórmula + 10 ejemplos locales",
+        "tagline": "IA para negocios"
+      }
+    }
+  ]
+}
