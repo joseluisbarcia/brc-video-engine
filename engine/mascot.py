@@ -11,13 +11,13 @@ INK = "#141518"
 # Positive aU swings arm A outwards/up to the left; negative bU swings arm B outwards/up to the right.
 POSES = {
     "idle":     dict(aU=14,  aF=-8,   bU=-14,  bF=8,    head=0,  ex=0,  ey=0,   es=1.0,  smile=0.6, finA=0, finB=0, thB=0),
-    "señalar":  dict(aU=112, aF=-14,  bU=-14,  bF=8,    head=-4, ex=-14, ey=-4, es=1.0,  smile=0.7, finA=1, finB=0, thB=0),
+    "señalar":  dict(aU=14,  aF=-8,   bU=-128, bF=-12,  head=4,  ex=14, ey=-10, es=1.0,  smile=0.7, finA=0, finB=1, thB=0),
     "arriba":   dict(aU=14,  aF=-8,   bU=-168, bF=8,    head=4,  ex=8,  ey=-12, es=1.05, smile=0.8, finA=0, finB=1, thB=0),
     "pensar":   dict(aU=14,  aF=-8,   bU=18,   bF=150,  head=7,  ex=10, ey=-14, es=0.9,  smile=0.1, finA=0, finB=0, thB=0),
     "encoger":  dict(aU=62,  aF=-104, bU=-62,  bF=104,  head=-7, ex=0,  ey=0,   es=1.0,  smile=0.0, finA=0, finB=0, thB=0),
     "pulgar":   dict(aU=14,  aF=-8,   bU=-72,  bF=-100, head=5,  ex=6,  ey=0,   es=0.45, smile=1.0, finA=0, finB=0, thB=1),
     "sorpresa": dict(aU=150, aF=24,   bU=-150, bF=-24,  head=0,  ex=0,  ey=-6,  es=1.3,  smile=-1,  finA=0, finB=0, thB=0),
-    "saludo":   dict(aU=128, aF=36,   bU=-14,  bF=8,    head=-4, ex=-6, ey=0,   es=0.9,  smile=1.0, finA=0, finB=0, thB=0),
+    "saludo":   dict(aU=14,  aF=-8,   bU=-128, bF=-36,    head=-4, ex=-6, ey=0,   es=0.9,  smile=1.0, finA=0, finB=0, thB=0),
 }
 KEYS = list(POSES["idle"].keys()) + ["mouth", "blink", "bob"]
 

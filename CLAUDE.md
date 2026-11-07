@@ -73,3 +73,4 @@ Código de las tarjetas nuevas: `engine/cards_extra.py`.
 - Bloques: `"block": "step"` (halftone + chip con número que se queda como badge), `"alert"` (halftone, título en rojo), `"end"`. `"theme": "dark"` cambia el fondo en el corte.
 - Por escena: `title`, `label`, `check` (fila del checklist), `stamp` {text, at: "hero"|segundos, color, rot, hold}, `poses` [[start|hero|end|segundos, pose]].
 - Tarjetas: subs, repo2, term, cta. Catálogo de efectos: doc del proyecto `claude/catalogo-visual.md`.
+- **Zona segura TikTok** (TikTok recorta ~97 px por lado y tapa arriba, iconos a la derecha y el texto abajo): contenido importante dentro de x 110–970, y 250–1480; nada clave a la derecha de x 970 por debajo de y 1000.

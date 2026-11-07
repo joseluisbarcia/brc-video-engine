@@ -180,7 +180,7 @@ def build_base():
             chips.append(f'<div id="{sid}-chip" class="chip0"><b>{step_i}</b><div class="cdots">{dots_}</div></div>')
             js(f'tl.set("#{sid}-chip",{{opacity:0}},0);')
             js(f'tl.fromTo("#{sid}-chip",{{opacity:1,scale:0}},{{scale:1,duration:0.32,ease:"back.out(2.2)"}},{st - 0.12:.3f});')
-            js(f'tl.to("#{sid}-chip",{{x:-425,y:-415,scale:0.42,duration:0.45,ease:"power3.inOut"}},{st + 0.45:.3f});')
+            js(f'tl.to("#{sid}-chip",{{x:-384,y:-398,scale:0.42,duration:0.45,ease:"power3.inOut"}},{st + 0.45:.3f});')
             js(f'tl.to("#{sid}-chip .cdots",{{opacity:0,duration:0.15}},{st + 0.45:.3f});')
             js(f'tl.set("#{sid}-chip",{{opacity:0}},{en:.3f});')
             place(pop(), st - 0.1, 0.4)
@@ -228,8 +228,8 @@ def build_base():
     for t, name in sorted(sched):
         to_pose(name, t)
         if name == "saludo":  # wave the raised hand a few times
-            a = cur["aF"]
-            js(f'tl.fromTo(R,{{aF:{a}}},{{aF:{a + 34},duration:0.22,ease:"sine.inOut",yoyo:true,repeat:5,onUpdate:rig,immediateRender:false}},{t + 0.3:.3f});')
+            a = cur["bF"]
+            js(f'tl.fromTo(R,{{bF:{a}}},{{bF:{a - 34},duration:0.22,ease:"sine.inOut",yoyo:true,repeat:5,onUpdate:rig,immediateRender:false}},{t + 0.3:.3f});')
     for s in scenes:  # mouth flaps on each word while the voice runs
         ts = [wtime(s, k) for k in range(len(s["words"]))] + [s["vo_start"] + s["vo_dur"]]
         for k in range(len(s["words"])):
@@ -265,39 +265,39 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 #bg{{position:absolute;inset:0;background:var(--paper)}}
 #grid{{position:absolute;inset:0;background-image:linear-gradient(#14151809 2px,transparent 2px),linear-gradient(90deg,#14151809 2px,transparent 2px);background-size:90px 90px}}
 .mono{{font-family:"BRC Mono";font-size:26px;letter-spacing:.04em}}
-#brand{{position:absolute;right:56px;top:52px;display:flex;align-items:center;gap:12px;font:700 28px "BRC Mono";letter-spacing:.08em;opacity:.8}}
+#brand{{display:none;position:absolute;right:56px;top:52px;display:flex;align-items:center;gap:12px;font:700 28px "BRC Mono";letter-spacing:.08em;opacity:.8}}
 #brand .logo{{width:44px;height:44px;border-radius:13px;font-size:21px;background:var(--acc)}}
 .logo{{display:grid;place-items:center;color:#fff;font-family:"Cal Sans";letter-spacing:-.04em;background:var(--ink)}}
-.top{{position:absolute;left:60px;right:60px;top:52px;opacity:0}}
-.top .lbl{{opacity:.55;margin-bottom:26px}}
+.top{{position:absolute;left:110px;right:110px;top:270px;opacity:0}}
+.top .lbl{{display:none}}
 .top.dk{{color:#fff}}
-.hl{{font:700 64px/1.12 "BRC Inter";letter-spacing:-.025em}}
+.hl{{font:700 60px/1.12 "BRC Inter";letter-spacing:-.025em}}
 .w{{display:inline-block;opacity:0}}
-.w.kw{{font-family:"BRC Serif";font-style:italic;font-weight:400;font-size:84px;letter-spacing:-.01em;color:var(--acc);line-height:.9}}
+.w.kw{{font-family:"BRC Serif";font-style:italic;font-weight:400;font-size:78px;letter-spacing:-.01em;color:var(--acc);line-height:.9}}
 #stage{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}
 .blk{{position:absolute;inset:0;opacity:0}}
-.ttl{{position:absolute;left:70px;top:420px;font:400 104px/1 "BRC Display";letter-spacing:.005em;text-transform:uppercase}}
-.blk.withbadge .ttl{{left:180px}}
+.ttl{{position:absolute;left:110px;top:520px;font:400 96px/1 "BRC Display";letter-spacing:.005em;text-transform:uppercase}}
+.blk.withbadge .ttl{{left:220px}}
 .ttl.red{{color:var(--bad)}}
-.stagecard{{position:absolute;left:70px;right:70px;top:560px}}
-.tiles{{top:500px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px}}
-.tile{{background:#fff;border:3px solid var(--ink);border-radius:30px;padding:30px 24px;box-shadow:8px 10px 0 var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:8px;opacity:0}}
+.stagecard{{position:absolute;left:110px;right:110px;top:645px}}
+.tiles{{top:560px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 20px}}
+.tile{{background:#fff;border:3px solid var(--ink);border-radius:28px;padding:26px 20px;box-shadow:8px 10px 0 var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:8px;opacity:0}}
 .tile .ini{{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;color:#fff;font:400 44px "Cal Sans";border:3px solid var(--ink)}}
 .tile b{{font:700 34px "BRC Inter";margin-top:6px}} .tile small{{font:500 28px "BRC Inter";opacity:.7}}
 .chipwrap{{display:inline-grid;margin-top:6px}} .chipwrap>*{{grid-area:1/1}}
 .chip{{font:700 28px "BRC Inter";padding:8px 16px;border-radius:99px;white-space:nowrap}}
 .chip.bad{{background:color-mix(in srgb,var(--bad) 15%,#fff);color:var(--bad)}}
 .chip.good{{background:color-mix(in srgb,var(--good) 18%,#fff);color:#13803f}}
-.repo{{background:#fff;border:3px solid var(--ink);border-radius:36px;padding:36px 38px;box-shadow:10px 12px 0 var(--ink);opacity:0}}
+.repo{{background:#fff;border:3px solid var(--ink);border-radius:34px;padding:30px 34px;box-shadow:10px 12px 0 var(--ink);opacity:0}}
 .url{{display:flex;align-items:center;gap:14px;opacity:.7}} .gh svg{{width:38px;height:38px}}
 .ch{{opacity:0;white-space:pre}}
-.rname{{position:relative;display:inline-block;font:400 92px/1.05 "Cal Sans";letter-spacing:-.03em;margin-top:18px}}
+.rname{{position:relative;display:inline-block;font:400 84px/1.05 "Cal Sans";letter-spacing:-.03em;margin-top:18px}}
 .rname i{{position:absolute;left:0;right:0;bottom:-4px;height:10px;border-radius:9px;background:var(--acc);transform-origin:left;transform:scaleX(0)}}
-.rdesc{{font:500 34px/1.3 "BRC Inter";opacity:.72;margin-top:16px}}
+.rdesc{{font:500 32px/1.3 "BRC Inter";opacity:.72;margin-top:16px}}
 .pills{{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}}
 .pill{{display:inline-flex;align-items:center;gap:10px;font:700 28px "BRC Inter";padding:12px 22px;border-radius:99px;background:#F1EEE7;border:2px solid #1415181a;opacity:0}}
 .pill.star{{background:#FFF4CF;border-color:#E9B400}} .pill .dot{{width:16px;height:16px;border-radius:50%;background:#3178C6}}
-.swap{{display:flex;align-items:center;gap:22px;margin-top:30px;padding-top:28px;border-top:3px dashed #1415182a}}
+.swap{{display:flex;align-items:center;gap:22px;margin-top:24px;padding-top:22px;border-top:3px dashed #1415182a}}
 .alt{{position:relative;font:700 44px "BRC Inter"}} .alt i{{position:absolute;left:-6px;right:-6px;top:52%;height:6px;background:var(--bad);transform-origin:left;transform:scaleX(0);border-radius:4px}}
 .arrow{{font:700 48px "BRC Inter";opacity:0}}
 .newpill{{display:flex;flex-direction:column;font:400 44px/1 "Cal Sans";background:var(--acc);color:#fff;padding:16px 24px;border-radius:22px;border:3px solid var(--ink);opacity:0}}
@@ -306,32 +306,32 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 .term .bar{{display:flex;align-items:center;gap:10px;padding:20px 24px;background:#ffffff0c;margin-bottom:22px}} .term .bar i{{width:18px;height:18px;border-radius:50%;background:#ffffff30}} .term .bar span{{margin-left:12px;opacity:.75;font-size:28px}}
 .cmd{{padding:0 30px 14px;color:#fff}} .tl{{padding:6px 30px;display:flex;gap:16px;opacity:0}} .tl .ok{{color:var(--good)}} .tl .okt{{margin-left:auto;color:var(--good)}}
 .tpill{{margin:24px 30px 0;display:inline-block;font:700 30px "BRC Inter";background:var(--good);color:#06240f;padding:16px 26px;border-radius:99px;opacity:0}}
-.ctacard{{top:470px}}
-.cm{{display:flex;gap:22px;align-items:center;width:700px;padding:26px 30px;border-radius:32px;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);opacity:0}}
+.ctacard{{top:560px}}
+.cm{{display:flex;gap:22px;align-items:center;width:640px;padding:26px 30px;border-radius:32px;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);opacity:0}}
 .cm .av{{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff6a8a);border:3px solid var(--ink)}}
 .cm b{{font:700 28px "BRC Inter";opacity:.55}} .cm p{{font:400 72px "Cal Sans";color:var(--acc);display:flex;align-items:center}}
 .caret{{width:5px;height:64px;background:var(--acc);margin-left:6px}}
-.doc{{display:flex;gap:22px;align-items:center;margin:34px 0 0 120px;width:720px;padding:24px 28px;border-radius:28px;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);opacity:0}}
+.doc{{display:flex;gap:22px;align-items:center;margin:30px 0 0 60px;width:760px;padding:24px 28px;border-radius:28px;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);opacity:0}}
 .doc .dicon{{width:80px;height:96px;border-radius:14px;background:var(--bad);color:#fff;display:grid;place-items:center;font:700 28px "BRC Mono";border:3px solid var(--ink)}}
 .doc b{{font:700 34px "BRC Inter"}} .doc small{{display:block;font:500 26px "BRC Inter";opacity:.6;margin-top:4px}} .doc .send{{margin-left:auto;font:700 28px "BRC Inter";color:#13803f}}
-.prof{{display:flex;align-items:center;gap:22px;margin-top:34px;width:940px;padding:24px;border-radius:32px;background:#fff;border:3px solid var(--ink);opacity:0}}
+.prof{{display:flex;align-items:center;gap:22px;margin-top:30px;width:860px;padding:24px;border-radius:32px;background:#fff;border:3px solid var(--ink);opacity:0}}
 .prof .av2{{width:92px;height:92px;border-radius:50%;font-size:36px;background:var(--acc)}}
 .prof b{{font:700 34px "BRC Inter"}} .prof small{{display:block;font:500 26px "BRC Inter";opacity:.55}} .grow{{flex:1}}
 .btnwrap{{display:inline-grid}} .btnwrap>*{{grid-area:1/1}}
 .btn{{font:700 30px "BRC Inter";padding:18px 34px;border-radius:18px;background:var(--acc);color:#fff;text-align:center}} .btn.on{{background:#ECE9E2;color:var(--ink)}}
-.cursor{{position:absolute;left:770px;top:520px;opacity:0}}
+.cursor{{position:absolute;left:700px;top:520px;opacity:0}}
 .chip0{{position:absolute;left:430px;top:850px;width:220px;height:240px;border-radius:52px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #ffffff,0 30px 60px #0005;opacity:0;z-index:45}}
 .chip0 b{{font:400 150px/1 "BRC Display"}} .cdots{{display:flex;gap:10px;margin-top:12px}} .cdots i{{width:14px;height:14px;border-radius:50%;background:#ffffff40}} .cdots i.on{{background:var(--bad)}}
-.stamp{{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;opacity:0;z-index:25;pointer-events:none}}
-.stamp span{{font:400 170px/1 "BRC Display";color:var(--c);padding:10px 34px 16px;border:12px solid var(--c);border-radius:26px;background:#ffffffe6;letter-spacing:.01em;box-shadow:0 20px 50px #0003}}
-#ck{{position:absolute;left:52px;top:1318px;width:470px;background:#fff;border:3px solid var(--ink);border-radius:30px;padding:22px 26px 14px;box-shadow:8px 10px 0 var(--ink);opacity:0;z-index:20}}
+.stamp{{position:absolute;left:0;right:0;top:800px;display:flex;justify-content:center;opacity:0;z-index:25;pointer-events:none}}
+.stamp span{{font:400 150px/1 "BRC Display";color:var(--c);padding:10px 34px 16px;border:12px solid var(--c);border-radius:26px;background:#ffffffe6;letter-spacing:.01em;box-shadow:0 20px 50px #0003}}
+#ck{{position:absolute;left:440px;top:1180px;width:440px;background:#fff;border:3px solid var(--ink);border-radius:30px;padding:22px 26px 14px;box-shadow:8px 10px 0 var(--ink);opacity:0;z-index:20}}
 #ck .h{{display:flex;justify-content:space-between;align-items:center;font:700 26px "BRC Mono";letter-spacing:.06em;margin-bottom:8px}}
 #ckn{{font:700 28px "BRC Mono";padding:4px 14px;border-radius:99px;background:#F1EEE7}}
-.ckr{{display:flex;align-items:center;gap:16px;font:700 30px "BRC Inter";height:50px;color:#141518a6}}
+.ckr{{display:flex;align-items:center;gap:16px;font:700 30px "BRC Inter";height:44px;color:#141518a6}}
 .box{{width:34px;height:34px;border-radius:10px;border:3px solid #14151855;display:grid;place-items:center}}
 .box svg{{width:26px;height:26px}} .box path{{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}}
-#masc{{position:absolute;left:652px;top:1226px;width:414px;height:702px;z-index:22}} #masc svg{{width:414px;height:702px}}
-#ht{{position:absolute;inset:0;z-index:40;pointer-events:none}}
+#masc{{position:absolute;left:96px;top:1150px;width:330px;height:560px;z-index:22}} #masc svg{{width:330px;height:560px}}
+#ht{{position:absolute;inset:0;z-index:40;pointer-events:none}} #brand{{display:none !important}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
 <div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
