@@ -1,0 +1,207 @@
+{
+  "id": "2026-11-07-resena-tres-contenidos-01",
+  "handle": "@brcstudio.es",
+  "voice": "ef_dora",
+  "speed": 1.08,
+  "brand": {
+    "accent": "#F07832",
+    "good": "#2FBF71",
+    "bad": "#E5484D",
+    "dark": "#151C30",
+    "light": "#F4EBD9"
+  },
+  "scenes": [
+    {
+      "theme": "light",
+      "text": "Una reseña. Tres publicaciones. Cero ideas desde cero.",
+      "tts": "Una reseña. Tres publicaciones. Cero ideas desde cero.",
+      "hero": "Tres",
+      "card": "funnel",
+      "data": {
+        "level": 1,
+        "labels": [
+          "Reseña",
+          "Mensaje",
+          "Reel",
+          "Carrusel",
+          "Story"
+        ],
+        "speaker": "B",
+        "a_face": "sad",
+        "b_face": "happy"
+      }
+    },
+    {
+      "theme": "light",
+      "text": "Ejemplo ficticio: «Me explicaron el presupuesto. Sin sorpresas».",
+      "tts": "Ejemplo ficticio: «Me explicaron el presupuesto. Sin sorpresas».",
+      "hero": "presupuesto.",
+      "card": "review",
+      "data": {
+        "author": "Cliente ficticio",
+        "stars": 5,
+        "when": "EJEMPLO FICTICIO · TALLER",
+        "text": "Me explicaron el presupuesto antes de reparar. Sin sorpresas."
+      }
+    },
+    {
+      "theme": "light",
+      "text": "Copia esto: extrae el miedo que resuelve.",
+      "tts": "Copia esto: extrae el miedo que resuelve.",
+      "hero": "miedo",
+      "card": "chat",
+      "data": {
+        "title": "PROMPT PARA COPIAR",
+        "msgs": [
+          [
+            "user",
+            "De esta reseña, extrae el miedo del cliente."
+          ],
+          [
+            "ai",
+            "Pagar una reparación sin saber cuánto costará."
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "light",
+      "text": "Primero, un reel. Empieza por ese miedo.",
+      "tts": "Primero, un reel. Empieza por ese miedo.",
+      "hero": "reel.",
+      "card": "funnel",
+      "data": {
+        "level": 3,
+        "labels": [
+          "Reseña",
+          "Mensaje",
+          "Reel",
+          "Carrusel",
+          "Story"
+        ],
+        "speaker": "B",
+        "a_face": "sad",
+        "b_face": "happy"
+      }
+    },
+    {
+      "theme": "dark",
+      "text": "«¿Te da miedo la factura del taller?»",
+      "tts": "«¿Te da miedo la factura del taller?»",
+      "hero": "miedo",
+      "card": "wave",
+      "data": {
+        "label": "¿Miedo a la factura del taller?",
+        "sub": "01 REEL · GANCHO PARA GRABAR"
+      }
+    },
+    {
+      "theme": "light",
+      "text": "Luego, un carrusel. Guarda esta estructura.",
+      "tts": "Luego, un carrusel. Guarda esta estructura.",
+      "hero": "estructura.",
+      "card": "list",
+      "data": {
+        "header": "02 CARRUSEL · COPIA LOS 3 PASOS",
+        "items": [
+          {
+            "t": "1. El miedo",
+            "sub": "¿Cuánto costará la reparación?",
+            "badge": "01"
+          },
+          {
+            "t": "2. El proceso",
+            "sub": "Explica cómo preparas el presupuesto",
+            "badge": "02"
+          },
+          {
+            "t": "3. La prueba",
+            "sub": "Añade una reseña real anonimizada",
+            "badge": "03"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "theme": "light",
+      "text": "Y aquí participa el cliente: una encuesta.",
+      "tts": "Y aquí participa el cliente: una encuesta.",
+      "hero": "encuesta.",
+      "card": "toggles",
+      "data": {
+        "header": "03 STORY · PREGUNTA PARA COPIAR",
+        "items": [
+          "¿Qué te preocupa al ir al taller?",
+          "El precio final",
+          "Entender la reparación"
+        ],
+        "note": "Ejemplo de encuesta para publicar"
+      }
+    },
+    {
+      "theme": "light",
+      "text": "Ojo: tres enfoques, no tres copias.",
+      "tts": "Ojo: tres enfoques, no tres copias.",
+      "hero": "enfoques,",
+      "card": "funnel",
+      "data": {
+        "level": 5,
+        "labels": [
+          "Reseña",
+          "Mensaje",
+          "Reel",
+          "Carrusel",
+          "Story"
+        ],
+        "speaker": "A",
+        "a_face": "happy",
+        "b_face": "happy"
+      }
+    },
+    {
+      "theme": "light",
+      "text": "Gancho, explicación y conversación. Sin inventar testimonios.",
+      "tts": "Gancho, explicación y conversación. Sin inventar testimonios.",
+      "hero": "testimonios.",
+      "card": "list",
+      "data": {
+        "header": "UNA RESEÑA → TRES PIEZAS",
+        "items": [
+          {
+            "t": "REEL",
+            "sub": "Un miedo reconocible",
+            "chip": "GANCHO",
+            "kind": "good"
+          },
+          {
+            "t": "CARRUSEL",
+            "sub": "Un proceso explicado",
+            "chip": "VALOR",
+            "kind": "good"
+          },
+          {
+            "t": "STORY",
+            "sub": "Una pregunta al cliente",
+            "chip": "DIÁLOGO",
+            "kind": "good"
+          }
+        ]
+      }
+    },
+    {
+      "theme": "light",
+      "text": "Comenta RESEÑA y te mando los prompts.",
+      "tts": "Comenta RESEÑA y te mando los prompts.",
+      "hero": "RESEÑA",
+      "card": "follow",
+      "data": {
+        "name": "BRC Studio",
+        "site": "brcstudio.es",
+        "keyword": "RESEÑA",
+        "tagline": "IA para negocios",
+        "commenter": "tu_negocio"
+      }
+    }
+  ]
+}
