@@ -136,8 +136,9 @@ class Rich:
         bl = list(s.get("beats", []))
         if not any(b.get("fx") == "zoom" for b in bl) and s.get("auto_zoom", True) and s.get("card") != "cta":
             bl.append({"at": "hero", "fx": "zoom", "auto": True})
+        busy = [s["hero_t"], s["start"] + 0.3]
         for b in bl:
-            fx = b.get("fx"); at = self.t_word(s, b.get("at", "hero"), b.get("lead", 0.3))
+            fx = b.get("fx"); at = self.t_word(s, b.get("at", "hero"), b.get("lead", 0.3)); busy.append(at)
             hold = float(b.get("hold", 1.6)); t_out = min(en - 0.05, at + hold)
             x, y = b.get("x", 540), b.get("y", 900)
             col = {"accent": c.ACC, "good": c.GOOD, "bad": c.BAD, "ink": c.INK, "gold": "#F5B841"}.get(b.get("color"), b.get("color") or c.ACC)
@@ -238,6 +239,19 @@ class Rich:
                 self.pose_events.append((at, b["pose"]))
             elif fx == "look":
                 self.look_events.append((at, b.get("ex", 16), b.get("ey", -12)))
+        if s.get("keep_alive", True) and not getattr(self, "noc", False) and s.get("card") not in ("cta", "versus"):
+            self.keep_alive(s, sid, busy)
+
+    def keep_alive(self, s, sid, busy):
+        """Fill quiet stretches: the stage card gets a small punch / tilt every ~1.1 s where nothing else hits."""
+        js = self.c.js; st, en = s["start"], s["end"]
+        t = st + 1.0; k = 0
+        while t < en - 0.35:
+            if all(abs(t - u) > 0.55 for u in busy):
+                rot = 1.6 if k % 2 else -1.6
+                js(f'tl.to("#{sid}-card",{{keyframes:[{{scale:1.035,rotation:{rot},y:-14,duration:0.12,ease:"power2.out"}},{{scale:1,rotation:0,y:0,duration:0.45,ease:"elastic.out(1,0.45)"}}]}},{t:.3f});')
+                k += 1
+            t += 1.05
 
     # -------------------------------------------------------------- whip pan between blocks
     def whip(self, prev_sid, sid, st):

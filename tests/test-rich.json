@@ -5,27 +5,213 @@
  "voice": "ef_dora",
  "speed": 1.15,
  "checklist_title": "VÍDEO SIN CÁMARA",
- "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
  "source": "demo interna de la capa rica del motor (no publicar)",
  "scenes": [
-  {"text": "Este vídeo no tiene cámara, ni cara, ni edición.", "tts": "Este vídeo no tiene cámara, ni cara, ni edición.", "hero": "edición.",
-   "card": "noentry", "data": {"items": [{"icon": "📷", "t": "CÁMARA", "word": "cámara"}, {"icon": "🙂", "t": "CARA", "word": "cara"}, {"icon": "✂️", "t": "EDICIÓN", "word": "edición"}]},
-   "beats": [{"at": "edición", "fx": "stamp", "text": "CERO", "sub": "horas editando", "x": 540, "y": 1150, "color": "bad", "rot": -9, "size": 120}]},
-  {"block": "step", "title": "Una frase", "check": "Una frase", "text": "¿Cómo? Le escribes una frase a Claude Code.", "tts": "¿Cómo? Le escribes una frase a Claude Code.", "hero": "frase",
-   "card": "claude", "data": {"prompt": "haz un reel sobre webs con IA", "steps": ["Escribe el guion", "Pone la voz", "Anima", "Renderiza"], "steps_sub": ["script.json", "voice.wav", "gsap", "mp4"]},
-   "beats": [{"at": "frase", "fx": "sticker", "text": "1 FRASE", "sub": "nada más", "x": 860, "y": 560, "color": "accent", "rot": 8}]},
-  {"block": "step", "title": "Ahora", "check": "Ahora", "text": "Y esto ahora mismo está empezando.", "tts": "Y esto ahora mismo está empezando.", "hero": "empezando.",
-   "card": "chart", "data": {"title": "REELS CON IA", "sub": "// alcance", "here": "ESTÁS AQUÍ", "end": "despegue", "end_sub": "lo que viene", "now": "HOY"},
-   "beats": [{"at": "ahora", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}]},
-  {"block": "step", "title": "Huecos", "check": "Huecos", "text": "Pero los huecos se llenan rápido.", "tts": "Pero los huecos se llenan rápido.", "hero": "rápido.",
-   "card": "slots", "data": {"title": "ESTE MERCADO", "label": "ocupados", "total": 10, "from": 3, "to": 9, "last": "1 LIBRE"}},
-  {"block": "step", "title": "Tres meses", "check": "Tres meses", "text": "En tres meses lo hará todo el mundo.", "tts": "En tres meses lo hará todo el mundo.", "hero": "meses",
-   "card": "calendar", "data": {"from": "HOY", "from_head": "AHORA", "to": "3", "to_head": "+3 MESES", "to_sub": "MESES DESPUÉS", "tag": "TARDE"},
-   "beats": [{"at": "mundo", "fx": "counter", "from": 120, "to": 25000, "label": "CREADORES", "x": 540, "y": 1240, "color": "accent", "dur": 0.9}]},
-  {"block": "step", "title": "Perfil", "check": "Perfil", "text": "Empieza hoy y el contador sube solo.", "tts": "Empieza hoy y el contador sube solo.", "hero": "sube",
-   "card": "profile", "data": {"handle": "brcstudio.es", "from": 120, "to": 1800, "label": "seguidores", "posts": 12, "following": 80, "name": "BRC Studio", "bio": "IA para negocios · ejemplo"},
-   "beats": [{"at": "hoy", "fx": "confetti", "x": 540, "y": 700}]},
-  {"block": "end", "text": "Sígueme y comenta FRASE y te mando cómo. Y recuerda:", "tts": "Sígueme y comenta FRASE y te mando cómo. Y recuerda:", "hero": "FRASE",
-   "card": "cta", "data": {"keyword": "FRASE", "commenter": "tu_negocio", "doc": "Vídeos sin cámara", "doc_sub": "Guía paso a paso", "tagline": "IA para negocios"}}
+  {
+   "text": "Este vídeo no tiene cámara, ni cara, ni edición.",
+   "tts": "Este vídeo no tiene cámara, ni cara, ni edición.",
+   "hero": "edición.",
+   "card": "noentry",
+   "data": {
+    "items": [
+     {
+      "icon": "📷",
+      "t": "CÁMARA",
+      "word": "cámara"
+     },
+     {
+      "icon": "🙂",
+      "t": "CARA",
+      "word": "cara"
+     },
+     {
+      "icon": "✂️",
+      "t": "EDICIÓN",
+      "word": "edición"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "at": "cara",
+     "fx": "sticker",
+     "text": "0",
+     "sub": "caras",
+     "x": 880,
+     "y": 560,
+     "color": "bad",
+     "rot": 10,
+     "hold": 2
+    },
+    {
+     "at": "edición",
+     "fx": "stamp",
+     "text": "CERO",
+     "sub": "horas editando",
+     "x": 540,
+     "y": 1150,
+     "color": "bad",
+     "rot": -9,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Una frase",
+   "check": "Una frase",
+   "text": "¿Cómo? Le escribes una frase a Claude Code.",
+   "tts": "¿Cómo? Le escribes una frase a Claude Code.",
+   "hero": "frase",
+   "card": "claude",
+   "data": {
+    "prompt": "haz un reel sobre webs con IA",
+    "steps": [
+     "Escribe el guion",
+     "Pone la voz",
+     "Anima",
+     "Renderiza"
+    ],
+    "steps_sub": [
+     "script.json",
+     "voice.wav",
+     "gsap",
+     "mp4"
+    ]
+   },
+   "beats": [
+    {
+     "at": "frase",
+     "fx": "sticker",
+     "text": "1 FRASE",
+     "sub": "nada más",
+     "x": 860,
+     "y": 560,
+     "color": "accent",
+     "rot": 8
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Ahora",
+   "check": "Ahora",
+   "text": "Y esto ahora mismo está empezando.",
+   "tts": "Y esto ahora mismo está empezando.",
+   "hero": "empezando.",
+   "card": "chart",
+   "data": {
+    "title": "REELS CON IA",
+    "sub": "// alcance",
+    "here": "ESTÁS AQUÍ",
+    "end": "despegue",
+    "end_sub": "lo que viene",
+    "now": "HOY"
+   },
+   "beats": [
+    {
+     "at": "ahora",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Huecos",
+   "check": "Huecos",
+   "text": "Pero los huecos se llenan rápido.",
+   "tts": "Pero los huecos se llenan rápido.",
+   "hero": "rápido.",
+   "card": "slots",
+   "data": {
+    "title": "ESTE MERCADO",
+    "label": "ocupados",
+    "total": 10,
+    "from": 3,
+    "to": 9,
+    "last": "1 LIBRE"
+   }
+  },
+  {
+   "block": "step",
+   "title": "Tres meses",
+   "check": "Tres meses",
+   "text": "En tres meses lo hará todo el mundo.",
+   "tts": "En tres meses lo hará todo el mundo.",
+   "hero": "meses",
+   "card": "calendar",
+   "data": {
+    "from": "HOY",
+    "from_head": "AHORA",
+    "to": "3",
+    "to_head": "+3 MESES",
+    "to_sub": "MESES DESPUÉS",
+    "tag": "TARDE"
+   },
+   "beats": [
+    {
+     "at": "mundo",
+     "fx": "counter",
+     "from": 120,
+     "to": 25000,
+     "label": "CREADORES",
+     "x": 540,
+     "y": 1240,
+     "color": "accent",
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Perfil",
+   "check": "Perfil",
+   "text": "Empieza hoy y el contador sube solo.",
+   "tts": "Empieza hoy y el contador sube solo.",
+   "hero": "sube",
+   "card": "profile",
+   "data": {
+    "handle": "brcstudio.es",
+    "from": 120,
+    "to": 1800,
+    "label": "seguidores",
+    "posts": 12,
+    "following": 80,
+    "name": "BRC Studio",
+    "bio": "IA para negocios · ejemplo"
+   },
+   "beats": [
+    {
+     "at": "hoy",
+     "fx": "confetti",
+     "x": 540,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Sígueme y comenta FRASE y te mando cómo. Y recuerda:",
+   "tts": "Sígueme y comenta FRASE y te mando cómo. Y recuerda:",
+   "hero": "FRASE",
+   "card": "cta",
+   "data": {
+    "keyword": "FRASE",
+    "commenter": "tu_negocio",
+    "doc": "Vídeos sin cámara",
+    "doc_sub": "Guía paso a paso",
+    "tagline": "IA para negocios"
+   }
+  }
  ]
 }

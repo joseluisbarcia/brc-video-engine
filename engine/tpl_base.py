@@ -219,6 +219,14 @@ def build_base():
         td = max(s["hero_end"], tk + len(kw) * 0.07) + 0.3
         js(f'tl.fromTo("#{sid}-doc",{{opacity:0,x:-220,rotation:-5}},{{opacity:1,x:0,rotation:-2,duration:0.5,ease:"expo.out"}},{td:.3f});')
         place(pop(), tc, 0.4); place(kick(), t_sig + 0.26, 0.4)
+        # keep the end alive while the CTA holds: pulses, the PDF flies in with confetti, keyword wiggles
+        RB.confetti(540, 1000, td + 0.35, 16)
+        RB.pose_events.append((td + 0.35, "celebra"))
+        t = td + 0.9; k = 0
+        while t < s["end"] - 0.6:
+            sel = [f"#{sid}-fh", f"#{sid}-fk", f"#{sid}-doc"][k % 3]
+            js(f'tl.to("{sel}",{{keyframes:[{{scale:1.08,rotation:{2 if k % 2 else -2},duration:0.12}},{{scale:1,rotation:0,duration:0.4,ease:"elastic.out(1,0.4)"}}]}},{t:.3f});')
+            place(pop(), t, 0.15); t += 0.75; k += 1
         return h
 
     CARDSB = {**RB.cards, "clip": card_clip, "versus": card_versus, "subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
