@@ -81,7 +81,7 @@ jobs:
       - name: Build and render
         run: |
           mkdir -p renders
-          while read -r f; do
+          while read -r f <&3; do
             [ -z "$f" ] && continue
             name=$(basename "$f" .json)
             echo "::group::$name"
@@ -92,11 +92,11 @@ jobs:
             if python3 -c "import json,sys; sys.exit(0 if json.load(open('$f')).get('loop_end', True) else 1)"; then
               tools/loop_end.sh "renders/$name.raw.mp4" "renders/$name.loop.mp4" && mv "renders/$name.loop.mp4" "renders/$name.raw.mp4"
             fi
-            ffmpeg -v error -y -i "renders/$name.raw.mp4" -c:v libx264 -profile:v high -level 4.1 -pix_fmt yuv420p -preset slow -crf 18 -r 30 -g 60 \
+            ffmpeg -nostdin -v error -y -i "renders/$name.raw.mp4" -c:v libx264 -profile:v high -level 4.1 -pix_fmt yuv420p -preset slow -crf 18 -r 30 -g 60 \
               -c:a aac -b:a 192k -ar 44100 -movflags +faststart -map_metadata -1 "renders/$name.mp4" && rm "renders/$name.raw.mp4"
             cp engine/timing.json "renders/$name.timing.json"
             echo "::endgroup::"
-          done < list.txt
+          done 3< list.txt
           ls -la renders
 
       - uses: actions/upload-artifact@v4

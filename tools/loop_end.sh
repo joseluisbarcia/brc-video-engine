@@ -5,7 +5,7 @@
 set -euo pipefail
 in="$1"; out="$2"; fade="${3:-0.35}"; hold="${4:-0.5}"
 d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$in")
-ffmpeg -v error -y -i "$in" -filter_complex "
+ffmpeg -nostdin -v error -y -i "$in" -filter_complex "
   [0:v]split[a][b];
   [b]trim=end_frame=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=$hold[head];
   [a]tpad=stop_mode=clone:stop_duration=$fade[main];
