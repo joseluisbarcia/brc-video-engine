@@ -113,7 +113,7 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - 2 vídeos al día, hora de Madrid: 15:00 y 21:00 (pico de actividad de seguidores en IG: 21:00; 15 y 18 h también altas). Nunca de madrugada. Probar 18:00 frente a 15:00 y comparar en resultados/metricas.md.
 - Idioma: español de España. Si hay jerga, jerga de España. Nada de español neutro ni latino.
 - Recurso gratis: PDF pequeño (<100 KB) subido a Drive, carpeta "Recursos Gratis" (1Qvw85d8CDTiRCai1p6FStshNHXeBLYTP), con create_file y base64Content por referencia `sha256:<hash>:<ruta>` (el archivo debe estar bajo el directorio de trabajo, p. ej. /home/claude), y share_file anyoneWithLink reader.
-- Vídeos para Metricool: repo público joseluisbarcia/brc-renders (release "publicados"); el repo del motor es privado.
+- Vídeos para Metricool: repo público joseluisbarcia/brc-renders, carpeta v/ (git push; desde las sesiones no se pueden crear releases). URL raw con SHA: https://raw.githubusercontent.com/joseluisbarcia/brc-renders/<sha>/v/<archivo>. Metricool copia el vídeo a su servidor al programar. Ya no hace falta Drive "Listos para publicar".
 - Copy: la palabra de búsqueda al principio de la descripción y en el texto del gancho; 5 hashtags revisados (nada pegado ni sin `#`).
 - A los 7 días: métricas de Metricool a `resultados/metricas.md` del proyecto (IGRE28 % que pasa de 3 s, IGRE24 tiempo medio, IGRE12 guardados; TikTok TKPO15, TKPO13, TKPO16, TKPO21).
 
