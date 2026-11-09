@@ -471,9 +471,10 @@ CSS = """
 def make_textures(img_dir):
     """Paper grain tile and the stamp grunge mask (generated once, deterministic)."""
     import os
-    from PIL import Image
     os.makedirs(img_dir, exist_ok=True)
     g = os.path.join(img_dir, "grain.png"); m = os.path.join(img_dir, "grunge.png")
+    if os.path.exists(g) and os.path.exists(m): return   # committed in the repo; PIL only needed to regenerate
+    from PIL import Image
     if not os.path.exists(g):
         rng = np.random.default_rng(3)
         a = (rng.random((256, 256)) ** 6 * 70).astype(np.uint8)  # sparse dark specks
