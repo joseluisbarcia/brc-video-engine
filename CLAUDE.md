@@ -87,5 +87,11 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 
 ## Anatomy (skill de figuras isométricas, MIT, github.com/wheresryan22/anatomy)
 - Instalación: `npx skills add wheresryan22/anatomy -g -a claude-code`, o clonarla en `~/.claude/skills/anatomy`.
-- Las figuras son páginas HTML vivas (requestAnimationFrame). Para meterlas en un reel se graban de forma determinista con `node tools/anatomy_clip.mjs <pagina.html> <carpeta_frames> <segundos> <fps> [clics_en_segundos]`: usa el reloj falso de Playwright, avanza 1/fps por paso y hace captura. Después, `ffmpeg -framerate 30 -i f%04d.png` genera el MP4.
-- Pendiente: la tarjeta `clip` que reproduce ese MP4 dentro de las plantillas base y dark.
+- Las figuras son páginas HTML vivas (requestAnimationFrame). Se graban de forma determinista (reloj falso de Playwright, 1/fps por paso) con:
+  `node tools/anatomy_clip.mjs <pagina.html> <salida.mp4> [--dur 4] [--fps 30] [--sel .iso-plate] [--actions '[{"t":0.8,"click":".rp-stage"}]']`
+- Después se recorta al objeto (sin cabecera ni pie de la tarjeta) y se sube el contraste, porque el tema claro es muy pálido en móvil:
+  `ffmpeg -i src.mp4 -vf "crop=W:H:X:Y,eq=contrast=1.35:brightness=-0.04" -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart engine/assets/clips/<nombre>.mp4`
+- Las páginas con WebGL (fuego del raptor, ripple-tank) van con swiftshader a ~25-30 s por frame: grabarlas a 15 fps y en segundo plano. Las SVG puras van rápidas.
+- Tarjeta `clip` (plantilla base): `"card": "clip", "data": {"src": "x.mp4", "bg": "#fff", "top": 520, "h": 610, "tag": "texto opcional", "credit": "Ejemplo de Anatomy (MIT)"}`.
+  El `<video>` y sus etiquetas van fuera de `#layer` (HyperFrames no permite un vídeo con tiempo dentro de un elemento con tiempo). Sin `title` en esas escenas: la caja ocupa de 520 a 1130 y no pisa al robot ni a la checklist. El clip debe durar al menos lo que la escena.
+- Crédito obligatorio cuando se usan los ejemplos del repo: "Ejemplo de Anatomy (MIT)" en el clip y el repo citado en el copy.

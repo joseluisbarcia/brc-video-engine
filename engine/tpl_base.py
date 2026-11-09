@@ -4,7 +4,7 @@
 # exec'd by build.py: uses its globals (cfg, B, W, H, TOTAL, mix, place, pop, whoosh, kick, write_wav, e...).
 import mascot as _mascot
 
-NEED_BASE = {"versus": 1.0, "subs": 1.5, "repo2": 1.5, "term": 1.6, "cta": 3.0}
+NEED_BASE = {"clip": 1.0, "versus": 1.0, "subs": 1.5, "repo2": 1.5, "term": 1.6, "cta": 3.0}
 HT_LEAD = 0.45     # voice starts this long after a halftone block boundary (dots must clear first)
 
 
@@ -39,7 +39,8 @@ def build_base():
 
     def stamp_html(sid, st):
         col = {"good": GOOD, "bad": BAD}.get(st.get("color"), ACC)
-        return f'<div id="{sid}-stamp" class="stamp" style="--c:{col};transform:rotate({st.get("rot", -8)}deg)"><span>{esc(st["text"])}</span></div>'
+        pos = f'top:{st["top"]}px;justify-content:flex-end;padding-right:110px;' if "top" in st else ""
+        return f'<div id="{sid}-stamp" class="stamp" style="--c:{col};{pos}transform:rotate({st.get("rot", -8)}deg)"><span>{esc(st["text"])}</span></div>'
 
     # ------------------------------------------------------------ cards
     def card_subs(s, sid):
@@ -144,6 +145,30 @@ def build_base():
         place(kick(), 0.05, 0.4)
         return h
 
+    CLIPV = []   # <video> elements live outside the timed #layer (HyperFrames: never nest a timed video in a timed element)
+
+    def card_clip(s, sid):
+        """Pre-rendered MP4 (e.g. an Anatomy figure) in a framed card. Scene 0: visible from frame 0."""
+        d = s["data"]; st = s["start"]; en = s["end"]
+        tag = d.get("tag", ""); cred = d.get("credit", "")
+        top, bh = d.get("top", 520), d.get("h", 610)
+        h = f'''<div id="{sid}-card" class="stagecard clipcard" style="top:{top}px">
+          <div class="clipbox" style="height:{bh}px;background:{d.get("bg", "#FAFAF7")}"></div></div>'''
+        CLIPV.append(f'<video id="{sid}-v" class="clipv" src="assets/clips/{esc(d["src"])}" muted playsinline '
+                     f'data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="{2 + len(CLIPV)}" '
+                     f'data-layout-allow-overlap style="left:113px;top:{top + 3}px;width:{W - 226}px;height:{bh - 6}px"></video>')
+        # overlays must sit above the video, so they also live outside #layer
+        CLIPV.append(f'<div id="{sid}-ov" class="clipov" data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="{2 + len(CLIPV)}" '
+                     f'data-layout-allow-overlap data-layout-allow-overflow style="top:{top + 3}px;height:{bh - 6}px">'
+                     + (f'<span id="{sid}-tag" class="cliptag">{esc(tag)}</span>' if tag else "")
+                     + (f'<span class="clipcred">{esc(cred)}</span>' if cred else "") + '</div>')
+        if s.get("_i", 1) != 0:
+            for sel in (f"#{sid}-card", f"#{sid}-v", f"#{sid}-ov"):
+                js(f'tl.fromTo("{sel}",{{opacity:0,y:80}},{{opacity:1,y:0,duration:0.45,ease:"expo.out"}},{st + 0.02:.3f});')
+        if tag:
+            js(f'tl.fromTo("#{sid}-tag",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2.4)"}},{s["hero_t"]:.3f});')
+        return h
+
     def card_cta(s, sid):
         d = s["data"]; st = s["start"]
         kw = d["keyword"]; fol = d.get("follow", "SÍGUEME")
@@ -174,7 +199,7 @@ def build_base():
         place(pop(), tc, 0.4); place(kick(), t_sig + 0.26, 0.4)
         return h
 
-    CARDSB = {"versus": card_versus, "subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
+    CARDSB = {"clip": card_clip, "versus": card_versus, "subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
 
     # ------------------------------------------------------------ halftone wipe (one shared dot field)
     SP = 72; COLS, ROWS = W // SP + 1, H // SP + 1
@@ -195,6 +220,7 @@ def build_base():
     bgnow = CREAM
     for i, s in enumerate(scenes):
         sid = f"s{i}"; st = s["start"]; en = st + s["dur"]
+        s["_i"] = i; s["end"] = en
         dark = s.get("theme") == "dark"
         # sentence on top
         tops.append(f'<div id="{sid}-top" class="top {"dk" if dark else ""} {"hook" if i == 0 else ""}"><div class="lbl mono">{esc(s.get("label", ""))}</div><h1 class="hl">{words_html(s, sid)}</h1></div>')
@@ -374,6 +400,12 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 .term .bar{{display:flex;align-items:center;gap:10px;padding:20px 24px;background:#ffffff0c;margin-bottom:22px}} .term .bar i{{width:18px;height:18px;border-radius:50%;background:#ffffff30}} .term .bar span{{margin-left:12px;opacity:.75;font-size:28px}}
 .cmd{{padding:0 30px 14px;color:#fff}} .tl{{padding:6px 30px;display:flex;gap:16px;opacity:0}} .tl .ok{{color:var(--good)}} .tl .okt{{margin-left:auto;color:var(--good)}}
 .tpill{{margin:24px 30px 0;display:inline-block;font:700 30px "BRC Inter";background:var(--good);color:#06240f;padding:16px 26px;border-radius:99px;opacity:0}}
+.clipcard{{opacity:1}}
+.clipbox{{position:relative;border:3px solid var(--ink);border-radius:34px;box-shadow:10px 12px 0 var(--ink);overflow:hidden;display:grid;place-items:center}}
+.clipov{{position:absolute;left:113px;width:{W - 226}px;z-index:16;pointer-events:none}}
+.clipv{{position:absolute;z-index:15;object-fit:contain;border-radius:31px}}
+.cliptag{{position:absolute;right:22px;top:22px;z-index:24;white-space:nowrap;font:700 30px "BRC Inter";background:var(--acc);color:#fff;padding:12px 22px;border-radius:99px;border:3px solid var(--ink);opacity:0}}
+.clipcred{{position:absolute;right:20px;bottom:16px;z-index:24;font:500 22px "BRC Mono";color:#141518;background:#ffffffd0;padding:6px 12px;border-radius:10px;white-space:nowrap}}
 .ctacard{{top:450px}}
 .ctah{{margin-bottom:16px}}
 .fh1{{font:400 118px/0.98 "BRC Display";color:var(--acc);letter-spacing:.01em;opacity:0;transform-origin:left center}}
@@ -434,6 +466,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
   {"".join(chips)}
   <svg id="ht" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{dots}</svg>
 </div>
+{"".join(CLIPV)}
 <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
 <audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="0.9"></audio>
 </div>
