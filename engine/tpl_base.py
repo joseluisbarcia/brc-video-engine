@@ -3,8 +3,10 @@
 # a persistent checklist bottom left, halftone wipes + a numbered chip between blocks, stamps.
 # exec'd by build.py: uses its globals (cfg, B, W, H, TOTAL, mix, place, pop, whoosh, kick, write_wav, e...).
 import mascot as _mascot
+import rich_base as _rb
+from types import SimpleNamespace as _NS
 
-NEED_BASE = {"clip": 1.0, "versus": 1.0, "subs": 1.5, "repo2": 1.5, "term": 1.6, "cta": 3.0}
+NEED_BASE = {"claude": 2.2, "chart": 1.8, "slots": 1.8, "calendar": 1.6, "profile": 1.8, "noentry": 1.8, "clip": 1.0, "versus": 1.0, "subs": 1.5, "repo2": 1.5, "term": 1.6, "cta": 3.0}
 HT_LEAD = 0.45     # voice starts this long after a halftone block boundary (dots must clear first)
 
 
@@ -41,6 +43,11 @@ def build_base():
         col = {"good": GOOD, "bad": BAD}.get(st.get("color"), ACC)
         pos = f'top:{st["top"]}px;justify-content:flex-end;padding-right:110px;' if "top" in st else ""
         return f'<div id="{sid}-stamp" class="stamp" style="--c:{col};{pos}transform:rotate({st.get("rot", -8)}deg)"><span>{esc(st["text"])}</span></div>'
+
+    _rb.make_textures(os.path.join(ROOT, "assets/img"))
+    RB = _rb.Rich(_NS(js=js, place=place, pop=pop, kick=kick, whoosh=whoosh, tick=tick, wtime=wtime, esc=esc,
+                      chars=chars, typed=typed, counter=counter, W=W, H=H, ACC=ACC, INK=INK, GOOD=GOOD, BAD=BAD,
+                      CREAM=CREAM, SR=SR, CURSOR=CURSOR))
 
     # ------------------------------------------------------------ cards
     def card_subs(s, sid):
@@ -214,7 +221,7 @@ def build_base():
         place(pop(), tc, 0.4); place(kick(), t_sig + 0.26, 0.4)
         return h
 
-    CARDSB = {"clip": card_clip, "versus": card_versus, "subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
+    CARDSB = {**RB.cards, "clip": card_clip, "versus": card_versus, "subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
 
     # ------------------------------------------------------------ halftone wipe (one shared dot field)
     SP = 72; COLS, ROWS = W // SP + 1, H // SP + 1
@@ -246,7 +253,10 @@ def build_base():
         s["_i"] = i; s["end"] = en
         dark = s.get("theme") == "dark"
         # sentence on top
-        tops.append(f'<div id="{sid}-top" class="top {"dk" if dark else ""} {"hook" if i == 0 else ""}"><div class="lbl mono">{esc(s.get("label", ""))}</div><h1 class="hl"{hl_size(s, i)}>{words_html(s, sid)}</h1></div>')
+        chap = s.get("chapter") or (s.get("check") or s.get("title") or ("el gancho" if i == 0 else ("comenta" if s.get("card") == "cta" else s.get("label", "").strip("/ ")))).lower()
+        chap_txt = f"// {i + 1:02d} · {chap}"
+        tops.append(f'<div id="{sid}-top" class="top {"dk" if dark else ""} {"hook" if i == 0 else ""}"><div class="lbl chap">{chars(chap_txt, sid + "-lc")}</div><h1 class="hl"{hl_size(s, i)}>{words_html(s, sid)}</h1></div>')
+        typed(f"{sid}-lc", len(chap_txt), st + (0.0 if i == 0 else 0.12), 0.018)
         hook0 = i == 0 and cfg.get("hook_instant", True)
         for k in range(len(s["words"])):
             t = wtime(s, k)
@@ -255,12 +265,14 @@ def build_base():
                 if k in s["hero_idx"]:
                     js(f'tl.to("#{sid}-w{k}",{{keyframes:[{{scale:1.35,duration:0.14,ease:"power2.out"}},{{scale:1,duration:0.22,ease:"back.out(2)"}}]}},{s["hero_t"]:.3f});')
                 continue
-            if k in s["hero_idx"]:
-                js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,scale:1.5,filter:"blur(10px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.32,ease:"back.out(2.2)"}},{s["hero_t"] + 0.05 * (k - s["hero_idx"][0]):.3f});')
+            if k in s["hero_idx"]:  # key word lands a beat (0.3 s) before it is said, never before the previous word
+                h0 = s["hero_idx"][0]
+                t_kw = max(wtime(s, h0 - 1) + 0.06 if h0 > 0 else st, s["hero_t"] - 0.3)
+                js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,scale:1.6,rotation:-4,filter:"blur(10px)"}},{{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.34,ease:"back.out(2.6)"}},{t_kw + 0.05 * (k - h0):.3f});')
             else:
                 js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,y:14,filter:"blur(8px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:0.2,ease:"power3.out"}},{t:.3f});')
         js(f'tl.set("#{sid}-top",{{opacity:1}},{st:.3f});tl.set("#{sid}-top",{{opacity:0}},{en:.3f});')
-        js(f'tl.set("#{sid}-top .lbl",{{opacity:0}},0);tl.fromTo("#{sid}-top .lbl",{{opacity:0,x:-20}},{{opacity:0.55,x:0,duration:0.3}},{st + 0.1:.3f});')
+        js(f'tl.set("#{sid}-top .lbl",{{opacity:0.5}},0);')
         # stage block
         title = s.get("title")
         th = ""
@@ -268,12 +280,19 @@ def build_base():
             th = f'<div id="{sid}-ttl" class="ttl {"red" if s.get("block") == "alert" else ""}">{esc(title)}</div>'
             js(f'tl.fromTo("#{sid}-ttl",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:0.45,ease:"power3.out"}},{st + 0.55:.3f});')
         stage.append(f'<div id="{sid}-blk" class="blk {"withbadge" if s.get("block") == "step" else ""}">{th}{CARDSB[s["card"]](s, sid)}</div>')
+        RB.noc = s.get("card") == "clip"
+        RB.beats(s, sid)
         js(f'tl.set("#{sid}-blk",{{opacity:0}},0);tl.set("#{sid}-blk",{{opacity:1}},{st:.3f});tl.set("#{sid}-blk",{{opacity:0}},{en:.3f});')
         # transition into this block
         if i > 0 and s.get("block") in ("step", "alert", "end"):
             nb = DARK if dark else CREAM
-            halftone(st, INK if nb == CREAM else (CREAM if bgnow == DARK else INK), corners[i % len(corners)])
-            place(whoosh(0.6), st - 0.45, 0.25)
+            tr = s.get("transition") or ("whip" if (s.get("block") == "step" and i % 2 == 0) else "halftone")
+            if s.get("card") == "clip" or scenes[i - 1].get("card") == "clip": tr = "halftone"
+            if tr == "whip":
+                RB.whip(f"s{i - 1}", sid, st)
+            else:
+                halftone(st, INK if nb == CREAM else (CREAM if bgnow == DARK else INK), corners[i % len(corners)])
+                place(whoosh(0.6), st - 0.45, 0.25)
             if nb != bgnow:
                 js(f'tl.set("#bg",{{backgroundColor:"{nb}"}},{st:.3f});tl.set("#brand",{{color:"{"#fff" if nb == DARK else INK}"}},{st:.3f});tl.set("#grid",{{opacity:{0.3 if nb == DARK else 1}}},{st:.3f});')
                 bgnow = nb
@@ -295,7 +314,9 @@ def build_base():
             js(f'tl.fromTo("#{sid}-stamp",{{opacity:0,scale:2.2}},{{opacity:1,scale:1,duration:0.26,ease:"expo.in"}},{at:.3f});')
             js(f'tl.to("#stage",{{keyframes:[{{x:-10,y:6,duration:0.04}},{{x:8,y:-5,duration:0.04}},{{x:-4,y:2,duration:0.04}},{{x:0,y:0,duration:0.04}}]}},{at + 0.26:.3f});')
             js(f'tl.to("#{sid}-stamp",{{opacity:0,scale:0.9,duration:0.2}},{min(en - 0.05, at + float(sp.get("hold", 1.3))):.3f});')
-            place(kick(), at + 0.24, 0.55); place(whoosh(0.25), at, 0.15)
+            place(kick(), at + 0.24, 0.55); place(whoosh(0.25), at, 0.15); place(RB.sfx["thud"](), at + 0.24, 0.4)
+            RB.splatter(540, sp.get("top", 800) + 90, at + 0.25, {"good": GOOD, "bad": BAD}.get(sp.get("color"), ACC), n=12, spread=320)
+            RB.pose_events.append((at + 0.2, "sorpresa"))
 
     # ------------------------------------------------------------ early follow ask (optional)
     ft = cfg.get("follow_toast")
@@ -323,14 +344,17 @@ def build_base():
         last = ck_items[-1]["hero_end"] + 0.6
         js(f'tl.to("#ckn",{{backgroundColor:"{GOOD}",color:"#06240f",duration:0.25}},{last:.3f});')
 
-    # ------------------------------------------------------------ mascot: poses, talking, blinking, bob
+    # ------------------------------------------------------------ mascot: acting, lip sync, blinking, secondary motion
     P = _mascot.POSES
     cur = dict(P["idle"])
-    def to_pose(name, at, dur=0.24):
+    def to_pose(name, at, dur=0.26):
         nonlocal cur
         nxt = dict(P[name])
         frm = ",".join(f"{k}:{v}" for k, v in cur.items()); too = ",".join(f"{k}:{v}" for k, v in nxt.items())
-        js(f'tl.fromTo(R,{{{frm}}},{{{too},duration:{dur},ease:"back.out(1.7)",onUpdate:rig,immediateRender:false}},{at:.3f});')
+        js(f'tl.fromTo(R,{{{frm}}},{{{too},duration:{dur},ease:"back.out(1.9)",onUpdate:rig,immediateRender:false}},{at:.3f});')
+        # secondary motion: antenna spring + a quick squash/stretch on every new pose
+        js(f'tl.fromTo(R,{{ant:{14 if (int(at * 10) % 2) else -14}}},{{ant:0,duration:0.9,ease:"elastic.out(1.2,0.25)",onUpdate:rig,immediateRender:false}},{at:.3f});')
+        js(f'tl.fromTo(R,{{sq:{nxt["sq"] * 0.93:.3f}}},{{sq:{nxt["sq"]},duration:0.4,ease:"elastic.out(1,0.35)",onUpdate:rig,immediateRender:false}},{at + 0.04:.3f});')
         cur = nxt
     sched = []
     for s in scenes:
@@ -341,27 +365,58 @@ def build_base():
     for s in scenes:
         if s["card"] == "cta" and not any(n == "saludo" for _, n in s.get("poses", [])):
             sched.append((cta_times(s)[2] - 0.25, "saludo"))
+    sched += [(t, n) for t, n in RB.pose_events if n in P]
+    # automatic acting: a new gesture every ~1.2-1.7 s wherever the script did not ask for one
+    if cfg.get("auto_acting", True):
+        cycle = ["explica", "señalar", "dos_manos", "mira", "idle", "inclina", "explica", "arriba", "idle", "señalar"]
+        taken = sorted(t for t, _ in sched); ci = 0
+        for s in scenes:
+            if s["card"] == "cta": continue
+            q = "?" in s.get("text", "")
+            t = s["start"] + 0.55
+            while t < s["end"] - 0.45:
+                if all(abs(t - u) > 0.8 for u in taken):
+                    name = "pensar" if (q and t < s["hero_t"]) else cycle[ci % len(cycle)]; ci += 1
+                    sched.append((t, name)); taken.append(t); taken.sort()
+                t += 1.2 + 0.5 * _rb.h01(t, ci)
+    last_t = -9
     for t, name in sorted(sched):
-        to_pose(name, t)
+        if t - last_t < 0.3: continue  # never fight two poses at once
+        to_pose(name, t); last_t = t
         if name == "saludo":  # wave the raised hand a few times
             a = cur["bF"]
             js(f'tl.fromTo(R,{{bF:{a}}},{{bF:{a - 34},duration:0.22,ease:"sine.inOut",yoyo:true,repeat:5,onUpdate:rig,immediateRender:false}},{t + 0.3:.3f});')
-    for s in scenes:  # mouth flaps on each word while the voice runs
-        ts = [wtime(s, k) for k in range(len(s["words"]))] + [s["vo_start"] + s["vo_dur"]]
-        for k in range(len(s["words"])):
-            a, b = ts[k], ts[k + 1]
-            if b - a < 0.05: continue
-            js(f'tl.fromTo(R,{{mouth:0}},{{mouth:1,duration:{min(0.08, (b - a) / 2):.3f},yoyo:true,repeat:1,ease:"power1.inOut",onUpdate:rig,immediateRender:false}},{a:.3f});')
+        if name == "celebra":  # little jump
+            js(f'tl.fromTo(R,{{bob:0}},{{bob:-36,duration:0.18,ease:"power2.out",yoyo:true,repeat:3,onUpdate:rig,immediateRender:false}},{t:.3f});')
+    for t, ex, ey in RB.look_events:  # eyes dart to whatever just happened on screen
+        js(f'tl.fromTo(R,{{look_x:0,look_y:0}},{{look_x:{ex},look_y:{ey},duration:0.12,ease:"power2.out",onUpdate:rig,immediateRender:false}},{t:.3f});')
+        js(f'tl.to(R,{{look_x:0,look_y:0,duration:0.25,ease:"power2.inOut",onUpdate:rig}},{t + 0.7:.3f});')
+    # lip sync from the real voice: mouth opening = voice loudness at 25 fps
+    fps_m = 25; hop = SR // fps_m
+    env_ = np.array([np.sqrt(np.mean(vo[k:k + hop] ** 2)) for k in range(0, len(vo) - hop, hop)])
+    ref = np.percentile(env_[env_ > 1e-4], 90) if np.any(env_ > 1e-4) else 1
+    mo = np.clip((env_ / ref - 0.12) / 0.75, 0, 1)
+    mo = np.round(np.maximum(mo, np.concatenate([[0], mo[:-1]]) * 0.55), 2)  # a bit of hold so it does not flicker
+    js("const MO=[" + ",".join(f"{v:g}" for v in mo) + "];const LS={t:0};")
+    js(f'tl.to(LS,{{t:{TOTAL},duration:{TOTAL},ease:"none",onUpdate:()=>{{R.mouth=MO[Math.min(MO.length-1,Math.round(LS.t*{fps_m}))]||0;rig();}}}},0);')
     t = 1.7
     while t < TOTAL - 0.3:
-        js(f'tl.fromTo(R,{{blink:0}},{{blink:1,duration:0.06,yoyo:true,repeat:1,onUpdate:rig,immediateRender:false}},{t:.3f});')
-        t += 2.9 if int(t * 10) % 2 else 3.4
-    reps = int(TOTAL / 0.9) + 1
-    js(f'tl.fromTo(R,{{bob:0}},{{bob:-9,duration:0.9,ease:"sine.inOut",yoyo:true,repeat:{reps},onUpdate:rig}},0);')
+        js(f'tl.fromTo(R,{{blink:0}},{{blink:1,duration:0.06,yoyo:true,repeat:{3 if int(t) % 3 == 0 else 1},onUpdate:rig,immediateRender:false}},{t:.3f});')
+        t += 2.3 if int(t * 10) % 2 else 3.1
+    reps = int(TOTAL / 0.8) + 1
+    js(f'tl.fromTo(R,{{bob:0}},{{bob:-10,duration:0.8,ease:"sine.inOut",yoyo:true,repeat:{reps},onUpdate:rig}},0);')
 
     # ------------------------------------------------------------ audio (template SFX are on top of the shared bed)
     write_wav(os.path.join(ROOT, "assets/audio/fx.wav"), mix)
 
+    SEL = ".repo,.tile,.vsp,#ck,.prof,.cm,.doc,.slots,.chartc,.ne,.igp,.cl"
+    pre = lambda suf: ",".join(x + suf for x in SEL.split(","))
+    RICH_CSS = _rb.CSS + (f"{SEL}{{isolation:isolate;background:transparent !important}}"
+                          ".tile,.prof,.cm,.doc,.ne,.vsp{position:relative}"
+                          f'{pre("::before")}{{content:"";position:absolute;inset:0;transform:translate(20px,24px);border-radius:inherit;z-index:-2;pointer-events:none;'
+                          'background-image:radial-gradient(circle,#141518 1.7px,transparent 2.3px);background-size:8px 8px;opacity:.5}'
+                          f'{pre("::after")}{{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:var(--cbg,#fff);pointer-events:none}}'
+                          ".tl{}")
     page = f'''<!doctype html>
 <html lang="es" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
 <script src="assets/js/gsap.min.js"></script>
@@ -477,17 +532,22 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 .box svg{{width:26px;height:26px}} .box path{{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}}
 #masc{{position:absolute;left:96px;top:1150px;width:330px;height:667px;z-index:22}} #masc svg{{width:330px;height:667px}}
 #ht{{position:absolute;inset:0;z-index:40;pointer-events:none}} #brand{{display:none !important}}
-</style></head><body>
+#bg,#grid{{z-index:-3}}
+.repo,.tile,.vsp,#ck,.prof,.cm,.doc{{isolation:isolate}}
+.stamp span{{-webkit-mask-image:url("assets/img/grunge.png");mask-image:url("assets/img/grunge.png");-webkit-mask-size:520px;mask-size:520px}}
+{RICH_CSS}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
 <div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
-  <div id="bg"></div><div id="grid"></div>
+  <div id="bg"></div><div id="grid"></div><div id="grain"></div>
   <div id="brand"><span class="logo">brc</span>BRC STUDIO</div>
-  {"".join(tops)}
+  <div id="cam">{"".join(tops)}
   <div id="stage">{"".join(stage)}{"".join(stamps)}</div>
+  <div id="fxl">{"".join(RB.fx_html)}</div></div>
   <div id="ck"><div class="h"><span>{esc(cfg.get("checklist_title", ""))}</span><span id="ckn">0/{len(ck_items)}</span></div>{ck_rows}</div>
   <div id="masc">{_mascot.svg(ACC)}</div>
   {ft_html}
   {"".join(chips)}
+  <div id="streak"></div>
   <svg id="ht" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{dots}</svg>
 </div>
 {"".join(CLIPV)}
