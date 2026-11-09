@@ -165,8 +165,8 @@
      "from": 120,
      "to": 25000,
      "label": "CREADORES",
-     "x": 540,
-     "y": 1240,
+     "x": 600,
+     "y": 1010,
      "color": "accent",
      "dur": 0.9
     }

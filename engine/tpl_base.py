@@ -549,10 +549,10 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
   <div id="bg"></div><div id="grid"></div><div id="grain"></div>
   <div id="brand"><span class="logo">brc</span>BRC STUDIO</div>
   <div id="cam">{"".join(tops)}
-  <div id="stage">{"".join(stage)}{"".join(stamps)}</div>
-  <div id="fxl">{"".join(RB.fx_html)}</div></div>
+  <div id="stage">{"".join(stage)}{"".join(stamps)}</div></div>
   <div id="ck"><div class="h"><span>{esc(cfg.get("checklist_title", ""))}</span><span id="ckn">0/{len(ck_items)}</span></div>{ck_rows}</div>
   <div id="masc">{_mascot.svg(ACC)}</div>
+  <div id="fxl">{"".join(RB.fx_html)}</div>
   {ft_html}
   {"".join(chips)}
   <div id="streak"></div>
