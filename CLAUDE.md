@@ -84,3 +84,8 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Base: tarjeta nueva `versus` (SIN vs CON, las dos visibles desde t=0). El sello puede entrar en t=0.35 (`"stamp": {"at": 0.35}`).
 - Base y dark: `"follow_toast": {"at": 6, "text": "Sígueme para más 🤖", "hold": 2.2}` pide el follow pronto (opcional).
 - Reglas de guion: duración de 20–28 s, "gratis" o "viral" en los 3 primeros segundos y 4 ítems como máximo.
+
+## Anatomy (skill de figuras isométricas, MIT, github.com/wheresryan22/anatomy)
+- Instalación: `npx skills add wheresryan22/anatomy -g -a claude-code`, o clonarla en `~/.claude/skills/anatomy`.
+- Las figuras son páginas HTML vivas (requestAnimationFrame). Para meterlas en un reel se graban de forma determinista con `node tools/anatomy_clip.mjs <pagina.html> <carpeta_frames> <segundos> <fps> [clics_en_segundos]`: usa el reloj falso de Playwright, avanza 1/fps por paso y hace captura. Después, `ffmpeg -framerate 30 -i f%04d.png` genera el MP4.
+- Pendiente: la tarjeta `clip` que reproduce ese MP4 dentro de las plantillas base y dark.
