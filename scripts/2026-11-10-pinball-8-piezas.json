@@ -1,0 +1,191 @@
+{
+ "type": "dub",
+ "id": "2026-11-10-pinball-8-piezas",
+ "handle": "@brcstudio.es",
+ "source": "assets/clips/src/pinball-8-piezas.mp4",
+ "max_speedup": 1.3,
+ "max_slowdown": 0.93,
+ "sentences": [
+  {
+   "at": 0.0,
+   "end": 3.09,
+   "tts": "¿Cómo se hace un vídeo corto que la gente vea hasta el final?"
+  },
+  {
+   "at": 3.54,
+   "end": 6.2,
+   "tts": "Con ocho piezas, siempre en el mismo orden."
+  },
+  {
+   "at": 6.52,
+   "end": 8.65,
+   "tts": "Si te saltas una, se bajan a mitad."
+  },
+  {
+   "at": 8.8,
+   "end": 10.98,
+   "tts": "Y la más importante no es el gancho."
+  },
+  {
+   "at": 11.37,
+   "end": 12.63,
+   "tts": "Primero, el gancho."
+  },
+  {
+   "at": 12.92,
+   "end": 16.46,
+   "tts": "Algo que rompe con todo lo que venían viendo y les hace frenar."
+  },
+  {
+   "at": 16.7,
+   "end": 20.35,
+   "tts": "Luego, la introducción. Les dices qué se llevan si se quedan."
+  },
+  {
+   "at": 20.67,
+   "end": 22.01,
+   "tts": "Y se abrochan el cinturón."
+  },
+  {
+   "at": 22.26,
+   "end": 24.45,
+   "tts": "Después, el primer cuerpo."
+  },
+  {
+   "at": 24.6,
+   "end": 25.9,
+   "tts": "Algo útil que no sabían."
+  },
+  {
+   "at": 26.0,
+   "end": 28.3,
+   "tts": "Y se les enciende la bombilla."
+  },
+  {
+   "at": 28.4,
+   "end": 30.89,
+   "tts": "Pero la pieza que de verdad los atrapa es el bucle abierto."
+  },
+  {
+   "at": 31.22,
+   "end": 32.24,
+   "tts": "Una frase como..."
+  },
+  {
+   "at": 32.43,
+   "end": 34.07,
+   "tts": "Pero eso no es lo más loco."
+  },
+  {
+   "at": 34.38,
+   "end": 36.22,
+   "tts": "Les deja colgando de una pregunta."
+  },
+  {
+   "at": 36.46,
+   "end": 38.5,
+   "tts": "Y se quedan para ver cómo se cierra."
+  },
+  {
+   "at": 38.6,
+   "end": 39.25,
+   "tts": "Y lo repites."
+  },
+  {
+   "at": 39.56,
+   "end": 42.5,
+   "tts": "Otro cuerpo, otro bucle y último cuerpo."
+  },
+  {
+   "at": 42.88,
+   "end": 45.24,
+   "tts": "La última pieza es la que te trae clientes."
+  },
+  {
+   "at": 45.47,
+   "end": 46.84,
+   "tts": "La llamada a la acción."
+  },
+  {
+   "at": 47.18,
+   "end": 51.57,
+   "tts": "A los que llegan hasta aquí, que son los más interesados, les dices el siguiente paso."
+  },
+  {
+   "at": 51.86,
+   "end": 52.62,
+   "tts": "¿Te has dado cuenta?"
+  },
+  {
+   "at": 52.86,
+   "end": 54.7,
+   "tts": "Este vídeo está hecho igual."
+  },
+  {
+   "at": 54.8,
+   "end": 55.87,
+   "tts": "Y has llegado hasta el final."
+  },
+  {
+   "at": 56.12,
+   "end": 60.4,
+   "tts": "La guía de las ocho piezas es gratis: sígueme y comenta PIEZAS."
+  }
+ ],
+ "hook": {
+  "big": "8 PIEZAS",
+  "small": "Guía gratis al final 👇",
+  "top": 1330,
+  "out": 3.0
+ },
+ "zooms": [
+  12.2,
+  23.9,
+  30.3,
+  46.2
+ ],
+ "pops": [
+  3.9,
+  12.1,
+  17.5,
+  23.7,
+  30.2,
+  39.7,
+  41.6,
+  43.4,
+  46.3
+ ],
+ "whooshes": [
+  2.9,
+  6.8,
+  16.2,
+  21.7,
+  27.3,
+  37.3,
+  39.1,
+  41.1,
+  42.3,
+  50.9,
+  55.3
+ ],
+ "cover_subs": {
+  "at": 56.0,
+  "top": 236,
+  "h": 200,
+  "bg": "#EEEFF1",
+  "text": "La guía de las 8 piezas es gratis: sígueme y comenta PIEZAS",
+  "bold": [
+   "gratis",
+   "PIEZAS"
+  ],
+  "words_from": 56.15,
+  "step": 0.33
+ },
+ "cta": {
+  "at": 56.3,
+  "top": 1060,
+  "keyword": "PIEZAS",
+  "click": 58.1,
+  "type_at": 59.0
+ }
+}

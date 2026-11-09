@@ -85,7 +85,7 @@ jobs:
             [ -z "$f" ] && continue
             name=$(basename "$f" .json)
             echo "::group::$name"
-            python engine/build.py "$f"
+            if grep -q '"type": *"dub"' "$f"; then python engine/dub.py "$f"; else python engine/build.py "$f"; fi
             (cd engine && npx --yes hyperframes@0.9.10 render -o "../renders/$name.raw.mp4")
             # re-encode for TikTok/IG uploads (standard H.264 High 4.1, faststart, no custom tags)
             ffmpeg -v error -y -i "renders/$name.raw.mp4" -c:v libx264 -profile:v high -level 4.1 -pix_fmt yuv420p -preset slow -crf 18 -r 30 -g 60 \
