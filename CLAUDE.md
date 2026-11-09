@@ -78,3 +78,9 @@ Código de las tarjetas nuevas: `engine/cards_extra.py`.
 ## Plantilla "dark" (formato 2, desde el 7 nov 2026)
 `"template": "dark"` → `engine/tpl_dark.py`. Navy + dorado, sin mascota. Subtítulos por páginas (≤6 palabras) con caja dorada sobre la palabra que se dice (timestamps reales de ElevenLabs), pills de progreso persistentes (`"pills"`, `"pill": k` en la escena número, `"pills_in"`, `"pills_done"`), transición push con desenfoque entre tarjetas y barrido dorado antes de cada número.
 Tarjetas: machine, three, num, ficha, diff, render, human, cta. Para noticias de IA y contenido "cómo lo hago".
+
+## Gancho en el fotograma 0 (desde el 9 nov 2026, tras las primeras métricas)
+La mayoría abandona en el primer segundo, así que la escena 0 ya está completa en el fotograma 0: la frase entera visible, la tarjeta en pantalla y animándose desde t=0. `"hook_instant": false` lo desactiva.
+- Base: tarjeta nueva `versus` (SIN vs CON, las dos visibles desde t=0). El sello puede entrar en t=0.35 (`"stamp": {"at": 0.35}`).
+- Base y dark: `"follow_toast": {"at": 6, "text": "Sígueme para más 🤖", "hold": 2.2}` pide el follow pronto (opcional).
+- Reglas de guion: duración de 20–28 s, "gratis" o "viral" en los 3 primeros segundos y 4 ítems como máximo.

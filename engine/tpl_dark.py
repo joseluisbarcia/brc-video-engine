@@ -39,11 +39,15 @@ def build_dark():
         h = f'''<div class="ccard prompt" id="{sid}-pr"><span class="clogo">✳</span><span class="mono pt">{chars(p, sid + "-p")}</span><span id="{sid}-go" class="go">↵</span></div>
         <div class="phone" id="{sid}-ph"><div class="scr">{mini}</div><div class="bar"><i id="{sid}-pb"></i></div><div class="pct mono" id="{sid}-pc">0%</div></div>'''
         js(f'tl.set("#{sid}-pr",{{opacity:1}},0);')
-        typed(f"{sid}-p", len(p), st + 0.15, 0.035)
-        t1 = st + 0.2 + len(p) * 0.035
+        fast = st == 0 and cfg.get("hook_instant", True)
+        step = 0.012 if fast else 0.035
+        typed(f"{sid}-p", len(p), st + (0.0 if fast else 0.15), step)
+        t1 = st + (0.05 if fast else 0.2) + len(p) * step
         popin(f"#{sid}-go", t1)
-        inn(f"#{sid}-ph", t1 + 0.1, 80, 0.5)
-        for k in range(6): js(f'tl.fromTo("#{sid}-m{k}",{{opacity:0,scale:0.6,y:20}},{{opacity:1,scale:1,y:0,duration:0.3,ease:"back.out(2)"}},{t1 + 0.35 + k * 0.22:.3f});')
+        if fast: js(f'tl.set("#{sid}-ph",{{opacity:1}},0);')
+        else: inn(f"#{sid}-ph", t1 + 0.1, 80, 0.5)
+        t_m = st + 0.02 if fast else t1 + 0.35
+        for k in range(6): js(f'tl.fromTo("#{sid}-m{k}",{{opacity:0,scale:0.6,y:20}},{{opacity:1,scale:1,y:0,duration:0.3,ease:"back.out(2)"}},{t_m + k * (0.12 if fast else 0.22):.3f});')
         js(f'tl.fromTo("#{sid}-pb",{{scaleX:0}},{{scaleX:1,duration:{1.6:.2f},ease:"none"}},{t1 + 0.3:.3f});')
         counter(f"#{sid}-pc", 0, 100, t1 + 0.3, 1.6, "%")
         js(f'tl.to("#{sid}-ph",{{boxShadow:"0 0 0 6px {GOLD}, 0 0 90px {GOLD}88",duration:0.3}},{s["hero_t"]:.3f});')
@@ -193,21 +197,25 @@ def build_dark():
         for p_i, ks in enumerate(pg):
             pid = f"{sid}-cp{p_i}"
             caps.append(f'<div class="cap" id="{pid}">' + " ".join(f'<span id="{sid}-w{k}" class="w {"kw" if k in s["hero_idx"] else ""}">{esc(s["words"][k])}</span>' for k in ks) + '</div>')
-            t_on = max(0.02, wt(s, ks[0]) - 0.04)
+            hook0 = i == 0 and p_i == 0 and cfg.get("hook_instant", True)
+            t_on = 0 if hook0 else max(0.02, wt(s, ks[0]) - 0.04)
             t_off = wt(s, pg[p_i + 1][0]) - 0.04 if p_i + 1 < len(pg) else en - 0.05
             js(f'tl.set("#{pid}",{{opacity:0}},0);tl.set("#{pid}",{{opacity:1}},{t_on:.3f});tl.set("#{pid}",{{opacity:0}},{t_off:.3f});')
             for j, k in enumerate(ks):
                 a = wt(s, k)
                 b = wt(s, ks[j + 1]) if j + 1 < len(ks) else min(t_off, a + 0.45)
                 hero = k in s["hero_idx"]
-                js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.14,ease:"power3.out"}},{a - 0.02:.3f});')
+                if hook0: js(f'tl.set("#{sid}-w{k}",{{opacity:1}},0);')
+                else: js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.14,ease:"power3.out"}},{a - 0.02:.3f});')
                 js(f'tl.fromTo("#{sid}-w{k}",{{backgroundColor:"rgba(245,184,65,0)",color:"#ffffff"}},{{backgroundColor:"{GOLD}",color:"{NAVY}",duration:0.06}},{a:.3f});')
                 js(f'tl.to("#{sid}-w{k}",{{backgroundColor:"rgba(245,184,65,0)",color:"{GOLD if hero else "#ffffff"}",duration:0.08}},{max(a + 0.1, b - 0.02):.3f});')
         # block with push in / push out (num blocks use the razor wipe instead)
         body = CARDS_D[s["card"]](s, sid)
         blocks.append(f'<div class="blk" id="{sid}">{body}</div>')
         js(f'tl.set("#{sid}",{{opacity:0}},0);')
-        if s["card"] == "num" or (i > 0 and scenes[i - 1]["card"] == "num"):
+        if i == 0 and cfg.get("hook_instant", True):
+            js(f'tl.set("#{sid}",{{opacity:1}},0);')
+        elif s["card"] == "num" or (i > 0 and scenes[i - 1]["card"] == "num"):
             js(f'tl.set("#{sid}",{{opacity:1,x:0}},{st:.3f});')
         else:
             js(f'tl.fromTo("#{sid}",{{opacity:0,x:200,filter:"blur(14px)"}},{{opacity:1,x:0,filter:"blur(0px)",duration:0.42,ease:"expo.out"}},{st:.3f});')
@@ -234,6 +242,13 @@ def build_dark():
             js(f'tl.to("#pl{k}",{{backgroundColor:"rgba(255,255,255,.06)",color:"{GOLD}",borderColor:"{GOLD}",duration:0.25}},{st + 0.2:.3f});tl.set("#plc{k}",{{opacity:1}},{st + 0.2:.3f});')
         if s.get("pills_in"):
             js(f'tl.fromTo("#pills span",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:0.35,stagger:0.12,ease:"back.out(2)"}},{s["hero_t"] - 0.1:.3f});')
+    ft = cfg.get("follow_toast"); ft_html = ""
+    if ft:
+        at = float(ft.get("at", 6)); hold = float(ft.get("hold", 2.2))
+        ft_html = f'<div id="ftoast">{esc(ft.get("text", "Sígueme para más 🤖"))}</div>'
+        js(f'tl.fromTo("#ftoast",{{opacity:0,y:30,scale:0.8}},{{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(2.2)"}},{at:.3f});')
+        js(f'tl.to("#ftoast",{{opacity:0,y:-20,duration:0.25}},{at + hold:.3f});')
+        place(pop(), at, 0.3)
     pills_html = "".join(f'<span id="pl{k}" class="pl"><i id="plc{k}">✓ </i>{esc(p)}</span>' for k, p in enumerate(pills))
     js('tl.set(".pl",{opacity:0},0);tl.set(".pl i",{opacity:0},0);tl.set("#wipe",{scaleX:0},0);')
 
@@ -319,6 +334,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--navy)}}
 .cur{{position:absolute;left:830px;top:715px;opacity:0;z-index:9}}
 .cap{{position:absolute;left:110px;right:110px;top:1225px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;opacity:0;z-index:6}}
 .cap .w{{font:700 66px/1.15 "BRC Inter";letter-spacing:-.02em;padding:2px 12px;border-radius:14px;opacity:0;text-shadow:0 4px 20px #0008}}
+#ftoast{{position:absolute;left:0;right:0;margin:auto;width:max-content;top:1110px;z-index:7;font:700 34px "BRC Inter";color:var(--navy);background:var(--gold);border-radius:22px;padding:12px 26px;opacity:0;white-space:nowrap}}
 #wipe{{position:absolute;inset:0;background:var(--gold);z-index:30}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
@@ -327,6 +343,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--navy)}}
   <div id="pills">{pills_html}</div>
   {"".join(blocks)}
   {"".join(caps)}
+  {ft_html}
   <div id="wipe"></div>
 </div>
 <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>

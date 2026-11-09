@@ -4,7 +4,7 @@
 # exec'd by build.py: uses its globals (cfg, B, W, H, TOTAL, mix, place, pop, whoosh, kick, write_wav, e...).
 import mascot as _mascot
 
-NEED_BASE = {"subs": 1.5, "repo2": 1.5, "term": 1.6, "cta": 3.0}
+NEED_BASE = {"versus": 1.0, "subs": 1.5, "repo2": 1.5, "term": 1.6, "cta": 3.0}
 HT_LEAD = 0.45     # voice starts this long after a halftone block boundary (dots must clear first)
 
 
@@ -117,6 +117,33 @@ def build_base():
         tk = max(ht, tc + 0.3)                 # keyword typed in the comment
         return t_sig, t_com, tc, tk
 
+    def card_versus(s, sid):
+        """Hook card visible from frame 0: generic AI site (bad) vs designed site (good), both animating."""
+        d = s["data"]; st = s["start"]
+        a, b = d.get("bad", {}), d.get("good", {})
+        h = f'''<div id="{sid}-card" class="stagecard vs">
+          <div class="vsp bad" id="{sid}-pa"><span class="vtag">{esc(a.get("tag", "SIN"))}</span><b class="vt">{esc(a.get("title", ""))}</b>
+            <div class="mk mkbad"><i class="g" id="{sid}-a0"><em>{esc(a.get("hero", "Welcome to the future"))}</em></i>
+              <span class="row"><i id="{sid}-a1">✨</i><i id="{sid}-a2">🚀</i><i id="{sid}-a3">💡</i></span></div>
+            <span class="flag" id="{sid}-af">{esc(a.get("flag", "¿HECHA CON IA?"))}</span></div>
+          <div class="vsp good" id="{sid}-pb"><span class="vtag">{esc(b.get("tag", "CON"))}</span><b class="vt">{esc(b.get("title", ""))}</b>
+            <div class="mk mkgood"><i class="hd" id="{sid}-b0">{esc(b.get("hero", "Estudio Nora"))}</i><i class="ln" id="{sid}-b1"></i>
+              <span class="row2"><i class="ph" id="{sid}-b2"></i><i class="tx" id="{sid}-b3"></i></span></div>
+            <span class="flag ok" id="{sid}-bf">{esc(b.get("flag", "✓ PROFESIONAL"))}</span></div></div>'''
+        js(f'tl.set("#{sid}-card",{{opacity:1}},0);')
+        js(f'tl.fromTo("#{sid}-pa",{{x:-60,rotation:-3}},{{x:0,rotation:-1.5,duration:0.5,ease:"expo.out"}},0);')
+        js(f'tl.fromTo("#{sid}-pb",{{x:60,rotation:3}},{{x:0,rotation:1.2,duration:0.5,ease:"expo.out"}},0.08);')
+        for k in range(4):
+            js(f'tl.fromTo("#{sid}-a{k}",{{opacity:0.55,scale:0.8}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2.5)"}},{0.02 + k * 0.1:.3f});')
+            js(f'tl.fromTo("#{sid}-b{k}",{{opacity:0.55,y:16}},{{opacity:1,y:0,duration:0.35,ease:"expo.out"}},{0.05 + k * 0.1:.3f});')
+        js(f'tl.fromTo("#{sid}-af",{{opacity:1,scale:1.5}},{{opacity:1,scale:1,duration:0.25,ease:"expo.out"}},0);')
+        js(f'tl.fromTo("#{sid}-bf",{{opacity:1,scale:1.5}},{{opacity:1,scale:1,duration:0.25,ease:"expo.out"}},0.1);')
+        js(f'tl.to("#{sid}-af",{{rotation:-10,duration:0.12,yoyo:true,repeat:7,ease:"sine.inOut"}},0.3);')
+        js(f'tl.to("#{sid}-pa",{{opacity:0.35,filter:"grayscale(1)",duration:0.3}},{s["hero_t"]:.3f});')
+        js(f'tl.to("#{sid}-pb",{{scale:1.04,duration:0.3,ease:"back.out(2)"}},{s["hero_t"]:.3f});')
+        place(kick(), 0.05, 0.4)
+        return h
+
     def card_cta(s, sid):
         d = s["data"]; st = s["start"]
         kw = d["keyword"]; fol = d.get("follow", "SÍGUEME")
@@ -147,7 +174,7 @@ def build_base():
         place(pop(), tc, 0.4); place(kick(), t_sig + 0.26, 0.4)
         return h
 
-    CARDSB = {"subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
+    CARDSB = {"versus": card_versus, "subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
 
     # ------------------------------------------------------------ halftone wipe (one shared dot field)
     SP = 72; COLS, ROWS = W // SP + 1, H // SP + 1
@@ -170,9 +197,15 @@ def build_base():
         sid = f"s{i}"; st = s["start"]; en = st + s["dur"]
         dark = s.get("theme") == "dark"
         # sentence on top
-        tops.append(f'<div id="{sid}-top" class="top {"dk" if dark else ""}"><div class="lbl mono">{esc(s.get("label", ""))}</div><h1 class="hl">{words_html(s, sid)}</h1></div>')
+        tops.append(f'<div id="{sid}-top" class="top {"dk" if dark else ""} {"hook" if i == 0 else ""}"><div class="lbl mono">{esc(s.get("label", ""))}</div><h1 class="hl">{words_html(s, sid)}</h1></div>')
+        hook0 = i == 0 and cfg.get("hook_instant", True)
         for k in range(len(s["words"])):
             t = wtime(s, k)
+            if hook0:  # first frame already carries the whole hook sentence; hero word pulses when spoken
+                js(f'tl.set("#{sid}-w{k}",{{opacity:1}},0);')
+                if k in s["hero_idx"]:
+                    js(f'tl.to("#{sid}-w{k}",{{keyframes:[{{scale:1.35,duration:0.14,ease:"power2.out"}},{{scale:1,duration:0.22,ease:"back.out(2)"}}]}},{s["hero_t"]:.3f});')
+                continue
             if k in s["hero_idx"]:
                 js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,scale:1.5,filter:"blur(10px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.32,ease:"back.out(2.2)"}},{s["hero_t"] + 0.05 * (k - s["hero_idx"][0]):.3f});')
             else:
@@ -214,6 +247,16 @@ def build_base():
             js(f'tl.to("#stage",{{keyframes:[{{x:-10,y:6,duration:0.04}},{{x:8,y:-5,duration:0.04}},{{x:-4,y:2,duration:0.04}},{{x:0,y:0,duration:0.04}}]}},{at + 0.26:.3f});')
             js(f'tl.to("#{sid}-stamp",{{opacity:0,scale:0.9,duration:0.2}},{min(en - 0.05, at + float(sp.get("hold", 1.3))):.3f});')
             place(kick(), at + 0.24, 0.55); place(whoosh(0.25), at, 0.15)
+
+    # ------------------------------------------------------------ early follow ask (optional)
+    ft = cfg.get("follow_toast")
+    ft_html = ""
+    if ft:
+        at = float(ft.get("at", 6)); hold = float(ft.get("hold", 2.2))
+        ft_html = f'<div id="ftoast">{esc(ft.get("text", "Sígueme para más 🤖"))}</div>'
+        js(f'tl.fromTo("#ftoast",{{opacity:0,y:30,scale:0.8}},{{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(2.2)"}},{at:.3f});')
+        js(f'tl.to("#ftoast",{{opacity:0,y:-20,duration:0.25}},{at + hold:.3f});')
+        place(pop(), at, 0.3)
 
     # ------------------------------------------------------------ persistent checklist
     ck_rows = "".join(f'''<div id="ck{k}" class="ckr"><span class="box"><svg viewBox="0 0 24 24"><path id="ckp{k}" d="M5 12.5l4.2 4.2L19 7" pathLength="1"/></svg></span>{esc(s["check"])}</div>''' for k, s in enumerate(ck_items))
@@ -297,10 +340,11 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 .top.dk{{color:#fff}}
 .hl{{font:700 60px/1.12 "BRC Inter";letter-spacing:-.025em}}
 .w{{display:inline-block;opacity:0}}
+.top.hook .hl{{font-size:70px}} .top.hook .w.kw{{font-size:96px}}
 .w.kw{{font-family:"BRC Serif";font-style:italic;font-weight:400;font-size:78px;letter-spacing:-.01em;color:var(--acc);line-height:.9}}
 #stage{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}
 .blk{{position:absolute;inset:0;opacity:0}}
-.ttl{{position:absolute;left:110px;top:520px;font:400 96px/1 "BRC Display";letter-spacing:.005em;text-transform:uppercase}}
+.ttl{{position:absolute;left:110px;top:500px;padding-top:20px;font:400 96px/1 "BRC Display";letter-spacing:.005em;text-transform:uppercase}}
 .blk.withbadge .ttl{{left:220px}}
 .ttl.red{{color:var(--bad)}}
 .stagecard{{position:absolute;left:110px;right:110px;top:645px}}
@@ -349,6 +393,22 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 .doc .dicon{{width:66px;height:80px;border-radius:12px;background:var(--bad);color:#fff;display:grid;place-items:center;font:700 26px "BRC Mono";border:3px solid var(--ink)}}
 .doc b{{font:700 32px "BRC Inter"}} .doc small{{display:block;font:500 28px "BRC Inter";opacity:.6;margin-top:2px}} .doc .send{{margin-left:auto;font:700 28px "BRC Inter";color:#13803f;white-space:nowrap}}
 .cursor{{position:absolute;left:740px;top:300px;opacity:0;z-index:5}}
+.vs{{top:590px;display:flex;flex-direction:column;gap:30px}}
+.vsp{{position:relative;background:#fff;border:3px solid var(--ink);border-radius:30px;padding:18px 22px 20px;box-shadow:7px 9px 0 var(--ink)}}
+.vsp.bad{{border-color:var(--bad);box-shadow:7px 9px 0 var(--bad)}} .vsp.good{{border-color:#13803f;box-shadow:7px 9px 0 #13803f}}
+.vtag{{font:400 34px "BRC Display";padding:2px 14px 4px;border-radius:10px;color:#fff;background:var(--bad);margin-right:14px}} .good .vtag{{background:#13803f}}
+.vt{{font:700 34px "BRC Inter"}}
+.mk{{margin-top:12px;height:170px;border-radius:18px;overflow:hidden;position:relative}}
+.mkbad{{background:#EEF0FF}} .mkbad .g{{position:absolute;left:14px;right:14px;top:12px;height:80px;border-radius:14px;background:linear-gradient(90deg,#7B61FF,#00C2FF);display:grid;place-items:center}}
+.mkbad .g em{{font:700 34px "BRC Inter";color:#fff;font-style:normal}}
+.mkbad .row{{position:absolute;left:14px;right:14px;bottom:12px;display:flex;gap:12px}} .mkbad .row i{{flex:1;height:58px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:30px;font-style:normal;box-shadow:0 4px 12px #7B61FF33}}
+.mkgood{{background:#F4F0E8}} .mkgood .hd{{position:absolute;left:18px;top:14px;font:italic 400 72px "BRC Serif";font-style:italic;color:var(--ink)}}
+.mkgood .ln{{position:absolute;left:18px;top:104px;width:200px;height:6px;background:var(--acc);border-radius:3px}}
+.mkgood .row2 .ph{{position:absolute;right:16px;top:14px;width:270px;height:142px;border-radius:12px;background:linear-gradient(160deg,#1C1D21,#3a3550)}}
+.mkgood .row2 .tx{{position:absolute;left:18px;top:124px;width:330px;height:32px;border-radius:6px;background:repeating-linear-gradient(#14151833 0 6px,transparent 6px 12px)}}
+.flag{{position:absolute;right:18px;top:-24px;font:400 40px "BRC Display";color:#fff;background:var(--bad);padding:4px 16px 6px;border-radius:12px;border:3px solid var(--ink);transform:rotate(-6deg)}}
+.flag.ok{{background:#13803f;transform:rotate(4deg)}}
+#ftoast{{position:absolute;left:452px;top:1250px;z-index:23;font:700 34px "BRC Inter";color:#fff;background:var(--acc);border:3px solid var(--ink);border-radius:22px;padding:12px 24px;box-shadow:5px 6px 0 var(--ink);opacity:0;white-space:nowrap}}
 .chip0{{position:absolute;left:430px;top:850px;width:220px;height:240px;border-radius:52px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #ffffff,0 30px 60px #0005;opacity:0;z-index:45}}
 .chip0 b{{font:400 150px/1 "BRC Display"}} .cdots{{display:flex;gap:10px;margin-top:12px}} .cdots i{{width:14px;height:14px;border-radius:50%;background:#ffffff40}} .cdots i.on{{background:var(--bad)}}
 .stamp{{position:absolute;left:0;right:0;top:800px;display:flex;justify-content:center;opacity:0;z-index:25;pointer-events:none}}
@@ -370,6 +430,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
   <div id="stage">{"".join(stage)}{"".join(stamps)}</div>
   <div id="ck"><div class="h"><span>{esc(cfg.get("checklist_title", ""))}</span><span id="ckn">0/{len(ck_items)}</span></div>{ck_rows}</div>
   <div id="masc">{_mascot.svg(ACC)}</div>
+  {ft_html}
   {"".join(chips)}
   <svg id="ht" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{dots}</svg>
 </div>
