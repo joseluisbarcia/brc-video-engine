@@ -106,3 +106,10 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - PDF en Drive, carpeta "Recursos Gratis", acceso "cualquiera con el enlace".
 - Enlace para compartir: `https://brcstudio.es/r/<slug>` (repo brcstudio-web). Muestra la miniatura de BRC Studio y lleva al PDF.
 - Alta de un recurso: añadir `"<slug>": {"title", "url"}` a `recursos.json` de brcstudio-web y hacer commit con `[skip netlify]` (no gasta deploy).
+
+## Publicar (Metricool)
+- Marca en Metricool: brandId 4643861 (etiqueta antigua "PsyMorph"; son las cuentas de BRC en IG y TikTok).
+- El usuario deja el vídeo y la portada en Drive, carpeta "Listos para publicar" (1S7lj8Vej2PZGlD1_iuTUx09OQIp5HJ3S). Se programa con createScheduledPost: IG REEL + TikTok (TikTok exige `tiktokData.title`), `videoThumbnailUrl` con la portada, `firstCommentText` con la palabra clave, `isAiGenerated`/`isAigc` en true (voz IA).
+- Hora por defecto: entre semana a las 10:00 (mejor franja de IG); segunda opción, 18:00.
+- Copy: la palabra de búsqueda al principio de la descripción y en el texto del gancho; 5 hashtags revisados (nada pegado ni sin `#`).
+- A los 7 días: métricas de Metricool a `resultados/metricas.md` del proyecto (IGRE28 % que pasa de 3 s, IGRE24 tiempo medio, IGRE12 guardados; TikTok TKPO15, TKPO13, TKPO16, TKPO21).
