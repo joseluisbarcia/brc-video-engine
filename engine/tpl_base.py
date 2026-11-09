@@ -4,7 +4,7 @@
 # exec'd by build.py: uses its globals (cfg, B, W, H, TOTAL, mix, place, pop, whoosh, kick, write_wav, e...).
 import mascot as _mascot
 
-NEED_BASE = {"subs": 1.5, "repo2": 1.5, "term": 1.6, "cta": 3.0}
+NEED_BASE = {"clip": 1.0, "versus": 1.0, "subs": 1.5, "repo2": 1.5, "term": 1.6, "cta": 3.0}
 HT_LEAD = 0.45     # voice starts this long after a halftone block boundary (dots must clear first)
 
 
@@ -39,7 +39,8 @@ def build_base():
 
     def stamp_html(sid, st):
         col = {"good": GOOD, "bad": BAD}.get(st.get("color"), ACC)
-        return f'<div id="{sid}-stamp" class="stamp" style="--c:{col};transform:rotate({st.get("rot", -8)}deg)"><span>{esc(st["text"])}</span></div>'
+        pos = f'top:{st["top"]}px;justify-content:flex-end;padding-right:110px;' if "top" in st else ""
+        return f'<div id="{sid}-stamp" class="stamp" style="--c:{col};{pos}transform:rotate({st.get("rot", -8)}deg)"><span>{esc(st["text"])}</span></div>'
 
     # ------------------------------------------------------------ cards
     def card_subs(s, sid):
@@ -105,28 +106,115 @@ def build_base():
         js(f'tl.fromTo("#{sid}-pill",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2.4)"}},{max(s["hero_end"], t0 + len(d["lines"]) * 0.22 + 0.1):.3f});')
         return h
 
-    def card_cta(s, sid):
+    def cta_times(s):
+        """Follow-first CTA timing, synced to the voice: SÍGUEME on its spoken word, click before the keyword."""
+        st, ht = s["start"], s["hero_t"]
+        ws = [w.lower().strip("¡!,.:") for w in s["words"]]
+        k_sig = next((k for k, w in enumerate(ws) if w.startswith(("sígueme", "sigueme"))), None)
+        k_com = next((k for k, w in enumerate(ws) if w.startswith("comenta")), None)
+        t_sig = wtime(s, k_sig) if k_sig is not None else st + 0.15
+        t_com = wtime(s, k_com) if k_com is not None else max(t_sig + 0.3, ht - 0.35)
+        tc = max(st + 0.75, ht - 0.4)          # "Seguir" click, always before the keyword is typed
+        tk = max(ht, tc + 0.3)                 # keyword typed in the comment
+        return t_sig, t_com, tc, tk
+
+    def card_versus(s, sid):
+        """Hook card visible from frame 0: generic AI site (bad) vs designed site (good), both animating."""
         d = s["data"]; st = s["start"]
-        kw = d["keyword"]
-        h = f'''<div id="{sid}-card" class="stagecard ctacard">
-          <div id="{sid}-cm" class="cm"><span class="av"></span><div><b>{esc(d.get("commenter", "tu_negocio"))}</b><p>{chars(kw, sid + "-k")}<span class="caret"></span></p></div></div>
-          <div id="{sid}-doc" class="doc"><span class="dicon">PDF</span><div><b>{esc(d["doc"])}</b><small>{esc(d["doc_sub"])}</small></div><span class="send">Enviado ✓</span></div>
-          <div id="{sid}-prof" class="prof"><span class="logo av2">brc</span><div class="grow"><b>{esc(cfg["handle"].lstrip("@"))}</b><small>{esc(d["tagline"])}</small></div>
-            <span class="btnwrap"><span id="{sid}-b1" class="btn">Seguir</span><span id="{sid}-b2" class="btn on">Siguiendo</span></span></div>
-          <span id="{sid}-cur" class="cursor">{CURSOR}</span></div>'''
-        js(f'tl.fromTo("#{sid}-cm",{{opacity:0,y:40,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(1.8)"}},{st + 0.3:.3f});')
-        typed(f"{sid}-k", len(kw), s["hero_t"], 0.07)
-        js(f'tl.fromTo("#{sid}-doc",{{opacity:0,x:-260,rotation:-6}},{{opacity:1,x:0,rotation:-2,duration:0.5,ease:"expo.out"}},{s["hero_end"] + 0.3:.3f});')
-        js(f'tl.fromTo("#{sid}-prof",{{opacity:0,y:50}},{{opacity:1,y:0,duration:0.45,ease:"expo.out"}},{s["hero_end"] + 0.7:.3f});')
-        tc = st + s["dur"] - 2.4
-        js(f'tl.set("#{sid}-b2",{{opacity:0}},0);')
-        js(f'tl.fromTo("#{sid}-cur",{{opacity:0,x:240,y:240}},{{opacity:1,x:0,y:0,duration:0.6,ease:"power3.out"}},{tc - 0.6:.3f});')
-        js(f'tl.to("#{sid}-cur",{{scale:0.85,duration:0.08,yoyo:true,repeat:1}},{tc:.3f});')
-        js(f'tl.to("#{sid}-b1",{{opacity:0,duration:0.1}},{tc + 0.1:.3f});')
-        js(f'tl.fromTo("#{sid}-b2",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"}},{tc + 0.1:.3f});')
+        a, b = d.get("bad", {}), d.get("good", {})
+        h = f'''<div id="{sid}-card" class="stagecard vs">
+          <div class="vsp bad" id="{sid}-pa"><span class="vtag">{esc(a.get("tag", "SIN"))}</span><b class="vt">{esc(a.get("title", ""))}</b>
+            <div class="mk mkbad"><i class="g" id="{sid}-a0"><em>{esc(a.get("hero", "Welcome to the future"))}</em></i>
+              <span class="row"><i id="{sid}-a1">✨</i><i id="{sid}-a2">🚀</i><i id="{sid}-a3">💡</i></span></div>
+            <span class="flag" id="{sid}-af">{esc(a.get("flag", "¿HECHA CON IA?"))}</span></div>
+          <div class="vsp good" id="{sid}-pb"><span class="vtag">{esc(b.get("tag", "CON"))}</span><b class="vt">{esc(b.get("title", ""))}</b>
+            <div class="mk mkgood"><i class="hd" id="{sid}-b0">{esc(b.get("hero", "Estudio Nora"))}</i><i class="ln" id="{sid}-b1"></i>
+              <span class="row2"><i class="ph" id="{sid}-b2"></i><i class="tx" id="{sid}-b3"></i></span></div>
+            <span class="flag ok" id="{sid}-bf">{esc(b.get("flag", "✓ PROFESIONAL"))}</span></div></div>'''
+        js(f'tl.set("#{sid}-card",{{opacity:1}},0);')
+        js(f'tl.fromTo("#{sid}-pa",{{x:-60,rotation:-3}},{{x:0,rotation:-1.5,duration:0.5,ease:"expo.out"}},0);')
+        js(f'tl.fromTo("#{sid}-pb",{{x:60,rotation:3}},{{x:0,rotation:1.2,duration:0.5,ease:"expo.out"}},0.08);')
+        for k in range(4):
+            js(f'tl.fromTo("#{sid}-a{k}",{{opacity:0.55,scale:0.8}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2.5)"}},{0.02 + k * 0.1:.3f});')
+            js(f'tl.fromTo("#{sid}-b{k}",{{opacity:0.55,y:16}},{{opacity:1,y:0,duration:0.35,ease:"expo.out"}},{0.05 + k * 0.1:.3f});')
+        js(f'tl.fromTo("#{sid}-af",{{opacity:1,scale:1.5}},{{opacity:1,scale:1,duration:0.25,ease:"expo.out"}},0);')
+        js(f'tl.fromTo("#{sid}-bf",{{opacity:1,scale:1.5}},{{opacity:1,scale:1,duration:0.25,ease:"expo.out"}},0.1);')
+        js(f'tl.to("#{sid}-af",{{rotation:-10,duration:0.12,yoyo:true,repeat:7,ease:"sine.inOut"}},0.3);')
+        js(f'tl.to("#{sid}-pa",{{opacity:0.35,filter:"grayscale(1)",duration:0.3}},{s["hero_t"]:.3f});')
+        js(f'tl.to("#{sid}-pb",{{scale:1.04,duration:0.3,ease:"back.out(2)"}},{s["hero_t"]:.3f});')
+        place(kick(), 0.05, 0.4)
         return h
 
-    CARDSB = {"subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
+    CLIPV = []   # <video> elements live outside the timed #layer (HyperFrames: never nest a timed video in a timed element)
+
+    def card_clip(s, sid):
+        """Pre-rendered MP4 (e.g. an Anatomy figure) in a framed card. Scene 0: visible from frame 0."""
+        d = s["data"]; st = s["start"]; en = s["end"]
+        tag = d.get("tag", ""); cred = d.get("credit", "")
+        top, bh = d.get("top", 520), d.get("h", 610)
+        h = f'''<div id="{sid}-card" class="stagecard clipcard" style="top:{top}px">
+          <div class="clipbox" style="height:{bh}px;background:{d.get("bg", "#FAFAF7")}"></div></div>'''
+        # optional sync: the clip's event (e.g. the click that takes it apart, at d["event"] s into the clip)
+        # lands on the spoken word d["sync_word"]; done with a trim (data-media-start), never a seek.
+        ms, t_ev = 0.0, None
+        if "event" in d:
+            ws = [w.lower().strip("¡!¿?,.:;") for w in s["words"]]
+            k = next((k for k, w in enumerate(ws) if w == str(d.get("sync_word", "")).lower()), None)
+            t_ev = wtime(s, k) if k is not None else s["hero_t"]
+            ms = max(0.0, float(d["event"]) - (t_ev - st))
+            t_ev = st + float(d["event"]) - ms
+        CLIPV.append(f'<video id="{sid}-v" class="clipv" src="assets/clips/{esc(d["src"])}" muted playsinline data-media-start="{ms:.3f}" '
+                     f'data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="{2 + len(CLIPV)}" '
+                     f'data-layout-allow-overlap style="left:113px;top:{top + 3}px;width:{W - 226}px;height:{bh - 6}px"></video>')
+        # overlays must sit above the video, so they also live outside #layer
+        CLIPV.append(f'<div id="{sid}-ov" class="clipov" data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="{2 + len(CLIPV)}" '
+                     f'data-layout-allow-overlap data-layout-allow-overflow style="top:{top + 3}px;height:{bh - 6}px">'
+                     + (f'<span id="{sid}-tag" class="cliptag">{esc(tag)}</span>' if tag else "")
+                     + (f'<span class="clipcred">{esc(cred)}</span>' if cred else "")
+                     + (f'<span id="{sid}-cur" class="clipcur">{CURSOR}</span>' if t_ev is not None and d.get("cursor") else "") + '</div>')
+        if t_ev is not None and d.get("cursor"):
+            js(f'tl.fromTo("#{sid}-cur",{{opacity:0,x:260,y:220}},{{opacity:1,x:0,y:0,duration:0.5,ease:"power3.out"}},{t_ev - 0.6:.3f});')
+            js(f'tl.to("#{sid}-cur",{{scale:0.8,duration:0.08,yoyo:true,repeat:1}},{t_ev - 0.05:.3f});')
+            js(f'tl.to("#{sid}-cur",{{opacity:0,duration:0.3}},{t_ev + 0.6:.3f});')
+            place(pop(), t_ev - 0.05, 0.4)
+        if s.get("_i", 1) != 0:
+            for sel in (f"#{sid}-card", f"#{sid}-v", f"#{sid}-ov"):
+                js(f'tl.fromTo("{sel}",{{opacity:0,y:80}},{{opacity:1,y:0,duration:0.45,ease:"expo.out"}},{st + 0.02:.3f});')
+        if tag:
+            js(f'tl.fromTo("#{sid}-tag",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2.4)"}},{s["hero_t"]:.3f});')
+        return h
+
+    def card_cta(s, sid):
+        d = s["data"]; st = s["start"]
+        kw = d["keyword"]; fol = d.get("follow", "SÍGUEME")
+        fs = 118 if len(kw) <= 7 else max(78, int(118 * 7 / len(kw)))
+        t_sig, t_com, tc, tk = cta_times(s)
+        h = f'''<div id="{sid}-card" class="stagecard ctacard">
+          <div class="ctah"><div id="{sid}-fh" class="fh1">{esc(fol)}</div>
+            <div class="fh2"><span id="{sid}-fy">y comenta</span> <b id="{sid}-fk" style="font-size:{fs}px">{esc(kw)}</b></div></div>
+          <div id="{sid}-prof" class="prof"><span class="logo av2">brc</span><div class="grow"><b>{esc(cfg["handle"])}</b><small>{esc(d.get("tagline", ""))}</small></div>
+            <span class="btnwrap"><span id="{sid}-b1" class="btn">Seguir</span><span id="{sid}-b2" class="btn on">Siguiendo ✓</span></span></div>
+          <div id="{sid}-cm" class="cm"><span class="av"></span><div><b>{esc(d.get("commenter", "tu_negocio"))}</b><p>{chars(kw, sid + "-k")}<span class="caret"></span></p></div></div>
+          <div id="{sid}-doc" class="doc"><span class="dicon">PDF</span><div><b>{esc(d.get("doc", ""))}</b><small>{esc(d.get("doc_sub", ""))}</small></div><span class="send">Enviado ✓</span></div>
+          <span id="{sid}-cur" class="cursor">{CURSOR}</span></div>'''
+        js(f'tl.fromTo("#{sid}-fh",{{opacity:0,scale:1.8}},{{opacity:1,scale:1,duration:0.28,ease:"expo.in"}},{t_sig:.3f});')
+        js(f'tl.fromTo("#{sid}-fy",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.25,ease:"power3.out"}},{t_com:.3f});')
+        js(f'tl.fromTo("#{sid}-fk",{{opacity:0,scale:1.6}},{{opacity:1,scale:1,duration:0.28,ease:"expo.in"}},{s["hero_t"]:.3f});')
+        js(f'tl.fromTo("#{sid}-prof",{{opacity:0,y:40}},{{opacity:1,y:0,duration:0.4,ease:"expo.out"}},{st + 0.2:.3f});')
+        js(f'tl.set("#{sid}-b2",{{opacity:0}},0);')
+        js(f'tl.fromTo("#{sid}-cur",{{opacity:0,x:200,y:200}},{{opacity:1,x:0,y:0,duration:0.45,ease:"power3.out"}},{tc - 0.45:.3f});')
+        js(f'tl.to("#{sid}-cur",{{scale:0.85,duration:0.08,yoyo:true,repeat:1}},{tc:.3f});')
+        js(f'tl.to("#{sid}-b1",{{opacity:0,duration:0.1}},{tc + 0.05:.3f});')
+        js(f'tl.fromTo("#{sid}-b2",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"}},{tc + 0.05:.3f});')
+        js(f'tl.to("#{sid}-cur",{{opacity:0,duration:0.25}},{tc + 0.5:.3f});')
+        js(f'tl.fromTo("#{sid}-cm",{{opacity:0,y:30,scale:0.92}},{{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(1.8)"}},{tc + 0.12:.3f});')
+        typed(f"{sid}-k", len(kw), tk, 0.07)
+        td = max(s["hero_end"], tk + len(kw) * 0.07) + 0.3
+        js(f'tl.fromTo("#{sid}-doc",{{opacity:0,x:-220,rotation:-5}},{{opacity:1,x:0,rotation:-2,duration:0.5,ease:"expo.out"}},{td:.3f});')
+        place(pop(), tc, 0.4); place(kick(), t_sig + 0.26, 0.4)
+        return h
+
+    CARDSB = {"clip": card_clip, "versus": card_versus, "subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
 
     # ------------------------------------------------------------ halftone wipe (one shared dot field)
     SP = 72; COLS, ROWS = W // SP + 1, H // SP + 1
@@ -147,11 +235,18 @@ def build_base():
     bgnow = CREAM
     for i, s in enumerate(scenes):
         sid = f"s{i}"; st = s["start"]; en = st + s["dur"]
+        s["_i"] = i; s["end"] = en
         dark = s.get("theme") == "dark"
         # sentence on top
-        tops.append(f'<div id="{sid}-top" class="top {"dk" if dark else ""}"><div class="lbl mono">{esc(s.get("label", ""))}</div><h1 class="hl">{words_html(s, sid)}</h1></div>')
+        tops.append(f'<div id="{sid}-top" class="top {"dk" if dark else ""} {"hook" if i == 0 else ""}"><div class="lbl mono">{esc(s.get("label", ""))}</div><h1 class="hl">{words_html(s, sid)}</h1></div>')
+        hook0 = i == 0 and cfg.get("hook_instant", True)
         for k in range(len(s["words"])):
             t = wtime(s, k)
+            if hook0:  # first frame already carries the whole hook sentence; hero word pulses when spoken
+                js(f'tl.set("#{sid}-w{k}",{{opacity:1}},0);')
+                if k in s["hero_idx"]:
+                    js(f'tl.to("#{sid}-w{k}",{{keyframes:[{{scale:1.35,duration:0.14,ease:"power2.out"}},{{scale:1,duration:0.22,ease:"back.out(2)"}}]}},{s["hero_t"]:.3f});')
+                continue
             if k in s["hero_idx"]:
                 js(f'tl.fromTo("#{sid}-w{k}",{{opacity:0,scale:1.5,filter:"blur(10px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.32,ease:"back.out(2.2)"}},{s["hero_t"] + 0.05 * (k - s["hero_idx"][0]):.3f});')
             else:
@@ -194,6 +289,16 @@ def build_base():
             js(f'tl.to("#{sid}-stamp",{{opacity:0,scale:0.9,duration:0.2}},{min(en - 0.05, at + float(sp.get("hold", 1.3))):.3f});')
             place(kick(), at + 0.24, 0.55); place(whoosh(0.25), at, 0.15)
 
+    # ------------------------------------------------------------ early follow ask (optional)
+    ft = cfg.get("follow_toast")
+    ft_html = ""
+    if ft:
+        at = float(ft.get("at", 6)); hold = float(ft.get("hold", 2.2))
+        ft_html = f'<div id="ftoast">{esc(ft.get("text", "Sígueme para más 🤖"))}</div>'
+        js(f'tl.fromTo("#ftoast",{{opacity:0,y:30,scale:0.8}},{{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(2.2)"}},{at:.3f});')
+        js(f'tl.to("#ftoast",{{opacity:0,y:-20,duration:0.25}},{at + hold:.3f});')
+        place(pop(), at, 0.3)
+
     # ------------------------------------------------------------ persistent checklist
     ck_rows = "".join(f'''<div id="ck{k}" class="ckr"><span class="box"><svg viewBox="0 0 24 24"><path id="ckp{k}" d="M5 12.5l4.2 4.2L19 7" pathLength="1"/></svg></span>{esc(s["check"])}</div>''' for k, s in enumerate(ck_items))
     first_ck = next((s for s in scenes if "check" in s), None)
@@ -225,6 +330,9 @@ def build_base():
             t = {"start": s["start"] + 0.05, "hero": s["hero_t"], "end": s["hero_end"] + 0.35}.get(when)
             if t is None: t = s["start"] + float(when)
             sched.append((t, name))
+    for s in scenes:
+        if s["card"] == "cta" and not any(n == "saludo" for _, n in s.get("poses", [])):
+            sched.append((cta_times(s)[2] - 0.25, "saludo"))
     for t, name in sorted(sched):
         to_pose(name, t)
         if name == "saludo":  # wave the raised hand a few times
@@ -273,10 +381,11 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 .top.dk{{color:#fff}}
 .hl{{font:700 60px/1.12 "BRC Inter";letter-spacing:-.025em}}
 .w{{display:inline-block;opacity:0}}
+.top.hook .hl{{font-size:70px}} .top.hook .w.kw{{font-size:96px}}
 .w.kw{{font-family:"BRC Serif";font-style:italic;font-weight:400;font-size:78px;letter-spacing:-.01em;color:var(--acc);line-height:.9}}
 #stage{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}
 .blk{{position:absolute;inset:0;opacity:0}}
-.ttl{{position:absolute;left:110px;top:520px;font:400 96px/1 "BRC Display";letter-spacing:.005em;text-transform:uppercase}}
+.ttl{{position:absolute;left:110px;top:500px;padding-top:20px;font:400 96px/1 "BRC Display";letter-spacing:.005em;text-transform:uppercase}}
 .blk.withbadge .ttl{{left:220px}}
 .ttl.red{{color:var(--bad)}}
 .stagecard{{position:absolute;left:110px;right:110px;top:645px}}
@@ -306,20 +415,48 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 .term .bar{{display:flex;align-items:center;gap:10px;padding:20px 24px;background:#ffffff0c;margin-bottom:22px}} .term .bar i{{width:18px;height:18px;border-radius:50%;background:#ffffff30}} .term .bar span{{margin-left:12px;opacity:.75;font-size:28px}}
 .cmd{{padding:0 30px 14px;color:#fff}} .tl{{padding:6px 30px;display:flex;gap:16px;opacity:0}} .tl .ok{{color:var(--good)}} .tl .okt{{margin-left:auto;color:var(--good)}}
 .tpill{{margin:24px 30px 0;display:inline-block;font:700 30px "BRC Inter";background:var(--good);color:#06240f;padding:16px 26px;border-radius:99px;opacity:0}}
-.ctacard{{top:560px}}
-.cm{{display:flex;gap:22px;align-items:center;width:640px;padding:26px 30px;border-radius:32px;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);opacity:0}}
-.cm .av{{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff6a8a);border:3px solid var(--ink)}}
-.cm b{{font:700 28px "BRC Inter";opacity:.55}} .cm p{{font:400 72px "Cal Sans";color:var(--acc);display:flex;align-items:center}}
-.caret{{width:5px;height:64px;background:var(--acc);margin-left:6px}}
-.doc{{display:flex;gap:22px;align-items:center;margin:30px 0 0 60px;width:760px;padding:24px 28px;border-radius:28px;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);opacity:0}}
-.doc .dicon{{width:80px;height:96px;border-radius:14px;background:var(--bad);color:#fff;display:grid;place-items:center;font:700 28px "BRC Mono";border:3px solid var(--ink)}}
-.doc b{{font:700 34px "BRC Inter"}} .doc small{{display:block;font:500 26px "BRC Inter";opacity:.6;margin-top:4px}} .doc .send{{margin-left:auto;font:700 28px "BRC Inter";color:#13803f}}
-.prof{{display:flex;align-items:center;gap:22px;margin-top:30px;width:860px;padding:24px;border-radius:32px;background:#fff;border:3px solid var(--ink);opacity:0}}
-.prof .av2{{width:92px;height:92px;border-radius:50%;font-size:36px;background:var(--acc)}}
-.prof b{{font:700 34px "BRC Inter"}} .prof small{{display:block;font:500 26px "BRC Inter";opacity:.55}} .grow{{flex:1}}
+.clipcard{{opacity:1}}
+.clipbox{{position:relative;border:3px solid var(--ink);border-radius:34px;box-shadow:10px 12px 0 var(--ink);overflow:hidden;display:grid;place-items:center}}
+.clipcur{{position:absolute;left:52%;top:46%;opacity:0}} .clipcur svg{{width:84px;height:84px}}
+.clipov{{position:absolute;left:113px;width:{W - 226}px;z-index:16;pointer-events:none}}
+.clipv{{position:absolute;z-index:15;object-fit:contain;border-radius:31px}}
+.cliptag{{position:absolute;right:22px;top:22px;z-index:24;white-space:nowrap;font:700 30px "BRC Inter";background:var(--acc);color:#fff;padding:12px 22px;border-radius:99px;border:3px solid var(--ink);opacity:0}}
+.clipcred{{position:absolute;right:20px;bottom:16px;z-index:24;font:500 22px "BRC Mono";color:#141518;background:#ffffffd0;padding:6px 12px;border-radius:10px;white-space:nowrap}}
+.ctacard{{top:450px}}
+.ctah{{margin-bottom:16px}}
+.fh1{{font:400 118px/0.98 "BRC Display";color:var(--acc);letter-spacing:.01em;opacity:0;transform-origin:left center}}
+.fh2{{display:flex;align-items:center;gap:22px;margin-top:6px;white-space:nowrap}}
+.fh2 span{{font:700 54px "BRC Inter";letter-spacing:-.02em;opacity:0}}
+.fh2 b{{font-family:"BRC Display";font-weight:400;line-height:1;color:#fff;background:var(--acc);border:4px solid var(--ink);border-radius:22px;padding:6px 22px 10px;box-shadow:6px 7px 0 var(--ink);opacity:0}}
+.prof{{display:flex;align-items:center;gap:20px;width:860px;padding:16px 20px;border-radius:28px;background:#fff;border:3px solid var(--ink);box-shadow:6px 8px 0 var(--ink);opacity:0}}
+.prof .av2{{width:78px;height:78px;border-radius:50%;font-size:30px;background:var(--acc)}}
+.prof b{{font:700 32px "BRC Inter"}} .prof small{{display:block;font:500 28px "BRC Inter";opacity:.6}} .grow{{flex:1}}
 .btnwrap{{display:inline-grid}} .btnwrap>*{{grid-area:1/1}}
-.btn{{font:700 30px "BRC Inter";padding:18px 34px;border-radius:18px;background:var(--acc);color:#fff;text-align:center}} .btn.on{{background:#ECE9E2;color:var(--ink)}}
-.cursor{{position:absolute;left:700px;top:520px;opacity:0}}
+.btn{{font:700 30px "BRC Inter";padding:16px 30px;border-radius:16px;background:var(--acc);color:#fff;text-align:center;white-space:nowrap}} .btn.on{{background:#ECE9E2;color:var(--ink)}}
+.cm{{display:flex;gap:20px;align-items:center;width:640px;margin-top:14px;padding:16px 24px;border-radius:28px;background:#fff;border:3px solid var(--ink);box-shadow:6px 8px 0 var(--ink);opacity:0}}
+.cm .av{{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff6a8a);border:3px solid var(--ink)}}
+.cm b{{font:700 28px "BRC Inter";opacity:.6}} .cm p{{font:400 58px/1.05 "Cal Sans";color:var(--acc);display:flex;align-items:center}}
+.caret{{width:5px;height:54px;background:var(--acc);margin-left:6px}}
+.doc{{display:flex;gap:20px;align-items:center;margin:14px 0 0 60px;width:780px;padding:16px 24px;border-radius:26px;background:#fff;border:3px solid var(--ink);box-shadow:6px 8px 0 var(--ink);opacity:0}}
+.doc .dicon{{width:66px;height:80px;border-radius:12px;background:var(--bad);color:#fff;display:grid;place-items:center;font:700 26px "BRC Mono";border:3px solid var(--ink)}}
+.doc b{{font:700 32px "BRC Inter"}} .doc small{{display:block;font:500 28px "BRC Inter";opacity:.6;margin-top:2px}} .doc .send{{margin-left:auto;font:700 28px "BRC Inter";color:#13803f;white-space:nowrap}}
+.cursor{{position:absolute;left:740px;top:300px;opacity:0;z-index:5}}
+.vs{{top:590px;display:flex;flex-direction:column;gap:30px}}
+.vsp{{position:relative;background:#fff;border:3px solid var(--ink);border-radius:30px;padding:18px 22px 20px;box-shadow:7px 9px 0 var(--ink)}}
+.vsp.bad{{border-color:var(--bad);box-shadow:7px 9px 0 var(--bad)}} .vsp.good{{border-color:#13803f;box-shadow:7px 9px 0 #13803f}}
+.vtag{{font:400 34px "BRC Display";padding:2px 14px 4px;border-radius:10px;color:#fff;background:var(--bad);margin-right:14px}} .good .vtag{{background:#13803f}}
+.vt{{font:700 34px "BRC Inter"}}
+.mk{{margin-top:12px;height:170px;border-radius:18px;overflow:hidden;position:relative}}
+.mkbad{{background:#EEF0FF}} .mkbad .g{{position:absolute;left:14px;right:14px;top:12px;height:80px;border-radius:14px;background:linear-gradient(90deg,#7B61FF,#00C2FF);display:grid;place-items:center}}
+.mkbad .g em{{font:700 34px "BRC Inter";color:#fff;font-style:normal}}
+.mkbad .row{{position:absolute;left:14px;right:14px;bottom:12px;display:flex;gap:12px}} .mkbad .row i{{flex:1;height:58px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:30px;font-style:normal;box-shadow:0 4px 12px #7B61FF33}}
+.mkgood{{background:#F4F0E8}} .mkgood .hd{{position:absolute;left:18px;top:14px;font:italic 400 72px "BRC Serif";font-style:italic;color:var(--ink)}}
+.mkgood .ln{{position:absolute;left:18px;top:104px;width:200px;height:6px;background:var(--acc);border-radius:3px}}
+.mkgood .row2 .ph{{position:absolute;right:16px;top:14px;width:270px;height:142px;border-radius:12px;background:linear-gradient(160deg,#1C1D21,#3a3550)}}
+.mkgood .row2 .tx{{position:absolute;left:18px;top:124px;width:330px;height:32px;border-radius:6px;background:repeating-linear-gradient(#14151833 0 6px,transparent 6px 12px)}}
+.flag{{position:absolute;right:18px;top:-24px;font:400 40px "BRC Display";color:#fff;background:var(--bad);padding:4px 16px 6px;border-radius:12px;border:3px solid var(--ink);transform:rotate(-6deg)}}
+.flag.ok{{background:#13803f;transform:rotate(4deg)}}
+#ftoast{{position:absolute;left:452px;top:1250px;z-index:23;font:700 34px "BRC Inter";color:#fff;background:var(--acc);border:3px solid var(--ink);border-radius:22px;padding:12px 24px;box-shadow:5px 6px 0 var(--ink);opacity:0;white-space:nowrap}}
 .chip0{{position:absolute;left:430px;top:850px;width:220px;height:240px;border-radius:52px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #ffffff,0 30px 60px #0005;opacity:0;z-index:45}}
 .chip0 b{{font:400 150px/1 "BRC Display"}} .cdots{{display:flex;gap:10px;margin-top:12px}} .cdots i{{width:14px;height:14px;border-radius:50%;background:#ffffff40}} .cdots i.on{{background:var(--bad)}}
 .stamp{{position:absolute;left:0;right:0;top:800px;display:flex;justify-content:center;opacity:0;z-index:25;pointer-events:none}}
@@ -341,9 +478,11 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
   <div id="stage">{"".join(stage)}{"".join(stamps)}</div>
   <div id="ck"><div class="h"><span>{esc(cfg.get("checklist_title", ""))}</span><span id="ckn">0/{len(ck_items)}</span></div>{ck_rows}</div>
   <div id="masc">{_mascot.svg(ACC)}</div>
+  {ft_html}
   {"".join(chips)}
   <svg id="ht" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{dots}</svg>
 </div>
+{"".join(CLIPV)}
 <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
 <audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="0.9"></audio>
 </div>

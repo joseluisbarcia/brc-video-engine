@@ -1,0 +1,44 @@
+{
+ "id": "test-cta-dark",
+ "template": "dark",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.08,
+ "pills": [
+  "01 Contexto",
+  "02 Lean",
+  "03 Giro"
+ ],
+ "brand": {
+  "accent": "#F5B841",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#0B1020",
+  "light": "#ffffff"
+ },
+ "scenes": [
+  {
+   "card": "machine",
+   "text": "Así convierto Claude en una máquina de vídeos.",
+   "tts": "Así convierto Claude en una máquina de vídeos.",
+   "hero": "máquina",
+   "data": {
+    "prompt": "/reel triple gancho"
+   }
+  },
+  {
+   "card": "cta",
+   "pills_done": true,
+   "text": "Sígueme y comenta GANCHO y te mando el PDF.",
+   "tts": "Sígueme y comenta GANCHO y te mando el PDF.",
+   "hero": "GANCHO",
+   "data": {
+    "keyword": "GANCHO",
+    "commenter": "tu_negocio",
+    "doc": "El método triple gancho",
+    "doc_sub": "Fórmula + 10 ejemplos locales",
+    "tagline": "IA para negocios"
+   }
+  }
+ ]
+}

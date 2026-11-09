@@ -78,3 +78,31 @@ Código de las tarjetas nuevas: `engine/cards_extra.py`.
 ## Plantilla "dark" (formato 2, desde el 7 nov 2026)
 `"template": "dark"` → `engine/tpl_dark.py`. Navy + dorado, sin mascota. Subtítulos por páginas (≤6 palabras) con caja dorada sobre la palabra que se dice (timestamps reales de ElevenLabs), pills de progreso persistentes (`"pills"`, `"pill": k` en la escena número, `"pills_in"`, `"pills_done"`), transición push con desenfoque entre tarjetas y barrido dorado antes de cada número.
 Tarjetas: machine, three, num, ficha, diff, render, human, cta. Para noticias de IA y contenido "cómo lo hago".
+
+## Gancho en el fotograma 0 (desde el 9 nov 2026, tras las primeras métricas)
+La mayoría abandona en el primer segundo, así que la escena 0 ya está completa en el fotograma 0: la frase entera visible, la tarjeta en pantalla y animándose desde t=0. `"hook_instant": false` lo desactiva.
+- Base: tarjeta nueva `versus` (SIN vs CON, las dos visibles desde t=0). El sello puede entrar en t=0.35 (`"stamp": {"at": 0.35}`).
+- Base y dark: `"follow_toast": {"at": 6, "text": "Sígueme para más 🤖", "hold": 2.2}` pide el follow pronto (opcional).
+- Reglas de guion: duración de 20–28 s, "gratis" o "viral" en los 3 primeros segundos y 4 ítems como máximo.
+
+## Anatomy (skill de figuras isométricas, MIT, github.com/wheresryan22/anatomy)
+- Instalación: `npx skills add wheresryan22/anatomy -g -a claude-code`, o clonarla en `~/.claude/skills/anatomy`.
+- Las figuras son páginas HTML vivas (requestAnimationFrame). Se graban de forma determinista (reloj falso de Playwright, 1/fps por paso) con:
+  `node tools/anatomy_clip.mjs <pagina.html> <salida.mp4> [--dur 4] [--fps 30] [--sel .iso-plate] [--actions '[{"t":0.8,"click":".rp-stage"}]']`
+- Después se recorta al objeto (sin cabecera ni pie de la tarjeta) y se sube el contraste, porque el tema claro es muy pálido en móvil:
+  `ffmpeg -i src.mp4 -vf "crop=W:H:X:Y,eq=contrast=1.35:brightness=-0.04" -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart engine/assets/clips/<nombre>.mp4`
+- Las páginas con WebGL (fuego del raptor, ripple-tank) van con swiftshader a ~25-30 s por frame: grabarlas a 15 fps y en segundo plano. Las SVG puras van rápidas.
+- Tarjeta `clip` (plantilla base): `"card": "clip", "data": {"src": "x.mp4", "bg": "#fff", "top": 520, "h": 610, "tag": "texto opcional", "credit": "Ejemplo de Anatomy (MIT)"}`.
+  El `<video>` y sus etiquetas van fuera de `#layer` (HyperFrames no permite un vídeo con tiempo dentro de un elemento con tiempo). Sin `title` en esas escenas: la caja ocupa de 520 a 1130 y no pisa al robot ni a la checklist. El clip debe durar al menos lo que la escena.
+- Sincronizar un evento del clip con la voz: `"event": 4.0` (segundo del clip en que pasa, p. ej. el hover que lo desmonta), `"sync_word": "clic"`, `"cursor": true` (cursor que entra y hace clic). Se resuelve con `data-media-start` (recorte), nunca con seek.
+- Los ejemplos de Anatomy tienen un "tour" automático que desmonta la figura al poco de cargar. Para grabar el momento exacto: `--notour 1` y la acción `{"t":4.0,"hover":".rp-stage"}`.
+- Crédito obligatorio cuando se usan los ejemplos del repo: "Ejemplo de Anatomy (MIT)" en el clip y el repo citado en el copy.
+
+## Doblar un vídeo ya hecho (engine/dub.py)
+- Guion con `"type": "dub"`: `source` (MP4 en engine/assets/clips/src), `sentences` [{at, end, tts}] con los huecos de la voz original (silencedetect + subtítulos quemados), `hook`, `zooms`, `pops`, `whooshes`, `cover_subs` (tapa el último subtítulo y pone el nuevo) y `cta`.
+- Cada frase se genera con ElevenLabs y se ajusta a su hueco con atempo (0,93–1,3). render.yml detecta el tipo y llama a dub.py.
+
+## Recurso gratis de cada vídeo
+- PDF en Drive, carpeta "Recursos Gratis", acceso "cualquiera con el enlace".
+- Enlace para compartir: `https://brcstudio.es/r/<slug>` (repo brcstudio-web). Muestra la miniatura de BRC Studio y lleva al PDF.
+- Alta de un recurso: añadir `"<slug>": {"title", "url"}` a `recursos.json` de brcstudio-web y hacer commit con `[skip netlify]` (no gasta deploy).
