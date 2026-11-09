@@ -97,3 +97,12 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Sincronizar un evento del clip con la voz: `"event": 4.0` (segundo del clip en que pasa, p. ej. el hover que lo desmonta), `"sync_word": "clic"`, `"cursor": true` (cursor que entra y hace clic). Se resuelve con `data-media-start` (recorte), nunca con seek.
 - Los ejemplos de Anatomy tienen un "tour" automático que desmonta la figura al poco de cargar. Para grabar el momento exacto: `--notour 1` y la acción `{"t":4.0,"hover":".rp-stage"}`.
 - Crédito obligatorio cuando se usan los ejemplos del repo: "Ejemplo de Anatomy (MIT)" en el clip y el repo citado en el copy.
+
+## Doblar un vídeo ya hecho (engine/dub.py)
+- Guion con `"type": "dub"`: `source` (MP4 en engine/assets/clips/src), `sentences` [{at, end, tts}] con los huecos de la voz original (silencedetect + subtítulos quemados), `hook`, `zooms`, `pops`, `whooshes`, `cover_subs` (tapa el último subtítulo y pone el nuevo) y `cta`.
+- Cada frase se genera con ElevenLabs y se ajusta a su hueco con atempo (0,93–1,3). render.yml detecta el tipo y llama a dub.py.
+
+## Recurso gratis de cada vídeo
+- PDF en Drive, carpeta "Recursos Gratis", acceso "cualquiera con el enlace".
+- Enlace para compartir: `https://brcstudio.es/r/<slug>` (repo brcstudio-web). Muestra la miniatura de BRC Studio y lleva al PDF.
+- Alta de un recurso: añadir `"<slug>": {"title", "url"}` a `recursos.json` de brcstudio-web y hacer commit con `[skip netlify]` (no gasta deploy).
