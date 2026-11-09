@@ -119,3 +119,12 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Cada pregunta o bucle abierto se cierra después: nada de suspense sin respuesta.
 - Bucle final: la última frase termina abierta (":" o "…", p. ej. "Y recuerda:", "Porque ya sabes:") para enlazar con la frase del gancho, y `tools/loop_end.sh` funde el último fotograma con el fotograma 0 (+0,5 s). Se desactiva con `"loop_end": false` en el guion.
 - Frases largas: el titular se reduce solo (52/46 px; 42 px en la escena del CTA) para no pisar la tarjeta.
+
+## Capa rica (plantilla base, nov 2026 — referencia @adilet.fndr, ~3 eventos visuales/s)
+- Automático en todos los vídeos base: etiqueta de capítulo `// 01 · el gancho` (de `chapter`, `check` o `title`), palabra clave 0,3 s antes de la voz, zoom kick en la palabra clave, whip pan alternando con el halftone, grano de papel, sombras de puntos, robot con gesto nuevo cada ~1,2–1,7 s + lip sync con la voz + antena con muelle (desactivar con `"auto_acting": false`).
+- Golpes por palabra en cada escena: `"beats": [{"at": "<palabra>|hero|<segundos>", "fx": ..., "x", "y", "color": "accent|good|bad|gold|ink", "hold": 1.6|"scene"}]`
+  - `stamp` (text, sub, size, rot) sello con textura + salpicadura + sacudida · `sticker` (text, sub, rot) · `counter` (from, to, label, dur)
+  - `circle` / `underline` / `strike` / `no` con `box: [x, y, w, h]` (trazo a mano) · `arrows` · `check` · `confetti` · `zoom` (k) · `shake` · `pose` (pose) · `look` (ex, ey)
+  - Objetivo: 2–3 golpes por escena además de la tarjeta. `tools/motionlint.py` mide eventos/s y momentos planos tras cada render (referencia ≈ 3/s).
+- Poses del robot: idle, señalar, arriba, pensar, encoger, pulgar, sorpresa, saludo, explica, dos_manos, celebra, tapa_boca, guiño, mira, inclina.
+- Tarjetas nuevas: `claude` {prompt, steps, steps_sub, ask} · `chart` {title, sub, here, end, end_sub, now} · `slots` {title, label, total, from, to, last} · `calendar` {from, from_head, to, to_head, to_sub, tag} · `profile` {handle, from, to, label, posts, following, name, bio} · `noentry` {items: [{icon, t, word}]}. Ejemplo con todo: `tests/test-rich.json`.
