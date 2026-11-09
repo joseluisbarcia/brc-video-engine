@@ -54,8 +54,8 @@
    "block": "step",
    "title": "Qué es",
    "check": "Qué es",
-   "text": "Se llama Anatomy. Convierte una idea en una máquina que se mueve.",
-   "tts": "Se llama Anatomi. Convierte una idea en una máquina que se mueve.",
+   "text": "Se llama Anatomy. ¿Qué hace? Convierte tu idea en una máquina.",
+   "tts": "Se llama Anatomi. ¿Qué hace? Convierte tu idea en una máquina.",
    "hero": "Anatomy.",
    "card": "repo2",
    "poses": [
@@ -85,8 +85,8 @@
   {
    "block": "step",
    "check": "Ejemplo",
-   "text": "Mira este ejemplo: una recreativa dibujada pieza a pieza.",
-   "tts": "Mira este ejemplo: una recreativa dibujada pieza a pieza.",
+   "text": "Mira esta recreativa, pieza a pieza. Pero falta lo mejor.",
+   "tts": "Mira esta recreativa, pieza a pieza. Pero falta lo mejor.",
    "hero": "pieza",
    "card": "clip",
    "poses": [
@@ -109,8 +109,8 @@
   {
    "block": "step",
    "check": "Lo mejor",
-   "text": "Y lo mejor: haces clic y la máquina se desmonta.",
-   "tts": "Y lo mejor: haces clic y la máquina se desmonta.",
+   "text": "Atento: haces clic y la máquina se desmonta.",
+   "tts": "Atento: haces clic y la máquina se desmonta.",
    "hero": "desmonta.",
    "card": "clip",
    "poses": [
@@ -138,9 +138,9 @@
    "block": "step",
    "title": "Instalar",
    "check": "Instalar",
-   "text": "Se instala con un solo comando. Sin claves de API.",
-   "tts": "Se instala con un solo comando. Sin claves de API.",
-   "hero": "comando.",
+   "text": "¿Cuánto cuesta? Nada. Un comando y sin claves de API.",
+   "tts": "¿Cuánto cuesta? Nada. Un comando y sin claves de API.",
+   "hero": "Nada.",
    "card": "term",
    "poses": [
     [
@@ -168,8 +168,8 @@
   },
   {
    "block": "end",
-   "text": "Sígueme y comenta MÁQUINA y te mando la guía.",
-   "tts": "Sígueme y comenta MÁQUINA y te mando la guía.",
+   "text": "Sígueme y comenta MÁQUINA y te mando la guía. Y recuerda:",
+   "tts": "Sígueme y comenta MÁQUINA y te mando la guía. Y recuerda:",
    "hero": "MÁQUINA",
    "card": "cta",
    "poses": [

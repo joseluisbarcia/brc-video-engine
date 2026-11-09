@@ -226,6 +226,14 @@ def build_base():
         js(f'tl.fromTo(".htc",{{attr:{{r:0}}}},{{attr:{{r:{SP * 0.74:.1f}}},duration:0.2,ease:"power2.in",stagger:{{grid:[{ROWS},{COLS}],from:"{frm}",amount:0.26}},immediateRender:false}},{at - 0.46:.3f});')
         js(f'tl.to(".htc",{{attr:{{r:0}},duration:0.22,ease:"power2.out",stagger:{{grid:[{ROWS},{COLS}],from:"{frm}",amount:0.26}}}},{at + 0.04:.3f});')
 
+    def hl_size(s, i):
+        """Long sentences (re-hooks + loop phrase) shrink so they stay in 2-3 lines above the card."""
+        n = len(s.get("text", ""))
+        if i == 0 or n <= 50: return ""
+        if s.get("card") == "cta": return ' style="font-size:42px"'  # CTA card sits right below: keep 2 lines
+        if n <= 58: return ""
+        return f' style="font-size:{52 if n <= 68 else 46}px"'
+
     # ------------------------------------------------------------ build scenes
     stage, tops, chips, stamps = [], [], [], []
     ck_items = [s for s in scenes if "check" in s]
@@ -238,7 +246,7 @@ def build_base():
         s["_i"] = i; s["end"] = en
         dark = s.get("theme") == "dark"
         # sentence on top
-        tops.append(f'<div id="{sid}-top" class="top {"dk" if dark else ""} {"hook" if i == 0 else ""}"><div class="lbl mono">{esc(s.get("label", ""))}</div><h1 class="hl">{words_html(s, sid)}</h1></div>')
+        tops.append(f'<div id="{sid}-top" class="top {"dk" if dark else ""} {"hook" if i == 0 else ""}"><div class="lbl mono">{esc(s.get("label", ""))}</div><h1 class="hl"{hl_size(s, i)}>{words_html(s, sid)}</h1></div>')
         hook0 = i == 0 and cfg.get("hook_instant", True)
         for k in range(len(s["words"])):
             t = wtime(s, k)

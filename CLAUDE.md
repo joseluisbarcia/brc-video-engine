@@ -110,6 +110,12 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 ## Publicar (Metricool)
 - Marca en Metricool: brandId 4643861 (etiqueta antigua "PsyMorph"; son las cuentas de BRC en IG y TikTok).
 - El usuario deja el vídeo y la portada en Drive, carpeta "Listos para publicar" (1S7lj8Vej2PZGlD1_iuTUx09OQIp5HJ3S). Se programa con createScheduledPost: IG REEL + TikTok (TikTok exige `tiktokData.title`), `videoThumbnailUrl` con la portada, `firstCommentText` con la palabra clave, `isAiGenerated`/`isAigc` en true (voz IA).
-- Hora por defecto: entre semana a las 10:00 (mejor franja de IG); segunda opción, 18:00.
+- Hora por defecto: entre semana por la tarde, 18:00–19:00 (decisión del usuario para España; Metricool marca 10:00 y 18:00 con muy pocos seguidores). Probar y comparar en resultados/metricas.md.
 - Copy: la palabra de búsqueda al principio de la descripción y en el texto del gancho; 5 hashtags revisados (nada pegado ni sin `#`).
 - A los 7 días: métricas de Metricool a `resultados/metricas.md` del proyecto (IGRE28 % que pasa de 3 s, IGRE24 tiempo medio, IGRE12 guardados; TikTok TKPO15, TKPO13, TKPO16, TKPO21).
+
+## Ganchos continuos y bucle final (todos los vídeos)
+- Re-gancho hablado como mucho cada ~5–6 s: pregunta ("¿Y el tres?", "¿Cuánto cuesta?"), bucle abierto ("Pero falta lo mejor", "el cuatro es el bueno"), cuenta atrás o "atento". `tools/hooklint.py` lo comprueba en cada render (aviso en el log de Actions).
+- Cada pregunta o bucle abierto se cierra después: nada de suspense sin respuesta.
+- Bucle final: la última frase termina abierta (":" o "…", p. ej. "Y recuerda:", "Porque ya sabes:") para enlazar con la frase del gancho, y `tools/loop_end.sh` funde el último fotograma con el fotograma 0 (+0,5 s). Se desactiva con `"loop_end": false` en el guion.
+- Frases largas: el titular se reduce solo (52/46 px; 42 px en la escena del CTA) para no pisar la tarjeta.
