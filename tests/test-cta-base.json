@@ -1,0 +1,75 @@
+{
+ "id": "test-cta-base",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.08,
+ "checklist_title": "3 PASOS",
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
+ "scenes": [
+  {
+   "label": "// test",
+   "text": "Pagas cada mes por cinco programas que tienen versión gratis.",
+   "tts": "Pagas cada mes por cinco programas que tienen versión gratis.",
+   "hero": "gratis.",
+   "card": "subs",
+   "poses": [
+    [
+     "start",
+     "señalar"
+    ]
+   ],
+   "data": {
+    "items": [
+     {
+      "t": "Calendly",
+      "sub": "Citas"
+     },
+     {
+      "t": "HubSpot",
+      "sub": "CRM"
+     },
+     {
+      "t": "Intercom",
+      "sub": "Atención"
+     },
+     {
+      "t": "DocuSign",
+      "sub": "Firmas"
+     },
+     {
+      "t": "Airtable",
+      "sub": "Tablas"
+     }
+    ]
+   }
+  },
+  {
+   "block": "end",
+   "label": "// cta",
+   "text": "Sígueme y comenta GANCHO y te mando el PDF.",
+   "tts": "Sígueme y comenta GANCHO y te mando el PDF.",
+   "hero": "GANCHO",
+   "card": "cta",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ]
+   ],
+   "data": {
+    "keyword": "GANCHO",
+    "commenter": "tu_negocio",
+    "doc": "El método triple gancho",
+    "doc_sub": "Fórmula + 10 ejemplos locales",
+    "tagline": "IA para negocios"
+   }
+  }
+ ]
+}

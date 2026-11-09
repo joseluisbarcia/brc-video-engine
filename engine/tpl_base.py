@@ -105,25 +105,46 @@ def build_base():
         js(f'tl.fromTo("#{sid}-pill",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2.4)"}},{max(s["hero_end"], t0 + len(d["lines"]) * 0.22 + 0.1):.3f});')
         return h
 
+    def cta_times(s):
+        """Follow-first CTA timing, synced to the voice: SÍGUEME on its spoken word, click before the keyword."""
+        st, ht = s["start"], s["hero_t"]
+        ws = [w.lower().strip("¡!,.:") for w in s["words"]]
+        k_sig = next((k for k, w in enumerate(ws) if w.startswith(("sígueme", "sigueme"))), None)
+        k_com = next((k for k, w in enumerate(ws) if w.startswith("comenta")), None)
+        t_sig = wtime(s, k_sig) if k_sig is not None else st + 0.15
+        t_com = wtime(s, k_com) if k_com is not None else max(t_sig + 0.3, ht - 0.35)
+        tc = max(st + 0.75, ht - 0.4)          # "Seguir" click, always before the keyword is typed
+        tk = max(ht, tc + 0.3)                 # keyword typed in the comment
+        return t_sig, t_com, tc, tk
+
     def card_cta(s, sid):
         d = s["data"]; st = s["start"]
-        kw = d["keyword"]
+        kw = d["keyword"]; fol = d.get("follow", "SÍGUEME")
+        fs = 118 if len(kw) <= 7 else max(78, int(118 * 7 / len(kw)))
+        t_sig, t_com, tc, tk = cta_times(s)
         h = f'''<div id="{sid}-card" class="stagecard ctacard">
+          <div class="ctah"><div id="{sid}-fh" class="fh1">{esc(fol)}</div>
+            <div class="fh2"><span id="{sid}-fy">y comenta</span> <b id="{sid}-fk" style="font-size:{fs}px">{esc(kw)}</b></div></div>
+          <div id="{sid}-prof" class="prof"><span class="logo av2">brc</span><div class="grow"><b>{esc(cfg["handle"])}</b><small>{esc(d.get("tagline", ""))}</small></div>
+            <span class="btnwrap"><span id="{sid}-b1" class="btn">Seguir</span><span id="{sid}-b2" class="btn on">Siguiendo ✓</span></span></div>
           <div id="{sid}-cm" class="cm"><span class="av"></span><div><b>{esc(d.get("commenter", "tu_negocio"))}</b><p>{chars(kw, sid + "-k")}<span class="caret"></span></p></div></div>
-          <div id="{sid}-doc" class="doc"><span class="dicon">PDF</span><div><b>{esc(d["doc"])}</b><small>{esc(d["doc_sub"])}</small></div><span class="send">Enviado ✓</span></div>
-          <div id="{sid}-prof" class="prof"><span class="logo av2">brc</span><div class="grow"><b>{esc(cfg["handle"].lstrip("@"))}</b><small>{esc(d["tagline"])}</small></div>
-            <span class="btnwrap"><span id="{sid}-b1" class="btn">Seguir</span><span id="{sid}-b2" class="btn on">Siguiendo</span></span></div>
+          <div id="{sid}-doc" class="doc"><span class="dicon">PDF</span><div><b>{esc(d.get("doc", ""))}</b><small>{esc(d.get("doc_sub", ""))}</small></div><span class="send">Enviado ✓</span></div>
           <span id="{sid}-cur" class="cursor">{CURSOR}</span></div>'''
-        js(f'tl.fromTo("#{sid}-cm",{{opacity:0,y:40,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(1.8)"}},{st + 0.3:.3f});')
-        typed(f"{sid}-k", len(kw), s["hero_t"], 0.07)
-        js(f'tl.fromTo("#{sid}-doc",{{opacity:0,x:-260,rotation:-6}},{{opacity:1,x:0,rotation:-2,duration:0.5,ease:"expo.out"}},{s["hero_end"] + 0.3:.3f});')
-        js(f'tl.fromTo("#{sid}-prof",{{opacity:0,y:50}},{{opacity:1,y:0,duration:0.45,ease:"expo.out"}},{s["hero_end"] + 0.7:.3f});')
-        tc = st + s["dur"] - 2.4
+        js(f'tl.fromTo("#{sid}-fh",{{opacity:0,scale:1.8}},{{opacity:1,scale:1,duration:0.28,ease:"expo.in"}},{t_sig:.3f});')
+        js(f'tl.fromTo("#{sid}-fy",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.25,ease:"power3.out"}},{t_com:.3f});')
+        js(f'tl.fromTo("#{sid}-fk",{{opacity:0,scale:1.6}},{{opacity:1,scale:1,duration:0.28,ease:"expo.in"}},{s["hero_t"]:.3f});')
+        js(f'tl.fromTo("#{sid}-prof",{{opacity:0,y:40}},{{opacity:1,y:0,duration:0.4,ease:"expo.out"}},{st + 0.2:.3f});')
         js(f'tl.set("#{sid}-b2",{{opacity:0}},0);')
-        js(f'tl.fromTo("#{sid}-cur",{{opacity:0,x:240,y:240}},{{opacity:1,x:0,y:0,duration:0.6,ease:"power3.out"}},{tc - 0.6:.3f});')
+        js(f'tl.fromTo("#{sid}-cur",{{opacity:0,x:200,y:200}},{{opacity:1,x:0,y:0,duration:0.45,ease:"power3.out"}},{tc - 0.45:.3f});')
         js(f'tl.to("#{sid}-cur",{{scale:0.85,duration:0.08,yoyo:true,repeat:1}},{tc:.3f});')
-        js(f'tl.to("#{sid}-b1",{{opacity:0,duration:0.1}},{tc + 0.1:.3f});')
-        js(f'tl.fromTo("#{sid}-b2",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"}},{tc + 0.1:.3f});')
+        js(f'tl.to("#{sid}-b1",{{opacity:0,duration:0.1}},{tc + 0.05:.3f});')
+        js(f'tl.fromTo("#{sid}-b2",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"}},{tc + 0.05:.3f});')
+        js(f'tl.to("#{sid}-cur",{{opacity:0,duration:0.25}},{tc + 0.5:.3f});')
+        js(f'tl.fromTo("#{sid}-cm",{{opacity:0,y:30,scale:0.92}},{{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(1.8)"}},{tc + 0.12:.3f});')
+        typed(f"{sid}-k", len(kw), tk, 0.07)
+        td = max(s["hero_end"], tk + len(kw) * 0.07) + 0.3
+        js(f'tl.fromTo("#{sid}-doc",{{opacity:0,x:-220,rotation:-5}},{{opacity:1,x:0,rotation:-2,duration:0.5,ease:"expo.out"}},{td:.3f});')
+        place(pop(), tc, 0.4); place(kick(), t_sig + 0.26, 0.4)
         return h
 
     CARDSB = {"subs": card_subs, "repo2": card_repo2, "term": card_term, "cta": card_cta}
@@ -225,6 +246,9 @@ def build_base():
             t = {"start": s["start"] + 0.05, "hero": s["hero_t"], "end": s["hero_end"] + 0.35}.get(when)
             if t is None: t = s["start"] + float(when)
             sched.append((t, name))
+    for s in scenes:
+        if s["card"] == "cta" and not any(n == "saludo" for _, n in s.get("poses", [])):
+            sched.append((cta_times(s)[2] - 0.25, "saludo"))
     for t, name in sorted(sched):
         to_pose(name, t)
         if name == "saludo":  # wave the raised hand a few times
@@ -306,20 +330,25 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 .term .bar{{display:flex;align-items:center;gap:10px;padding:20px 24px;background:#ffffff0c;margin-bottom:22px}} .term .bar i{{width:18px;height:18px;border-radius:50%;background:#ffffff30}} .term .bar span{{margin-left:12px;opacity:.75;font-size:28px}}
 .cmd{{padding:0 30px 14px;color:#fff}} .tl{{padding:6px 30px;display:flex;gap:16px;opacity:0}} .tl .ok{{color:var(--good)}} .tl .okt{{margin-left:auto;color:var(--good)}}
 .tpill{{margin:24px 30px 0;display:inline-block;font:700 30px "BRC Inter";background:var(--good);color:#06240f;padding:16px 26px;border-radius:99px;opacity:0}}
-.ctacard{{top:560px}}
-.cm{{display:flex;gap:22px;align-items:center;width:640px;padding:26px 30px;border-radius:32px;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);opacity:0}}
-.cm .av{{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff6a8a);border:3px solid var(--ink)}}
-.cm b{{font:700 28px "BRC Inter";opacity:.55}} .cm p{{font:400 72px "Cal Sans";color:var(--acc);display:flex;align-items:center}}
-.caret{{width:5px;height:64px;background:var(--acc);margin-left:6px}}
-.doc{{display:flex;gap:22px;align-items:center;margin:30px 0 0 60px;width:760px;padding:24px 28px;border-radius:28px;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);opacity:0}}
-.doc .dicon{{width:80px;height:96px;border-radius:14px;background:var(--bad);color:#fff;display:grid;place-items:center;font:700 28px "BRC Mono";border:3px solid var(--ink)}}
-.doc b{{font:700 34px "BRC Inter"}} .doc small{{display:block;font:500 26px "BRC Inter";opacity:.6;margin-top:4px}} .doc .send{{margin-left:auto;font:700 28px "BRC Inter";color:#13803f}}
-.prof{{display:flex;align-items:center;gap:22px;margin-top:30px;width:860px;padding:24px;border-radius:32px;background:#fff;border:3px solid var(--ink);opacity:0}}
-.prof .av2{{width:92px;height:92px;border-radius:50%;font-size:36px;background:var(--acc)}}
-.prof b{{font:700 34px "BRC Inter"}} .prof small{{display:block;font:500 26px "BRC Inter";opacity:.55}} .grow{{flex:1}}
+.ctacard{{top:450px}}
+.ctah{{margin-bottom:16px}}
+.fh1{{font:400 118px/0.98 "BRC Display";color:var(--acc);letter-spacing:.01em;opacity:0;transform-origin:left center}}
+.fh2{{display:flex;align-items:center;gap:22px;margin-top:6px;white-space:nowrap}}
+.fh2 span{{font:700 54px "BRC Inter";letter-spacing:-.02em;opacity:0}}
+.fh2 b{{font-family:"BRC Display";font-weight:400;line-height:1;color:#fff;background:var(--acc);border:4px solid var(--ink);border-radius:22px;padding:6px 22px 10px;box-shadow:6px 7px 0 var(--ink);opacity:0}}
+.prof{{display:flex;align-items:center;gap:20px;width:860px;padding:16px 20px;border-radius:28px;background:#fff;border:3px solid var(--ink);box-shadow:6px 8px 0 var(--ink);opacity:0}}
+.prof .av2{{width:78px;height:78px;border-radius:50%;font-size:30px;background:var(--acc)}}
+.prof b{{font:700 32px "BRC Inter"}} .prof small{{display:block;font:500 28px "BRC Inter";opacity:.6}} .grow{{flex:1}}
 .btnwrap{{display:inline-grid}} .btnwrap>*{{grid-area:1/1}}
-.btn{{font:700 30px "BRC Inter";padding:18px 34px;border-radius:18px;background:var(--acc);color:#fff;text-align:center}} .btn.on{{background:#ECE9E2;color:var(--ink)}}
-.cursor{{position:absolute;left:700px;top:520px;opacity:0}}
+.btn{{font:700 30px "BRC Inter";padding:16px 30px;border-radius:16px;background:var(--acc);color:#fff;text-align:center;white-space:nowrap}} .btn.on{{background:#ECE9E2;color:var(--ink)}}
+.cm{{display:flex;gap:20px;align-items:center;width:640px;margin-top:14px;padding:16px 24px;border-radius:28px;background:#fff;border:3px solid var(--ink);box-shadow:6px 8px 0 var(--ink);opacity:0}}
+.cm .av{{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff6a8a);border:3px solid var(--ink)}}
+.cm b{{font:700 28px "BRC Inter";opacity:.6}} .cm p{{font:400 58px/1.05 "Cal Sans";color:var(--acc);display:flex;align-items:center}}
+.caret{{width:5px;height:54px;background:var(--acc);margin-left:6px}}
+.doc{{display:flex;gap:20px;align-items:center;margin:14px 0 0 60px;width:780px;padding:16px 24px;border-radius:26px;background:#fff;border:3px solid var(--ink);box-shadow:6px 8px 0 var(--ink);opacity:0}}
+.doc .dicon{{width:66px;height:80px;border-radius:12px;background:var(--bad);color:#fff;display:grid;place-items:center;font:700 26px "BRC Mono";border:3px solid var(--ink)}}
+.doc b{{font:700 32px "BRC Inter"}} .doc small{{display:block;font:500 28px "BRC Inter";opacity:.6;margin-top:2px}} .doc .send{{margin-left:auto;font:700 28px "BRC Inter";color:#13803f;white-space:nowrap}}
+.cursor{{position:absolute;left:740px;top:300px;opacity:0;z-index:5}}
 .chip0{{position:absolute;left:430px;top:850px;width:220px;height:240px;border-radius:52px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #ffffff,0 30px 60px #0005;opacity:0;z-index:45}}
 .chip0 b{{font:400 150px/1 "BRC Display"}} .cdots{{display:flex;gap:10px;margin-top:12px}} .cdots i{{width:14px;height:14px;border-radius:50%;background:#ffffff40}} .cdots i.on{{background:var(--bad)}}
 .stamp{{position:absolute;left:0;right:0;top:800px;display:flex;justify-content:center;opacity:0;z-index:25;pointer-events:none}}
