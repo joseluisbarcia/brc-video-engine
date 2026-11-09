@@ -154,14 +154,29 @@ def build_base():
         top, bh = d.get("top", 520), d.get("h", 610)
         h = f'''<div id="{sid}-card" class="stagecard clipcard" style="top:{top}px">
           <div class="clipbox" style="height:{bh}px;background:{d.get("bg", "#FAFAF7")}"></div></div>'''
-        CLIPV.append(f'<video id="{sid}-v" class="clipv" src="assets/clips/{esc(d["src"])}" muted playsinline '
+        # optional sync: the clip's event (e.g. the click that takes it apart, at d["event"] s into the clip)
+        # lands on the spoken word d["sync_word"]; done with a trim (data-media-start), never a seek.
+        ms, t_ev = 0.0, None
+        if "event" in d:
+            ws = [w.lower().strip("¡!¿?,.:;") for w in s["words"]]
+            k = next((k for k, w in enumerate(ws) if w == str(d.get("sync_word", "")).lower()), None)
+            t_ev = wtime(s, k) if k is not None else s["hero_t"]
+            ms = max(0.0, float(d["event"]) - (t_ev - st))
+            t_ev = st + float(d["event"]) - ms
+        CLIPV.append(f'<video id="{sid}-v" class="clipv" src="assets/clips/{esc(d["src"])}" muted playsinline data-media-start="{ms:.3f}" '
                      f'data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="{2 + len(CLIPV)}" '
                      f'data-layout-allow-overlap style="left:113px;top:{top + 3}px;width:{W - 226}px;height:{bh - 6}px"></video>')
         # overlays must sit above the video, so they also live outside #layer
         CLIPV.append(f'<div id="{sid}-ov" class="clipov" data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="{2 + len(CLIPV)}" '
                      f'data-layout-allow-overlap data-layout-allow-overflow style="top:{top + 3}px;height:{bh - 6}px">'
                      + (f'<span id="{sid}-tag" class="cliptag">{esc(tag)}</span>' if tag else "")
-                     + (f'<span class="clipcred">{esc(cred)}</span>' if cred else "") + '</div>')
+                     + (f'<span class="clipcred">{esc(cred)}</span>' if cred else "")
+                     + (f'<span id="{sid}-cur" class="clipcur">{CURSOR}</span>' if t_ev is not None and d.get("cursor") else "") + '</div>')
+        if t_ev is not None and d.get("cursor"):
+            js(f'tl.fromTo("#{sid}-cur",{{opacity:0,x:260,y:220}},{{opacity:1,x:0,y:0,duration:0.5,ease:"power3.out"}},{t_ev - 0.6:.3f});')
+            js(f'tl.to("#{sid}-cur",{{scale:0.8,duration:0.08,yoyo:true,repeat:1}},{t_ev - 0.05:.3f});')
+            js(f'tl.to("#{sid}-cur",{{opacity:0,duration:0.3}},{t_ev + 0.6:.3f});')
+            place(pop(), t_ev - 0.05, 0.4)
         if s.get("_i", 1) != 0:
             for sel in (f"#{sid}-card", f"#{sid}-v", f"#{sid}-ov"):
                 js(f'tl.fromTo("{sel}",{{opacity:0,y:80}},{{opacity:1,y:0,duration:0.45,ease:"expo.out"}},{st + 0.02:.3f});')
@@ -402,6 +417,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--paper)}}
 .tpill{{margin:24px 30px 0;display:inline-block;font:700 30px "BRC Inter";background:var(--good);color:#06240f;padding:16px 26px;border-radius:99px;opacity:0}}
 .clipcard{{opacity:1}}
 .clipbox{{position:relative;border:3px solid var(--ink);border-radius:34px;box-shadow:10px 12px 0 var(--ink);overflow:hidden;display:grid;place-items:center}}
+.clipcur{{position:absolute;left:52%;top:46%;opacity:0}} .clipcur svg{{width:84px;height:84px}}
 .clipov{{position:absolute;left:113px;width:{W - 226}px;z-index:16;pointer-events:none}}
 .clipv{{position:absolute;z-index:15;object-fit:contain;border-radius:31px}}
 .cliptag{{position:absolute;right:22px;top:22px;z-index:24;white-space:nowrap;font:700 30px "BRC Inter";background:var(--acc);color:#fff;padding:12px 22px;border-radius:99px;border:3px solid var(--ink);opacity:0}}

@@ -1,7 +1,7 @@
 // Deterministic capture of a live Anatomy figure into an MP4 clip for the reels.
 // Fake clock (Playwright), step 1/fps, screenshot the selector's box each step, then ffmpeg.
 // usage: node tools/anatomy_clip.mjs <page.html> <out.mp4> [--dur 4] [--fps 30] [--sel .iso-plate]
-//        [--actions '[{"t":0.3,"click":"[data-fire]"},{"t":2,"click":".rp-stage"}]'] [--w 1080] [--h 1350]
+//        [--actions '[{"t":0.3,"click":"[data-fire]"},{"t":2,"hover":".rp-stage"},{"t":3,"mouse":[5,5]}]'] [--w 1080] [--h 1350] [--notour 1]
 import { createRequire } from "node:module";
 import { mkdtempSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -17,8 +17,15 @@ const dir = mkdtempSync(join(tmpdir(), "clip-"));
 const b = await pw.chromium.launch({ executablePath: process.env.HYPERFRAMES_BROWSER_PATH, args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 const p = await b.newPage({ viewport: { width: +o.w, height: +o.h }, deviceScaleFactor: 1 });
 await p.clock.install({ time: 0 });
+if (o.notour) {  // --notour 1: start with prefers-reduced-motion "on" so the idle tour never starts, then switch it off
+  await p.addInitScript(() => {
+    window.__still = true; const mm = window.matchMedia.bind(window);
+    window.matchMedia = (q) => q.includes("reduced-motion") ? { get matches() { return window.__still; }, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : mm(q);
+  });
+}
 await p.goto(page.startsWith("file:") || page.startsWith("http") ? page : "file://" + resolve(page));
 await p.clock.runFor(600);
+if (o.notour) await p.evaluate(() => { window.__still = false; });
 const box = await (await p.$(o.sel)).boundingBox();
 const clip = { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width / 2) * 2, height: Math.round(box.height / 2) * 2 };
 for (let i = 0; i < n; i++) {
@@ -26,6 +33,8 @@ for (let i = 0; i < n; i++) {
   while (actions.length && t >= actions[0].t) {
     const a = actions.shift();
     if (a.click) await p.click(a.click, { force: true });
+    if (a.hover) await p.hover(a.hover, { force: true });
+    if (a.mouse) await p.mouse.move(a.mouse[0], a.mouse[1]);
     if (a.key) await p.keyboard.press(a.key);
     if (a.type) await p.keyboard.type(a.type);
   }

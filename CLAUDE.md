@@ -94,4 +94,6 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Las páginas con WebGL (fuego del raptor, ripple-tank) van con swiftshader a ~25-30 s por frame: grabarlas a 15 fps y en segundo plano. Las SVG puras van rápidas.
 - Tarjeta `clip` (plantilla base): `"card": "clip", "data": {"src": "x.mp4", "bg": "#fff", "top": 520, "h": 610, "tag": "texto opcional", "credit": "Ejemplo de Anatomy (MIT)"}`.
   El `<video>` y sus etiquetas van fuera de `#layer` (HyperFrames no permite un vídeo con tiempo dentro de un elemento con tiempo). Sin `title` en esas escenas: la caja ocupa de 520 a 1130 y no pisa al robot ni a la checklist. El clip debe durar al menos lo que la escena.
+- Sincronizar un evento del clip con la voz: `"event": 4.0` (segundo del clip en que pasa, p. ej. el hover que lo desmonta), `"sync_word": "clic"`, `"cursor": true` (cursor que entra y hace clic). Se resuelve con `data-media-start` (recorte), nunca con seek.
+- Los ejemplos de Anatomy tienen un "tour" automático que desmonta la figura al poco de cargar. Para grabar el momento exacto: `--notour 1` y la acción `{"t":4.0,"hover":".rp-stage"}`.
 - Crédito obligatorio cuando se usan los ejemplos del repo: "Ejemplo de Anatomy (MIT)" en el clip y el repo citado en el copy.

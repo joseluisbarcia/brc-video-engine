@@ -128,7 +128,10 @@
     "tag": "clic → se desmonta",
     "h": 640,
     "credit": "Ejemplo de Anatomy (MIT)",
-    "bg": "#353734"
+    "bg": "#F4F4F1",
+    "event": 4.0,
+    "sync_word": "clic",
+    "cursor": true
    }
   },
   {
