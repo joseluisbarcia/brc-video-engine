@@ -17,6 +17,9 @@ MODEL = cfg.get("elevenlabs_model") or conf.get("elevenlabs_model", "eleven_mult
 KEY = os.environ.get("ELEVENLABS_API_KEY")
 VS = {"stability": 0.30, "similarity_boost": 0.80, "style": 0.60, "use_speaker_boost": True}
 VS.update(cfg.get("voice_settings", {}))
+_AD = cfg.get("ad", "competencia")
+if _AD != "competencia" and "AD_SCENES" not in globals():   # otros guiones reutilizan este motor
+    exec(open(os.path.join(HERE, f"ad_{_AD}.py")).read()); sys.exit(0)
 SECTOR = cfg.get("sector", "reformas")
 Q = {"reformas": ("reformas", "reformas cerca de mí"), "urgencias": ("un fontanero", "fontanero cerca de mí")}[SECTOR]
 
@@ -24,7 +27,7 @@ RED, GREEN, AMBER, INK, MUTED, BG = "#E5484D", "#18A058", "#F0A020", "#111317", 
 
 # ------------------------------------------------------------------ guion (voz). Captions/eventos por índice de palabra.
 HOT = {"stability": 0.18, "style": 0.9}
-SCENES = [
+SCENES = globals().get("AD_SCENES") or [
  {"id": "hook", "tts": "¡Tu competencia no es mejor que tú! ¡Sale antes!", "vs": HOT},
  {"id": "search", "tts": f"Quien busca {Q[0]} cerca… llama a uno de los tres primeros.", "vs": {"stability": 0.25, "style": 0.75}},
  {"id": "seven", "tts": "¿Y tu negocio? ¡Séptimo!", "vs": HOT},
@@ -74,7 +77,7 @@ for i, s in enumerate(SCENES):
     x, ws = tts(i)
     s["start"] = round(t, 3); s["vo"] = round(t + (0 if i == 0 else LEAD), 3)
     s["w"] = [round(s["vo"] + q, 3) for q in ws]; s["vdur"] = len(x) / SR
-    tail = {"hook": 0.2, "seven": 0.35, "gauge": 0.5, "chart": 0.4, "analysis": 2.0, "cta": 1.6}.get(s["id"], 0.25)
+    tail = {"hook": 0.2, "seven": 0.35, "gauge": 0.5, "chart": 0.4, "analysis": 2.0, "cta": 1.6, "phones": 0.35, "grid": 0.45}.get(s["id"], 0.25)
     s["dur"] = round((s["vo"] - s["start"]) + s["vdur"] + tail, 3)
     s["end"] = round(s["start"] + s["dur"], 3)
     voice_parts.append((s["vo"], x)); t += s["dur"]
@@ -616,7 +619,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{BG}}}
 js_all = "\n".join(JS)
 page = f'''<!doctype html>
 <html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width={W}, height={H}"/>
-<script src="assets/js/gsap.min.js"></script><style>{CSS}</style></head><body>
+<script src="assets/js/gsap.min.js"></script><style>{CSS}{globals().get("EXTRA_CSS", "")}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL:.3f}" data-width="{W}" data-height="{H}">
 <div id="dots"></div><div id="cam"><div id="drift">{"".join(HTML)}</div></div><div id="flash"></div>
 <audio id="vo" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
