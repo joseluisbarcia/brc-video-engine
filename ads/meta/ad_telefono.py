@@ -72,6 +72,18 @@ worker = f'''<div id="wkw" class="abs" style="left:0;top:0;width:1080px;height:1
  <path d="M372 600 Q350 640 392 662 L448 650 Q470 620 452 592 Z" fill="{SK}"/>
  <path d="M372 604 Q356 586 368 570" stroke="{SK}" stroke-width="22" stroke-linecap="round" fill="none"/>
 </svg></div>'''
+if SECTOR == "urgencias" and not globals().get("_IA"):   # fontanero con llave inglesa y tubería que gotea
+    exec(open(os.path.join(HERE, "chars.py")).read())
+    worker = char_svg("wk", "fontanero", "angry", ("phone", "wrench"), x=190, y=760, w=700)
+    pipe = ('<svg id="pipe" class="abs" style="left:680px;top:900px;z-index:7;overflow:visible" width="440" height="120" viewBox="0 0 440 120">'
+            '<rect x="60" y="20" width="400" height="44" rx="8" fill="#AEB6C1"/><rect x="60" y="20" width="400" height="12" rx="6" fill="#D3D9E0"/>'
+            '<rect x="120" y="12" width="26" height="60" rx="6" fill="#8D96A2"/><path d="M60 42 Q20 42 20 82 L20 104" stroke="#AEB6C1" stroke-width="44" fill="none"/>'
+            '<rect x="-4" y="96" width="48" height="20" rx="6" fill="#8D96A2"/></svg>')
+    add(pipe)
+    for k in range(4):
+        add(f'<div id="drop{k}" class="drop" style="left:692px;top:1016px"></div>')
+        js(f'tl.fromTo("#drop{k}",{{opacity:1,y:0,scaleY:.6}},{{opacity:1,y:330,scaleY:1.3,duration:0.5,ease:"power2.in",repeat:{max(1, int(S["hook"]["end"] / 0.55))},repeatDelay:0.13}},{k * 0.14:.3f});')
+    js(f'tl.to("#pipe,.drop",{{y:"+=900",opacity:0,duration:0.35,ease:"power3.in"}},{S["hook"]["end"] - 0.3:.3f});')
 add(worker)
 add(f'''<div id="{hk}" class="abs" style="left:0;top:300px;width:1080px;z-index:20;text-align:center">
   <div class="hk1" style="font-size:132px"><span id="{hk}a">¿Tu</span> <span id="{hk}b">teléfono</span></div>
@@ -96,6 +108,10 @@ js('tl.fromTo("#wkglow",{opacity:.25},{opacity:.85,duration:0.18,yoyo:true,repea
 js(f'tl.to("#wk",{{rotation:2.5,x:8,duration:0.05,yoyo:true,repeat:9,transformOrigin:"50% 100%",ease:"none"}},{tM + 0.05:.3f});')
 js(f'tl.to("#wkph",{{rotation:-22,duration:0.12,yoyo:true,repeat:3,transformOrigin:"400px 600px"}},{tM + 0.1:.3f});')
 js(f'tl.to("#wkw",{{y:1000,opacity:0,duration:0.35,ease:"power3.in"}},{s0["end"] - 0.3:.3f});')
+if SECTOR == "urgencias":
+    js('tl.fromTo("#wkwr",{rotation:-20,transformOrigin:"121px 330px"},{rotation:-8,duration:0.14,yoyo:true,repeat:5,ease:"sine.inOut"},0.1);')
+    js(f'tl.to("#wkwr",{{keyframes:[{{rotation:-60,duration:0.12}},{{rotation:28,duration:0.1,ease:"power4.in"}},{{rotation:-20,duration:0.3,ease:"back.out(2)"}}],transformOrigin:"121px 330px"}},{tM - 0.2:.3f});')
+    burst(660, 1380, tM + 0.05, "#3B8BEB", 18, 220); burst(660, 1380, tM + 0.1, "#9CC9FF", 10, 150)
 
 # ================================================================== DOS MÓVILES: silencio vs no para
 s1p = S["phones"]
@@ -275,6 +291,7 @@ EXTRA_CSS = f'''
 .grb{{display:inline-block;font:400 210px/1 "Cal Sans";color:#fff;background:{GREEN};padding:24px 56px 12px;border-radius:40px;box-shadow:0 30px 70px rgba(24,160,88,.5),0 10px 0 #0F7A40;letter-spacing:.02em}}
 .pgrid{{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px}}.pc{{margin:8px 0}}
 .lvl{{margin-left:auto;font:400 40px "Cal Sans";color:{RED}}}
+.drop{{position:absolute;width:22px;height:30px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:#3B8BEB;opacity:0;z-index:8;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}}
 .lupa{{position:absolute;z-index:14;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25))}}
 '''
 exec(_src[_i("# fondo vivo: puntos que derivan"):])

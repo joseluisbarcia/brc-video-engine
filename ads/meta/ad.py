@@ -22,6 +22,7 @@ if _AD != "competencia" and "AD_SCENES" not in globals():   # otros guiones reut
     exec(open(os.path.join(HERE, f"ad_{_AD}.py")).read()); sys.exit(0)
 SECTOR = cfg.get("sector", "reformas")
 Q = {"reformas": ("reformas", "reformas cerca de mí"), "urgencias": ("un fontanero", "fontanero cerca de mí")}[SECTOR]
+if cfg.get("q"): Q = tuple(cfg["q"])
 
 RED, GREEN, AMBER, INK, MUTED, BG = "#E5484D", "#18A058", "#F0A020", "#111317", "#6B7079", "#F4F3EF"
 
@@ -239,6 +240,30 @@ for k, (el, wi) in enumerate(((f"{hk}c", 2), (f"{hk}d", 3), (f"{hk}e", 4))):
     kick(wt("hook", wi), 1.03 + 0.01 * k)
 js(f'tl.to("#{hk}u path",{{strokeDashoffset:0,duration:0.3,ease:"power2.out"}},{wt("hook", 4) + 0.15:.3f});')
 js(f'tl.to("#{hk}",{{y:-260,opacity:0,scale:.7,duration:0.22,ease:"power3.in"}},{tS - 0.18:.3f});')
+if cfg.get("hook") == "race":   # carrera: Tu competencia sale disparada, Tu negocio se queda clavado
+    exec(open(os.path.join(HERE, "chars.py")).read())
+    outfit = cfg.get("outfit", "cerrajero")
+    add('<svg id="track" class="abs" style="left:0;top:1290px;z-index:5" width="1080" height="120" viewBox="0 0 1080 120"><rect y="30" width="1080" height="90" fill="#E3DED4"/>'
+        '<path d="M0 34 H1080" stroke="#fff" stroke-width="8" stroke-dasharray="40 26"/><text x="540" y="100" text-anchor="middle" font-family="Cal Sans" font-size="54" fill="#fff" letter-spacing="8">SALIDA</text></svg>')
+    add(char_svg("rcN", outfit, "angry", ("phone",), x=40, y=740, w=470, z=7))
+    add(char_svg("rcC", outfit, "smug", ("key",), x=570, y=740, w=470, z=7))
+    add(f'<div id="rlN" class="rlab" style="left:60px;top:790px;color:{RED}"><i style="background:{RED}"></i>Tu negocio</div>')
+    add(f'<div id="rlC" class="rlab" style="left:600px;top:790px;color:{GREEN}"><i style="background:{GREEN}"></i>Tu competencia</div>')
+    char_anims("rcN", 0, tS, tP, "angry", js); char_anims("rcC", 0, tS - 0.6, tS, "smug", js)
+    # pistoletazo
+    add(f'<div id="pum" class="pum" style="left:600px;top:1180px">¡PUM!</div>')
+    js(f'tl.fromTo("#pum",{{opacity:0,scale:.2,rotation:-20}},{{opacity:1,scale:1,rotation:8,duration:0.16,ease:"back.out(3)"}},{tS - 0.12:.3f});')
+    js(f'tl.to("#pum",{{opacity:0,scale:1.4,duration:0.25}},{tS + 0.25:.3f});')
+    # la competencia sale disparada (inclinada, con líneas de velocidad y polvo)
+    js(f'tl.to("#rcC",{{rotation:-12,transformOrigin:"50% 100%",duration:0.08}},{tS - 0.1:.3f});')
+    js(f'tl.to("#rcCw,#rlC",{{x:1200,duration:0.38,ease:"power3.in"}},{tS - 0.05:.3f});')
+    for k in range(4):
+        u = uid("spd"); add(f'<div id="{u}" class="spd" style="left:{560 - k * 30}px;top:{900 + k * 90}px;width:{220 - k * 30}px"></div>')
+        js(f'tl.fromTo("#{u}",{{opacity:0,scaleX:.2,x:0}},{{opacity:.85,scaleX:1,x:300,duration:0.3,ease:"power2.out",immediateRender:false}},{tS:.3f});')
+        js(f'tl.to("#{u}",{{opacity:0,duration:0.2}},{tS + 0.3:.3f});')
+    burst(780, 1300, tS + 0.05, "#CFC6B5", 16, 200); burst(780, 1300, tS + 0.15, "#E3DED4", 10, 140)
+    js(f'tl.to("#rlN",{{scale:1.15,duration:0.15,yoyo:true,repeat:3}},{tS + 0.1:.3f});')
+    js(f'tl.to("#rcNw,#rlN,#track",{{y:1000,opacity:0,duration:0.32,ease:"power3.in"}},{tP - 0.12:.3f});')
 sa = "sa"
 add(f'<div id="{sa}" class="abs" style="left:0;top:520px;width:1080px;z-index:21;text-align:center"><span id="{sa}b" class="sab">¡Sale antes!</span></div>')
 js(f'tl.set("#{sa}",{{opacity:0}},0);tl.set("#{sa}",{{opacity:1}},{tS - 0.08:.3f});')
@@ -530,6 +555,9 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{BG}}}
 .chip{{display:inline-flex;align-items:center;gap:8px;background:{INK};color:#fff;font:700 26px "Inter";padding:12px 20px 12px 14px;border-radius:999px;opacity:0}}
 /* ---- cierre */
 .objt{{position:absolute;text-align:center;font:700 30px "Inter";color:{MUTED};opacity:0}}
+.rlab{{position:absolute;z-index:9;display:flex;align-items:center;gap:10px;font:700 32px "Inter";background:#fff;padding:8px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.1)}}.rlab i{{width:16px;height:16px;border-radius:50%}}
+.pum{{position:absolute;z-index:22;opacity:0;font:400 96px/1 "Cal Sans";color:#fff;background:{AMBER};padding:18px 30px 10px;border-radius:30px;box-shadow:0 16px 40px rgba(240,160,32,.45)}}
+.spd{{position:absolute;z-index:8;height:12px;border-radius:6px;background:#CFC6B5;opacity:0;transform-origin:0 50%}}
 .grc{{display:inline-block;color:#fff;background:{GREEN};padding:10px 28px 0;border-radius:26px;box-shadow:0 18px 40px rgba(24,160,88,.45),0 7px 0 #0F7A40}}
 .ecta{{position:absolute;left:0;top:40px;width:1080px;text-align:center;font:400 124px/1.0 "Cal Sans";opacity:0}}
 .esub{{position:absolute;left:0;top:320px;width:1080px;text-align:center;font:700 60px "Inter";color:{MUTED};opacity:0}}
