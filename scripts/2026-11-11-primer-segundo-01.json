@@ -260,10 +260,11 @@
      "color": "accent"
     },
     {
-     "at": "funciona.",
+     "at": "hero",
      "fx": "confetti",
      "x": 540,
-     "y": 700
+     "y": 700,
+     "lead": -0.4
     }
    ]
   },
