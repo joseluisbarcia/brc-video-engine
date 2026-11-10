@@ -1,0 +1,254 @@
+{
+ "id": "2026-11-11-repos-pdf-01",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.1,
+ "checklist_title": "3 REPOS GRATIS · PDF",
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más 🤖",
+  "hold": 2.2
+ },
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
+ "source": "estructura E2 (lista gratis, 'el tres es mi favorito'); estrellas, licencia y actividad comprobadas con la API de GitHub el 10-nov-2026; funciones sacadas de cada README",
+ "scenes": [
+  {
+   "label": "// pdf gratis",
+   "chapter": "el gancho",
+   "text": "¿Pagas Adobe por tus PDFs? Hay tres repos gratis.",
+   "tts": "¿Pagas Adobi por tus PDFs? Hay tres repos gratis.",
+   "hero": "gratis.",
+   "card": "versus",
+   "stamp": {
+    "text": "GRATIS",
+    "at": 0.35,
+    "color": "good",
+    "rot": -7,
+    "hold": 1.6
+   },
+   "poses": [
+    [
+     "start",
+     "señalar"
+    ],
+    [
+     "hero",
+     "sorpresa"
+    ]
+   ],
+   "data": {
+    "bad": {
+     "tag": "DE PAGO",
+     "title": "Adobe Acrobat",
+     "hero": "Suscripción mensual",
+     "flag": "€ CADA MES"
+    },
+    "good": {
+     "tag": "GRATIS",
+     "title": "3 repos de GitHub",
+     "hero": "Código abierto",
+     "flag": "✓ 0 €"
+    }
+   },
+   "beats": [
+    {
+     "at": "PDFs?",
+     "fx": "sticker",
+     "text": "3",
+     "sub": "repos",
+     "x": 880,
+     "y": 560,
+     "color": "accent",
+     "rot": 9,
+     "hold": 1.4
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Editar PDF",
+   "check": "Editar PDF",
+   "text": "Uno: Stirling PDF. Une, firma y comprime. ¿Y el dos?",
+   "tts": "Uno: Stírlin PDF. Une, firma y comprime. ¿Y el dos?",
+   "hero": "Stirling PDF.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pensar"
+    ]
+   ],
+   "data": {
+    "owner": "Stirling-Tools",
+    "name": "Stirling-PDF",
+    "desc": "Edita, une, firma, comprime y convierte PDFs.",
+    "stars": 96000,
+    "license": "Open source",
+    "lang": "TypeScript",
+    "alt": "Adobe Acrobat"
+   },
+   "beats": [
+    {
+     "at": "comprime.",
+     "fx": "sticker",
+     "text": "+50",
+     "sub": "herramientas",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 8,
+     "hold": 1.6
+    },
+    {
+     "at": "firma",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Escaneos",
+   "check": "Escaneos",
+   "text": "Dos: Paddle OCR. Facturas escaneadas a datos. El tres es mi favorito.",
+   "tts": "Dos: Pádel OCR. Facturas escaneadas a datos. El tres es mi favorito.",
+   "hero": "OCR.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "explica"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "guiño"
+    ]
+   ],
+   "data": {
+    "owner": "PaddlePaddle",
+    "name": "PaddleOCR",
+    "desc": "Escaneos y fotos de documentos a texto y datos.",
+    "stars": 92000,
+    "license": "Apache-2.0",
+    "lang": "Python",
+    "alt": "Teclear a mano"
+   },
+   "beats": [
+    {
+     "at": "datos.",
+     "fx": "sticker",
+     "text": "100+",
+     "sub": "idiomas",
+     "x": 860,
+     "y": 560,
+     "color": "accent",
+     "rot": -7,
+     "hold": 1.4
+    },
+    {
+     "at": "favorito.",
+     "fx": "stamp",
+     "text": "EL 3 →",
+     "x": 560,
+     "y": 1010,
+     "color": "gold",
+     "rot": -6,
+     "size": 100,
+     "hold": 1.0
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Para la IA",
+   "check": "Para la IA",
+   "text": "Tres: MarkItDown, de Microsoft. Word, Excel o PDF, listo para la IA.",
+   "tts": "Tres: Markitdaun, de Maicrosoft. Word, Excel o PDF, listo para la IA.",
+   "hero": "MarkItDown,",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "sorpresa"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pulgar"
+    ]
+   ],
+   "data": {
+    "owner": "microsoft",
+    "name": "markitdown",
+    "desc": "Word, Excel, PowerPoint o PDF a texto para la IA.",
+    "stars": 194000,
+    "license": "MIT",
+    "lang": "Python",
+    "alt": "Copiar y pegar"
+   },
+   "beats": [
+    {
+     "at": "hero",
+     "fx": "stamp",
+     "text": "MI FAVORITO",
+     "x": 560,
+     "y": 1010,
+     "color": "accent",
+     "rot": -7,
+     "size": 96,
+     "hold": 1.6
+    },
+    {
+     "at": "IA.",
+     "fx": "confetti",
+     "x": 540,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Sígueme y comenta PDF y te mando los enlaces. Y recuerda:",
+   "tts": "Sígueme y comenta PDF y te mando los enlaces. Y recuerda:",
+   "hero": "PDF",
+   "card": "cta",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ]
+   ],
+   "data": {
+    "keyword": "PDF",
+    "commenter": "tu_negocio",
+    "doc": "3 repos gratis para PDF",
+    "doc_sub": "Enlaces y cómo instalarlos",
+    "tagline": "IA para negocios"
+   }
+  }
+ ]
+}

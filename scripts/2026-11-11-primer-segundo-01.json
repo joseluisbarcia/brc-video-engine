@@ -1,0 +1,292 @@
+{
+ "id": "2026-11-11-primer-segundo-01",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.1,
+ "checklist_title": "EL PRIMER SEGUNDO",
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más 🤖",
+  "hold": 2.2
+ },
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
+ "source": "estructura E4 (nuestro propio experimento) con cifras reales de resultados/metricas.md: 33,5 % pasa de 3 s en IG (1er reel); TikTok: 'la mayoría dejaron de ver el vídeo tras 0:01'",
+ "scenes": [
+  {
+   "label": "// datos reales",
+   "chapter": "el gancho",
+   "text": "Mi reel no fue viral. Dos de cada tres se fueron en tres segundos.",
+   "tts": "Mi reel no fue viral. Dos de cada tres se fueron en tres segundos.",
+   "hero": "viral.",
+   "card": "versus",
+   "stamp": {
+    "text": "2 DE 3 SE VAN",
+    "at": 0.35,
+    "color": "bad",
+    "rot": -7,
+    "hold": 1.8
+   },
+   "poses": [
+    [
+     "start",
+     "encoger"
+    ],
+    [
+     "hero",
+     "sorpresa"
+    ]
+   ],
+   "data": {
+    "bad": {
+     "tag": "ANTES",
+     "title": "Fotograma 0",
+     "hero": "Casi vacío",
+     "flag": "SE VAN"
+    },
+    "good": {
+     "tag": "AHORA",
+     "title": "Fotograma 0",
+     "hero": "Gancho entero",
+     "flag": "✓ SE QUEDAN"
+    }
+   },
+   "beats": [
+    {
+     "at": "segundos.",
+     "fx": "sticker",
+     "text": "3 s",
+     "sub": "y adiós",
+     "x": 880,
+     "y": 560,
+     "color": "bad",
+     "rot": 8,
+     "hold": 1.4
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "El fallo",
+   "check": "El fallo",
+   "text": "¿El fallo? El primer fotograma estaba casi vacío.",
+   "tts": "¿El fallo? El primer fotograma estaba casi vacío.",
+   "hero": "vacío.",
+   "card": "noentry",
+   "poses": [
+    [
+     "start",
+     "pensar"
+    ],
+    [
+     "hero",
+     "tapa_boca"
+    ]
+   ],
+   "data": {
+    "items": [
+     {
+      "icon": "📝",
+      "t": "FRASE ENTERA",
+      "word": "primer"
+     },
+     {
+      "icon": "🃏",
+      "t": "TARJETA",
+      "word": "fotograma"
+     },
+     {
+      "icon": "🎬",
+      "t": "MOVIMIENTO",
+      "word": "vacío"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "at": "vacío.",
+     "fx": "stamp",
+     "text": "VACÍO",
+     "x": 560,
+     "y": 1010,
+     "color": "bad",
+     "rot": -8,
+     "size": 110,
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "TikTok",
+   "check": "TikTok",
+   "text": "¿Y TikTok? Peor: la mayoría se iba en el segundo uno.",
+   "tts": "¿Y TikTok? Peor: la mayoría se iba en el segundo uno.",
+   "hero": "uno.",
+   "card": "term",
+   "poses": [
+    [
+     "start",
+     "mira"
+    ],
+    [
+     "hero",
+     "sorpresa"
+    ]
+   ],
+   "data": {
+    "file": "TikTok · estadísticas",
+    "cmd": "ver retención del vídeo",
+    "lines": [
+     "0:00 → empiezan a verlo",
+     "0:01 → la mayoría se va"
+    ],
+    "ok": "dato real de mi cuenta"
+   },
+   "beats": [
+    {
+     "at": "mayoría",
+     "fx": "shake",
+     "amp": 10
+    },
+    {
+     "at": "uno.",
+     "fx": "sticker",
+     "text": "0:01",
+     "sub": "y fuera",
+     "x": 860,
+     "y": 560,
+     "color": "bad",
+     "rot": -8,
+     "hold": 1.4
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "El cambio",
+   "check": "El cambio",
+   "text": "Así que cambié el motor: todo sale en el segundo cero.",
+   "tts": "Así que cambié el motor: todo sale en el segundo cero.",
+   "hero": "cero.",
+   "card": "claude",
+   "poses": [
+    [
+     "start",
+     "explica"
+    ],
+    [
+     "hero",
+     "pulgar"
+    ]
+   ],
+   "data": {
+    "prompt": "que el gancho salga entero en el fotograma 0",
+    "steps": [
+     "Frase entera",
+     "Tarjeta en pantalla",
+     "Se mueve desde t=0",
+     "Re-gancho cada 5 s"
+    ],
+    "steps_sub": [
+     "fotograma 0",
+     "fotograma 0",
+     "t = 0",
+     "hooklint"
+    ]
+   },
+   "beats": [
+    {
+     "at": "motor:",
+     "fx": "sticker",
+     "text": "MOTOR",
+     "sub": "v2",
+     "x": 860,
+     "y": 560,
+     "color": "accent",
+     "rot": 7,
+     "hold": 1.4
+    },
+    {
+     "at": "cero.",
+     "fx": "stamp",
+     "text": "0,0 s",
+     "x": 560,
+     "y": 1010,
+     "color": "good",
+     "rot": -6,
+     "size": 110,
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "¿Funciona?",
+   "check": "¿Funciona?",
+   "text": "¿Funciona? Este vídeo está hecho así. Si sigues aquí, funciona.",
+   "tts": "¿Funciona? Este vídeo está hecho así. Si sigues aquí, funciona.",
+   "hero": "aquí,",
+   "card": "chart",
+   "poses": [
+    [
+     "start",
+     "pensar"
+    ],
+    [
+     "hero",
+     "celebra"
+    ]
+   ],
+   "data": {
+    "title": "ESTE VÍDEO",
+    "sub": "// hecho igual",
+    "here": "TÚ, AQUÍ",
+    "end": "¡funciona!",
+    "end_sub": "sigues viendo",
+    "now": "AHORA"
+   },
+   "beats": [
+    {
+     "at": "así.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    },
+    {
+     "at": "funciona.",
+     "fx": "confetti",
+     "x": 540,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Sígueme y comenta GANCHO y te mando la guía. Y recuerda:",
+   "tts": "Sígueme y comenta GANCHO y te mando la guía. Y recuerda:",
+   "hero": "GANCHO",
+   "card": "cta",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ]
+   ],
+   "data": {
+    "keyword": "GANCHO",
+    "commenter": "tu_negocio",
+    "doc": "El primer segundo",
+    "doc_sub": "Checklist del gancho",
+    "tagline": "IA para negocios"
+   }
+  }
+ ]
+}
