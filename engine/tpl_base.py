@@ -48,6 +48,9 @@ def build_base():
     RB = _rb.Rich(_NS(js=js, place=place, pop=pop, kick=kick, whoosh=whoosh, tick=tick, wtime=wtime, esc=esc,
                       chars=chars, typed=typed, counter=counter, W=W, H=H, ACC=ACC, INK=INK, GOOD=GOOD, BAD=BAD,
                       CREAM=CREAM, SR=SR, CURSOR=CURSOR))
+    if SFX_MIN:  # keep only isolated accents: thud (stamps/key facts) and sparkle (CTA)
+        for _k in list(RB.sfx):
+            if _k not in ("thud", "sparkle"): RB.sfx[_k] = lambda *a, **k: np.zeros(1)
 
     # ------------------------------------------------------------ cards
     def card_subs(s, sid):

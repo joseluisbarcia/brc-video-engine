@@ -24,7 +24,9 @@ B = cfg["brand"]
 os.makedirs(os.path.join(ROOT, "assets/audio"), exist_ok=True)
 
 # ---------------------------------------------------------------- voice
-def tts(text, out):
+VOICE_SETTINGS = {"stability": 0.30, "similarity_boost": 0.80, "style": 0.60, "use_speaker_boost": True}
+VOICE_SETTINGS.update(cfg.get("voice_settings", {}))
+def tts(text, out, prev="", nxt=""):
     """ElevenLabs if ELEVENLABS_API_KEY + voice id are set, else local Kokoro (free, draft quality)."""
     key = os.environ.get("ELEVENLABS_API_KEY")
     el_voice = cfg.get("elevenlabs_voice_id") or os.environ.get("ELEVENLABS_VOICE_ID")
@@ -35,7 +37,8 @@ def tts(text, out):
             req = urllib.request.Request(
                 f"https://api.elevenlabs.io/v1/text-to-speech/{el_voice}/with-timestamps?output_format=pcm_24000",
                 data=json.dumps({"text": text, "model_id": cfg.get("elevenlabs_model", "eleven_multilingual_v2"),
-                                 "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3}}).encode(),
+                                 "voice_settings": VOICE_SETTINGS,
+                                 **({"previous_text": prev} if prev else {}), **({"next_text": nxt} if nxt else {})}).encode(),
                 headers={"xi-api-key": key, "Content-Type": "application/json"})
             res = json.loads(urllib.request.urlopen(req, timeout=120).read())
             pcm = base64.b64decode(res["audio_base64"])
@@ -79,11 +82,12 @@ if DARK:  # navy editor template (tpl_dark.py)
 voices = []
 for i, s in enumerate(cfg["scenes"]):
     import hashlib
-    engine_id = ("el:" + str(cfg.get("elevenlabs_voice_id") or os.environ.get("ELEVENLABS_VOICE_ID")) + str(cfg.get("elevenlabs_model"))) if USE_EL else ("kokoro:" + str(cfg.get("voice")) + str(cfg.get("speed")))
+    engine_id = ("el:" + str(cfg.get("elevenlabs_voice_id") or os.environ.get("ELEVENLABS_VOICE_ID")) + str(cfg.get("elevenlabs_model")) + json.dumps(VOICE_SETTINGS, sort_keys=True)) if USE_EL else ("kokoro:" + str(cfg.get("voice")) + str(cfg.get("speed")))
     h = hashlib.sha1((s["tts"] + engine_id).encode()).hexdigest()[:12]
     os.makedirs(os.path.join(ROOT, "assets/audio/cache"), exist_ok=True)
     wav = os.path.join(ROOT, f"assets/audio/cache/{h}.wav")
-    _, x, sr = tts(s["tts"], wav)
+    _sc = cfg["scenes"]
+    _, x, sr = tts(s["tts"], wav, _sc[i - 1]["tts"] if i > 0 else "", _sc[i + 1]["tts"] if i + 1 < len(_sc) else "")
     x, cut = trim_silence(x)
     voices.append((x, sr)); s["vo_dur"] = len(x) / sr
     words = s["text"].split(); hero = s["hero"].split()
@@ -159,12 +163,15 @@ def kick():
 def hat():
     n = int(0.04 * SR); return rng.standard_normal(n) * env(n, 0.0005, 0.01)
 
+# SFX: "minimal" (default, feedback 10-nov): no whoosh/pop/tick/click/swish on transitions or words;
+# only isolated accents (thud on stamps, sparkle on the CTA). "full" restores the old dense layer.
+SFX_MIN = cfg.get("sfx", "minimal") == "minimal"
 BPM = 116; beat = 60 / BPM
 for k in range(int(TOTAL / beat)):
     bt = k * beat
     if bt > TOTAL - 1.0: break
     if k % 2 == 0: place(kick(), bt, 0.22)
-    place(hat(), bt + beat / 2, 0.035)
+    if not SFX_MIN: place(hat(), bt + beat / 2, 0.035)
 # soft pad (Am7-ish), slow swell
 tt = np.arange(len(mix)) / SR
 pad = sum(np.sin(2 * np.pi * f * tt) for f in (110, 164.8, 196, 261.6)) / 4
@@ -174,6 +181,7 @@ mix += pad * 0.03
 for i, s in enumerate(cfg["scenes"]):
     for k, wt in enumerate(s["wtimes"]):
         pass  # sin tic por palabra (feedback 6 nov)
+    if SFX_MIN: continue
     place(pop(), s["hero_t"], 0.35)
     place(pop(), s["start"] + 0.2, 0.18)
     if i > 0:
@@ -187,6 +195,9 @@ def write_wav(path, x):
         w.writeframes((x * 32767).astype(np.int16).tobytes())
 write_wav(os.path.join(ROOT, "assets/audio/voice.wav"), vo * 0.95)
 write_wav(os.path.join(ROOT, "assets/audio/fx.wav"), mix)
+if SFX_MIN:  # from here on (templates), these accents are silent
+    _sil = lambda *a, **k: np.zeros(1)
+    pop = tick = whoosh = glitch = kick = _sil
 
 if BASE:
     build_base(); sys.exit(0)
