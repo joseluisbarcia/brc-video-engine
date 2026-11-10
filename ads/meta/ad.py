@@ -29,13 +29,13 @@ RED, GREEN, AMBER, INK, MUTED, BG = "#E5484D", "#18A058", "#F0A020", "#111317", 
 HOT = {"stability": 0.18, "style": 0.9}
 SCENES = globals().get("AD_SCENES") or [
  {"id": "hook", "tts": "¡Tu competencia no es mejor que tú! ¡Sale antes!", "vs": HOT},
- {"id": "search", "tts": f"Quien busca {Q[0]} cerca… llama a uno de los tres primeros.", "vs": {"stability": 0.25, "style": 0.75}},
- {"id": "seven", "tts": "¿Y tu negocio? ¡Séptimo!", "vs": HOT},
- {"id": "gauge", "tts": "Su visibilidad: ¡ochenta y siete! La tuya… veintitrés.", "vs": {"stability": 0.22, "style": 0.8}},
- {"id": "chart", "tts": "Y cada mes, la distancia crece.", "vs": {"stability": 0.25, "style": 0.75}},
- {"id": "analysis", "tts": "Te hacemos un análisis gratis: dónde sales, quién te adelanta, y qué mejorar para pasarle.", "vs": {"stability": 0.25, "style": 0.75}},
+ {"id": "search", "tts": f"Quien busca {Q[0]} cerca llama a los tres primeros.", "vs": {"stability": 0.25, "style": 0.75}},
+ {"id": "seven", "tts": "¿Y tú? ¡Séptimo!", "vs": HOT},
+ {"id": "gauge", "tts": "Su BRC Score: ¡ochenta y siete! El tuyo: veintitrés.", "vs": {"stability": 0.22, "style": 0.8}},
+ {"id": "analysis", "tts": "Te hacemos un análisis gratis: dónde sales, quién te adelanta y qué mejorar.", "vs": {"stability": 0.25, "style": 0.75}},
  {"id": "cta", "tts": "¡Pídelo aquí! Son dos minutos.", "vs": HOT},
 ]
+if not globals().get("AD_SCENES"): AD_TAIL = {"analysis": 0.6}
 
 # ------------------------------------------------------------------ voz
 SR = 24000
@@ -77,7 +77,9 @@ for i, s in enumerate(SCENES):
     x, ws = tts(i)
     s["start"] = round(t, 3); s["vo"] = round(t + (0 if i == 0 else LEAD), 3)
     s["w"] = [round(s["vo"] + q, 3) for q in ws]; s["vdur"] = len(x) / SR
-    tail = {"hook": 0.2, "seven": 0.35, "gauge": 0.5, "chart": 0.4, "analysis": 2.0, "cta": 1.6, "phones": 0.35, "grid": 0.45}.get(s["id"], 0.25)
+    _tl = {"hook": 0.15, "search": 0.12, "seven": 0.3, "gauge": 0.35, "chart": 0.4, "analysis": 2.0, "cta": 1.3, "phones": 0.2, "grid": 0.3}
+    _tl.update(globals().get("AD_TAIL") or {})
+    tail = _tl.get(s["id"], 0.25)
     s["dur"] = round((s["vo"] - s["start"]) + s["vdur"] + tail, 3)
     s["end"] = round(s["start"] + s["dur"], 3)
     voice_parts.append((s["vo"], x)); t += s["dur"]
@@ -257,7 +259,8 @@ for j, at in enumerate((tP + 0.4, S["search"]["start"] + 0.9)):
 # búsqueda: escribir query; top 3 resaltados, llamadas
 s1 = S["search"]
 c1 = cap(s1["start"], wt("search", 4 if SECTOR == "reformas" else 5), f"Quien busca {Q[0]} cerca", 82, 300, WS("search", 0, 3 if SECTOR == "reformas" else 4))
-cap(wt("search", 4 if SECTOR == "reformas" else 5), s1["end"], "llama a uno de los <g>3 primeros</g>", 76, 310, WS("search", 4 if SECTOR == "reformas" else 5, 10 if SECTOR == "reformas" else 11))
+_sl = len(S["search"]["w"]) - 1
+cap(wt("search", 4 if SECTOR == "reformas" else 5), s1["end"], "llama a uno de los <g>3 primeros</g>" if "uno de" in S["search"]["tts"] else "llama a los <g>3 primeros</g>", 76 if "uno de" in S["search"]["tts"] else 90, 310, WS("search", 4 if SECTOR == "reformas" else 5, _sl))
 q = Q[1]; t_q = s1["start"] + 0.05; dq = min(1.1, 0.05 * len(q))
 js(f'(function(){{const el=document.querySelector("#{ph}q"),s={json.dumps(q)};const o={{n:0}};tl.to(o,{{n:s.length,duration:{dq:.3f},ease:"none",onUpdate:()=>{{el.textContent=s.slice(0,Math.round(o.n))}}}},{t_q:.3f});}})();')
 js(f'tl.set("#{ph}q",{{textContent:""}},0);')
@@ -284,13 +287,14 @@ for k in range(3):
     js(f'tl.to("#{pu}",{{opacity:0,y:-90,duration:0.4,ease:"power1.in"}},{t3 + 0.75 + k * 0.14:.3f});')
 # séptimo: la lista baja y aparece "Tu negocio" en el 7.º, en rojo y fuera de la vista
 s2 = S["seven"]
-cap(s2["start"], wt("seven", 3) - 0.02, "¿Y <r>tu negocio</r>?", 104, 300, WS("seven", 0, 2))
+_tu = S["seven"]["tts"].startswith("¿Y tú")
+cap(s2["start"], wt("seven", 2 if _tu else 3) - 0.02, "¿Y <r>tú</r>?" if _tu else "¿Y <r>tu negocio</r>?", 120 if _tu else 104, 300, WS("seven", 0, 1 if _tu else 2))
 js(f'tl.to("#{ph}top3",{{opacity:0,duration:0.2}},{s2["start"]:.3f});')
 for k in range(3, 7): js(f'tl.set("#{ph}r{k}",{{opacity:1}},{s2["start"]:.3f});')
 js(f'tl.to("#{ph}list",{{y:-420,duration:0.85,ease:"power3.inOut"}},{s2["start"] + 0.05:.3f});')
 js(f'tl.fromTo("#{ph}m3",{{opacity:0,y:-40,scale:.3}},{{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(2.5)"}},{s2["start"] + 0.6:.3f});')
 js(f'tl.fromTo("#{ph}ring",{{opacity:.9,scale:.2}},{{opacity:0,scale:2.2,duration:0.9,ease:"power2.out",repeat:2}},{s2["start"] + 0.7:.3f});')
-t7 = wt("seven", 3)
+t7 = wt("seven", 2 if _tu else 3)
 u7 = uid("st")
 add(f'<div id="{u7}" class="stamp" style="left:620px;top:600px"><b>7.º</b><small>fuera de la vista</small></div>')
 js(f'tl.fromTo("#{u7}",{{opacity:0,scale:2.8,rotation:14}},{{opacity:1,scale:1,rotation:-8,duration:0.22,ease:"expo.in"}},{t7 - 0.12:.3f});')
@@ -327,7 +331,7 @@ def gauge(gid, label, col, x, y, ej=True):
    <text x="34" y="300" font-family="Inter" font-weight="700" font-size="24" fill="#9AA0A8">0</text><text x="345" y="300" font-family="Inter" font-weight="700" font-size="24" fill="#9AA0A8">100</text>
   </svg>
   <div class="gval"><b id="{gid}n" style="color:{col}">0</b><span>/100</span></div>
-  <div class="gsub">Visibilidad en Google Maps {EJ if ej else ""}</div>
+  <div class="gsub" style="font-weight:700;font-size:26px;color:#3A3F47">BRC Score {EJ if ej else ""}</div>
  </div>''')
 def needle(gid, a, b, at, d=1.1, col=None):
     ra, rb = -120 + 240 * a / 100, -120 + 240 * b / 100
@@ -339,71 +343,28 @@ s3 = S["gauge"]
 ga, gb = "gC", "gN"
 gauge(ga, "Tu competencia", GREEN, 70, 470)
 gauge(gb, "Tu negocio", RED, 550, 470)
-cap(s3["start"], wt("gauge", 5) - 0.02, "Su visibilidad: <g>87</g>", 100, 300, WS("gauge", 0, 2))
-cap(wt("gauge", 5), s3["end"], "La tuya: <r>23</r>", 110, 300, WS("gauge", 5, 7))
+cap(s3["start"], wt("gauge", 6) - 0.02, "Su BRC Score: <g>87</g>", 100, 300, WS("gauge", 0, 3))
+cap(wt("gauge", 6), s3["end"], "El tuyo: <r>23</r>", 112, 300, WS("gauge", 6, 8))
 pop(f"#{ga}", s3["start"] + 0.02, 0.45, y=120, sc=.8); pop(f"#{gb}", s3["start"] + 0.12, 0.45, y=120, sc=.8)
 js(f'tl.set("#{ga}nd,#{gb}nd",{{rotation:-120,transformOrigin:"200px 200px"}},0);')
-needle(ga, 0, 87, wt("gauge", 2) - 0.1, 1.2); kick(wt("gauge", 2) + 0.3, 1.04)
-needle(gb, 0, 23, wt("gauge", 7) - 0.1, 1.0)
-js(f'tl.to("#{gb}",{{x:-8,duration:0.06,yoyo:true,repeat:5}},{wt("gauge", 7) + 0.5:.3f});')
-js(f'tl.fromTo("#{gb}",{{boxShadow:"0 20px 60px rgba(229,72,77,0)"}},{{boxShadow:"0 20px 60px rgba(229,72,77,.45)",duration:0.3,yoyo:true,repeat:3}},{wt("gauge", 7) + 0.4:.3f});')
-accent(wt("gauge", 7) + 0.5)
-burst(270, 760, wt("gauge", 2) + 0.9, GREEN, 14, 200)
+needle(ga, 0, 87, wt("gauge", 3) - 0.1, 1.2); kick(wt("gauge", 3) + 0.3, 1.04)
+needle(gb, 0, 23, wt("gauge", 8) - 0.1, 1.0)
+js(f'tl.to("#{gb}",{{x:-8,duration:0.06,yoyo:true,repeat:5}},{wt("gauge", 8) + 0.5:.3f});')
+js(f'tl.fromTo("#{gb}",{{boxShadow:"0 20px 60px rgba(229,72,77,0)"}},{{boxShadow:"0 20px 60px rgba(229,72,77,.45)",duration:0.3,yoyo:true,repeat:3}},{wt("gauge", 8) + 0.4:.3f});')
+accent(wt("gauge", 8) + 0.5)
+burst(270, 760, wt("gauge", 3) + 0.9, GREEN, 14, 200)
 t3c = uid("chip"); add(f'<div id="{t3c}" class="plus" style="left:150px;top:1095px">✓ en el top 3</div>')
-pop(f"#{t3c}", wt("gauge", 2) + 1.0, 0.3, y=20, sc=.5, ease="back.out(3)")
+pop(f"#{t3c}", wt("gauge", 3) + 1.0, 0.3, y=20, sc=.5, ease="back.out(3)")
 bang = uid("al"); add(f'<div id="{bang}" class="alert big" style="left:930px;top:450px">!</div>')
-tb = min(wt("gauge", 7) + 0.3, s3["end"] - 0.9)
+tb = min(wt("gauge", 8) + 0.3, s3["end"] - 0.9)
 js(f'tl.fromTo("#{bang}",{{opacity:0,scale:0,rotation:-30}},{{opacity:1,scale:1,rotation:0,duration:0.25,ease:"back.out(3)"}},{tb:.3f});')
 js(f'tl.to("#{bang}",{{rotation:14,duration:0.08,yoyo:true,repeat:3}},{tb + 0.25:.3f});')
 oc = uid("chip"); add(f'<div id="{oc}" class="plus zero" style="left:640px;top:1095px">fuera del top 3</div>')
-pop(f"#{oc}", min(wt("gauge", 7) + 0.35, s3["end"] - 0.6), 0.25, y=20, sc=.5, ease="back.out(3)")
+pop(f"#{oc}", min(wt("gauge", 8) + 0.35, s3["end"] - 0.6), 0.25, y=20, sc=.5, ease="back.out(3)")
 for sel in (t3c, bang, oc): hide(f"#{sel}", s3["end"] - 0.2)
 vs = uid("vs"); add(f'<div id="{vs}" class="vs" style="left:490px;top:660px">VS</div>')
 pop(f"#{vs}", s3["start"] + 0.4, 0.35, y=0, sc=.2, ease="back.out(3)")
 for sel in (ga, gb, vs): hide(f"#{sel}", s3["end"] - 0.2)
-
-# ================================================================== ESCENA 4: gráfica de líneas
-s4 = S["chart"]; ch = "chrt"
-months = ["jun", "jul", "ago", "sep", "oct", "nov"]
-comp = [52, 58, 63, 70, 78, 87]; mine = [30, 29, 27, 26, 24, 23]
-X = lambda k: 80 + k * 140; Y = lambda v: 360 - v * 3.2
-def path(vals): return "M " + " L ".join(f"{X(k)} {Y(v):.1f}" for k, v in enumerate(vals))
-gap = path(comp) + " L " + " L ".join(f"{X(k)} {Y(v):.1f}" for k, v in reversed(list(enumerate(mine)))) + " Z"
-area = path(comp) + f" L {X(5)} 360 L {X(0)} 360 Z"
-grid = "".join(f'<line x1="60" y1="{Y(v)}" x2="820" y2="{Y(v)}" stroke="#ECEAE5" stroke-width="2"/>' for v in (0, 25, 50, 75, 100))
-mlab = "".join(f'<text x="{X(k)}" y="398" text-anchor="middle" font-family="Inter" font-weight="500" font-size="24" fill="#8A8F98">{m}</text>' for k, m in enumerate(months))
-add(f'''<div id="{ch}" class="abs card" style="left:80px;top:470px;width:920px;padding:30px 30px 20px">
- <div class="chead"><b>Visibilidad mes a mes</b>{EJ}</div>
- <div class="legend"><span><i style="background:{GREEN}"></i>Tu competencia</span><span><i style="background:{RED}"></i>Tu negocio</span></div>
- <svg width="860" height="420" viewBox="0 0 860 420">
-  <defs><linearGradient id="{ch}ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GREEN}" stop-opacity=".28"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></linearGradient>
-  <pattern id="{ch}hp" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" fill="{RED}" opacity=".18"/></pattern></defs>
-  {grid}{mlab}
-  <path id="{ch}area" d="{area}" fill="url(#{ch}ag)" opacity="0"/>
-  <path id="{ch}gap" d="{gap}" fill="url(#{ch}hp)" opacity="0"/>
-  <path id="{ch}lc" d="{path(comp)}" stroke="{GREEN}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-  <path id="{ch}lm" d="{path(mine)}" stroke="{RED}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-  <circle id="{ch}dc" cx="{X(5)}" cy="{Y(87):.1f}" r="13" fill="{GREEN}" stroke="#fff" stroke-width="5" opacity="0"/>
-  <circle id="{ch}dm" cx="{X(5)}" cy="{Y(23):.1f}" r="13" fill="{RED}" stroke="#fff" stroke-width="5" opacity="0"/>
- </svg>
- <div id="{ch}vc" class="cval" style="left:760px;top:150px;color:{GREEN}">87</div>
- <div id="{ch}vm" class="cval" style="left:760px;top:390px;color:{RED}">23</div>
- <div id="{ch}gl" class="gaplab">la distancia <b>+64</b></div>
-</div>''')
-pop(f"#{ch}", s4["start"] + 0.02, 0.4, y=90, sc=.9)
-js(f'tl.to("#{ch}lc",{{strokeDashoffset:0,duration:1.3,ease:"power1.inOut"}},{s4["start"] + 0.25:.3f});')
-js(f'tl.to("#{ch}lm",{{strokeDashoffset:0,duration:1.3,ease:"power1.inOut"}},{s4["start"] + 0.35:.3f});')
-js(f'tl.to("#{ch}area",{{opacity:1,duration:0.6}},{s4["start"] + 0.9:.3f});')
-js(f'tl.fromTo("#{ch}dc,#{ch}dm",{{opacity:0,scale:0,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(3)"}},{s4["start"] + 1.55:.3f});')
-js(f'tl.to("#{ch}dc,#{ch}dm",{{scale:1.35,transformOrigin:"50% 50%",duration:0.35,yoyo:true,repeat:5,ease:"sine.inOut"}},{s4["start"] + 1.9:.3f});')
-pop(f"#{ch}vc", s4["start"] + 1.55, 0.3, y=20); pop(f"#{ch}vm", s4["start"] + 1.65, 0.3, y=20)
-tcr = wt("chart", 5)
-js(f'tl.to("#{ch}gap",{{opacity:1,duration:0.35}},{tcr - 0.1:.3f});')
-pop(f"#{ch}gl", tcr, 0.35, y=30, sc=.6, ease="back.out(3)"); kick(tcr, 1.06); accent(tcr)
-burst(900, 640, s4["start"] + 1.6, GREEN, 10, 120)
-cap(s4["start"], wt("chart", 3) - 0.02, "Y cada mes…", 104, 300, WS("chart", 0, 2))
-cap(wt("chart", 3), s4["end"], "la distancia <r>crece</r>", 104, 300, WS("chart", 3, 5))
-hide(f"#{ch}", s4["end"] - 0.2)
 
 # ================================================================== ESCENA 5: análisis + remontada
 s5 = S["analysis"]; an = "anl"
@@ -431,7 +392,7 @@ for k, (nm, v, mx, c) in enumerate(pills):
     js(f'(function(){{const el=document.querySelector("#{an}p{k}");const o={{v:0}};tl.to(o,{{v:{v},duration:0.8,ease:"power2.out",onUpdate:()=>{{el.textContent=Math.round(o.v)+"/{mx}"}}}},{at:.3f});}})();')
 al = uid("al"); add(f'<div id="{al}" class="alert" style="left:860px;top:1012px">!</div>')
 js(f'tl.fromTo("#{al}",{{opacity:0,scale:0}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(3)"}},{s5["start"] + 1.4:.3f});')
-js(f'tl.to("#{al}",{{scale:1.25,duration:0.25,yoyo:true,repeat:5}},{s5["start"] + 1.7:.3f});'); hide(f"#{al}", wt("analysis", 14) - 0.35)
+js(f'tl.to("#{al}",{{scale:1.25,duration:0.25,yoyo:true,repeat:5}},{s5["start"] + 1.7:.3f});'); hide(f"#{al}", s5["end"] - 0.2)
 kw = [5, 7, 11]  # dónde / quién / qué
 for k, wi in enumerate(kw):
     at = wt("analysis", wi) - 0.15
@@ -439,38 +400,11 @@ for k, wi in enumerate(kw):
     kick(at + 0.1, 1.035)
 cap(s5["start"], wt("analysis", 5) - 0.02, "Te hacemos un análisis <g>gratis</g>", 88, 300, WS("analysis", 0, 4))
 cap(wt("analysis", 5), wt("analysis", 10) - 0.02, "dónde sales, quién te adelanta", 74, 300, WS("analysis", 5, 9))
-t_up = wt("analysis", 14)
-cap(wt("analysis", 10), s5["end"], "y qué mejorar <g>para pasarle</g>", 88, 300, WS("analysis", 10, 14))
-# remontada: la tarjeta se va y vuelven los velocímetros; Tu negocio sube
-hide(f"#{an}", t_up - 0.35, 0.25)
-ga2, gb2 = "gC2", "gN2"
-gauge(ga2, "Tu competencia", GREEN, 70, 470); gauge(gb2, "Tu negocio", RED, 550, 470)
-js(f'tl.set("#{ga2},#{gb2}",{{opacity:0}},0);')
-pop(f"#{ga2}", t_up - 0.15, 0.35, y=80, sc=.9); pop(f"#{gb2}", t_up - 0.08, 0.35, y=80, sc=.9)
-js(f'tl.set("#{ga2}nd",{{rotation:{-120 + 240 * .87},transformOrigin:"200px 200px"}},0);tl.set("#{ga2}arc",{{strokeDashoffset:13}},0);tl.set("#{ga2}n",{{textContent:"87"}},0);')
-js(f'tl.set("#{gb2}nd",{{rotation:{-120 + 240 * .23},transformOrigin:"200px 200px"}},0);tl.set("#{gb2}arc",{{strokeDashoffset:77}},0);tl.set("#{gb2}n",{{textContent:"23"}},0);')
-needle(gb2, 23, 94, t_up + 0.25, 1.5)
-t_pass = t_up + 0.25 + 0.75   # la aguja cruza el 87 aprox.
-js(f'tl.to("#{ga2}",{{opacity:.55,scale:.94,duration:0.4}},{t_pass:.3f});')
-js(f'tl.to("#{gb2}",{{scale:1.06,duration:0.35,ease:"back.out(2)"}},{t_pass:.3f});')
-flash(t_pass, "#18A058"); burst(780, 760, t_pass, GREEN, 20, 280); kick(t_pass, 1.07); accent(t_pass)
-one = uid("st"); add(f'<div id="{one}" class="stamp green" style="left:820px;top:440px"><b>1.º</b></div>')
-js(f'tl.fromTo("#{one}",{{opacity:0,scale:2.8,rotation:16}},{{opacity:1,scale:.7,rotation:8,duration:0.22,ease:"expo.in"}},{t_pass + 0.15:.3f});')
-rk = uid("rk")
-add(f'''<div id="{rk}" class="abs" style="left:190px;top:1100px;width:700px;height:130px">
-  <div id="{rk}a" class="rkp" style="top:0"><b>1.º</b> Tu competencia</div>
-  <div id="{rk}b" class="rkp me" style="top:66px"><b>2.º</b> Tu negocio</div></div>''')
-pop(f"#{rk}", t_up + 0.1, 0.3, y=20)
-js(f'tl.to("#{rk}a",{{top:66,duration:0.45,ease:"power3.inOut"}},{t_pass:.3f});tl.to("#{rk}b",{{top:0,duration:0.45,ease:"power3.inOut"}},{t_pass:.3f});')
-js(f'tl.set("#{rk}a b",{{textContent:"2.º"}},{t_pass + 0.22:.3f});tl.set("#{rk}b b",{{textContent:"1.º"}},{t_pass + 0.22:.3f});')
-js(f'tl.to("#{rk}b",{{backgroundColor:"{GREEN}",color:"#fff",duration:0.3}},{t_pass + 0.2:.3f});')
-hide(f"#{rk}", s5["end"] - 0.2); hide(f"#{one}", s5["end"] - 0.2)
-js(f'tl.to("#{gb2}arc",{{stroke:"{GREEN}",duration:0.6}},{t_up + 0.9:.3f});tl.to("#{gb2}n",{{color:"{GREEN}",duration:0.6}},{t_up + 0.9:.3f});')
-js(f'tl.to("#{gb2} .glabel",{{color:"{GREEN}",duration:0.6}},{t_up + 0.9:.3f});tl.to("#{gb2} .glabel i",{{background:"{GREEN}",duration:0.6}},{t_up + 0.9:.3f});')
-up = uid("up"); add(f'<div id="{up}" class="upb" style="left:600px;top:985px">▲ +71</div>')
-pop(f"#{up}", t_up + 1.2, 0.35, y=30, sc=.4, ease="back.out(3)"); accent(t_up + 1.6, "soft")
-js(f'tl.fromTo("#{gb2}",{{boxShadow:"0 20px 60px rgba(24,160,88,0)"}},{{boxShadow:"0 20px 70px rgba(24,160,88,.5)",duration:0.35,yoyo:true,repeat:3}},{t_up + 1.6:.3f});')
-for sel in (ga2, gb2, up): hide(f"#{sel}", s5["end"] - 0.2)
+cap(wt("analysis", 10), s5["end"], "y qué <g>mejorar</g>", 104, 300, WS("analysis", 10, 12))
+ob = uid("obj"); add(f'<div id="{ob}" class="objt" style="left:0;top:1170px;width:1080px">Objetivo: entrar en el top 3</div>')
+pop(f"#{ob}", wt("analysis", 12) + 0.35, 0.3, y=20, sc=.8)
+js(f'tl.to("#{an}",{{y:-8,duration:0.5,yoyo:true,repeat:{max(1, int((s5["end"] - s5["start"]) / 0.5))},ease:"sine.inOut"}},{s5["start"] + 0.5:.3f});')
+for sel in (an, ob): hide(f"#{sel}", s5["end"] - 0.2)
 
 # ================================================================== ESCENA 6: cierre
 s6 = S["cta"]; e = "end"
@@ -496,7 +430,7 @@ js(f'tl.set("#{e}r",{{opacity:0}},0);tl.fromTo("#{e}r",{{opacity:.7,scale:1}},{{
 
 shine(f"#{ph} .pscreen", S["hook"]["start"] + 2.0, S["seven"]["end"])
 for gid_, sid_ in ((ga, "gauge"), (gb, "gauge")): shine(f"#{gid_}", S[sid_]["start"], S[sid_]["end"], 1.3)
-shine(f"#{ch}", s4["start"], s4["end"], 1.2); shine(f"#{an}", s5["start"], t_up, 1.3)
+shine(f"#{an}", s5["start"], s5["end"], 1.3)
 # deriva lenta de cámara en cada escena (algo se mueve siempre)
 for s_ in SCENES:
     js(f'tl.fromTo("#drift",{{scale:1}},{{scale:1.035,duration:{s_["dur"]:.3f},ease:"none",immediateRender:false}},{s_["start"]:.3f});')
@@ -595,6 +529,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{BG}}}
 .chips{{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}}
 .chip{{display:inline-flex;align-items:center;gap:8px;background:{INK};color:#fff;font:700 26px "Inter";padding:12px 20px 12px 14px;border-radius:999px;opacity:0}}
 /* ---- cierre */
+.objt{{position:absolute;text-align:center;font:700 30px "Inter";color:{MUTED};opacity:0}}
 .grc{{display:inline-block;color:#fff;background:{GREEN};padding:10px 28px 0;border-radius:26px;box-shadow:0 18px 40px rgba(24,160,88,.45),0 7px 0 #0F7A40}}
 .ecta{{position:absolute;left:0;top:40px;width:1080px;text-align:center;font:400 124px/1.0 "Cal Sans";opacity:0}}
 .esub{{position:absolute;left:0;top:320px;width:1080px;text-align:center;font:700 60px "Inter";color:{MUTED};opacity:0}}
