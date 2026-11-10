@@ -111,14 +111,13 @@
    "beats": [
     {
      "at": "vacío.",
-     "fx": "stamp",
-     "text": "VACÍO",
-     "x": 560,
-     "y": 1010,
-     "color": "bad",
-     "rot": -8,
-     "size": 110,
-     "hold": 1.2
+     "fx": "shake",
+     "amp": 12
+    },
+    {
+     "at": "fotograma",
+     "fx": "zoom",
+     "k": 1.06
     }
    ]
   },
@@ -211,18 +210,18 @@
      "y": 560,
      "color": "accent",
      "rot": 7,
-     "hold": 1.4
+     "hold": 1.0
     },
     {
      "at": "cero.",
-     "fx": "stamp",
+     "fx": "sticker",
      "text": "0,0 s",
-     "x": 560,
-     "y": 1010,
+     "sub": "todo en pantalla",
+     "x": 860,
+     "y": 560,
      "color": "good",
      "rot": -6,
-     "size": 110,
-     "hold": 1.2
+     "hold": 1.4
     }
    ]
   },
@@ -230,8 +229,8 @@
    "block": "step",
    "title": "¿Funciona?",
    "check": "¿Funciona?",
-   "text": "¿Funciona? Este vídeo está hecho así. Si sigues aquí, funciona.",
-   "tts": "¿Funciona? Este vídeo está hecho así. Si sigues aquí, funciona.",
+   "text": "¿Funciona? Este vídeo está hecho así. Si sigues aquí, sí.",
+   "tts": "¿Funciona? Este vídeo está hecho así. Si sigues aquí, sí.",
    "hero": "aquí,",
    "card": "chart",
    "poses": [
@@ -261,7 +260,7 @@
      "color": "accent"
     },
     {
-     "at": "funciona.",
+     "at": "sí.",
      "fx": "confetti",
      "x": 540,
      "y": 700
@@ -288,5 +287,8 @@
     "tagline": "IA para negocios"
    }
   }
- ]
+ ],
+ "voice_settings": {
+  "speed": 1.15
+ }
 }

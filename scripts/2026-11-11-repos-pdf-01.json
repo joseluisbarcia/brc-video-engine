@@ -120,6 +120,11 @@
      "x": 200,
      "y": 600,
      "color": "good"
+    },
+    {
+     "at": "dos?",
+     "fx": "pose",
+     "pose": "pensar"
     }
    ]
   },
@@ -127,9 +132,9 @@
    "block": "step",
    "title": "Escaneos",
    "check": "Escaneos",
-   "text": "Dos: Paddle OCR. Facturas escaneadas a datos. El tres es mi favorito.",
-   "tts": "Dos: Pádel OCR. Facturas escaneadas a datos. El tres es mi favorito.",
-   "hero": "OCR.",
+   "text": "Dos: Paddle OCR. Escaneos a datos. El tres es mi favorito.",
+   "tts": "Dos: Pádel OCR. Escaneos a datos. El tres es mi favorito.",
+   "hero": "Paddle OCR.",
    "card": "repo2",
    "poses": [
     [
@@ -164,18 +169,14 @@
      "y": 560,
      "color": "accent",
      "rot": -7,
-     "hold": 1.4
+     "hold": 1.2
     },
     {
      "at": "favorito.",
-     "fx": "stamp",
-     "text": "EL 3 →",
-     "x": 560,
-     "y": 1010,
-     "color": "gold",
-     "rot": -6,
-     "size": 100,
-     "hold": 1.0
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
     }
    ]
   },
@@ -215,11 +216,11 @@
      "at": "hero",
      "fx": "stamp",
      "text": "MI FAVORITO",
-     "x": 560,
-     "y": 1010,
+     "x": 800,
+     "y": 590,
      "color": "accent",
      "rot": -7,
-     "size": 96,
+     "size": 72,
      "hold": 1.6
     },
     {
@@ -250,5 +251,8 @@
     "tagline": "IA para negocios"
    }
   }
- ]
+ ],
+ "voice_settings": {
+  "speed": 1.15
+ }
 }
