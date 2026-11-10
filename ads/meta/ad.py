@@ -474,7 +474,7 @@ for sel in (ga2, gb2, up): hide(f"#{sel}", s5["end"] - 0.2)
 # ================================================================== ESCENA 6: cierre
 s6 = S["cta"]; e = "end"
 add(f'''<div id="{e}" class="abs" style="left:0;top:{SAFE_T + 30}px;width:1080px;height:900px">
- <div id="{e}a" class="ecta">Análisis <span style="color:{GREEN}">gratis</span><br/>de tu negocio</div>
+ <div id="{e}a" class="ecta">Análisis <span id="{e}g" class="grc">GRATIS</span><br/>de tu negocio</div>
  <div id="{e}b" class="esub"><span class="clock"></span>en 2 minutos</div>
  <div id="{e}r" class="ego ring2"></div><div id="{e}c" class="ego">Pídelo aquí <img id="{e}h" class="hand" src="assets/img/hand.svg" alt=""/></div>
  <div id="{e}d" class="ebrand"><b>BRC Studio</b><span>brcstudio.es</span></div>
@@ -486,6 +486,9 @@ pop(f"#{e}d", s6["start"] + 0.9, 0.4, y=20)
 js(f'tl.to("#{e}h",{{y:22,duration:0.32,yoyo:true,repeat:{int((TOTAL - s6["start"]) / 0.32)},ease:"sine.inOut"}},{s6["start"] + 0.6:.3f});')
 js(f'tl.to("#{e}c",{{scale:1.06,duration:0.4,yoyo:true,repeat:{int((TOTAL - s6["start"] - 1) / 0.4)},ease:"sine.inOut"}},{s6["start"] + 1.0:.3f});')
 accent(s6["start"] + 0.1, "soft")
+js(f'tl.fromTo("#{e}g",{{scale:2.6,rotation:-14}},{{scale:1,rotation:-3,duration:0.3,ease:"back.out(2.4)",immediateRender:false}},{s6["start"] + 0.2:.3f});')
+js(f'tl.to("#{e}g",{{scale:1.1,rotation:2,duration:0.35,yoyo:true,repeat:{int((TOTAL - s6["start"]) / 0.35)},ease:"sine.inOut"}},{s6["start"] + 0.6:.3f});')
+burst(700, 400, s6["start"] + 0.35, GREEN, 18, 260)
 for k in range(int((TOTAL - s6["start"]) / 0.7)):
     burst(540 + (-260 if k % 2 else 260), 840, s6["start"] + 0.5 + k * 0.7, GREEN if k % 2 else AMBER, 8, 110)
 js(f'tl.set("#{e}r",{{opacity:0}},0);tl.fromTo("#{e}r",{{opacity:.7,scale:1}},{{opacity:0,scale:1.35,duration:0.9,ease:"power2.out",immediateRender:false,repeat:{int((TOTAL - s6["start"]) / 0.9)}}},{wt("cta", 0) + 0.3:.3f});')
@@ -591,6 +594,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{BG}}}
 .chips{{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}}
 .chip{{display:inline-flex;align-items:center;gap:8px;background:{INK};color:#fff;font:700 26px "Inter";padding:12px 20px 12px 14px;border-radius:999px;opacity:0}}
 /* ---- cierre */
+.grc{{display:inline-block;color:#fff;background:{GREEN};padding:10px 28px 0;border-radius:26px;box-shadow:0 18px 40px rgba(24,160,88,.45),0 7px 0 #0F7A40}}
 .ecta{{position:absolute;left:0;top:40px;width:1080px;text-align:center;font:400 124px/1.0 "Cal Sans";opacity:0}}
 .esub{{position:absolute;left:0;top:320px;width:1080px;text-align:center;font:700 60px "Inter";color:{MUTED};opacity:0}}
 .ego{{position:absolute;left:290px;top:470px;width:500px;text-align:center;font:700 70px "Inter";color:#fff;background:{GREEN};border-radius:999px;padding:24px 0;box-shadow:0 22px 50px rgba(24,160,88,.4);opacity:0}}
