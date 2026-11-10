@@ -171,6 +171,7 @@ def whip_in(sel, at, d=0.32, frm=1100):
     js(f'tl.fromTo("{sel}",{{opacity:1,x:{frm},filter:"blur(14px)"}},{{x:0,filter:"blur(0px)",duration:{d},ease:"power3.out"}},{at:.3f});')
 def whip_out(sel, at, d=0.26, to=-1100):
     js(f'tl.to("{sel}",{{x:{to},filter:"blur(14px)",duration:{d},ease:"power3.in"}},{at:.3f});')
+    js(f'tl.to("{sel}",{{opacity:0,duration:0.06}},{at + d - 0.04:.3f});')
 
 # ---------- iconos
 def svg_star(sz=26, col=AMBER):
