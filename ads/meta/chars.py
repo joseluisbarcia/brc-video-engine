@@ -95,11 +95,20 @@ def _key(pre, o):
             '<path d="M164 470 h40 v22 h-40 z M164 520 h30 v22 h-30 z" fill="#F5B400"/></g>'
             f'<ellipse cx="152" cy="398" rx="40" ry="34" fill="{SK}"/>')
 
+def _hammer(pre, o):
+    return (f'<path d="M140 520 Q90 460 150 400" stroke="{o["sleeve"]}" stroke-width="82" fill="none" stroke-linecap="round"/>'
+            f'<g id="{pre}key" transform="rotate(-25 150 390)">'
+            '<rect x="138" y="170" width="28" height="240" rx="12" fill="#B07A45"/><rect x="142" y="170" width="8" height="240" rx="4" fill="#CC9A63"/>'
+            '<path d="M84 140 h120 q16 0 16 16 v34 q0 16 -16 16 h-120 q-22 -8 -30 -33 q8 -25 30 -33z" fill="#8D96A2"/>'
+            '<rect x="90" y="146" width="110" height="12" rx="6" fill="#B9C1CB"/></g>'
+            f'<ellipse cx="152" cy="398" rx="40" ry="34" fill="{SK}"/>')
+
 def char_svg(pre, outfit="obrero", mood="angry", items=("phone",), x=190, y=760, w=700, phone_text="0", phone_sub="llamadas", z=6):
     o = OUT[outfit]; h = int(w * 820 / 600)
     extra = ""
     if "wrench" in items: extra += _wrench(pre, o)
     if "key" in items: extra += _key(pre, o)
+    if "hammer" in items: extra += _hammer(pre, o)
     ang = (f'<g transform="translate(468 168)"><g id="{pre}ang2">'
            '<path d="M-34 -10 Q-12 -12 -10 -34 M10 -34 Q12 -12 34 -10 M34 10 Q12 12 10 34 M-10 34 Q-12 12 -34 10" stroke="#E5484D" stroke-width="10" fill="none" stroke-linecap="round"/></g></g>') if mood == "angry" else ""
     steam = (f'<g id="{pre}st1"><circle cx="150" cy="300" r="20" fill="#fff" stroke="#D7D9DD" stroke-width="3"/><circle cx="128" cy="270" r="15" fill="#fff" stroke="#D7D9DD" stroke-width="3"/></g>'

@@ -32,7 +32,7 @@ SCENES = globals().get("AD_SCENES") or [
  {"id": "hook", "tts": "¡Tu competencia no es mejor que tú! ¡Sale antes!", "vs": HOT},
  {"id": "search", "tts": f"Quien busca {Q[0]} cerca llama a los tres primeros.", "vs": {"stability": 0.25, "style": 0.75}},
  {"id": "seven", "tts": "¿Y tú? ¡Séptimo!", "vs": HOT},
- {"id": "gauge", "tts": "Su BRC Score: ¡ochenta y siete! El tuyo: veintitrés.", "vs": {"stability": 0.22, "style": 0.8}},
+ {"id": "gauge", "tts": "Su visibilidad: ¡ochenta y siete! La tuya: veintitrés." if cfg.get("metric") == "visibilidad" else "Su BRC Score: ¡ochenta y siete! El tuyo: veintitrés.", "vs": {"stability": 0.22, "style": 0.8}},
  {"id": "analysis", "tts": "Te hacemos un análisis gratis: dónde sales, quién te adelanta y qué mejorar.", "vs": {"stability": 0.25, "style": 0.75}},
  {"id": "cta", "tts": "¡Pídelo aquí! Son dos minutos.", "vs": HOT},
 ]
@@ -247,7 +247,7 @@ if cfg.get("hook") == "race":   # carrera: Tu competencia sale disparada, Tu neg
     add('<svg id="track" class="abs" style="left:0;top:1290px;z-index:5" width="1080" height="120" viewBox="0 0 1080 120"><rect y="30" width="1080" height="90" fill="#E3DED4"/>'
         '<path d="M0 34 H1080" stroke="#fff" stroke-width="8" stroke-dasharray="40 26"/><text x="540" y="100" text-anchor="middle" font-family="Cal Sans" font-size="54" fill="#fff" letter-spacing="8">SALIDA</text></svg>')
     add(char_svg("rcN", outfit, "angry", ("phone",), x=40, y=740, w=470, z=7))
-    add(char_svg("rcC", outfit, "smug", ("key",), x=570, y=740, w=470, z=7))
+    add(char_svg("rcC", outfit, "smug", (cfg.get("prop", "key"),), x=570, y=740, w=470, z=7))
     add(f'<div id="rlN" class="rlab" style="left:60px;top:790px;color:{RED}"><i style="background:{RED}"></i>Tu negocio</div>')
     add(f'<div id="rlC" class="rlab" style="left:600px;top:790px;color:{GREEN}"><i style="background:{GREEN}"></i>Tu competencia</div>')
     char_anims("rcN", 0, tS, tP, "angry", js); char_anims("rcC", 0, tS - 0.6, tS, "smug", js)
@@ -357,7 +357,7 @@ def gauge(gid, label, col, x, y, ej=True):
    <text x="34" y="300" font-family="Inter" font-weight="700" font-size="24" fill="#9AA0A8">0</text><text x="345" y="300" font-family="Inter" font-weight="700" font-size="24" fill="#9AA0A8">100</text>
   </svg>
   <div class="gval"><b id="{gid}n" style="color:{col}">0</b><span>/100</span></div>
-  <div class="gsub" style="font-weight:700;font-size:26px;color:#3A3F47">BRC Score {EJ if ej else ""}</div>
+  <div class="gsub" style="font-weight:700;font-size:26px;color:#3A3F47">{"Visibilidad" if cfg.get("metric") == "visibilidad" else "BRC Score"} {EJ if ej else ""}</div>
  </div>''')
 def needle(gid, a, b, at, d=1.1, col=None):
     ra, rb = -120 + 240 * a / 100, -120 + 240 * b / 100
@@ -366,27 +366,32 @@ def needle(gid, a, b, at, d=1.1, col=None):
     counter(f"#{gid}n", a, b, at, d)
     js(f'tl.to("#{gid}nd",{{rotation:"+=2.2",duration:0.13,yoyo:true,repeat:9,ease:"sine.inOut"}},{at + d:.3f});')
 s3 = S["gauge"]
+GI = (2, 7) if cfg.get("metric") == "visibilidad" else (3, 8)   # palabra del 87 y del 23
 ga, gb = "gC", "gN"
 gauge(ga, "Tu competencia", GREEN, 70, 470)
 gauge(gb, "Tu negocio", RED, 550, 470)
-cap(s3["start"], wt("gauge", 6) - 0.02, "Su BRC Score: <g>87</g>", 100, 300, WS("gauge", 0, 3))
-cap(wt("gauge", 6), s3["end"], "El tuyo: <r>23</r>", 112, 300, WS("gauge", 6, 8))
+if cfg.get("metric") == "visibilidad":   # Su0 visibilidad:1 ¡ochenta2 y3 siete!4 La5 tuya:6 veintitrés.7
+    cap(s3["start"], wt("gauge", 5) - 0.02, "Su visibilidad: <g>87</g>", 100, 300, WS("gauge", 0, 2))
+    cap(wt("gauge", 5), s3["end"], "La tuya: <r>23</r>", 112, 300, WS("gauge", 5, 7))
+else:
+    cap(s3["start"], wt("gauge", 6) - 0.02, "Su BRC Score: <g>87</g>", 100, 300, WS("gauge", 0, 3))
+    cap(wt("gauge", 6), s3["end"], "El tuyo: <r>23</r>", 112, 300, WS("gauge", 6, 8))
 pop(f"#{ga}", s3["start"] + 0.02, 0.45, y=120, sc=.8); pop(f"#{gb}", s3["start"] + 0.12, 0.45, y=120, sc=.8)
 js(f'tl.set("#{ga}nd,#{gb}nd",{{rotation:-120,transformOrigin:"200px 200px"}},0);')
-needle(ga, 0, 87, wt("gauge", 3) - 0.1, 1.2); kick(wt("gauge", 3) + 0.3, 1.04)
-needle(gb, 0, 23, wt("gauge", 8) - 0.1, 1.0)
-js(f'tl.to("#{gb}",{{x:-8,duration:0.06,yoyo:true,repeat:5}},{wt("gauge", 8) + 0.5:.3f});')
-js(f'tl.fromTo("#{gb}",{{boxShadow:"0 20px 60px rgba(229,72,77,0)"}},{{boxShadow:"0 20px 60px rgba(229,72,77,.45)",duration:0.3,yoyo:true,repeat:3}},{wt("gauge", 8) + 0.4:.3f});')
-accent(wt("gauge", 8) + 0.5)
-burst(270, 760, wt("gauge", 3) + 0.9, GREEN, 14, 200)
+needle(ga, 0, 87, wt("gauge", GI[0]) - 0.1, 1.2); kick(wt("gauge", GI[0]) + 0.3, 1.04)
+needle(gb, 0, 23, wt("gauge", GI[1]) - 0.1, 1.0)
+js(f'tl.to("#{gb}",{{x:-8,duration:0.06,yoyo:true,repeat:5}},{wt("gauge", GI[1]) + 0.5:.3f});')
+js(f'tl.fromTo("#{gb}",{{boxShadow:"0 20px 60px rgba(229,72,77,0)"}},{{boxShadow:"0 20px 60px rgba(229,72,77,.45)",duration:0.3,yoyo:true,repeat:3}},{wt("gauge", GI[1]) + 0.4:.3f});')
+accent(wt("gauge", GI[1]) + 0.5)
+burst(270, 760, wt("gauge", GI[0]) + 0.9, GREEN, 14, 200)
 t3c = uid("chip"); add(f'<div id="{t3c}" class="plus" style="left:150px;top:1095px">✓ en el top 3</div>')
-pop(f"#{t3c}", wt("gauge", 3) + 1.0, 0.3, y=20, sc=.5, ease="back.out(3)")
+pop(f"#{t3c}", wt("gauge", GI[0]) + 1.0, 0.3, y=20, sc=.5, ease="back.out(3)")
 bang = uid("al"); add(f'<div id="{bang}" class="alert big" style="left:930px;top:450px">!</div>')
-tb = min(wt("gauge", 8) + 0.3, s3["end"] - 0.9)
+tb = min(wt("gauge", GI[1]) + 0.3, s3["end"] - 0.9)
 js(f'tl.fromTo("#{bang}",{{opacity:0,scale:0,rotation:-30}},{{opacity:1,scale:1,rotation:0,duration:0.25,ease:"back.out(3)"}},{tb:.3f});')
 js(f'tl.to("#{bang}",{{rotation:14,duration:0.08,yoyo:true,repeat:3}},{tb + 0.25:.3f});')
 oc = uid("chip"); add(f'<div id="{oc}" class="plus zero" style="left:640px;top:1095px">fuera del top 3</div>')
-pop(f"#{oc}", min(wt("gauge", 8) + 0.35, s3["end"] - 0.6), 0.25, y=20, sc=.5, ease="back.out(3)")
+pop(f"#{oc}", min(wt("gauge", GI[1]) + 0.35, s3["end"] - 0.6), 0.25, y=20, sc=.5, ease="back.out(3)")
 for sel in (t3c, bang, oc): hide(f"#{sel}", s3["end"] - 0.2)
 vs = uid("vs"); add(f'<div id="{vs}" class="vs" style="left:490px;top:660px">VS</div>')
 pop(f"#{vs}", s3["start"] + 0.4, 0.35, y=0, sc=.2, ease="back.out(3)")
