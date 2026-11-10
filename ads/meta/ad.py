@@ -35,7 +35,7 @@ SCENES = globals().get("AD_SCENES") or [
  {"id": "analysis", "tts": "Te hacemos un análisis gratis: dónde sales, quién te adelanta y qué mejorar.", "vs": {"stability": 0.25, "style": 0.75}},
  {"id": "cta", "tts": "¡Pídelo aquí! Son dos minutos.", "vs": HOT},
 ]
-if not globals().get("AD_SCENES"): AD_TAIL = {"analysis": 0.6}
+if not globals().get("AD_SCENES"): AD_TAIL = {"analysis": 0.5, "cta": 1.05, "gauge": 0.25}
 
 # ------------------------------------------------------------------ voz
 SR = 24000
