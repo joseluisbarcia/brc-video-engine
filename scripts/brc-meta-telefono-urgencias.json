@@ -1,1 +1,1 @@
-{"type":"ad","ad":"telefono","sector":"urgencias","loop_end":false}
+{"type": "ad", "ad": "telefono", "sector": "urgencias", "loop_end": false, "tails": {"grid": 0.15, "phones": 0.1}, "v": 2}

@@ -80,6 +80,7 @@ for i, s in enumerate(SCENES):
     s["w"] = [round(s["vo"] + q, 3) for q in ws]; s["vdur"] = len(x) / SR
     _tl = {"hook": 0.15, "search": 0.12, "seven": 0.3, "gauge": 0.35, "chart": 0.4, "analysis": 2.0, "cta": 1.3, "phones": 0.2, "grid": 0.3}
     _tl.update(globals().get("AD_TAIL") or {})
+    _tl.update(cfg.get("tails") or {})
     tail = _tl.get(s["id"], 0.25)
     s["dur"] = round((s["vo"] - s["start"]) + s["vdur"] + tail, 3)
     s["end"] = round(s["start"] + s["dur"], 3)

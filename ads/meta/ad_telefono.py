@@ -84,6 +84,7 @@ if SECTOR == "urgencias" and not globals().get("_IA"):   # fontanero con llave i
         add(f'<div id="drop{k}" class="drop" style="left:692px;top:1016px"></div>')
         js(f'tl.fromTo("#drop{k}",{{opacity:1,y:0,scaleY:.6}},{{opacity:1,y:330,scaleY:1.3,duration:0.5,ease:"power2.in",repeat:{max(1, int(S["hook"]["end"] / 0.55))},repeatDelay:0.13}},{k * 0.14:.3f});')
     js(f'tl.to("#pipe,.drop",{{y:"+=900",opacity:0,duration:0.35,ease:"power3.in"}},{S["hook"]["end"] - 0.3:.3f});')
+    js(f'tl.set("#pipe,.drop",{{display:"none"}},{S["hook"]["end"] + 0.06:.3f});')
 add(worker)
 add(f'''<div id="{hk}" class="abs" style="left:0;top:300px;width:1080px;z-index:20;text-align:center">
   <div class="hk1" style="font-size:132px"><span id="{hk}a">¿Tu</span> <span id="{hk}b">teléfono</span></div>
@@ -214,8 +215,10 @@ s5 = S["analysis"]
 tG, tDo, tQu, tY = wt("analysis", 2), wt("analysis", 3), wt("analysis", 5), wt("analysis", 8)
 gr = "grat"
 add(f'<div id="{gr}" class="abs" style="left:0;top:560px;width:1080px;text-align:center;z-index:22"><span id="{gr}b" class="grb">GRATIS</span></div>')
-js(f'tl.set("#{gr}",{{opacity:0}},0);tl.set("#{gr}",{{opacity:1}},{tG - 0.12:.3f});')
-js(f'tl.fromTo("#{gr}b",{{scale:3.4,rotation:-16,opacity:0}},{{scale:1,rotation:-4,opacity:1,duration:0.2,ease:"expo.in",immediateRender:false}},{tG - 0.12:.3f});')
+js(f'tl.set("#{gr}",{{opacity:0}},0);tl.set("#{gr}",{{opacity:1}},{s5["start"]:.3f});')
+js(f'tl.fromTo("#{gr}b",{{scale:0,rotation:20,opacity:0}},{{scale:.6,rotation:6,opacity:1,duration:0.25,ease:"back.out(2.5)",immediateRender:false}},{s5["start"]:.3f});')
+js(f'tl.to("#{gr}b",{{rotation:-6,duration:0.1,yoyo:true,repeat:{max(1, int((tG - s5["start"] - 0.35) / 0.1))}}},{s5["start"] + 0.25:.3f});')
+js(f'tl.to("#{gr}b",{{keyframes:[{{scale:1.6,rotation:-12,duration:0.1}},{{scale:1,rotation:-4,duration:0.16,ease:"back.out(3)"}}]}},{tG - 0.1:.3f});')
 shake(tG + 0.08, 16); flash(tG + 0.08, "#18A058"); burst(540, 660, tG + 0.08, GREEN, 22, 330); burst(540, 660, tG + 0.18, AMBER, 12, 220); accent(tG + 0.08)
 js(f'tl.to("#{gr}",{{x:0,y:-200,scale:.24,duration:0.3,ease:"power3.inOut"}},{tDo - 0.02:.3f});')
 js(f'tl.to("#{gr}b",{{scale:1.12,rotation:6,duration:0.3,yoyo:true,repeat:{int((s5["end"] - tDo) / 0.3)},ease:"sine.inOut"}},{tDo + 0.3:.3f});')
