@@ -23,14 +23,15 @@ Q = {"reformas": ("reformas", "reformas cerca de mí"), "urgencias": ("un fontan
 RED, GREEN, AMBER, INK, MUTED, BG = "#E5484D", "#18A058", "#F0A020", "#111317", "#6B7079", "#F4F3EF"
 
 # ------------------------------------------------------------------ guion (voz). Captions/eventos por índice de palabra.
+HOT = {"stability": 0.18, "style": 0.9}
 SCENES = [
- {"id": "hook", "tts": "Tu competencia no es mejor que tú. Sale antes."},
- {"id": "search", "tts": f"Quien busca {Q[0]} cerca, llama a uno de los tres primeros."},
- {"id": "seven", "tts": "¿Y tu negocio? Séptimo."},
- {"id": "gauge", "tts": "Su visibilidad: ochenta y siete. La tuya: veintitrés."},
- {"id": "chart", "tts": "Y cada mes, la distancia crece."},
- {"id": "analysis", "tts": "Te hacemos un análisis gratis: dónde sales, quién te adelanta, y qué mejorar para subir."},
- {"id": "cta", "tts": "Pídelo aquí. Son dos minutos."},
+ {"id": "hook", "tts": "¡Tu competencia no es mejor que tú! ¡Sale antes!", "vs": HOT},
+ {"id": "search", "tts": f"Quien busca {Q[0]} cerca… llama a uno de los tres primeros.", "vs": {"stability": 0.25, "style": 0.75}},
+ {"id": "seven", "tts": "¿Y tu negocio? ¡Séptimo!", "vs": HOT},
+ {"id": "gauge", "tts": "Su visibilidad: ¡ochenta y siete! La tuya… veintitrés.", "vs": {"stability": 0.22, "style": 0.8}},
+ {"id": "chart", "tts": "Y cada mes, la distancia crece.", "vs": {"stability": 0.25, "style": 0.75}},
+ {"id": "analysis", "tts": "Te hacemos un análisis gratis: dónde sales, quién te adelanta, y qué mejorar para pasarle.", "vs": {"stability": 0.25, "style": 0.75}},
+ {"id": "cta", "tts": "¡Pídelo aquí! Son dos minutos.", "vs": HOT},
 ]
 
 # ------------------------------------------------------------------ voz
@@ -38,12 +39,13 @@ SR = 24000
 def tts(i):
     s = SCENES[i]; text = s["tts"]
     prev = SCENES[i - 1]["tts"] if i else ""; nxt = SCENES[i + 1]["tts"] if i + 1 < len(SCENES) else ""
-    h = hashlib.sha1((text + VOICE + MODEL + json.dumps(VS, sort_keys=True)).encode()).hexdigest()[:12]
+    vs = {**VS, **s.get("vs", {})}
+    h = hashlib.sha1((text + VOICE + MODEL + json.dumps(vs, sort_keys=True)).encode()).hexdigest()[:12]
     cdir = os.path.join(ENG, "assets/audio/cache"); os.makedirs(cdir, exist_ok=True)
     wav, ali = os.path.join(cdir, f"ad-{h}.wav"), os.path.join(cdir, f"ad-{h}.json")
     nw = len(text.split())
     if KEY and not os.path.exists(wav):
-        body = {"text": text, "model_id": MODEL, "voice_settings": VS}
+        body = {"text": text, "model_id": MODEL, "voice_settings": vs}
         if prev: body["previous_text"] = prev
         if nxt: body["next_text"] = nxt
         req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=pcm_24000",
@@ -72,13 +74,14 @@ for i, s in enumerate(SCENES):
     x, ws = tts(i)
     s["start"] = round(t, 3); s["vo"] = round(t + (0 if i == 0 else LEAD), 3)
     s["w"] = [round(s["vo"] + q, 3) for q in ws]; s["vdur"] = len(x) / SR
-    tail = {"hook": 0.2, "seven": 0.35, "gauge": 0.45, "chart": 0.4, "analysis": 1.4, "cta": 1.6}.get(s["id"], 0.25)
+    tail = {"hook": 0.2, "seven": 0.35, "gauge": 0.5, "chart": 0.4, "analysis": 2.0, "cta": 1.6}.get(s["id"], 0.25)
     s["dur"] = round((s["vo"] - s["start"]) + s["vdur"] + tail, 3)
     s["end"] = round(s["start"] + s["dur"], 3)
     voice_parts.append((s["vo"], x)); t += s["dur"]
 TOTAL = round(t, 3)
 S = {s["id"]: s for s in SCENES}
 def wt(sid, k): return S[sid]["w"][min(k, len(S[sid]["w"]) - 1)]
+def WS(sid, a, b): return [wt(sid, k) for k in range(a, b + 1)]
 
 # ------------------------------------------------------------------ composición
 HTML, JS, ACC = [], [], []
@@ -104,7 +107,7 @@ def colorize(t_):
     return (t_.replace("<r>", f'<span style="color:{RED}">').replace("</r>", "</span>")
               .replace("<g>", f'<span style="color:{GREEN}">').replace("</g>", "</span>"))
 
-def cap(t_in, t_out, text, size=96, top=300, hl_word=None):
+def cap(t_in, t_out, text, size=96, top=300, wts=None):
     """Subtítulo de 3–6 palabras; entrada palabra a palabra (sin escalar en el frame 0)."""
     u = uid("cap"); words = []
     for m in re.findall(r"<(r|g)>(.*?)</\1>|([^<]+)", text):
@@ -120,13 +123,51 @@ def cap(t_in, t_out, text, size=96, top=300, hl_word=None):
     else:
         js(f'tl.set("#{u}",{{opacity:1}},{t_in:.3f});')
         kick(t_in, 1.025)
+        span = min(0.9, (t_out - t_in) * 0.55)
         for k in range(len(words)):
-            js(f'tl.fromTo("#{u}w{k}",{{opacity:0,y:46,rotation:{(-1) ** k * 4}}},{{opacity:1,y:0,rotation:0,duration:0.3,ease:"back.out(2.4)"}},{t_in + k * 0.055:.3f});')
+            tw = wts[k] - 0.06 if wts and k < len(wts) else t_in + span * k / max(1, len(words))
+            js(f'tl.fromTo("#{u}w{k}",{{opacity:0,y:30,scale:1.7,rotation:{(-1) ** k * 6}}},{{opacity:1,y:0,scale:1,rotation:0,duration:0.26,ease:"back.out(2.6)"}},{max(t_in, tw):.3f});')
     js(f'tl.set("#{u}w0,#{u} .w",{{transformOrigin:"50% 80%"}},0);')
     if t_out < TOTAL: js(f'tl.to("#{u}",{{opacity:0,y:-26,duration:0.14,ease:"power2.in"}},{t_out - 0.15:.3f});')
     return u
 
 EJ = '<span class="ej">Ejemplo</span>'
+import random as _rnd
+_R = _rnd.Random(7)
+def burst(x, y, at, col=GREEN, n_=16, r=170):
+    """Estallido de partículas (círculos y rombos) desde (x, y)."""
+    for k in range(n_):
+        u = uid("pt"); a = 2 * math.pi * k / n_ + _R.uniform(-.2, .2); d = r * _R.uniform(.6, 1.15); sz = _R.choice((12, 16, 20))
+        shape = "border-radius:50%" if k % 2 else "transform:rotate(45deg)"
+        c_ = col if k % 3 else AMBER
+        add(f'<div id="{u}" class="pt" style="left:{x}px;top:{y}px;width:{sz}px;height:{sz}px;background:{c_};{shape}"></div>')
+        js(f'tl.fromTo("#{u}",{{opacity:1,x:0,y:0,scale:1}},{{opacity:0,x:{d * math.cos(a):.0f},y:{d * math.sin(a):.0f},scale:.3,duration:0.7,ease:"power3.out",immediateRender:false}},{at:.3f});')
+def scribble(x, y, w, h, at, col=RED, d=0.4):
+    u = uid("scr")
+    add(f'<svg id="{u}" class="abs" style="left:{x}px;top:{y}px;z-index:13;overflow:visible" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+        f'<path d="M{w*.08} {h*.55} C {w*.05} {-h*.1}, {w*.95} {-h*.12}, {w*.97} {h*.5} S {w*.1} {h*1.12}, {w*.04} {h*.45} S {w*.5} {-h*.05}, {w*.9} {h*.12}" stroke="{col}" stroke-width="7" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>')
+    js(f'tl.to("#{u} path",{{strokeDashoffset:0,duration:{d},ease:"power2.out"}},{at:.3f});')
+    return u
+def arrow(x, y, w, h, at, col=INK, flip=False, d=0.35):
+    """Flecha dibujada a mano que apunta hacia abajo-izquierda (o abajo-derecha con flip)."""
+    u = uid("arw")
+    sx = -1 if flip else 1
+    add(f'<svg id="{u}" class="abs" style="left:{x}px;top:{y}px;z-index:13;overflow:visible;transform:scaleX({sx})" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+        f'<path d="M{w*.95} {h*.05} C {w*.7} {h*.1}, {w*.35} {h*.3}, {w*.12} {h*.9}" stroke="{col}" stroke-width="8" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>'
+        f'<path d="M{w*.02} {h*.62} L {w*.12} {h*.92} L {w*.36} {h*.78}" stroke="{col}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>')
+    js(f'tl.to("#{u} path:nth-child(1)",{{strokeDashoffset:0,duration:{d},ease:"power2.out"}},{at:.3f});')
+    js(f'tl.to("#{u} path:nth-child(2)",{{strokeDashoffset:0,duration:0.15,ease:"power2.out"}},{at + d:.3f});')
+    return u
+def shine(sel, t0, t1, every=1.4):
+    """Brillo que barre la tarjeta cada `every` segundos (movimiento continuo)."""
+    u = uid("sh"); js(f'(function(){{const h=document.querySelector("{sel}");const d=document.createElement("div");d.className="shine";d.id="{u}";h.appendChild(d);}})();')
+    t_ = t0 + 0.3
+    while t_ < t1 - 0.4:
+        js(f'tl.fromTo("#{u}",{{x:-700}},{{x:900,duration:0.7,ease:"power2.inOut",immediateRender:false}},{t_:.3f});'); t_ += every
+def whip_in(sel, at, d=0.32, frm=1100):
+    js(f'tl.fromTo("{sel}",{{opacity:1,x:{frm},filter:"blur(14px)"}},{{x:0,filter:"blur(0px)",duration:{d},ease:"power3.out"}},{at:.3f});')
+def whip_out(sel, at, d=0.26, to=-1100):
+    js(f'tl.to("{sel}",{{x:{to},filter:"blur(14px)",duration:{d},ease:"power3.in"}},{at:.3f});')
 
 # ---------- iconos
 def svg_star(sz=26, col=AMBER):
@@ -166,19 +207,43 @@ add(f'''<div id="{ph}" class="abs" style="left:320px;top:500px;width:440px;heigh
   <div class="glare"></div></div></div>
  <div id="{ph}top3" class="top3"><span>Los 3 primeros</span></div>
 </div>''')
-# entrada: en pantalla desde el frame 0 (miniatura), con caída suave
-js(f'tl.fromTo("#{ph}",{{y:70,rotation:-4}},{{y:0,rotation:-2,duration:0.7,ease:"power3.out"}},0);')
-js(f'tl.to("#{ph}",{{rotation:2,y:-10,duration:2.2,ease:"sine.inOut",yoyo:true,repeat:3}},0.7);')
+# el móvil entra justo después del golpe "¡Sale antes!"
+tP = wt("hook", 7) + 0.32
+js(f'tl.set("#{ph}",{{opacity:0}},0);')
+js(f'tl.fromTo("#{ph}",{{opacity:1,y:950,rotation:-12,filter:"blur(10px)"}},{{y:0,rotation:-2,filter:"blur(0px)",duration:0.5,ease:"back.out(1.3)",immediateRender:false}},{tP:.3f});')
+js(f'tl.to("#{ph}",{{rotation:2,y:-10,duration:1.6,ease:"sine.inOut",yoyo:true,repeat:3}},{tP + 0.5:.3f});')
 for k in range(7): js(f'tl.set("#{ph}r{k}",{{opacity:{1 if k < 3 else 0}}},0);')
 js(f'tl.set("#{ph}list",{{y:0}},0);')
 # hook: la competencia arriba, brillo y llamada sonando
-s0 = S["hook"]
-cap(0, wt("hook", 7) - 0.02, "Tu competencia no es mejor.", 88, 290)
-cap(wt("hook", 7), s0["end"], "<r>Sale antes.</r>", 132, 300)
-js(f'tl.fromTo("#{ph}r0",{{boxShadow:"0 0 0 0 rgba(24,160,88,0)"}},{{boxShadow:"0 0 0 6px rgba(24,160,88,.55)",duration:0.25,yoyo:true,repeat:5}},0.3);')
-js(f'tl.fromTo("#{ph}c0",{{rotation:-14}},{{rotation:14,duration:0.08,yoyo:true,repeat:13,ease:"none"}},0.5);')
-kick(wt("hook", 7), 1.08); accent(wt("hook", 7))
-for j, at in enumerate((0.45, wt("hook", 7) + 0.1)):
+s0 = S["hook"]; tS = wt("hook", 7)
+# rayos que giran detrás del texto (movimiento desde el frame 0)
+rays = "".join(f'<path d="M540 640 L{540 + 1400 * math.cos(math.radians(a - 4)):.0f} {640 + 1400 * math.sin(math.radians(a - 4)):.0f} L{540 + 1400 * math.cos(math.radians(a + 4)):.0f} {640 + 1400 * math.sin(math.radians(a + 4)):.0f}Z" fill="#111317" opacity=".035"/>' for a in range(0, 360, 20))
+add(f'<svg id="rays" class="abs" style="left:0;top:0;z-index:0" width="1080" height="1300" viewBox="0 0 1080 1300">{rays}</svg>')
+js('tl.fromTo("#rays",{rotation:0,transformOrigin:"540px 640px"},{rotation:40,duration:%.2f,ease:"none"},0);' % (S["search"]["end"]))
+js(f'tl.to("#rays",{{opacity:0,duration:0.3}},{S["search"]["end"] - 0.3:.3f});')
+hk = "hk"
+add(f'''<div id="{hk}" class="abs" style="left:0;top:330px;width:1080px;z-index:20;text-align:center">
+  <div id="{hk}1" class="hk1"><span id="{hk}a">Tu</span> <span id="{hk}b">competencia</span></div>
+  <div id="{hk}2" class="hk2"><span id="{hk}c">no</span> <span id="{hk}d">es</span> <span id="{hk}e">mejor.</span></div>
+  <svg id="{hk}u" width="420" height="40" viewBox="0 0 420 40" style="display:block;margin:-6px auto 0"><path d="M8 26 C 120 8, 300 8, 412 22" stroke="{AMBER}" stroke-width="14" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+</div>''')
+js(f'tl.fromTo("#{hk}a,#{hk}b",{{y:0,scale:1}},{{keyframes:[{{y:-22,scale:1.03,duration:0.12}},{{y:0,scale:1,duration:0.22}}],stagger:0.08}},0.02);')
+for k, (el, wi) in enumerate(((f"{hk}c", 2), (f"{hk}d", 3), (f"{hk}e", 4))):
+    js(f'tl.fromTo("#{el}",{{opacity:0,scale:2.4,y:-40,rotation:{(-1) ** k * 8}}},{{opacity:1,scale:1,y:0,rotation:0,duration:0.24,ease:"back.out(2.4)"}},{wt("hook", wi) - 0.07:.3f});')
+    kick(wt("hook", wi), 1.03 + 0.01 * k)
+js(f'tl.to("#{hk}u path",{{strokeDashoffset:0,duration:0.3,ease:"power2.out"}},{wt("hook", 4) + 0.15:.3f});')
+js(f'tl.to("#{hk}",{{y:-260,opacity:0,scale:.7,duration:0.22,ease:"power3.in"}},{tS - 0.18:.3f});')
+sa = "sa"
+add(f'<div id="{sa}" class="abs" style="left:0;top:520px;width:1080px;z-index:21;text-align:center"><span id="{sa}b" class="sab">¡Sale antes!</span></div>')
+js(f'tl.set("#{sa}",{{opacity:0}},0);tl.set("#{sa}",{{opacity:1}},{tS - 0.08:.3f});')
+js(f'tl.fromTo("#{sa}b",{{scale:3.2,rotation:12,opacity:0}},{{scale:1,rotation:-5,opacity:1,duration:0.2,ease:"expo.in",immediateRender:false}},{tS - 0.08:.3f});')
+shake(tS + 0.12, 22); flash(tS + 0.1, "#E5484D"); burst(540, 600, tS + 0.12, RED, 18, 260); accent(tS + 0.1)
+js(f'tl.to("#{sa}",{{y:-235,scale:.62,duration:0.4,ease:"power3.inOut"}},{tP:.3f});')
+js(f'tl.to("#{sa}b",{{rotation:-3,duration:0.4}},{tP:.3f});')
+js(f'tl.to("#{sa}",{{opacity:0,duration:0.15}},{S["search"]["start"] - 0.12:.3f});')
+js(f'tl.fromTo("#{ph}r0",{{boxShadow:"0 0 0 0 rgba(24,160,88,0)"}},{{boxShadow:"0 0 0 6px rgba(24,160,88,.55)",duration:0.25,yoyo:true,repeat:7,immediateRender:false}},{tP + 0.3:.3f});')
+js(f'tl.fromTo("#{ph}c0",{{rotation:-14}},{{rotation:14,duration:0.08,yoyo:true,repeat:13,ease:"none",immediateRender:false}},{tP + 0.35:.3f});')
+for j, at in enumerate((tP + 0.4, S["search"]["start"] + 0.9)):
     tu = uid("toast")
     add(f'''<div id="{tu}" class="toast" style="left:300px;top:{520 + 0 * j}px"><div class="tic">{PHONE_I}</div>
       <div><b>Llamada entrante</b><span>Cliente nuevo → <em>Tu competencia</em></span></div><i>ahora</i></div>''')
@@ -187,8 +252,8 @@ for j, at in enumerate((0.45, wt("hook", 7) + 0.1)):
 
 # búsqueda: escribir query; top 3 resaltados, llamadas
 s1 = S["search"]
-c1 = cap(s1["start"], wt("search", 4 if SECTOR == "reformas" else 5), f"Quien busca {Q[0]} cerca", 82, 300)
-cap(wt("search", 4 if SECTOR == "reformas" else 5), s1["end"], "llama a uno de los <g>3 primeros</g>", 76, 310)
+c1 = cap(s1["start"], wt("search", 4 if SECTOR == "reformas" else 5), f"Quien busca {Q[0]} cerca", 82, 300, WS("search", 0, 3 if SECTOR == "reformas" else 4))
+cap(wt("search", 4 if SECTOR == "reformas" else 5), s1["end"], "llama a uno de los <g>3 primeros</g>", 76, 310, WS("search", 4 if SECTOR == "reformas" else 5, 10 if SECTOR == "reformas" else 11))
 q = Q[1]; t_q = s1["start"] + 0.05; dq = min(1.1, 0.05 * len(q))
 js(f'(function(){{const el=document.querySelector("#{ph}q"),s={json.dumps(q)};const o={{n:0}};tl.to(o,{{n:s.length,duration:{dq:.3f},ease:"none",onUpdate:()=>{{el.textContent=s.slice(0,Math.round(o.n))}}}},{t_q:.3f});}})();')
 js(f'tl.set("#{ph}q",{{textContent:""}},0);')
@@ -203,6 +268,11 @@ js(f'tl.fromTo("#{ph}top3",{{opacity:0,scaleY:.3}},{{opacity:1,scaleY:1,duration
 for k in range(3):
     js(f'tl.fromTo("#{ph}c{k}",{{rotation:-14}},{{rotation:14,duration:0.08,yoyo:true,repeat:9,ease:"none"}},{t3 - 0.1 + k * 0.12:.3f});')
 kick(t3, 1.05)
+js(f'tl.fromTo("#cam",{{scale:1,transformOrigin:"540px 600px"}},{{scale:1.18,duration:0.5,ease:"power3.out",immediateRender:false}},{s1["start"] + 0.05:.3f});')
+js(f'tl.to("#cam",{{scale:1,duration:0.5,ease:"power3.inOut"}},{t_q + dq + 0.2:.3f});')
+js(f'tl.set("#cam",{{transformOrigin:"50% 45%"}},{t_q + dq + 0.75:.3f});')
+aw = arrow(130, 690, 180, 160, t3 - 0.45, GREEN, flip=True)
+hide(f"#{aw}", s1["end"] - 0.15)
 for k in range(3):
     pu = uid("plus")
     add(f'<div id="{pu}" class="plus" style="left:780px;top:{860 + k * 118}px">+1 llamada</div>')
@@ -210,7 +280,7 @@ for k in range(3):
     js(f'tl.to("#{pu}",{{opacity:0,y:-90,duration:0.4,ease:"power1.in"}},{t3 + 0.75 + k * 0.14:.3f});')
 # séptimo: la lista baja y aparece "Tu negocio" en el 7.º, en rojo y fuera de la vista
 s2 = S["seven"]
-cap(s2["start"], wt("seven", 3) - 0.02, "¿Y <r>tu negocio</r>?", 104, 300)
+cap(s2["start"], wt("seven", 3) - 0.02, "¿Y <r>tu negocio</r>?", 104, 300, WS("seven", 0, 2))
 js(f'tl.to("#{ph}top3",{{opacity:0,duration:0.2}},{s2["start"]:.3f});')
 for k in range(3, 7): js(f'tl.set("#{ph}r{k}",{{opacity:1}},{s2["start"]:.3f});')
 js(f'tl.to("#{ph}list",{{y:-420,duration:0.85,ease:"power3.inOut"}},{s2["start"] + 0.05:.3f});')
@@ -222,6 +292,11 @@ add(f'<div id="{u7}" class="stamp" style="left:620px;top:600px"><b>7.º</b><smal
 js(f'tl.fromTo("#{u7}",{{opacity:0,scale:2.8,rotation:14}},{{opacity:1,scale:1,rotation:-8,duration:0.22,ease:"expo.in"}},{t7 - 0.12:.3f});')
 js(f'tl.fromTo("#{ph}r6",{{backgroundColor:"#FFFFFF"}},{{backgroundColor:"#FDECEC",duration:0.2,yoyo:true,repeat:5}},{t7:.3f});')
 shake(t7 + 0.1, 16); flash(t7 + 0.08, "#E5484D"); accent(t7 + 0.08)
+sc7 = scribble(318, 1100, 470, 150, t7 + 0.1)
+hide(f"#{sc7}", s2["end"] - 0.25)
+js(f'tl.fromTo("#cam",{{scale:1,transformOrigin:"540px 1150px"}},{{scale:1.12,duration:0.45,ease:"power3.out",immediateRender:false}},{s2["start"] + 0.9:.3f});')
+js(f'tl.to("#cam",{{scale:1,duration:0.3,ease:"power3.in"}},{s2["end"] - 0.35:.3f});')
+js(f'tl.set("#cam",{{transformOrigin:"50% 45%"}},{s2["end"]:.3f});')
 zu = uid("zero"); add(f'<div id="{zu}" class="plus zero" style="left:770px;top:1150px">0 llamadas</div>')
 js(f'tl.fromTo("#{zu}",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:0.3,ease:"back.out(2)"}},{t7 + 0.35:.3f});'); hide(f"#{zu}", s2["end"] - 0.25)
 hide(f"#{u7}", s2["end"] - 0.2); js(f'tl.to("#{ph}",{{x:-900,rotation:-14,opacity:0,duration:0.5,ease:"power3.in"}},{s2["end"] - 0.45:.3f});')
@@ -260,8 +335,8 @@ s3 = S["gauge"]
 ga, gb = "gC", "gN"
 gauge(ga, "Tu competencia", GREEN, 70, 470)
 gauge(gb, "Tu negocio", RED, 550, 470)
-cap(s3["start"], wt("gauge", 5) - 0.02, "Su visibilidad: <g>87</g>", 100, 300)
-cap(wt("gauge", 5), s3["end"], "La tuya: <r>23</r>", 110, 300)
+cap(s3["start"], wt("gauge", 5) - 0.02, "Su visibilidad: <g>87</g>", 100, 300, WS("gauge", 0, 2))
+cap(wt("gauge", 5), s3["end"], "La tuya: <r>23</r>", 110, 300, WS("gauge", 5, 7))
 pop(f"#{ga}", s3["start"] + 0.02, 0.45, y=120, sc=.8); pop(f"#{gb}", s3["start"] + 0.12, 0.45, y=120, sc=.8)
 js(f'tl.set("#{ga}nd,#{gb}nd",{{rotation:-120,transformOrigin:"200px 200px"}},0);')
 needle(ga, 0, 87, wt("gauge", 2) - 0.1, 1.2); kick(wt("gauge", 2) + 0.3, 1.04)
@@ -269,6 +344,16 @@ needle(gb, 0, 23, wt("gauge", 7) - 0.1, 1.0)
 js(f'tl.to("#{gb}",{{x:-8,duration:0.06,yoyo:true,repeat:5}},{wt("gauge", 7) + 0.5:.3f});')
 js(f'tl.fromTo("#{gb}",{{boxShadow:"0 20px 60px rgba(229,72,77,0)"}},{{boxShadow:"0 20px 60px rgba(229,72,77,.45)",duration:0.3,yoyo:true,repeat:3}},{wt("gauge", 7) + 0.4:.3f});')
 accent(wt("gauge", 7) + 0.5)
+burst(270, 760, wt("gauge", 2) + 0.9, GREEN, 14, 200)
+t3c = uid("chip"); add(f'<div id="{t3c}" class="plus" style="left:150px;top:1095px">✓ en el top 3</div>')
+pop(f"#{t3c}", wt("gauge", 2) + 1.0, 0.3, y=20, sc=.5, ease="back.out(3)")
+bang = uid("al"); add(f'<div id="{bang}" class="alert big" style="left:930px;top:450px">!</div>')
+tb = min(wt("gauge", 7) + 0.3, s3["end"] - 0.9)
+js(f'tl.fromTo("#{bang}",{{opacity:0,scale:0,rotation:-30}},{{opacity:1,scale:1,rotation:0,duration:0.25,ease:"back.out(3)"}},{tb:.3f});')
+js(f'tl.to("#{bang}",{{rotation:14,duration:0.08,yoyo:true,repeat:3}},{tb + 0.25:.3f});')
+oc = uid("chip"); add(f'<div id="{oc}" class="plus zero" style="left:640px;top:1095px">fuera del top 3</div>')
+pop(f"#{oc}", min(wt("gauge", 7) + 0.35, s3["end"] - 0.6), 0.25, y=20, sc=.5, ease="back.out(3)")
+for sel in (t3c, bang, oc): hide(f"#{sel}", s3["end"] - 0.2)
 vs = uid("vs"); add(f'<div id="{vs}" class="vs" style="left:490px;top:660px">VS</div>')
 pop(f"#{vs}", s3["start"] + 0.4, 0.35, y=0, sc=.2, ease="back.out(3)")
 for sel in (ga, gb, vs): hide(f"#{sel}", s3["end"] - 0.2)
@@ -311,8 +396,9 @@ pop(f"#{ch}vc", s4["start"] + 1.55, 0.3, y=20); pop(f"#{ch}vm", s4["start"] + 1.
 tcr = wt("chart", 5)
 js(f'tl.to("#{ch}gap",{{opacity:1,duration:0.35}},{tcr - 0.1:.3f});')
 pop(f"#{ch}gl", tcr, 0.35, y=30, sc=.6, ease="back.out(3)"); kick(tcr, 1.06); accent(tcr)
-cap(s4["start"], wt("chart", 3) - 0.02, "Y cada mes…", 104, 300)
-cap(wt("chart", 3), s4["end"], "la distancia <r>crece</r>", 104, 300)
+burst(900, 640, s4["start"] + 1.6, GREEN, 10, 120)
+cap(s4["start"], wt("chart", 3) - 0.02, "Y cada mes…", 104, 300, WS("chart", 0, 2))
+cap(wt("chart", 3), s4["end"], "la distancia <r>crece</r>", 104, 300, WS("chart", 3, 5))
 hide(f"#{ch}", s4["end"] - 0.2)
 
 # ================================================================== ESCENA 5: análisis + remontada
@@ -347,10 +433,10 @@ for k, wi in enumerate(kw):
     at = wt("analysis", wi) - 0.15
     js(f'tl.fromTo("#{an}k{k}",{{opacity:0,scale:.3,rotation:-10}},{{opacity:1,scale:1,rotation:0,duration:0.32,ease:"back.out(3)"}},{at:.3f});')
     kick(at + 0.1, 1.035)
-cap(s5["start"], wt("analysis", 5) - 0.02, "Te hacemos un análisis <g>gratis</g>", 88, 300)
-cap(wt("analysis", 5), wt("analysis", 10) - 0.02, "dónde sales, quién te adelanta", 74, 300)
+cap(s5["start"], wt("analysis", 5) - 0.02, "Te hacemos un análisis <g>gratis</g>", 88, 300, WS("analysis", 0, 4))
+cap(wt("analysis", 5), wt("analysis", 10) - 0.02, "dónde sales, quién te adelanta", 74, 300, WS("analysis", 5, 9))
 t_up = wt("analysis", 14)
-cap(wt("analysis", 10), s5["end"], "y qué mejorar <g>para subir</g>", 88, 300)
+cap(wt("analysis", 10), s5["end"], "y qué mejorar <g>para pasarle</g>", 88, 300, WS("analysis", 10, 14))
 # remontada: la tarjeta se va y vuelven los velocímetros; Tu negocio sube
 hide(f"#{an}", t_up - 0.35, 0.25)
 ga2, gb2 = "gC2", "gN2"
@@ -359,10 +445,25 @@ js(f'tl.set("#{ga2},#{gb2}",{{opacity:0}},0);')
 pop(f"#{ga2}", t_up - 0.15, 0.35, y=80, sc=.9); pop(f"#{gb2}", t_up - 0.08, 0.35, y=80, sc=.9)
 js(f'tl.set("#{ga2}nd",{{rotation:{-120 + 240 * .87},transformOrigin:"200px 200px"}},0);tl.set("#{ga2}arc",{{strokeDashoffset:13}},0);tl.set("#{ga2}n",{{textContent:"87"}},0);')
 js(f'tl.set("#{gb2}nd",{{rotation:{-120 + 240 * .23},transformOrigin:"200px 200px"}},0);tl.set("#{gb2}arc",{{strokeDashoffset:77}},0);tl.set("#{gb2}n",{{textContent:"23"}},0);')
-needle(gb2, 23, 84, t_up + 0.25, 1.6)
+needle(gb2, 23, 94, t_up + 0.25, 1.5)
+t_pass = t_up + 0.25 + 0.75   # la aguja cruza el 87 aprox.
+js(f'tl.to("#{ga2}",{{opacity:.55,scale:.94,duration:0.4}},{t_pass:.3f});')
+js(f'tl.to("#{gb2}",{{scale:1.06,duration:0.35,ease:"back.out(2)"}},{t_pass:.3f});')
+flash(t_pass, "#18A058"); burst(780, 760, t_pass, GREEN, 20, 280); kick(t_pass, 1.07); accent(t_pass)
+one = uid("st"); add(f'<div id="{one}" class="stamp green" style="left:820px;top:440px"><b>1.º</b></div>')
+js(f'tl.fromTo("#{one}",{{opacity:0,scale:2.8,rotation:16}},{{opacity:1,scale:.7,rotation:8,duration:0.22,ease:"expo.in"}},{t_pass + 0.15:.3f});')
+rk = uid("rk")
+add(f'''<div id="{rk}" class="abs" style="left:190px;top:1100px;width:700px;height:130px">
+  <div id="{rk}a" class="rkp" style="top:0"><b>1.º</b> Tu competencia</div>
+  <div id="{rk}b" class="rkp me" style="top:66px"><b>2.º</b> Tu negocio</div></div>''')
+pop(f"#{rk}", t_up + 0.1, 0.3, y=20)
+js(f'tl.to("#{rk}a",{{top:66,duration:0.45,ease:"power3.inOut"}},{t_pass:.3f});tl.to("#{rk}b",{{top:0,duration:0.45,ease:"power3.inOut"}},{t_pass:.3f});')
+js(f'tl.set("#{rk}a b",{{textContent:"2.º"}},{t_pass + 0.22:.3f});tl.set("#{rk}b b",{{textContent:"1.º"}},{t_pass + 0.22:.3f});')
+js(f'tl.to("#{rk}b",{{backgroundColor:"{GREEN}",color:"#fff",duration:0.3}},{t_pass + 0.2:.3f});')
+hide(f"#{rk}", s5["end"] - 0.2); hide(f"#{one}", s5["end"] - 0.2)
 js(f'tl.to("#{gb2}arc",{{stroke:"{GREEN}",duration:0.6}},{t_up + 0.9:.3f});tl.to("#{gb2}n",{{color:"{GREEN}",duration:0.6}},{t_up + 0.9:.3f});')
 js(f'tl.to("#{gb2} .glabel",{{color:"{GREEN}",duration:0.6}},{t_up + 0.9:.3f});tl.to("#{gb2} .glabel i",{{background:"{GREEN}",duration:0.6}},{t_up + 0.9:.3f});')
-up = uid("up"); add(f'<div id="{up}" class="upb" style="left:600px;top:1010px">▲ +61</div>')
+up = uid("up"); add(f'<div id="{up}" class="upb" style="left:600px;top:985px">▲ +71</div>')
 pop(f"#{up}", t_up + 1.2, 0.35, y=30, sc=.4, ease="back.out(3)"); accent(t_up + 1.6, "soft")
 js(f'tl.fromTo("#{gb2}",{{boxShadow:"0 20px 60px rgba(24,160,88,0)"}},{{boxShadow:"0 20px 70px rgba(24,160,88,.5)",duration:0.35,yoyo:true,repeat:3}},{t_up + 1.6:.3f});')
 for sel in (ga2, gb2, up): hide(f"#{sel}", s5["end"] - 0.2)
@@ -382,8 +483,16 @@ pop(f"#{e}d", s6["start"] + 0.9, 0.4, y=20)
 js(f'tl.to("#{e}h",{{y:22,duration:0.32,yoyo:true,repeat:{int((TOTAL - s6["start"]) / 0.32)},ease:"sine.inOut"}},{s6["start"] + 0.6:.3f});')
 js(f'tl.to("#{e}c",{{scale:1.06,duration:0.4,yoyo:true,repeat:{int((TOTAL - s6["start"] - 1) / 0.4)},ease:"sine.inOut"}},{s6["start"] + 1.0:.3f});')
 accent(s6["start"] + 0.1, "soft")
+for k in range(int((TOTAL - s6["start"]) / 0.7)):
+    burst(540 + (-260 if k % 2 else 260), 840, s6["start"] + 0.5 + k * 0.7, GREEN if k % 2 else AMBER, 8, 110)
 js(f'tl.set("#{e}r",{{opacity:0}},0);tl.fromTo("#{e}r",{{opacity:.7,scale:1}},{{opacity:0,scale:1.35,duration:0.9,ease:"power2.out",immediateRender:false,repeat:{int((TOTAL - s6["start"]) / 0.9)}}},{wt("cta", 0) + 0.3:.3f});')
 
+shine(f"#{ph} .pscreen", S["hook"]["start"] + 2.0, S["seven"]["end"])
+for gid_, sid_ in ((ga, "gauge"), (gb, "gauge")): shine(f"#{gid_}", S[sid_]["start"], S[sid_]["end"], 1.3)
+shine(f"#{ch}", s4["start"], s4["end"], 1.2); shine(f"#{an}", s5["start"], t_up, 1.3)
+# deriva lenta de cámara en cada escena (algo se mueve siempre)
+for s_ in SCENES:
+    js(f'tl.fromTo("#drift",{{scale:1}},{{scale:1.035,duration:{s_["dur"]:.3f},ease:"none",immediateRender:false}},{s_["start"]:.3f});')
 # fondo vivo: puntos que derivan
 js('tl.fromTo("#dots",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px -240px",duration:%.2f,ease:"none"},0);' % TOTAL)
 
@@ -489,6 +598,17 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{BG}}}
 .plus{{position:absolute;z-index:14;opacity:0;font:700 28px "Inter";color:#fff;background:{GREEN};padding:8px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(24,160,88,.35);white-space:nowrap}}
 .plus.zero{{background:#8E939B;box-shadow:0 10px 24px rgba(0,0,0,.15)}}
 .alert{{position:absolute;z-index:14;opacity:0;width:52px;height:52px;border-radius:50%;background:{RED};color:#fff;font:400 38px/52px "Cal Sans";text-align:center;box-shadow:0 8px 20px rgba(229,72,77,.4)}}
+#drift{{position:absolute;inset:0;transform-origin:50% 50%}}
+.hk1{{font:400 128px/1 "Cal Sans";letter-spacing:-.02em}}.hk1 span,.hk2 span{{display:inline-block}}
+.hk2{{font:400 168px/1.02 "Cal Sans";letter-spacing:-.02em;margin-top:14px}}
+.sab{{display:inline-block;font:400 150px/1 "Cal Sans";color:#fff;background:{RED};padding:26px 46px 18px;border-radius:34px;box-shadow:0 26px 60px rgba(229,72,77,.45),0 8px 0 #B8323A}}
+.pt{{position:absolute;z-index:16;opacity:0;pointer-events:none}}
+.shine{{position:absolute;left:0;top:-20%;width:160px;height:140%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-18deg);pointer-events:none;z-index:30}}
+.gcard,.card,.pscreen{{overflow:hidden}}
+.alert.big{{width:84px;height:84px;font-size:60px;line-height:84px}}
+.stamp.green{{border-color:{GREEN};color:{GREEN}}}
+.rkp{{position:absolute;left:0;width:700px;height:58px;border-radius:18px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.08);font:700 30px/58px "Inter";padding:0 22px}}.rkp b{{font-family:"Cal Sans";font-weight:400;margin-right:12px}}
+.rkp.me{{color:{RED}}}
 .hand{{width:80px;height:80px;vertical-align:-16px;margin-left:6px;display:inline-block}}
 .ebrand{{position:absolute;left:0;top:720px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0}}
 .ebrand b{{font:400 64px "Cal Sans"}}.ebrand span{{font:500 34px "Inter";color:{MUTED}}}
@@ -498,7 +618,7 @@ page = f'''<!doctype html>
 <html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width={W}, height={H}"/>
 <script src="assets/js/gsap.min.js"></script><style>{CSS}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL:.3f}" data-width="{W}" data-height="{H}">
-<div id="dots"></div><div id="cam">{"".join(HTML)}</div><div id="flash"></div>
+<div id="dots"></div><div id="cam"><div id="drift">{"".join(HTML)}</div></div><div id="flash"></div>
 <audio id="vo" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
 <audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="0.8"></audio>
 </div>
