@@ -72,7 +72,7 @@ for i, s in enumerate(SCENES):
     x, ws = tts(i)
     s["start"] = round(t, 3); s["vo"] = round(t + (0 if i == 0 else LEAD), 3)
     s["w"] = [round(s["vo"] + q, 3) for q in ws]; s["vdur"] = len(x) / SR
-    tail = {"hook": 0.25, "seven": 0.45, "gauge": 0.55, "chart": 0.6, "analysis": 1.6, "cta": 2.2}.get(s["id"], 0.25)
+    tail = {"hook": 0.2, "seven": 0.35, "gauge": 0.45, "chart": 0.4, "analysis": 1.4, "cta": 1.6}.get(s["id"], 0.25)
     s["dur"] = round((s["vo"] - s["start"]) + s["vdur"] + tail, 3)
     s["end"] = round(s["start"] + s["dur"], 3)
     voice_parts.append((s["vo"], x)); t += s["dur"]
@@ -119,6 +119,7 @@ def cap(t_in, t_out, text, size=96, top=300, hl_word=None):
             js(f'tl.fromTo("#{u}w{k}",{{y:0,scale:1}},{{keyframes:[{{y:-14,scale:1.06,duration:0.12}},{{y:0,scale:1,duration:0.2}}]}},{0.05 + k * 0.06:.3f});')
     else:
         js(f'tl.set("#{u}",{{opacity:1}},{t_in:.3f});')
+        kick(t_in, 1.025)
         for k in range(len(words)):
             js(f'tl.fromTo("#{u}w{k}",{{opacity:0,y:46,rotation:{(-1) ** k * 4}}},{{opacity:1,y:0,rotation:0,duration:0.3,ease:"back.out(2.4)"}},{t_in + k * 0.055:.3f});')
     js(f'tl.set("#{u}w0,#{u} .w",{{transformOrigin:"50% 80%"}},0);')
@@ -177,6 +178,13 @@ cap(wt("hook", 7), s0["end"], "<r>Sale antes.</r>", 132, 300)
 js(f'tl.fromTo("#{ph}r0",{{boxShadow:"0 0 0 0 rgba(24,160,88,0)"}},{{boxShadow:"0 0 0 6px rgba(24,160,88,.55)",duration:0.25,yoyo:true,repeat:5}},0.3);')
 js(f'tl.fromTo("#{ph}c0",{{rotation:-14}},{{rotation:14,duration:0.08,yoyo:true,repeat:13,ease:"none"}},0.5);')
 kick(wt("hook", 7), 1.08); accent(wt("hook", 7))
+for j, at in enumerate((0.45, wt("hook", 7) + 0.1)):
+    tu = uid("toast")
+    add(f'''<div id="{tu}" class="toast" style="left:300px;top:{520 + 0 * j}px"><div class="tic">{PHONE_I}</div>
+      <div><b>Llamada entrante</b><span>Cliente nuevo → <em>Tu competencia</em></span></div><i>ahora</i></div>''')
+    js(f'tl.fromTo("#{tu}",{{opacity:0,y:-80,scale:.9}},{{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(1.8)"}},{at:.3f});')
+    js(f'tl.to("#{tu}",{{opacity:0,y:-60,duration:0.25,ease:"power2.in"}},{at + 0.95:.3f});')
+
 # búsqueda: escribir query; top 3 resaltados, llamadas
 s1 = S["search"]
 c1 = cap(s1["start"], wt("search", 4 if SECTOR == "reformas" else 5), f"Quien busca {Q[0]} cerca", 82, 300)
@@ -195,6 +203,11 @@ js(f'tl.fromTo("#{ph}top3",{{opacity:0,scaleY:.3}},{{opacity:1,scaleY:1,duration
 for k in range(3):
     js(f'tl.fromTo("#{ph}c{k}",{{rotation:-14}},{{rotation:14,duration:0.08,yoyo:true,repeat:9,ease:"none"}},{t3 - 0.1 + k * 0.12:.3f});')
 kick(t3, 1.05)
+for k in range(3):
+    pu = uid("plus")
+    add(f'<div id="{pu}" class="plus" style="left:780px;top:{860 + k * 118}px">+1 llamada</div>')
+    js(f'tl.fromTo("#{pu}",{{opacity:0,y:20,scale:.5}},{{opacity:1,y:-30,scale:1,duration:0.35,ease:"back.out(2.5)"}},{t3 + 0.05 + k * 0.14:.3f});')
+    js(f'tl.to("#{pu}",{{opacity:0,y:-90,duration:0.4,ease:"power1.in"}},{t3 + 0.75 + k * 0.14:.3f});')
 # séptimo: la lista baja y aparece "Tu negocio" en el 7.º, en rojo y fuera de la vista
 s2 = S["seven"]
 cap(s2["start"], wt("seven", 3) - 0.02, "¿Y <r>tu negocio</r>?", 104, 300)
@@ -209,6 +222,8 @@ add(f'<div id="{u7}" class="stamp" style="left:620px;top:600px"><b>7.º</b><smal
 js(f'tl.fromTo("#{u7}",{{opacity:0,scale:2.8,rotation:14}},{{opacity:1,scale:1,rotation:-8,duration:0.22,ease:"expo.in"}},{t7 - 0.12:.3f});')
 js(f'tl.fromTo("#{ph}r6",{{backgroundColor:"#FFFFFF"}},{{backgroundColor:"#FDECEC",duration:0.2,yoyo:true,repeat:5}},{t7:.3f});')
 shake(t7 + 0.1, 16); flash(t7 + 0.08, "#E5484D"); accent(t7 + 0.08)
+zu = uid("zero"); add(f'<div id="{zu}" class="plus zero" style="left:770px;top:1150px">0 llamadas</div>')
+js(f'tl.fromTo("#{zu}",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:0.3,ease:"back.out(2)"}},{t7 + 0.35:.3f});'); hide(f"#{zu}", s2["end"] - 0.25)
 hide(f"#{u7}", s2["end"] - 0.2); js(f'tl.to("#{ph}",{{x:-900,rotation:-14,opacity:0,duration:0.5,ease:"power3.in"}},{s2["end"] - 0.45:.3f});')
 
 # ================================================================== ESCENA 3: velocímetros
@@ -240,6 +255,7 @@ def needle(gid, a, b, at, d=1.1, col=None):
     js(f'tl.fromTo("#{gid}nd",{{rotation:{ra}}},{{rotation:{rb},duration:{d},ease:"back.out(1.6)",transformOrigin:"200px 200px"}},{at:.3f});')
     js(f'tl.fromTo("#{gid}arc",{{strokeDashoffset:{100 - a * 0.667 / 0.667 * 1:.1f}}},{{strokeDashoffset:{100 - b},duration:{d},ease:"power2.out"}},{at:.3f});')
     counter(f"#{gid}n", a, b, at, d)
+    js(f'tl.to("#{gid}nd",{{rotation:"+=2.2",duration:0.13,yoyo:true,repeat:9,ease:"sine.inOut"}},{at + d:.3f});')
 s3 = S["gauge"]
 ga, gb = "gC", "gN"
 gauge(ga, "Tu competencia", GREEN, 70, 470)
@@ -323,6 +339,9 @@ for k, (nm, v, mx, c) in enumerate(pills):
     at = s5["start"] + 0.5 + k * 0.18
     js(f'tl.to("#{an}b{k}",{{width:"{v / mx * 100:.0f}%",duration:0.8,ease:"power2.out"}},{at:.3f});')
     js(f'(function(){{const el=document.querySelector("#{an}p{k}");const o={{v:0}};tl.to(o,{{v:{v},duration:0.8,ease:"power2.out",onUpdate:()=>{{el.textContent=Math.round(o.v)+"/{mx}"}}}},{at:.3f});}})();')
+al = uid("al"); add(f'<div id="{al}" class="alert" style="left:860px;top:1012px">!</div>')
+js(f'tl.fromTo("#{al}",{{opacity:0,scale:0}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(3)"}},{s5["start"] + 1.4:.3f});')
+js(f'tl.to("#{al}",{{scale:1.25,duration:0.25,yoyo:true,repeat:5}},{s5["start"] + 1.7:.3f});'); hide(f"#{al}", wt("analysis", 14) - 0.35)
 kw = [5, 7, 11]  # dónde / quién / qué
 for k, wi in enumerate(kw):
     at = wt("analysis", wi) - 0.15
@@ -353,7 +372,7 @@ s6 = S["cta"]; e = "end"
 add(f'''<div id="{e}" class="abs" style="left:0;top:{SAFE_T + 30}px;width:1080px;height:900px">
  <div id="{e}a" class="ecta">Análisis <span style="color:{GREEN}">gratis</span><br/>de tu negocio</div>
  <div id="{e}b" class="esub"><span class="clock"></span>en 2 minutos</div>
- <div id="{e}c" class="ego">Pídelo aquí <img id="{e}h" class="hand" src="assets/img/hand.svg" alt=""/></div>
+ <div id="{e}r" class="ego ring2"></div><div id="{e}c" class="ego">Pídelo aquí <img id="{e}h" class="hand" src="assets/img/hand.svg" alt=""/></div>
  <div id="{e}d" class="ebrand"><b>BRC Studio</b><span>brcstudio.es</span></div>
 </div>''')
 pop(f"#{e}a", s6["start"] + 0.02, 0.45, y=70, sc=.85); kick(s6["start"] + 0.1, 1.05)
@@ -363,6 +382,7 @@ pop(f"#{e}d", s6["start"] + 0.9, 0.4, y=20)
 js(f'tl.to("#{e}h",{{y:22,duration:0.32,yoyo:true,repeat:{int((TOTAL - s6["start"]) / 0.32)},ease:"sine.inOut"}},{s6["start"] + 0.6:.3f});')
 js(f'tl.to("#{e}c",{{scale:1.06,duration:0.4,yoyo:true,repeat:{int((TOTAL - s6["start"] - 1) / 0.4)},ease:"sine.inOut"}},{s6["start"] + 1.0:.3f});')
 accent(s6["start"] + 0.1, "soft")
+js(f'tl.set("#{e}r",{{opacity:0}},0);tl.fromTo("#{e}r",{{opacity:.7,scale:1}},{{opacity:0,scale:1.35,duration:0.9,ease:"power2.out",immediateRender:false,repeat:{int((TOTAL - s6["start"]) / 0.9)}}},{wt("cta", 0) + 0.3:.3f});')
 
 # fondo vivo: puntos que derivan
 js('tl.fromTo("#dots",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px -240px",duration:%.2f,ease:"none"},0);' % TOTAL)
@@ -462,6 +482,13 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{BG}}}
 .ecta{{position:absolute;left:0;top:40px;width:1080px;text-align:center;font:400 124px/1.0 "Cal Sans";opacity:0}}
 .esub{{position:absolute;left:0;top:320px;width:1080px;text-align:center;font:700 60px "Inter";color:{MUTED};opacity:0}}
 .ego{{position:absolute;left:290px;top:470px;width:500px;text-align:center;font:700 70px "Inter";color:#fff;background:{GREEN};border-radius:999px;padding:24px 0;box-shadow:0 22px 50px rgba(24,160,88,.4);opacity:0}}
+.ring2{{background:transparent;border:6px solid {GREEN};box-shadow:none;height:136px}}
+.toast{{position:absolute;z-index:14;opacity:0;width:480px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:28px;background:rgba(250,250,250,.94);box-shadow:0 18px 40px rgba(0,0,0,.18);backdrop-filter:blur(8px)}}
+.toast .tic{{width:54px;height:54px;border-radius:14px;background:{GREEN};display:flex;align-items:center;justify-content:center;flex:none}}
+.toast b{{display:block;font:700 24px "Inter"}}.toast span{{font:500 21px "Inter";color:#4A4F57}}.toast em{{font-style:normal;font-weight:700;color:{GREEN}}}.toast i{{margin-left:auto;align-self:flex-start;font:500 18px "Inter";color:#8A8F98;font-style:normal}}
+.plus{{position:absolute;z-index:14;opacity:0;font:700 28px "Inter";color:#fff;background:{GREEN};padding:8px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(24,160,88,.35);white-space:nowrap}}
+.plus.zero{{background:#8E939B;box-shadow:0 10px 24px rgba(0,0,0,.15)}}
+.alert{{position:absolute;z-index:14;opacity:0;width:52px;height:52px;border-radius:50%;background:{RED};color:#fff;font:400 38px/52px "Cal Sans";text-align:center;box-shadow:0 8px 20px rgba(229,72,77,.4)}}
 .hand{{width:80px;height:80px;vertical-align:-16px;margin-left:6px;display:inline-block}}
 .ebrand{{position:absolute;left:0;top:720px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0}}
 .ebrand b{{font:400 64px "Cal Sans"}}.ebrand span{{font:500 34px "Inter";color:{MUTED}}}
