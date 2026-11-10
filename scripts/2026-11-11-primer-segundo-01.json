@@ -229,8 +229,8 @@
    "block": "step",
    "title": "¿Funciona?",
    "check": "¿Funciona?",
-   "text": "¿Funciona? Este vídeo está hecho así. Si sigues aquí, sí.",
-   "tts": "¿Funciona? Este vídeo está hecho así. Si sigues aquí, sí.",
+   "text": "¿Funciona? Si sigues aquí, funciona.",
+   "tts": "¿Funciona? Si sigues aquí, funciona.",
    "hero": "aquí,",
    "card": "chart",
    "poses": [
@@ -253,14 +253,14 @@
    },
    "beats": [
     {
-     "at": "así.",
+     "at": "sigues",
      "fx": "arrows",
      "x": 540,
      "y": 900,
      "color": "accent"
     },
     {
-     "at": "sí.",
+     "at": "funciona.",
      "fx": "confetti",
      "x": 540,
      "y": 700
