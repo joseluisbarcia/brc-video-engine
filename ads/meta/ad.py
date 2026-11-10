@@ -433,7 +433,7 @@ cap(s5["start"], wt("analysis", 5) - 0.02, "Te hacemos un análisis <g>gratis</g
 cap(wt("analysis", 5), wt("analysis", 10) - 0.02, "dónde sales, quién te adelanta", 74, 300, WS("analysis", 5, 9))
 cap(wt("analysis", 10), s5["end"], "y qué <g>mejorar</g>", 104, 300, WS("analysis", 10, 12))
 ob = uid("obj"); add(f'<div id="{ob}" class="objt" style="left:0;top:1170px;width:1080px">Objetivo: entrar en el top 3</div>')
-pop(f"#{ob}", wt("analysis", 12) + 0.35, 0.3, y=20, sc=.8)
+pop(f"#{ob}", min(wt("analysis", 12) + 0.35, s5["end"] - 0.6), 0.3, y=20, sc=.8)
 js(f'tl.to("#{an}",{{y:-8,duration:0.5,yoyo:true,repeat:{max(1, int((s5["end"] - s5["start"]) / 0.5))},ease:"sine.inOut"}},{s5["start"] + 0.5:.3f});')
 for sel in (an, ob): hide(f"#{sel}", s5["end"] - 0.2)
 
