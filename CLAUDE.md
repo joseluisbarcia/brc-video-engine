@@ -131,3 +131,7 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
   - Objetivo: 2–3 golpes por escena además de la tarjeta. `tools/motionlint.py` mide eventos/s y momentos planos tras cada render (referencia ≈ 3/s).
 - Poses del robot: idle, señalar, arriba, pensar, encoger, pulgar, sorpresa, saludo, explica, dos_manos, celebra, tapa_boca, guiño, mira, inclina.
 - Tarjetas nuevas: `claude` {prompt, steps, steps_sub, ask} · `chart` {title, sub, here, end, end_sub, now} · `slots` {title, label, total, from, to, last} · `calendar` {from, from_head, to, to_head, to_sub, tag} · `profile` {handle, from, to, label, posts, following, name, bio} · `noentry` {items: [{icon, t, word}]}. Ejemplo con todo: `tests/test-rich.json`.
+
+## Voz y sonido (10-nov)
+- Voz Salva (ElevenLabs) con más entusiasmo por defecto: stability 0.30, similarity 0.80, style 0.60, speaker boost, y previous_text/next_text para que cada frase no arranque plana. Se puede sobrescribir con `"voice_settings": {...}` en el guion.
+- SFX mínimos por defecto (`"sfx": "minimal"`): sin whoosh en transiciones, sin pops/tics/pitidos. Solo golpe en sellos (datos clave) y brillo con el confeti del CTA, más la música de fondo sin platillo. `"sfx": "full"` recupera lo antiguo (no usar).

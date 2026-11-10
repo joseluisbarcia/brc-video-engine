@@ -31,7 +31,7 @@ def tts(text, out):
             req = urllib.request.Request(
                 f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=pcm_24000",
                 data=json.dumps({"text": text, "model_id": cfg.get("elevenlabs_model", "eleven_multilingual_v2"),
-                                 "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3}}).encode(),
+                                 "voice_settings": {"stability": 0.30, "similarity_boost": 0.80, "style": 0.60, "use_speaker_boost": True, **cfg.get("voice_settings", {})}}).encode(),
                 headers={"xi-api-key": KEY, "Content-Type": "application/json"})
             res = json.loads(urllib.request.urlopen(req, timeout=120).read())
             with wave.open(out, "w") as w:
