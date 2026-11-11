@@ -1,0 +1,174 @@
+{
+ "id": "2026-11-12-bucle-final-01",
+ "template": "dark",
+ "bg": "black",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.08,
+ "voice_settings": {
+  "speed": 1.1
+ },
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más ✨",
+  "hold": 2.2
+ },
+ "pills": [
+  "01 Frase abierta",
+  "02 Fundido",
+  "03 Revisión"
+ ],
+ "brand": {
+  "accent": "#F5B841",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#050505",
+  "light": "#ffffff"
+ },
+ "source": "serie negra (creación de vídeos con Claude), tema B 'El bucle final'; datos del propio motor: tools/loop_end.sh (fundido último→primer fotograma +0,5 s) y tools/hooklint.py (re-gancho ≤6 s, última frase abierta)",
+ "scenes": [
+  {
+   "card": "machine",
+   "text": "El truco viral: que tu vídeo se vea dos veces.",
+   "tts": "El truco viral: que tu vídeo se vea dos veces.",
+   "hero": "dos",
+   "data": {
+    "prompt": "/reel con bucle final"
+   }
+  },
+  {
+   "card": "three",
+   "pills_in": true,
+   "text": "Lo hago en tres pasos con Claude.",
+   "tts": "Lo hago en tres pasos con Claude.",
+   "hero": "tres",
+   "data": {
+    "items": [
+     {
+      "t": "Frase abierta",
+      "sub": "el final no cierra"
+     },
+     {
+      "t": "Fundido",
+      "sub": "el último fotograma lleva al primero"
+     },
+     {
+      "t": "Revisión",
+      "sub": "Claude lo comprueba en cada render"
+     }
+    ]
+   }
+  },
+  {
+   "card": "num",
+   "pill": 0,
+   "text": "Uno: la frase abierta.",
+   "tts": "Uno: la frase abierta.",
+   "hero": "abierta.",
+   "data": {
+    "n": "01",
+    "name": "Frase abierta",
+    "sub": "nada de «gracias por ver»"
+   }
+  },
+  {
+   "card": "diff",
+   "text": "La última frase queda colgando y empalma con el gancho.",
+   "tts": "La última frase queda colgando y empalma con el gancho.",
+   "hero": "empalma",
+   "data": {
+    "pairs": [
+     [
+      "Gracias por ver el vídeo.",
+      "Y recuerda:"
+     ],
+     [
+      "Hasta la próxima.",
+      "Porque ya sabes:"
+     ]
+    ],
+    "beats": [
+     "final",
+     "dos puntos",
+     "gancho",
+     "otra vez"
+    ]
+   }
+  },
+  {
+   "card": "num",
+   "pill": 1,
+   "text": "Dos: el fundido. ¿Lo has notado?",
+   "tts": "Dos: el fundido. ¿Lo has notado?",
+   "hero": "fundido.",
+   "data": {
+    "n": "02",
+    "name": "Fundido",
+    "sub": "último fotograma → primero"
+   }
+  },
+  {
+   "card": "render",
+   "text": "Claude funde el final con el primer fotograma.",
+   "tts": "Claude funde el final con el primer fotograma.",
+   "hero": "funde",
+   "data": {
+    "cmd": "tools/loop_end.sh final.mp4",
+    "steps": [
+     "Último fotograma",
+     "Fundido de medio segundo",
+     "Fotograma cero"
+    ],
+    "ok": "Bucle sin corte"
+   }
+  },
+  {
+   "card": "num",
+   "pill": 2,
+   "text": "Y tres, el que nadie hace: revisarlo.",
+   "tts": "Y tres, el que nadie hace: revisarlo.",
+   "hero": "revisarlo.",
+   "data": {
+    "n": "03",
+    "name": "Revisión",
+    "sub": "en cada render"
+   }
+  },
+  {
+   "card": "ficha",
+   "pills_done": true,
+   "text": "Claude lo comprueba solo cada vez que renderiza.",
+   "tts": "Claude lo comprueba solo cada vez que renderiza.",
+   "hero": "solo",
+   "data": {
+    "rows": [
+     [
+      "FRASE FINAL",
+      "termina en «:» ✓"
+     ],
+     [
+      "RE-GANCHOS",
+      "uno cada 6 s como mucho ✓"
+     ],
+     [
+      "FUNDIDO",
+      "último → primer fotograma ✓"
+     ]
+    ]
+   }
+  },
+  {
+   "card": "cta",
+   "text": "Sígueme y comenta BUCLE y te mando cómo. Y recuerda:",
+   "tts": "Sígueme y comenta BUCLE y te mando cómo. Y recuerda:",
+   "hero": "BUCLE",
+   "data": {
+    "keyword": "BUCLE",
+    "commenter": "tu_negocio",
+    "doc": "El bucle final",
+    "doc_sub": "Los 3 pasos con Claude",
+    "tagline": "Vídeos con Claude"
+   }
+  }
+ ]
+}

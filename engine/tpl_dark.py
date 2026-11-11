@@ -356,6 +356,9 @@ window.__timelines = window.__timelines || {{}};
 window.__timelines["main"] = tl;
 tl.seek(0);
 </script></body></html>'''
+    if cfg.get("bg") == "black":  # "Serie negra": pure black instead of navy, same gold accents, no navy tints
+        for a, b in (("#0B1020", "#050505"), ("#141C33", "#161616"), ("#111830", "#121212"), ("#2A3557", "#2E2E2E"), ("#060912", "#000000")):
+            page = page.replace(a, b).replace(a.lower(), b)
     open(os.path.join(ROOT, "index.html"), "w").write(page)
     json.dump({"total": TOTAL, "scenes": [{k: s[k] for k in ("start", "dur", "hero_t")} for s in scenes]}, open(os.path.join(ROOT, "timing.json"), "w"), indent=1)
     print("built (dark)", TOTAL, "s")
