@@ -276,12 +276,12 @@ class Rich:
           <div class="cl-in"><span>›</span><p>{c.chars(prompt, sid + "-p")}<i class="cl-caret"></i></p></div>
           <div class="cl-steps">{rows}</div></div>'''
         js(f'tl.fromTo("#{sid}-card",{{opacity:0,y:100,scale:0.94}},{{opacity:1,y:0,scale:1,duration:0.5,ease:"expo.out"}},{st + 0.15:.3f});')
-        t0 = st + 0.5; step = min(0.05, 1.2 / max(1, len(prompt)))
+        t0 = st + 0.4; step = min(0.04, 0.8 / max(1, len(prompt)))  # ritmo 12-nov: prompt in <=0.8 s
         c.typed(f"{sid}-p", len(prompt), t0, step)
         for k in range(0, len(prompt), 2): c.place(self.sfx["click"](), t0 + k * step, 0.25)
-        t1 = max(t0 + len(prompt) * step + 0.25, s["hero_t"] - 0.2)
+        t1 = t0 + len(prompt) * step + 0.15  # steps tick while the sentence is spoken, not after it
         for k in range(len(steps)):
-            tk = t1 + k * float(d.get("step_gap", 0.38))
+            tk = t1 + k * float(d.get("step_gap", 0.32))
             js(f'tl.fromTo("#{sid}-r{k}",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:0.22,ease:"power2.out"}},{tk:.3f});')
             js(f'tl.to("#{sid}-ri{k}",{{rotation:360,duration:0.3,ease:"none",repeat:0}},{tk:.3f});')
             js(f'tl.to("#{sid}-ri{k}",{{backgroundColor:"{c.GOOD}",borderColor:"{c.GOOD}",scale:1.2,duration:0.1}},{tk + 0.3:.3f});')
