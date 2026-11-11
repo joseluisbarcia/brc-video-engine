@@ -5,8 +5,18 @@
  "voice": "ef_dora",
  "speed": 1.1,
  "checklist_title": "3 REPOS GRATIS · AHORRA",
- "follow_toast": {"at": 6.0, "text": "Sígueme para más 🤖", "hold": 2.2},
- "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más 🤖",
+  "hold": 2.2
+ },
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
  "source": "estructura E2 (lista gratis, 'el tres es mi favorito'); estrellas, licencia y actividad comprobadas con la API de búsqueda de GitHub el 11-nov-2026 (n8n 210.027, AppFlowy 78.667, listmonk 24.246); funciones sacadas de cada README",
  "scenes": [
   {
@@ -16,35 +26,116 @@
    "tts": "¿Pagas Zápier, Nóushon y Mailchimp? Hay tres repos gratis.",
    "hero": "gratis.",
    "card": "versus",
-   "stamp": {"text": "GRATIS", "at": 0.35, "color": "good", "rot": -7, "hold": 1.6},
-   "poses": [["start", "señalar"], ["hero", "sorpresa"]],
+   "stamp": {
+    "text": "GRATIS",
+    "at": 0.35,
+    "color": "good",
+    "rot": -7,
+    "hold": 1.6
+   },
+   "poses": [
+    [
+     "start",
+     "señalar"
+    ],
+    [
+     "hero",
+     "sorpresa"
+    ]
+   ],
    "data": {
-    "bad": {"tag": "DE PAGO", "title": "Zapier · Notion · Mailchimp", "hero": "Suscripción mensual", "flag": "€ CADA MES"},
-    "good": {"tag": "GRATIS", "title": "3 repos de GitHub", "hero": "En tu ordenador o servidor", "flag": "✓ 0 €"}
+    "bad": {
+     "tag": "DE PAGO",
+     "title": "Zapier · Notion · Mailchimp",
+     "hero": "Suscripción mensual",
+     "flag": "€ CADA MES"
+    },
+    "good": {
+     "tag": "GRATIS",
+     "title": "3 repos de GitHub",
+     "hero": "En tu ordenador o servidor",
+     "flag": "✓ 0 €"
+    }
    },
    "beats": [
-    {"at": "Mailchimp?", "fx": "sticker", "text": "3", "sub": "repos", "x": 880, "y": 560, "color": "accent", "rot": 9, "hold": 1.4}
+    {
+     "at": "Mailchimp?",
+     "fx": "sticker",
+     "text": "3",
+     "sub": "repos",
+     "x": 880,
+     "y": 560,
+     "color": "accent",
+     "rot": 9,
+     "hold": 1.4
+    }
    ]
   },
   {
    "block": "step",
    "title": "Automatizar",
    "check": "Adiós Zapier",
-   "text": "Uno: n8n. Automatiza tu negocio sin pagar Zapier. ¿Y el dos?",
-   "tts": "Uno: n ocho n. Automatiza tu negocio sin pagar Zápier. ¿Y el dos?",
+   "text": "Uno: n8n. Automatiza sin pagar Zapier. ¿Y el dos?",
+   "tts": "Uno: n ocho n. Automatiza sin pagar Zápier. ¿Y el dos?",
    "hero": "n8n.",
    "card": "repo2",
-   "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pensar"]],
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pensar"
+    ]
+   ],
    "data": {
-    "owner": "n8n-io", "name": "n8n",
+    "owner": "n8n-io",
+    "name": "n8n",
     "desc": "Automatiza tareas y agentes de IA con más de 1.500 integraciones.",
-    "stars": 210000, "license": "Fair-code", "lang": "TypeScript",
-    "alt": "Zapier", "new_sub": "gratis en tu servidor"
+    "stars": 210000,
+    "license": "Fair-code",
+    "lang": "TypeScript",
+    "alt": "Zapier",
+    "new_sub": "gratis en tu servidor"
    },
    "beats": [
-    {"at": "negocio", "fx": "sticker", "text": "1.500+", "sub": "integraciones", "x": 860, "y": 560, "color": "good", "rot": 8, "hold": 1.6},
-    {"at": "Zapier.", "fx": "check", "x": 200, "y": 600, "color": "good"},
-    {"at": "dos?", "fx": "pose", "pose": "pensar"}
+    {
+     "at": "Automatiza",
+     "fx": "sticker",
+     "text": "1.500+",
+     "sub": "integraciones",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 8,
+     "hold": 1.6
+    },
+    {
+     "at": "pagar",
+     "fx": "zoom",
+     "k": 1.08
+    },
+    {
+     "at": "Zapier.",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    },
+    {
+     "at": "dos?",
+     "fx": "shake"
+    },
+    {
+     "at": "dos?",
+     "fx": "pose",
+     "pose": "pensar"
+    }
    ]
   },
   {
@@ -55,16 +146,60 @@
    "tts": "Dos: Ap Flóui. Como Nóushon, pero gratis y tuyo. El tres es mi favorito.",
    "hero": "AppFlowy.",
    "card": "repo2",
-   "poses": [["start", "explica"], ["hero", "señalar"], ["end", "guiño"]],
+   "poses": [
+    [
+     "start",
+     "explica"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "guiño"
+    ]
+   ],
    "data": {
-    "owner": "AppFlowy-IO", "name": "AppFlowy",
+    "owner": "AppFlowy-IO",
+    "name": "AppFlowy",
     "desc": "La alternativa de código abierto a Notion. Para PC y móvil.",
-    "stars": 78000, "license": "AGPL-3.0", "lang": "Dart",
+    "stars": 78000,
+    "license": "AGPL-3.0",
+    "lang": "Dart",
     "alt": "Notion"
    },
    "beats": [
-    {"at": "tuyo.", "fx": "sticker", "text": "PC + móvil", "sub": "Mac · Windows · Linux", "x": 840, "y": 560, "color": "accent", "rot": -7, "hold": 1.2},
-    {"at": "favorito.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+    {
+     "at": "Notion,",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "gratis",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    },
+    {
+     "at": "tuyo.",
+     "fx": "sticker",
+     "text": "PC + móvil",
+     "sub": "Mac · Windows · Linux",
+     "x": 840,
+     "y": 560,
+     "color": "accent",
+     "rot": -7,
+     "hold": 1.2
+    },
+    {
+     "at": "favorito.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    }
    ]
   },
   {
@@ -75,16 +210,52 @@
    "tts": "Tres: list monk. Tu niusléter, sin pagar Mailchimp.",
    "hero": "listmonk.",
    "card": "repo2",
-   "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
+   "poses": [
+    [
+     "start",
+     "sorpresa"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pulgar"
+    ]
+   ],
    "data": {
-    "owner": "knadh", "name": "listmonk",
+    "owner": "knadh",
+    "name": "listmonk",
     "desc": "Newsletters y listas de correo en tu propio servidor.",
-    "stars": 24000, "license": "AGPL-3.0", "lang": "Go",
+    "stars": 24000,
+    "license": "AGPL-3.0",
+    "lang": "Go",
     "alt": "Mailchimp"
    },
    "beats": [
-    {"at": "hero", "fx": "stamp", "text": "MI FAVORITO", "x": 800, "y": 590, "color": "accent", "rot": -7, "size": 72, "hold": 1.6},
-    {"at": "Mailchimp.", "fx": "confetti", "x": 540, "y": 700}
+    {
+     "at": "newsletter,",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "hero",
+     "fx": "stamp",
+     "text": "MI FAVORITO",
+     "x": 800,
+     "y": 590,
+     "color": "accent",
+     "rot": -7,
+     "size": 72,
+     "hold": 1.6
+    },
+    {
+     "at": "Mailchimp.",
+     "fx": "confetti",
+     "x": 540,
+     "y": 700
+    }
    ]
   },
   {
@@ -93,15 +264,40 @@
    "tts": "Sígueme y comenta GRATIS y te mando los enlaces. Y recuerda:",
    "hero": "GRATIS",
    "card": "cta",
-   "poses": [["start", "arriba"]],
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ]
+   ],
    "data": {
     "keyword": "GRATIS",
     "commenter": "tu_negocio",
     "doc": "3 repos gratis para ahorrar",
     "doc_sub": "Enlaces y cómo instalarlos",
     "tagline": "IA para negocios"
-   }
+   },
+   "beats": [
+    {
+     "at": "GRATIS",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "enlaces.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    },
+    {
+     "at": "recuerda:",
+     "fx": "shake"
+    }
+   ]
   }
  ],
- "voice_settings": {"speed": 1.15}
+ "voice_settings": {
+  "speed": 1.15
+ }
 }
