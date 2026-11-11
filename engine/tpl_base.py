@@ -83,7 +83,7 @@ def build_base():
             <span id="{sid}-pb" class="pill">{esc(d["license"])}</span>
             <span id="{sid}-pc" class="pill"><i class="dot"></i>{esc(d["lang"])}</span></div>
           <div class="swap"><span class="alt"><span>{esc(d["alt"])}</span><i id="{sid}-st"></i></span>
-            <span id="{sid}-ar" class="arrow">→</span><span id="{sid}-new" class="newpill">{esc(d["name"])}<small>código abierto</small></span></div>
+            <span id="{sid}-ar" class="arrow">→</span><span id="{sid}-new" class="newpill">{esc(d["name"])}<small>{esc(d.get("new_sub", "código abierto"))}</small></span></div>
         </div>'''
         js(f'tl.fromTo("#{sid}-card",{{opacity:0,y:90,rotation:2}},{{opacity:1,y:0,rotation:0,duration:0.55,ease:"expo.out"}},{st + 0.3:.3f});')
         typed(f"{sid}-u", len(url), st + 0.5, 0.018)
