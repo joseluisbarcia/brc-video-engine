@@ -109,8 +109,8 @@
   },
   {
    "card": "render",
-   "text": "Claude funde el final con el primer fotograma.",
-   "tts": "Claude funde el final con el primer fotograma.",
+   "text": "Mira: Claude funde el final con el primer fotograma.",
+   "tts": "Mira: Claude funde el final con el primer fotograma.",
    "hero": "funde",
    "data": {
     "cmd": "tools/loop_end.sh final.mp4",
@@ -137,8 +137,8 @@
   {
    "card": "ficha",
    "pills_done": true,
-   "text": "Claude lo comprueba solo cada vez que renderiza.",
-   "tts": "Claude lo comprueba solo cada vez que renderiza.",
+   "text": "Atento: Claude lo comprueba solo en cada render.",
+   "tts": "Atento: Claude lo comprueba solo en cada render.",
    "hero": "solo",
    "data": {
     "rows": [
