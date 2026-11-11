@@ -58,6 +58,27 @@ def trim_silence(x, thr=0.01):
     a = max(0, idx[0] - 240)
     return x[a: idx[-1] + 600], a
 
+def compress_pauses(x, sr, max_gap=0.16, min_gap=0.24, thr=0.012):
+    """Ritmo (12-nov): ElevenLabs leaves 0.4-0.75 s pauses at every full stop. Shorten every internal
+    pause longer than min_gap to max_gap. Returns (audio, cuts) with cuts = [(t_in_original, seconds_removed)]."""
+    win = int(0.01 * sr); n = len(x) // win
+    if n < 3: return x, []
+    loud = np.array([np.sqrt(np.mean(x[k * win:(k + 1) * win] ** 2)) > thr for k in range(n)])
+    out, cuts, k, last = [], [], 0, 0
+    while k < n:
+        if not loud[k]:
+            j = k
+            while j < n and not loud[j]: j += 1
+            gap = (j - k) * win / sr
+            if 0 < k and j < n and gap > min_gap:
+                keep = int(max_gap * sr); a = k * win + keep // 2; b = j * win - keep // 2
+                out.append(x[last:a]); cuts.append(((a + b) / 2 / sr, (b - a) / sr)); last = b
+            k = j
+        else:
+            k += 1
+    out.append(x[last:])
+    return np.concatenate(out), cuts
+
 def word_starts(path):
     """Word start times (s) from an ElevenLabs alignment file, or None."""
     if not os.path.exists(path): return None
@@ -69,7 +90,7 @@ def word_starts(path):
         prev = c
     return out or None
 
-LEAD, TAIL, END_HOLD = 0.12, 0.30, 2.4
+LEAD, TAIL, END_HOLD = 0.06, 0.10, 2.4  # ritmo (12-nov): casi sin hueco entre frases
 NEED = {"maps-search": 1.0, "ranking": 1.1, "score": 1.9, "checklist": 1.7, "follow": 2.9}
 exec(open(os.path.join(ROOT, "cards_extra.py")).read())  # extra card library
 NEED.update(NEED_EXTRA)
@@ -89,6 +110,7 @@ for i, s in enumerate(cfg["scenes"]):
     _sc = cfg["scenes"]
     _, x, sr = tts(s["tts"], wav, _sc[i - 1]["tts"] if i > 0 else "", _sc[i + 1]["tts"] if i + 1 < len(_sc) else "")
     x, cut = trim_silence(x)
+    x, pcuts = (x, []) if cfg.get("tight_voice") is False else compress_pauses(x, sr)
     voices.append((x, sr)); s["vo_dur"] = len(x) / sr
     words = s["text"].split(); hero = s["hero"].split()
     hi = next(k for k in range(len(words)) if words[k:k + len(hero)] == hero)
@@ -97,6 +119,7 @@ for i, s in enumerate(cfg["scenes"]):
     if ws:  # real timing from ElevenLabs; map on-screen words onto spoken words proportionally
         n, m = len(words), len(ws)
         rel = [max(0.0, ws[min(m - 1, round(k * (m - 1) / max(1, n - 1)) if n == m else int(k * m / n))] - cut / sr) for k in range(n)]
+        rel = [r - sum(d for c, d in pcuts if c < r) for r in rel]
     else:
         weights = [len(w) + 2 for w in words]; tot = sum(weights); acc = 0; rel = []
         for w_ in weights:
@@ -119,7 +142,11 @@ for i, s in enumerate(cfg["scenes"]):
         if k > s["hero_idx"][-1]: tt = max(tt, s["hero_end"] + 0.03 * (k - hi))
         wt.append(round(tt, 3))
     s["wtimes"] = wt
-    dur = max(lead + s["vo_dur"] + TAIL, s["hero_end"] - s["start"] + NEED[s["card"]])
+    # ritmo (12-nov): the card may hold at most MAX_DEAD s of silence after the voice; the next scene
+    # starts right away (before, NEED after a sentence-final hero word left ~2 s of dead air per cut)
+    MAX_DEAD = float(s.get("max_dead", cfg.get("max_dead", 0.25)))
+    spoken = lead + s["vo_dur"] + TAIL
+    dur = max(spoken, min(s["hero_end"] - s["start"] + NEED[s["card"]], spoken + MAX_DEAD))
     if i == len(cfg["scenes"]) - 1: dur = max(dur, s["hero_end"] - s["start"] + NEED[s["card"]] + END_HOLD)
     s["dur"] = round(dur, 3)
     vo_parts.append((s["vo_start"],) + voices[i])
@@ -160,18 +187,32 @@ def glitch():
 def kick():
     n = int(0.3 * SR); tt = np.arange(n) / SR
     return np.sin(2 * np.pi * (52 + 90 * np.exp(-tt * 30)) * tt) * env(n, 0.001, 0.12)
+def bong():  # struck metal bell (inharmonic partials, long ring): transitions / new item
+    n = int(0.9 * SR); tt = np.arange(n) / SR
+    parts = ((220, 1.0, 0.5), (440 * 1.19, 0.5, 0.32), (220 * 2.76, 0.35, 0.2), (220 * 5.4, 0.18, 0.09))
+    return sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt / d) for f, a, d in parts) * np.minimum(tt / 0.002, 1) * 0.55
+def crash():  # cymbal crash + low boom: key facts, stamps, the big reveal
+    n = int(1.1 * SR); tt = np.arange(n) / SR; no = rng.standard_normal(n)
+    hi = no - np.convolve(no, np.ones(8) / 8, mode="same")
+    boom = np.sin(2 * np.pi * (48 + 70 * np.exp(-tt * 25)) * tt) * np.exp(-tt / 0.18)
+    return (hi * np.exp(-tt / 0.35) * 0.55 + boom * 0.8) * np.minimum(tt / 0.001, 1)
+def riser(d=0.6):  # noise sweep up into a moment (CTA)
+    n = int(d * SR); k = np.linspace(0, 1, n); no = rng.standard_normal(n)
+    lp = np.convolve(no, np.ones(30) / 30, mode="same")
+    return (lp * (1 - k) + (no - lp) * k) * k ** 2 * 0.8
 def hat():
     n = int(0.04 * SR); return rng.standard_normal(n) * env(n, 0.0005, 0.01)
 
 # SFX: "minimal" (default, feedback 10-nov): no whoosh/pop/tick/click/swish on transitions or words;
 # only isolated accents (thud on stamps, sparkle on the CTA). "full" restores the old dense layer.
-SFX_MIN = cfg.get("sfx", "minimal") == "minimal"
+SFX_MODE = cfg.get("sfx", "punch")   # punch (default, 12-nov): accents on key moments + transitions
+SFX_MIN, SFX_FULL, SFX_PUNCH = SFX_MODE == "minimal", SFX_MODE == "full", SFX_MODE == "punch"
 BPM = 116; beat = 60 / BPM
 for k in range(int(TOTAL / beat)):
     bt = k * beat
     if bt > TOTAL - 1.0: break
     if k % 2 == 0: place(kick(), bt, 0.22)
-    if not SFX_MIN: place(hat(), bt + beat / 2, 0.035)
+    if SFX_FULL: place(hat(), bt + beat / 2, 0.035)
 # soft pad (Am7-ish), slow swell
 tt = np.arange(len(mix)) / SR
 pad = sum(np.sin(2 * np.pi * f * tt) for f in (110, 164.8, 196, 261.6)) / 4
@@ -181,7 +222,7 @@ mix += pad * 0.03
 for i, s in enumerate(cfg["scenes"]):
     for k, wt in enumerate(s["wtimes"]):
         pass  # sin tic por palabra (feedback 6 nov)
-    if SFX_MIN: continue
+    if not SFX_FULL: continue
     place(pop(), s["hero_t"], 0.35)
     place(pop(), s["start"] + 0.2, 0.18)
     if i > 0:

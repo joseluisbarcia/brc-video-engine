@@ -226,10 +226,12 @@ def build_dark():
         else:
             js(f'tl.to("#{sid}",{{opacity:0,x:-200,filter:"blur(14px)",duration:0.26,ease:"power2.in"}},{en - 0.24:.3f});')
             place(whoosh(0.45), en - 0.28, 0.2)
+            if SFX_PUNCH: place(bong(), en, 0.28)  # ritmo (12-nov): the push lands on a hit
         if s["card"] == "num":  # gold razor wipe ending exactly at the block start
             js(f'tl.fromTo("#wipe",{{scaleX:0,transformOrigin:"0% 50%"}},{{scaleX:1,duration:0.2,ease:"power3.in"}},{st - 0.2:.3f});')
             js(f'tl.set("#wipe",{{transformOrigin:"100% 50%"}},{st:.3f});tl.to("#wipe",{{scaleX:0,duration:0.24,ease:"power3.out"}},{st + 0.02:.3f});')
             place(whoosh(0.35), st - 0.25, 0.3)
+            if SFX_PUNCH: place(crash(), st, 0.3)
         # progress pills
         if "pill" in s:
             k = s["pill"]

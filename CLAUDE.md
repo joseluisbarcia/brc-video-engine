@@ -141,6 +141,12 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Poses del robot: idle, señalar, arriba, pensar, encoger, pulgar, sorpresa, saludo, explica, dos_manos, celebra, tapa_boca, guiño, mira, inclina.
 - Tarjetas nuevas: `claude` {prompt, steps, steps_sub, ask} · `chart` {title, sub, here, end, end_sub, now} · `slots` {title, label, total, from, to, last} · `calendar` {from, from_head, to, to_head, to_sub, tag} · `profile` {handle, from, to, label, posts, following, name, bio} · `noentry` {items: [{icon, t, word}]}. Ejemplo con todo: `tests/test-rich.json`.
 
-## Voz y sonido (10-nov)
+## Voz y sonido (10-nov, actualizado 12-nov)
 - Voz Salva (ElevenLabs) con más entusiasmo por defecto: stability 0.30, similarity 0.80, style 0.60, speaker boost, y previous_text/next_text para que cada frase no arranque plana. Se puede sobrescribir con `"voice_settings": {...}` en el guion.
-- SFX mínimos por defecto (`"sfx": "minimal"`): sin whoosh en transiciones, sin pops/tics/pitidos. Solo golpe en sellos (datos clave) y brillo con el confeti del CTA, más la música de fondo sin platillo. `"sfx": "full"` recupera lo antiguo (no usar).
+- **SFX "punch" por defecto (12-nov, decisión de Jose; sustituye a "minimal")**: sonidos puntuales en los momentos clave y en TODAS las transiciones. Swish corto + **bong** al entrar cada ítem/bloque, **crash** (platillo + golpe grave) en sellos, alertas y entrada del CTA (con riser antes), pop+papel en stickers, brillo en checks y confeti, ticks en contadores, kick en zooms. Nada de whoosh largos ni pads por palabra. `"sfx": "minimal"` vuelve a lo del 10-nov; `"sfx": "full"`, a lo antiguo.
+
+## Ritmo (12-nov, prioritario — feedback de Jose: "muchos espacios vacíos en las transiciones")
+- Causa: cada tarjeta reservaba 1,5–2,2 s tras la palabra héroe (NEED) y, como la héroe suele cerrar la frase, quedaban ~2 s de silencio y pantalla quieta en cada corte; además lead 0,45 s + cola 0,30 s + semitono de ~1 s, y pausas de 0,5–0,75 s de ElevenLabs en cada punto.
+- Ahora: como mucho 0,25 s de silencio tras la voz antes de la escena siguiente (`"max_dead"` en guion o escena), lead 0,16 s, cola 0,10 s, semitono de ~0,3 s, y las pausas internas de la voz se recortan a 0,16 s (`"tight_voice": false` lo desactiva). Hueco típico entre frases ≈ 0,5 s, tapado por bong/swish.
+- Consecuencia para guiones: la tarjeta tiene que contar su historia MIENTRAS se habla (pocos pasos, 3 como máximo en `claude`/listas), no después. Poner la palabra héroe pronto en la frase cuando la tarjeta necesite tiempo.
+- Golpes visuales: 3–5 por escena (sello, sticker, check, zoom, shake, pose, flechas, confeti…), objetivo motionlint ≥ 2,5/s. Un `at` con palabra repetida coge la PRIMERA aparición: usar "hero" o una palabra única.

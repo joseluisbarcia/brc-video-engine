@@ -7,7 +7,7 @@ import rich_base as _rb
 from types import SimpleNamespace as _NS
 
 NEED_BASE = {"claude": 2.2, "chart": 1.8, "slots": 1.8, "calendar": 1.6, "profile": 1.8, "noentry": 1.8, "clip": 1.0, "versus": 1.0, "subs": 1.5, "repo2": 1.5, "term": 1.6, "cta": 3.0}
-HT_LEAD = 0.45     # voice starts this long after a halftone block boundary (dots must clear first)
+HT_LEAD = 0.16     # voice starts this long after a halftone block boundary (ritmo 12-nov: wipe is 0.35 s)
 
 
 def build_base():
@@ -48,7 +48,7 @@ def build_base():
     RB = _rb.Rich(_NS(js=js, place=place, pop=pop, kick=kick, whoosh=whoosh, tick=tick, wtime=wtime, esc=esc,
                       chars=chars, typed=typed, counter=counter, W=W, H=H, ACC=ACC, INK=INK, GOOD=GOOD, BAD=BAD,
                       CREAM=CREAM, SR=SR, CURSOR=CURSOR))
-    if SFX_MIN:  # keep only isolated accents: thud (stamps/key facts) and sparkle (CTA)
+    if SFX_MIN:  # "minimal": keep only isolated accents: thud (stamps/key facts) and sparkle (CTA)
         for _k in list(RB.sfx):
             if _k not in ("thud", "sparkle"): RB.sfx[_k] = lambda *a, **k: np.zeros(1)
 
@@ -240,9 +240,9 @@ def build_base():
 
     def halftone(at, color, frm):
         """Dots grow from one corner to cover the frame by `at`, then shrink away from the same corner."""
-        js(f'tl.set("#ht",{{attr:{{fill:"{color}"}}}},{at - 0.5:.3f});')
-        js(f'tl.fromTo(".htc",{{attr:{{r:0}}}},{{attr:{{r:{SP * 0.74:.1f}}},duration:0.2,ease:"power2.in",stagger:{{grid:[{ROWS},{COLS}],from:"{frm}",amount:0.26}},immediateRender:false}},{at - 0.46:.3f});')
-        js(f'tl.to(".htc",{{attr:{{r:0}},duration:0.22,ease:"power2.out",stagger:{{grid:[{ROWS},{COLS}],from:"{frm}",amount:0.26}}}},{at + 0.04:.3f});')
+        js(f'tl.set("#ht",{{attr:{{fill:"{color}"}}}},{at - 0.3:.3f});')
+        js(f'tl.fromTo(".htc",{{attr:{{r:0}}}},{{attr:{{r:{SP * 0.74:.1f}}},duration:0.12,ease:"power2.in",stagger:{{grid:[{ROWS},{COLS}],from:"{frm}",amount:0.14}},immediateRender:false}},{at - 0.26:.3f});')
+        js(f'tl.to(".htc",{{attr:{{r:0}},duration:0.14,ease:"power2.out",stagger:{{grid:[{ROWS},{COLS}],from:"{frm}",amount:0.14}}}},{at + 0.01:.3f});')
 
     def hl_size(s, i):
         """Long sentences (re-hooks + loop phrase) shrink so they stay in 2-3 lines above the card."""
@@ -303,7 +303,10 @@ def build_base():
                 RB.whip(f"s{i - 1}", sid, st)
             else:
                 halftone(st, INK if nb == CREAM else (CREAM if bgnow == DARK else INK), corners[i % len(corners)])
-                place(whoosh(0.6), st - 0.45, 0.25)
+                place(whoosh(0.6), st - 0.45, 0.25) if SFX_FULL else (place(RB.sfx["swish"](0.24), st - 0.26, 0.45) if SFX_PUNCH else None)
+            if SFX_PUNCH:  # every transition lands on a hit: bong on new items, crash on alerts and the CTA
+                place(crash() if s.get("block") in ("alert", "end") else bong(), st, 0.32 if s.get("block") != "end" else 0.3)
+                if s.get("block") == "end": place(riser(0.6), st - 0.6, 0.22)
             if nb != bgnow:
                 js(f'tl.set("#bg",{{backgroundColor:"{nb}"}},{st:.3f});tl.set("#brand",{{color:"{"#fff" if nb == DARK else INK}"}},{st:.3f});tl.set("#grid",{{opacity:{0.3 if nb == DARK else 1}}},{st:.3f});')
                 bgnow = nb
@@ -326,6 +329,7 @@ def build_base():
             js(f'tl.to("#stage",{{keyframes:[{{x:-10,y:6,duration:0.04}},{{x:8,y:-5,duration:0.04}},{{x:-4,y:2,duration:0.04}},{{x:0,y:0,duration:0.04}}]}},{at + 0.26:.3f});')
             js(f'tl.to("#{sid}-stamp",{{opacity:0,scale:0.9,duration:0.2}},{min(en - 0.05, at + float(sp.get("hold", 1.3))):.3f});')
             place(kick(), at + 0.24, 0.55); place(whoosh(0.25), at, 0.15); place(RB.sfx["thud"](), at + 0.24, 0.4)
+            if SFX_PUNCH: place(crash(), at + 0.24, 0.3)
             RB.splatter(540, sp.get("top", 800) + 90, at + 0.25, {"good": GOOD, "bad": BAD}.get(sp.get("color"), ACC), n=12, spread=320)
             RB.pose_events.append((at + 0.2, "sorpresa"))
 
