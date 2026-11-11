@@ -85,9 +85,10 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Base y dark: `"follow_toast": {"at": 6, "text": "Sígueme para más 🤖", "hold": 2.2}` pide el follow pronto (opcional).
 - Reglas de guion: duración de 20–28 s, "gratis" o "viral" en los 3 primeros segundos y 4 ítems como máximo.
 
-## Dos series (desde el 11-nov, 1 vídeo de cada al día)
-- **15:00 · Serie robot** (pilar A): recursos gratis (repos, herramientas y webs gratis para negocios). Plantilla `base` con el robot.
-- **21:00 · Serie negra** (pilar B): creación de vídeos con Claude (el motor, Claude Code, skills, trucos). Plantilla `dark` con `"bg": "black"`: fondo negro puro, dorado como acento, SIN robot. Mismas reglas de gancho, re-ganchos y bucle. No usar el robot en esta serie.
+## Dos series (desde el 11-nov; 3 vídeos al día en TikTok desde el 12-nov)
+- Franjas de TikTok: **15:00** pilar A, **21:00** pilar B y **18:00** alterna (día del mes par → A, impar → B).
+- **Serie robot** (pilar A): recursos gratis (repos, herramientas y webs gratis para negocios). Plantilla `base` con el robot.
+- **Serie negra** (pilar B): creación de vídeos con Claude (el motor, Claude Code, skills, trucos). Plantilla `dark` con `"bg": "black"`: fondo negro puro, dorado como acento, SIN robot. Mismas reglas de gancho, re-ganchos y bucle. No usar el robot en esta serie.
 
 ## Anatomy (skill de figuras isométricas, MIT, github.com/wheresryan22/anatomy)
 - Instalación: `npx skills add wheresryan22/anatomy -g -a claude-code`, o clonarla en `~/.claude/skills/anatomy`.
@@ -107,14 +108,18 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Cada frase se genera con ElevenLabs y se ajusta a su hueco con atempo (0,93–1,3). render.yml detecta el tipo y llama a dub.py.
 
 ## Recurso gratis de cada vídeo
+- Plantilla HTML del PDF (1 página, fondo crema, tarjetas, logo brc): `tools/recurso_template.html`. Se imprime a PDF con Playwright (`page.pdf`, A4, printBackground).
 - PDF en Drive, carpeta "Recursos Gratis", acceso "cualquiera con el enlace".
 - Enlace para compartir: `https://brcstudio.es/r/<slug>` (repo brcstudio-web). Muestra la miniatura de BRC Studio y lleva al PDF.
 - Alta de un recurso: añadir `"<slug>": {"title", "url"}` a `recursos.json` de brcstudio-web y hacer commit con `[skip netlify]` (no gasta deploy).
 
 ## Publicar (Metricool)
 - Marca en Metricool: brandId 4643861 (etiqueta antigua "PsyMorph"; son las cuentas de BRC en IG y TikTok).
-- El usuario deja el vídeo y la portada en Drive, carpeta "Listos para publicar" (1S7lj8Vej2PZGlD1_iuTUx09OQIp5HJ3S). Se programa con createScheduledPost: IG REEL + TikTok (TikTok exige `tiktokData.title`), `videoThumbnailUrl` con la portada, `firstCommentText` con la palabra clave, SIN etiqueta de IA (`isAiGenerated`/`isAigc` en false o sin poner; decisión del usuario).
-- 2 vídeos al día, hora de Madrid: 15:00 y 21:00 (pico de actividad de seguidores en IG: 21:00; 15 y 18 h también altas). Nunca de madrugada. Probar 18:00 frente a 15:00 y comparar en resultados/metricas.md.
+- El usuario deja el vídeo y la portada en Drive, carpeta "Listos para publicar" (1S7lj8Vej2PZGlD1_iuTUx09OQIp5HJ3S). Se programa con createScheduledPost: cada vídeo nuevo, SOLO TikTok (TikTok exige `tiktokData.title`), `videoThumbnailUrl` con la portada, `firstCommentText` con la palabra clave, SIN etiqueta de IA (`isAiGenerated`/`isAigc` en false o sin poner; decisión del usuario).
+- Estrategia desde el 12-nov (decisión del usuario), hora de Madrid, nunca de madrugada:
+  - **TikTok: 3 vídeos al día** a las 15:00, 18:00 y 21:00. Colchón de 2 días programado.
+  - **Instagram: 1 al día a las 21:00** (pico de actividad de seguidores en IG): el TikTok que mejor ha funcionado de hace 2 días (más views TKPO07; empate → más tiempo medio TKPO15) y que aún no haya salido en IG. Mismo MP4 y portada (URL raw) y mismo copy, IG REEL. Lo programa la tarea diaria "IG: mejor TikTok".
+  - Registro de cada vídeo (fecha, hora, pilar, slug, palabra, URLs raw, fecha en IG): doc del proyecto `claude/publicaciones.md`. Hay que añadir la fila al programar cada TikTok.
 - Idioma: español de España. Si hay jerga, jerga de España. Nada de español neutro ni latino.
 - Recurso gratis: PDF pequeño (<100 KB) subido a Drive, carpeta "Recursos Gratis" (1Qvw85d8CDTiRCai1p6FStshNHXeBLYTP), con create_file y base64Content por referencia `sha256:<hash>:<ruta>` (el archivo debe estar bajo el directorio de trabajo, p. ej. /home/claude), y share_file anyoneWithLink reader.
 - Vídeos para Metricool: repo público joseluisbarcia/brc-renders, carpeta v/. Desde el 11-nov los sube render.yml (secreto RENDERS_TOKEN) con la portada v/<nombre>.jpg (fotograma 0,9 s); las URLs raw con SHA salen en el log y en el resumen del run (líneas PUBLIC_MP4 / PUBLIC_JPG). Las sesiones de la tarea no tienen ese repo autorizado: no hacer git push desde la sesión. URL raw con SHA: https://raw.githubusercontent.com/joseluisbarcia/brc-renders/<sha>/v/<archivo>. Metricool copia el vídeo a su servidor al programar. Ya no hace falta Drive "Listos para publicar".

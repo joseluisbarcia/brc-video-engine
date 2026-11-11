@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#F4F0E8;font-family:Helvetica,Arial,sans-serif;color:#1C1D21}
+.page{padding:34px 40px;height:297mm}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:26px;letter-spacing:-1px}.logo span{color:#7C5CFF}
+.tag{font-size:11px;background:#1C1D21;color:#F4F0E8;padding:5px 10px;border-radius:20px}
+h1{font-size:30px;margin:20px 0 4px;line-height:1.1}h1 i{font-family:Georgia,serif;color:#7C5CFF}
+.sub{font-size:13px;color:#555;margin-bottom:16px}
+.card{background:#fff;border:2px solid #1C1D21;border-radius:14px;padding:13px 16px;margin-bottom:12px;box-shadow:4px 4px 0 #1C1D21}
+.card h2{margin:0;font-size:18px}.n{display:inline-block;background:#7C5CFF;color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;margin-right:6px}
+.meta{font-size:11px;color:#666;margin:3px 0 6px}.card p{font-size:12.5px;margin:4px 0;line-height:1.4}
+a{color:#7C5CFF;font-weight:700;text-decoration:none}
+code{background:#1C1D21;color:#F4F0E8;padding:2px 6px;border-radius:5px;font-size:10.5px;display:inline-block;margin-top:3px}
+.tip{background:#FFF6D6;border:2px dashed #C9A227;border-radius:12px;padding:10px 14px;font-size:12px;line-height:1.45}
+.foot{margin-top:12px;font-size:11px;color:#555;display:flex;justify-content:space-between}
+</style></head><body><div class="page">
+<div class="top"><div class="logo">brc<span>.</span>studio</div><div class="tag">RECURSO GRATIS · REPOS</div></div>
+<h1>3 repos gratis para <i>tus clientes</i></h1>
+<div class="sub">Alternativas a Airtable, Google Analytics y Typeform que puedes montar en tu propio servidor. Datos comprobados el 11-nov-2026.</div>
+
+<div class="card"><h2><span class="n">1</span>NocoDB · tu Airtable gratis</h2>
+<div class="meta">★ 65.000+ en GitHub · Licencia Sustainable Use (gratis para uso interno de tu negocio)</div>
+<p>Tus datos de clientes, pedidos o proyectos como una hoja de cálculo, con vistas de tabla, galería, formulario, Kanban y calendario. Permisos por rol y API REST.</p>
+<p>Repo: <a href="https://github.com/nocodb/nocodb">github.com/nocodb/nocodb</a></p>
+<p>Prueba rápida con Docker:<br><code>docker run -d --name noco -v "$(pwd)"/nocodb:/usr/app/data/ -p 8080:8080 nocodb/nocodb:latest</code><br>Abre <b>http://localhost:8080/dashboard</b>.</p></div>
+
+<div class="card"><h2><span class="n">2</span>Umami · las visitas de tu web sin cookies</h2>
+<div class="meta">★ 40.000+ en GitHub · Licencia MIT</div>
+<p>Analítica web centrada en la privacidad: tráfico, campañas, comportamiento y conversiones. Sin cookies, en tu servidor o en su nube.</p>
+<p>Repo: <a href="https://github.com/umami-software/umami">github.com/umami-software/umami</a> · Guía: <a href="https://umami.is/docs">umami.is/docs</a></p>
+<p>Con Docker (incluye PostgreSQL): clona el repo y ejecuta <code>docker compose up -d</code><br>Entra en <b>http://localhost:3000</b> con usuario <b>admin</b> y contraseña <b>umami</b> (cámbiala nada más entrar).</p></div>
+
+<div class="card"><h2><span class="n">3</span>Formbricks · encuestas sin pagar Typeform</h2>
+<div class="meta">★ 13.000+ en GitHub · Licencia AGPLv3 (con partes MIT y módulos enterprise aparte)</div>
+<p>Encuestas por enlace, en tu web, en tu app o por email, con editor sin código y plantillas. Se conecta con Slack, Notion, Zapier y n8n.</p>
+<p>Repo: <a href="https://github.com/formbricks/formbricks">github.com/formbricks/formbricks</a></p>
+<p>Dos opciones: la nube con plan gratuito en <a href="https://formbricks.com">formbricks.com</a>, o en tu servidor con Docker siguiendo <a href="https://formbricks.com/docs/self-hosting/deployment">su guía de self-hosting</a>.</p></div>
+
+<div class="tip"><b>Cómo empezar sin liarte:</b> 1) Instala Docker Desktop. 2) Prueba NocoDB en tu ordenador con el comando de arriba. 3) Cuando te convenza, súbelo a un servidor pequeño (un VPS de pocos euros al mes) y añade Umami y Formbricks allí.</div>
+<div class="foot"><span>brcstudio.es · IA para negocios</span><span>Sígueme en IG y TikTok: @brcstudio.es</span></div>
+</div></body></html>
