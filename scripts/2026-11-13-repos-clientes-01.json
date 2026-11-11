@@ -1,0 +1,314 @@
+{
+ "id": "2026-11-13-repos-clientes-01",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.1,
+ "checklist_title": "3 REPOS GRATIS · CLIENTES",
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más 🤖",
+  "hold": 2.2
+ },
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
+ "source": "estructura E2 (lista gratis, 'el tres es mi favorito'); estrellas, licencia y actividad comprobadas con la API de búsqueda de GitHub el 11-nov-2026 (NocoDB 65.498, Umami 40.057, Formbricks 13.233); funciones sacadas de cada README. NocoDB: Sustainable Use License (uso interno), no decir open source.",
+ "scenes": [
+  {
+   "label": "// gratis",
+   "chapter": "el gancho",
+   "text": "¿Pagas Airtable, Typeform y analítica? Hay tres repos gratis.",
+   "tts": "¿Pagas Érteibol, Táipform y analítica? Hay tres repos gratis.",
+   "hero": "gratis.",
+   "card": "versus",
+   "stamp": {
+    "text": "GRATIS",
+    "at": 0.35,
+    "color": "good",
+    "rot": -7,
+    "hold": 1.6
+   },
+   "poses": [
+    [
+     "start",
+     "señalar"
+    ],
+    [
+     "hero",
+     "sorpresa"
+    ]
+   ],
+   "data": {
+    "bad": {
+     "tag": "DE PAGO",
+     "title": "Airtable · Typeform · Analítica",
+     "hero": "Suscripción mensual",
+     "flag": "€ CADA MES"
+    },
+    "good": {
+     "tag": "GRATIS",
+     "title": "3 repos de GitHub",
+     "hero": "En tu ordenador o servidor",
+     "flag": "✓ 0 €"
+    }
+   },
+   "beats": [
+    {
+     "at": "analítica?",
+     "fx": "sticker",
+     "text": "3",
+     "sub": "repos",
+     "x": 880,
+     "y": 560,
+     "color": "accent",
+     "rot": 9,
+     "hold": 1.4
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tus datos",
+   "check": "Adiós Airtable",
+   "text": "Uno: NocoDB. Tu Airtable gratis, en tu servidor. ¿Y el dos?",
+   "tts": "Uno: Noco dé bé. Tu Érteibol gratis, en tu servidor. ¿Y el dos?",
+   "hero": "NocoDB.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pensar"
+    ]
+   ],
+   "data": {
+    "owner": "nocodb",
+    "name": "nocodb",
+    "desc": "Tus bases de datos como una hoja de cálculo. Vistas Kanban, calendario y formulario.",
+    "stars": 65000,
+    "license": "Uso interno",
+    "lang": "TypeScript",
+    "alt": "Airtable",
+    "new_sub": "gratis para tu negocio"
+   },
+   "beats": [
+    {
+     "at": "Airtable",
+     "fx": "sticker",
+     "text": "Kanban",
+     "sub": "calendario · formulario",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 8,
+     "hold": 1.6
+    },
+    {
+     "at": "gratis,",
+     "fx": "zoom",
+     "k": 1.08
+    },
+    {
+     "at": "servidor.",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    },
+    {
+     "at": "dos?",
+     "fx": "shake"
+    },
+    {
+     "at": "dos?",
+     "fx": "pose",
+     "pose": "pensar"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tu web",
+   "check": "Visitas sin cookies",
+   "text": "Dos: Umami. Las visitas de tu web, sin cookies. Y el tres es mi favorito.",
+   "tts": "Dos: Umami. Las visitas de tu web, sin cookies. Y el tres es mi favorito.",
+   "hero": "Umami.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "explica"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "guiño"
+    ]
+   ],
+   "data": {
+    "owner": "umami-software",
+    "name": "umami",
+    "desc": "Analítica web centrada en la privacidad. Sin cookies, en tu servidor o en la nube.",
+    "stars": 40000,
+    "license": "MIT",
+    "lang": "TypeScript",
+    "alt": "Google Analytics"
+   },
+   "beats": [
+    {
+     "at": "visitas",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "cookies.",
+     "fx": "sticker",
+     "text": "0 cookies",
+     "sub": "licencia MIT",
+     "x": 840,
+     "y": 560,
+     "color": "accent",
+     "rot": -7,
+     "hold": 1.2
+    },
+    {
+     "at": "cookies.",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    },
+    {
+     "at": "favorito.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tus clientes",
+   "check": "Adiós Typeform",
+   "text": "Tres: Formbricks. Encuestas a tus clientes sin pagar Typeform.",
+   "tts": "Tres: Form briks. Encuestas a tus clientes sin pagar Táipform.",
+   "hero": "Formbricks.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "sorpresa"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pulgar"
+    ]
+   ],
+   "data": {
+    "owner": "formbricks",
+    "name": "formbricks",
+    "desc": "Encuestas por enlace, web, app y email. Gratis en tu servidor con Docker.",
+    "stars": 13000,
+    "license": "AGPL-3.0",
+    "lang": "TypeScript",
+    "alt": "Typeform"
+   },
+   "beats": [
+    {
+     "at": "Encuestas",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "hero",
+     "fx": "stamp",
+     "text": "MI FAVORITO",
+     "x": 800,
+     "y": 590,
+     "color": "accent",
+     "rot": -7,
+     "size": 72,
+     "hold": 1.6
+    },
+    {
+     "at": "clientes",
+     "fx": "sticker",
+     "text": "Encuestas",
+     "sub": "enlace · web · email",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 7,
+     "hold": 1.2
+    },
+    {
+     "at": "Typeform.",
+     "fx": "confetti",
+     "x": 540,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Sígueme y comenta REPOS y te mando los enlaces. Y recuerda:",
+   "tts": "Sígueme y comenta REPOS y te mando los enlaces. Y recuerda:",
+   "hero": "REPOS",
+   "card": "cta",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ]
+   ],
+   "data": {
+    "keyword": "REPOS",
+    "commenter": "tu_negocio",
+    "doc": "3 repos gratis para tus clientes",
+    "doc_sub": "Enlaces y cómo instalarlos",
+    "tagline": "IA para negocios"
+   },
+   "beats": [
+    {
+     "at": "REPOS",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "enlaces.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    },
+    {
+     "at": "recuerda:",
+     "fx": "shake"
+    }
+   ]
+  }
+ ],
+ "voice_settings": {
+  "speed": 1.15
+ }
+}
