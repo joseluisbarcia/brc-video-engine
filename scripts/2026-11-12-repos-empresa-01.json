@@ -4,7 +4,7 @@
  "handle": "@brcstudio.es",
  "voice": "ef_dora",
  "speed": 1.1,
- "checklist_title": "3 REPOS GRATIS · EMPRESA",
+ "checklist_title": "3 REPOS · EMPRESA",
  "follow_toast": {
   "at": 6.0,
   "text": "Sígueme para más 🤖",
@@ -74,7 +74,7 @@
   {
    "block": "step",
    "title": "Tus facturas",
-   "check": "Facturas y presupuestos",
+   "check": "Facturas gratis",
    "text": "Uno: IDURAR. Facturas, presupuestos y clientes, gratis. ¿Y el dos?",
    "tts": "Uno: Idúrar. Facturas, presupuestos y clientes, gratis. ¿Y el dos?",
    "hero": "IDURAR.",
@@ -100,7 +100,7 @@
     "stars": 8900,
     "license": "AGPL-3.0",
     "lang": "JavaScript",
-    "alt": "Programa de facturas"
+    "alt": "Facturación"
    },
    "beats": [
     {
@@ -140,7 +140,7 @@
   {
    "block": "step",
    "title": "Tus proyectos",
-   "check": "Adiós Asana y Monday",
+   "check": "Adiós Asana",
    "text": "Dos: OpenProject. Tus proyectos sin pagar Asana ni Monday. Y el tres es mi favorito.",
    "tts": "Dos: Open próyect. Tus proyectos sin pagar Asana ni Mándei. Y el tres es mi favorito.",
    "hero": "OpenProject.",
@@ -237,6 +237,13 @@
      "at": "Contabilidad,",
      "fx": "zoom",
      "k": 1.07
+    },
+    {
+     "at": "stock",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
     },
     {
      "at": "hero",
