@@ -1,0 +1,313 @@
+{
+ "id": "2026-11-12-repos-empresa-01",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.1,
+ "checklist_title": "3 REPOS GRATIS · EMPRESA",
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más 🤖",
+  "hold": 2.2
+ },
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
+ "source": "estructura E2 (lista gratis, 'el tres es mi favorito'); estrellas, licencia y actividad comprobadas con la API de búsqueda de GitHub el 11-nov-2026 (ERPNext 41.197 GPL-3.0, OpenProject 17.278 GPL-3.0, IDURAR 8.949 AGPL-3.0); funciones sacadas de cada README. IDURAR: el README dice que es gratis también para uso comercial.",
+ "scenes": [
+  {
+   "label": "// gratis",
+   "chapter": "el gancho",
+   "text": "¿Pagas por facturar y llevar tu empresa? Hay tres repos gratis.",
+   "tts": "¿Pagas por facturar y llevar tu empresa? Hay tres repos gratis.",
+   "hero": "gratis.",
+   "card": "versus",
+   "stamp": {
+    "text": "GRATIS",
+    "at": 0.35,
+    "color": "good",
+    "rot": -7,
+    "hold": 1.6
+   },
+   "poses": [
+    [
+     "start",
+     "señalar"
+    ],
+    [
+     "hero",
+     "sorpresa"
+    ]
+   ],
+   "data": {
+    "bad": {
+     "tag": "DE PAGO",
+     "title": "Facturas · Proyectos · ERP",
+     "hero": "Suscripción mensual",
+     "flag": "€ CADA MES"
+    },
+    "good": {
+     "tag": "GRATIS",
+     "title": "3 repos de GitHub",
+     "hero": "En tu ordenador o servidor",
+     "flag": "✓ 0 €"
+    }
+   },
+   "beats": [
+    {
+     "at": "empresa?",
+     "fx": "sticker",
+     "text": "3",
+     "sub": "repos",
+     "x": 880,
+     "y": 560,
+     "color": "accent",
+     "rot": 9,
+     "hold": 1.4
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tus facturas",
+   "check": "Facturas y presupuestos",
+   "text": "Uno: IDURAR. Facturas, presupuestos y clientes, gratis. ¿Y el dos?",
+   "tts": "Uno: Idúrar. Facturas, presupuestos y clientes, gratis. ¿Y el dos?",
+   "hero": "IDURAR.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pensar"
+    ]
+   ],
+   "data": {
+    "owner": "idurar",
+    "name": "idurar-erp-crm",
+    "desc": "Facturas, presupuestos, pagos y clientes. Gratis también para uso comercial.",
+    "stars": 8900,
+    "license": "AGPL-3.0",
+    "lang": "JavaScript",
+    "alt": "Programa de facturas"
+   },
+   "beats": [
+    {
+     "at": "presupuestos",
+     "fx": "sticker",
+     "text": "Facturas",
+     "sub": "presupuestos · pagos",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 8,
+     "hold": 1.6
+    },
+    {
+     "at": "clientes,",
+     "fx": "zoom",
+     "k": 1.08
+    },
+    {
+     "at": "gratis.",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    },
+    {
+     "at": "dos?",
+     "fx": "shake"
+    },
+    {
+     "at": "dos?",
+     "fx": "pose",
+     "pose": "pensar"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tus proyectos",
+   "check": "Adiós Asana y Monday",
+   "text": "Dos: OpenProject. Tus proyectos sin pagar Asana ni Monday. Y el tres es mi favorito.",
+   "tts": "Dos: Open próyect. Tus proyectos sin pagar Asana ni Mándei. Y el tres es mi favorito.",
+   "hero": "OpenProject.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "explica"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "guiño"
+    ]
+   ],
+   "data": {
+    "owner": "opf",
+    "name": "openproject",
+    "desc": "Gantt, Kanban, tareas y control de horas. Alternativa a Jira, Asana y Monday.",
+    "stars": 17000,
+    "license": "GPL-3.0",
+    "lang": "Ruby",
+    "alt": "Asana · Monday"
+   },
+   "beats": [
+    {
+     "at": "proyectos",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "Monday.",
+     "fx": "sticker",
+     "text": "Gantt",
+     "sub": "Kanban · horas",
+     "x": 840,
+     "y": 560,
+     "color": "accent",
+     "rot": -7,
+     "hold": 1.2
+    },
+    {
+     "at": "Monday.",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    },
+    {
+     "at": "favorito.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Toda tu empresa",
+   "check": "Un ERP gratis",
+   "text": "Tres: ERPNext. Contabilidad, stock y pedidos en uno, gratis.",
+   "tts": "Tres: E erre pe next. Contabilidad, stock y pedidos en uno, gratis.",
+   "hero": "ERPNext.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "sorpresa"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pulgar"
+    ]
+   ],
+   "data": {
+    "owner": "frappe",
+    "name": "erpnext",
+    "desc": "ERP 100 % open source: contabilidad, pedidos, inventario, fabricación y proyectos.",
+    "stars": 41000,
+    "license": "GPL-3.0",
+    "lang": "Python",
+    "alt": "ERP de pago"
+   },
+   "beats": [
+    {
+     "at": "Contabilidad,",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "hero",
+     "fx": "stamp",
+     "text": "MI FAVORITO",
+     "x": 800,
+     "y": 590,
+     "color": "accent",
+     "rot": -7,
+     "size": 72,
+     "hold": 1.6
+    },
+    {
+     "at": "pedidos",
+     "fx": "sticker",
+     "text": "Todo en uno",
+     "sub": "cuentas · stock · pedidos",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 7,
+     "hold": 1.2
+    },
+    {
+     "at": "gratis.",
+     "fx": "confetti",
+     "x": 540,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Sígueme y comenta EMPRESA y te mando los enlaces. Y recuerda:",
+   "tts": "Sígueme y comenta EMPRESA y te mando los enlaces. Y recuerda:",
+   "hero": "EMPRESA",
+   "card": "cta",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ]
+   ],
+   "data": {
+    "keyword": "EMPRESA",
+    "commenter": "tu_negocio",
+    "doc": "3 repos gratis para tu empresa",
+    "doc_sub": "Enlaces y cómo instalarlos",
+    "tagline": "IA para negocios"
+   },
+   "beats": [
+    {
+     "at": "EMPRESA",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "enlaces.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    },
+    {
+     "at": "recuerda:",
+     "fx": "shake"
+    }
+   ]
+  }
+ ],
+ "voice_settings": {
+  "speed": 1.15
+ }
+}
