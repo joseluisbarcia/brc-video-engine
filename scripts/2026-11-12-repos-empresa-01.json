@@ -75,8 +75,8 @@
    "block": "step",
    "title": "Tus facturas",
    "check": "Facturas gratis",
-   "text": "Uno: IDURAR. Facturas, presupuestos y clientes, gratis. ¿Y el dos?",
-   "tts": "Uno: Idúrar. Facturas, presupuestos y clientes, gratis. ¿Y el dos?",
+   "text": "Uno: IDURAR. Facturas y presupuestos, gratis. ¿Y el dos?",
+   "tts": "Uno: Idúrar. Facturas y presupuestos, gratis. ¿Y el dos?",
    "hero": "IDURAR.",
    "card": "repo2",
    "poses": [
@@ -104,7 +104,7 @@
    },
    "beats": [
     {
-     "at": "presupuestos",
+     "at": "presupuestos,",
      "fx": "sticker",
      "text": "Facturas",
      "sub": "presupuestos · pagos",
@@ -115,7 +115,7 @@
      "hold": 1.6
     },
     {
-     "at": "clientes,",
+     "at": "Facturas",
      "fx": "zoom",
      "k": 1.08
     },
@@ -141,8 +141,8 @@
    "block": "step",
    "title": "Tus proyectos",
    "check": "Adiós Asana",
-   "text": "Dos: OpenProject. Tus proyectos sin pagar Asana ni Monday. Y el tres es mi favorito.",
-   "tts": "Dos: Open próyect. Tus proyectos sin pagar Asana ni Mándei. Y el tres es mi favorito.",
+   "text": "Dos: OpenProject. Proyectos sin pagar Asana. Y el tres es mi favorito.",
+   "tts": "Dos: Open próyect. Proyectos sin pagar Asana. Y el tres es mi favorito.",
    "hero": "OpenProject.",
    "card": "repo2",
    "poses": [
@@ -170,12 +170,12 @@
    },
    "beats": [
     {
-     "at": "proyectos",
+     "at": "Proyectos",
      "fx": "zoom",
      "k": 1.07
     },
     {
-     "at": "Monday.",
+     "at": "Asana.",
      "fx": "sticker",
      "text": "Gantt",
      "sub": "Kanban · horas",
@@ -186,7 +186,7 @@
      "hold": 1.2
     },
     {
-     "at": "Monday.",
+     "at": "Asana.",
      "fx": "check",
      "x": 200,
      "y": 600,
