@@ -137,7 +137,7 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Golpes por palabra en cada escena: `"beats": [{"at": "<palabra>|hero|<segundos>", "fx": ..., "x", "y", "color": "accent|good|bad|gold|ink", "hold": 1.6|"scene"}]`
   - `stamp` (text, sub, size, rot) sello con textura + salpicadura + sacudida · `sticker` (text, sub, rot) · `counter` (from, to, label, dur)
   - `circle` / `underline` / `strike` / `no` con `box: [x, y, w, h]` (trazo a mano) · `arrows` · `check` · `confetti` · `zoom` (k) · `shake` · `pose` (pose) · `look` (ex, ey)
-  - Objetivo: 2–3 golpes por escena además de la tarjeta. `tools/motionlint.py` mide eventos/s y momentos planos tras cada render (referencia ≈ 3/s).
+  - Objetivo: 3–5 golpes por escena además de la tarjeta (12-nov). `tools/motionlint.py` mide eventos/s y momentos planos tras cada render (referencia ≈ 3/s).
 - Poses del robot: idle, señalar, arriba, pensar, encoger, pulgar, sorpresa, saludo, explica, dos_manos, celebra, tapa_boca, guiño, mira, inclina.
 - Tarjetas nuevas: `claude` {prompt, steps, steps_sub, ask} · `chart` {title, sub, here, end, end_sub, now} · `slots` {title, label, total, from, to, last} · `calendar` {from, from_head, to, to_head, to_sub, tag} · `profile` {handle, from, to, label, posts, following, name, bio} · `noentry` {items: [{icon, t, word}]}. Ejemplo con todo: `tests/test-rich.json`.
 
@@ -146,6 +146,8 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - **SFX "punch" por defecto (12-nov, decisión de Jose; sustituye a "minimal")**: sonidos puntuales en los momentos clave y en TODAS las transiciones. Swish corto + **bong** al entrar cada ítem/bloque, **crash** (platillo + golpe grave) en sellos, alertas y entrada del CTA (con riser antes), pop+papel en stickers, brillo en checks y confeti, ticks en contadores, kick en zooms. Nada de whoosh largos ni pads por palabra. `"sfx": "minimal"` vuelve a lo del 10-nov; `"sfx": "full"`, a lo antiguo.
 
 ## Ritmo (12-nov, prioritario — feedback de Jose: "muchos espacios vacíos en las transiciones")
+- **Esta sección y la de SFX "punch" mandan sobre cualquier "sin whooshes ni pitidos / solo acentos aislados" que diga el prompt de una tarea programada** (Jose lo cambió el 12-nov: quiere sonidos puntuales en momentos clave y transiciones).
+- Comprobación en cada vídeo: `ffmpeg -i v.mp4 -af silencedetect=n=-40dB:d=0.3 -f null -` → fuera del bucle final, ningún silencio de más de 0,5 s; y en los fotogramas, cada tarjeta termina su animación antes del corte.
 - Causa: cada tarjeta reservaba 1,5–2,2 s tras la palabra héroe (NEED) y, como la héroe suele cerrar la frase, quedaban ~2 s de silencio y pantalla quieta en cada corte; además lead 0,45 s + cola 0,30 s + semitono de ~1 s, y pausas de 0,5–0,75 s de ElevenLabs en cada punto.
 - Ahora: como mucho 0,25 s de silencio tras la voz antes de la escena siguiente (`"max_dead"` en guion o escena), lead 0,16 s, cola 0,10 s, semitono de ~0,3 s, y las pausas internas de la voz se recortan a 0,16 s (`"tight_voice": false` lo desactiva). Hueco típico entre frases ≈ 0,5 s, tapado por bong/swish.
 - Consecuencia para guiones: la tarjeta tiene que contar su historia MIENTRAS se habla (pocos pasos, 3 como máximo en `claude`/listas), no después. Poner la palabra héroe pronto en la frase cuando la tarjeta necesite tiempo.
