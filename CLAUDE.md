@@ -85,6 +85,10 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Base y dark: `"follow_toast": {"at": 6, "text": "Sígueme para más 🤖", "hold": 2.2}` pide el follow pronto (opcional).
 - Reglas de guion: duración de 20–28 s, "gratis" o "viral" en los 3 primeros segundos y 4 ítems como máximo.
 
+## Dos series (desde el 11-nov, 1 vídeo de cada al día)
+- **15:00 · Serie robot** (pilar A): recursos gratis (repos, herramientas y webs gratis para negocios). Plantilla `base` con el robot.
+- **21:00 · Serie negra** (pilar B): creación de vídeos con Claude (el motor, Claude Code, skills, trucos). Plantilla `dark` con `"bg": "black"`: fondo negro puro, dorado como acento, SIN robot. Mismas reglas de gancho, re-ganchos y bucle. No usar el robot en esta serie.
+
 ## Anatomy (skill de figuras isométricas, MIT, github.com/wheresryan22/anatomy)
 - Instalación: `npx skills add wheresryan22/anatomy -g -a claude-code`, o clonarla en `~/.claude/skills/anatomy`.
 - Las figuras son páginas HTML vivas (requestAnimationFrame). Se graban de forma determinista (reloj falso de Playwright, 1/fps por paso) con:
