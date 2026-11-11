@@ -25,7 +25,7 @@
   "dark": "#050505",
   "light": "#ffffff"
  },
- "source": "serie negra (creación de vídeos con Claude), tema B 'El bucle final'; datos del propio motor: tools/loop_end.sh (fundido último→primer fotograma +0,5 s) y tools/hooklint.py (re-gancho ≤6 s, última frase abierta) · re-render 12-nov con ritmo nuevo + SFX punch.",
+ "source": "serie negra (creación de vídeos con Claude), tema B 'El bucle final'; datos del propio motor: tools/loop_end.sh (fundido último→primer fotograma +0,5 s) y tools/hooklint.py (re-gancho ≤6 s, última frase abierta) · re-render 12-nov con ritmo nuevo + SFX punch. CTA final corto.",
  "scenes": [
   {
    "card": "machine",

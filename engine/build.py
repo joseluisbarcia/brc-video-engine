@@ -90,7 +90,7 @@ def word_starts(path):
         prev = c
     return out or None
 
-LEAD, TAIL, END_HOLD = 0.06, 0.10, 2.4  # ritmo (12-nov): casi sin hueco entre frases
+LEAD, TAIL, END_HOLD = 0.06, 0.10, 1.0  # ritmo (12-nov): casi sin hueco entre frases
 NEED = {"maps-search": 1.0, "ranking": 1.1, "score": 1.9, "checklist": 1.7, "follow": 2.9}
 exec(open(os.path.join(ROOT, "cards_extra.py")).read())  # extra card library
 NEED.update(NEED_EXTRA)
@@ -147,7 +147,8 @@ for i, s in enumerate(cfg["scenes"]):
     MAX_DEAD = float(s.get("max_dead", cfg.get("max_dead", 0.25)))
     spoken = lead + s["vo_dur"] + TAIL
     dur = max(spoken, min(s["hero_end"] - s["start"] + NEED[s["card"]], spoken + MAX_DEAD))
-    if i == len(cfg["scenes"]) - 1: dur = max(dur, s["hero_end"] - s["start"] + NEED[s["card"]] + END_HOLD)
+    if i == len(cfg["scenes"]) - 1:  # ritmo 12-nov: ~1 s of CTA hold after the voice (was up to 3.7 s static)
+        dur = max(spoken + END_HOLD, min(s["hero_end"] - s["start"] + NEED[s["card"]], spoken + END_HOLD + 0.4))
     s["dur"] = round(dur, 3)
     vo_parts.append((s["vo_start"],) + voices[i])
     t += s["dur"]
