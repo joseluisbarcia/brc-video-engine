@@ -112,3 +112,32 @@ jobs:
         run: |
           gh release view renders >/dev/null 2>&1 || gh release create renders --title "Renders" --notes "MP4 generados por el motor. Se sobrescriben al re-renderizar."
           ls renders/*.mp4 >/dev/null 2>&1 && gh release upload renders renders/*.mp4 --clobber || echo "nada que subir"
+
+      # Public copy for Metricool: v/<name>.mp4 + v/<name>.jpg (cover from the hook frame) in the public repo
+      # joseluisbarcia/brc-renders. Needs the secret RENDERS_TOKEN (fine-grained PAT, Contents read/write on
+      # brc-renders only). Without it the step is skipped. Use the raw URL with the commit SHA, not "main".
+      - name: Publish to brc-renders (public URLs)
+        env:
+          RENDERS_TOKEN: ${{ secrets.RENDERS_TOKEN }}
+        run: |
+          if [ -z "$RENDERS_TOKEN" ]; then echo "RENDERS_TOKEN no configurado: me salto la copia pública"; exit 0; fi
+          ls renders/*.mp4 >/dev/null 2>&1 || { echo "nada que publicar"; exit 0; }
+          git clone -q --depth 1 "https://x-access-token:${RENDERS_TOKEN}@github.com/joseluisbarcia/brc-renders.git" pub
+          mkdir -p pub/v
+          for m in renders/*.mp4; do
+            n=$(basename "$m" .mp4)
+            cp "$m" "pub/v/$n.mp4"
+            ffmpeg -nostdin -v error -y -ss 0.9 -i "$m" -frames:v 1 -q:v 3 "pub/v/$n.jpg"
+          done
+          cd pub
+          git config user.name "brc-render-bot"; git config user.email "actions@users.noreply.github.com"
+          git add v
+          git diff --cached --quiet && { echo "sin cambios"; exit 0; }
+          git commit -qm "render ${GITHUB_SHA::7}"
+          git push -q origin HEAD:main
+          sha=$(git rev-parse HEAD)
+          for m in ../renders/*.mp4; do
+            n=$(basename "$m" .mp4)
+            echo "PUBLIC_MP4 https://raw.githubusercontent.com/joseluisbarcia/brc-renders/$sha/v/$n.mp4"
+            echo "PUBLIC_JPG https://raw.githubusercontent.com/joseluisbarcia/brc-renders/$sha/v/$n.jpg"
+          done | tee -a "$GITHUB_STEP_SUMMARY"
