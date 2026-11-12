@@ -1,0 +1,392 @@
+{
+ "id": "2026-11-14-skills-gratis-01",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.1,
+ "checklist_title": "3 PACKS GRATIS",
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más 🤖",
+  "hold": 2.2
+ },
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
+ "source": "estructura E2 (lista gratis, 'el tres es mi favorito') + idea de competidores (el_hipster '13 skills de Claude', 27k comentarios). Estrellas, licencia y lenguaje con la API de búsqueda de GitHub el 12-nov-2026: anthropics/skills 193.300 (README: muchas skills Apache 2.0; incluye las de Word, PDF, PowerPoint y Excel), ComposioHQ/awesome-claude-skills 79.298 (README: lista de más de 1.000 skills y plugins, Apache 2.0), coreyhaines31/marketingskills 59.823 MIT (53 skills en la tabla del README: copywriting, SEO, ads, social, emails…; instalación 'npx skills add coreyhaines31/marketingskills').",
+ "scenes": [
+  {
+   "label": "// gratis",
+   "chapter": "el gancho",
+   "text": "¿Usas Claude? Hay tres packs de skills gratis.",
+   "tts": "¿Usas Claude? Hay tres packs de skills gratis.",
+   "hero": "gratis.",
+   "card": "versus",
+   "stamp": {
+    "text": "GRATIS",
+    "at": 0.35,
+    "color": "good",
+    "rot": -7,
+    "hold": 1.6
+   },
+   "poses": [
+    [
+     "start",
+     "señalar"
+    ],
+    [
+     "hero",
+     "sorpresa"
+    ]
+   ],
+   "data": {
+    "bad": {
+     "tag": "SIN SKILLS",
+     "title": "Claude a secas",
+     "hero": "Respuestas genéricas",
+     "flag": "✗ EMPIEZA DE CERO"
+    },
+    "good": {
+     "tag": "CON SKILLS",
+     "title": "Claude + 3 packs",
+     "hero": "Sabe hacer tu trabajo",
+     "flag": "✓ 0 €"
+    }
+   },
+   "beats": [
+    {
+     "at": "Claude?",
+     "fx": "sticker",
+     "text": "3",
+     "sub": "packs gratis",
+     "x": 880,
+     "y": 560,
+     "color": "accent",
+     "rot": 9,
+     "hold": 1.4
+    },
+    {
+     "at": "Hay",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "packs",
+     "fx": "shake"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Los oficiales",
+   "check": "Word, PDF y Excel",
+   "text": "Uno: las skills oficiales de Anthropic. Word, PDF y Excel. ¿Y el dos?",
+   "tts": "Uno: las skills oficiales de Ánthropic. Word, PDF y Excel. ¿Y el dos?",
+   "hero": "Anthropic.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pensar"
+    ]
+   ],
+   "data": {
+    "owner": "anthropics",
+    "name": "skills",
+    "desc": "Las skills oficiales: crear Word, PDF, PowerPoint y Excel, y una plantilla para hacer las tuyas.",
+    "stars": 193000,
+    "license": "Oficial",
+    "lang": "Python",
+    "alt": "Plantillas a mano",
+    "new_sub": "Las de Anthropic"
+   },
+   "beats": [
+    {
+     "at": "oficiales",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "Word,",
+     "fx": "sticker",
+     "text": "Word · PDF",
+     "sub": "PowerPoint · Excel",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 8,
+     "hold": 1.6
+    },
+    {
+     "at": "Excel.",
+     "fx": "check",
+     "x": 900,
+     "y": 470,
+     "color": "good"
+    },
+    {
+     "at": "dos?",
+     "fx": "shake"
+    },
+    {
+     "at": "dos?",
+     "fx": "pose",
+     "pose": "pensar"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "La lista gorda",
+   "check": "Más de 1.000 skills",
+   "text": "Dos: Awesome Claude Skills. Más de mil skills en una lista. Y el tres es mi favorito.",
+   "tts": "Dos: Ósom Claud Skils. Más de mil skills en una lista. Y el tres es mi favorito.",
+   "hero": "Awesome",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "explica"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "guiño"
+    ]
+   ],
+   "data": {
+    "owner": "ComposioHQ",
+    "name": "awesome-claude-skills",
+    "desc": "Lista de más de 1.000 skills y plugins para Claude: documentos, marketing, código y más.",
+    "stars": 79000,
+    "license": "Apache-2.0",
+    "lang": "Python",
+    "alt": "Buscar skills a ciegas",
+    "new_sub": "todo en una lista"
+   },
+   "beats": [
+    {
+     "at": "mil",
+     "fx": "counter",
+     "from": 0,
+     "to": 1000,
+     "label": "skills",
+     "dur": 0.8,
+     "x": 840,
+     "y": 560,
+     "color": "accent",
+     "hold": 1.4
+    },
+    {
+     "at": "lista.",
+     "fx": "check",
+     "x": 900,
+     "y": 470,
+     "color": "good"
+    },
+    {
+     "at": "tres",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "favorito.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tu marketing",
+   "check": "53 skills de marketing",
+   "text": "Tres: Marketing Skills. 53 skills para anuncios, SEO y redes.",
+   "tts": "Tres: Márketing Skils. Cincuenta y tres skills para anuncios, seo y redes.",
+   "hero": "Marketing",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "sorpresa"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pulgar"
+    ]
+   ],
+   "data": {
+    "owner": "coreyhaines31",
+    "name": "marketingskills",
+    "desc": "53 skills de marketing: textos, SEO, anuncios, redes sociales, emails y precios.",
+    "stars": 59000,
+    "license": "MIT",
+    "lang": "JavaScript",
+    "alt": "Agencia de marketing",
+    "new_sub": "53 skills · MIT"
+   },
+   "beats": [
+    {
+     "at": "hero",
+     "fx": "stamp",
+     "text": "MI FAVORITO",
+     "x": 800,
+     "y": 590,
+     "color": "accent",
+     "rot": -7,
+     "size": 72,
+     "hold": 1.6
+    },
+    {
+     "at": "53",
+     "fx": "sticker",
+     "text": "53",
+     "sub": "skills",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 7,
+     "hold": 1.2
+    },
+    {
+     "at": "anuncios,",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "redes.",
+     "fx": "confetti",
+     "x": 540,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Se instala así",
+   "check": "Una sola línea",
+   "text": "Se instala con una sola línea. ¿Lo mejor?",
+   "tts": "Se instala con una sola línea. ¿Lo mejor?",
+   "hero": "línea.",
+   "card": "term",
+   "poses": [
+    [
+     "start",
+     "dos_manos"
+    ],
+    [
+     "hero",
+     "celebra"
+    ],
+    [
+     "end",
+     "guiño"
+    ]
+   ],
+   "data": {
+    "file": "Claude Code",
+    "cmd": "npx skills add coreyhaines31/marketingskills",
+    "lines": [
+     "53 skills de marketing"
+    ],
+    "ok": "Listo en Claude Code"
+   },
+   "beats": [
+    {
+     "at": "instala",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "línea.",
+     "fx": "stamp",
+     "text": "1 LÍNEA",
+     "x": 780,
+     "y": 1110,
+     "color": "good",
+     "rot": -8,
+     "size": 70,
+     "hold": 1.2
+    },
+    {
+     "at": "mejor?",
+     "fx": "pose",
+     "pose": "sorpresa"
+    },
+    {
+     "at": "mejor?",
+     "fx": "shake"
+    }
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Los tres son gratis. Sígueme y comenta SKILLS y te mando los enlaces. Y recuerda:",
+   "tts": "Los tres son gratis. Sígueme y comenta skills y te mando los enlaces. Y recuerda:",
+   "hero": "SKILLS",
+   "card": "cta",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ]
+   ],
+   "data": {
+    "keyword": "SKILLS",
+    "commenter": "tu_negocio",
+    "doc": "3 packs de skills gratis",
+    "doc_sub": "Enlaces y cómo instalarlas",
+    "tagline": "IA para negocios"
+   },
+   "beats": [
+    {
+     "at": "gratis.",
+     "fx": "check",
+     "x": 900,
+     "y": 470,
+     "color": "good"
+    },
+    {
+     "at": "comenta",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "enlaces.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    },
+    {
+     "at": "recuerda:",
+     "fx": "shake"
+    }
+   ]
+  }
+ ],
+ "voice_settings": {
+  "speed": 1.15
+ },
+ "sfx": "punch"
+}
