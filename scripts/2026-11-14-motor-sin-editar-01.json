@@ -13,7 +13,7 @@
   "02 Render",
   "03 Publicar"
  ],
- "source": "serie negra, backlog B (competidores) 'Ni un solo vídeo de esta cuenta lo he editado yo' (MOTOR). Datos del propio motor (CLAUDE.md): guion JSON en scripts/, render.yml en GitHub Actions renderiza al hacer push, voz ElevenLabs, hooklint/motionlint en cada render, Metricool programa 3 TikTok al día; Jose revisa en Metricool antes de publicar. · 12-nov noche: pasa a la serie elegante (paleta ámbar, voz sin acelerar, móviles con fotogramas reales de nuestros reels).",
+ "source": "serie negra, backlog B (competidores) 'Ni un solo vídeo de esta cuenta lo he editado yo' (MOTOR). Datos del propio motor (CLAUDE.md): guion JSON en scripts/, render.yml en GitHub Actions renderiza al hacer push, voz ElevenLabs, hooklint/motionlint en cada render, Metricool programa 3 TikTok al día; Jose revisa en Metricool antes de publicar. · 12-nov noche: pasa a la serie elegante (paleta ámbar, voz sin acelerar, móviles con fotogramas reales de nuestros reels). ",
  "scenes": [
   {
    "card": "machine",

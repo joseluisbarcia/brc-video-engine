@@ -60,7 +60,7 @@ def build_dark():
         else: inn(f"#{sid}-ph", t1 + 0.1, 80, 0.5)
         t_m = st + 0.02 if fast else t1 + 0.35
         # the render "develops" the real frame top to bottom with the progress bar; the app UI lands at 100 %
-        js(f'tl.fromTo("#{sid}-vl",{{yPercent:{38 if fast else 0}}},{{yPercent:100,duration:1.6,ease:"none"}},{t1 + 0.3:.3f});')
+        js(f'tl.fromTo("#{sid}-vl",{{yPercent:{62 if fast else 0}}},{{yPercent:100,duration:1.6,ease:"none"}},{t1 + 0.3:.3f});')
         js(f'tl.fromTo("#{sid}-ph .shot",{{scale:1.12}},{{scale:1,duration:1.9,ease:"power2.out"}},{st:.3f});')
         js(f'tl.fromTo("#{sid}-ui",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.35,ease:"expo.out"}},{t1 + 1.95:.3f});')
         js(f'tl.fromTo("#{sid}-ui .rail b",{{scale:0.4,opacity:0}},{{scale:1,opacity:1,duration:0.3,stagger:0.08,ease:"back.out(2.4)"}},{t1 + 2.0:.3f});')
@@ -303,7 +303,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--navy)}}
 .phone{{position:absolute;left:377px;top:520px;width:326px;height:620px;border-radius:52px;background:#060912;border:6px solid #2A3557;padding:22px;opacity:0}}
 .scr{{position:relative;width:100%;height:480px;border-radius:30px;background:#000;overflow:hidden}}
 .shot{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}}
-.veil{{position:absolute;inset:0;background:#000000e6;backdrop-filter:blur(6px)}} .veil i{{position:absolute;left:0;right:0;top:-3px;height:6px;background:var(--gold);box-shadow:0 0 24px 6px {GOLD}aa}}
+.veil{{position:absolute;inset:0;background:#000000a6;backdrop-filter:blur(5px)}} .veil i{{position:absolute;left:0;right:0;top:-3px;height:6px;background:var(--gold);box-shadow:0 0 24px 6px {GOLD}aa}}
 .ui{{position:absolute;inset:0;pointer-events:none}}
 .rail{{position:absolute;right:8px;bottom:70px;display:flex;flex-direction:column;gap:14px}} .rail b{{display:block;width:30px;height:30px;filter:drop-shadow(0 2px 4px #0008)}} .rail svg{{width:100%;height:100%}}
 .pcap{{position:absolute;left:12px;right:52px;bottom:16px;font:600 15px/1.25 "BRC Inter";color:#fff;text-shadow:0 1px 4px #000c}} .pcap b{{display:block;font-weight:700;font-size:16px}} .pcap span{{font-weight:500;opacity:.9}}
