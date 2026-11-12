@@ -8,3 +8,5 @@ __pycache__/
 *.wav
 ref.mp4
 tx/
+showreel/assets/audio/
+showreel/renders/

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="assets/js/gsap.min.js"></script><style>
+@font-face{font-family:"Cal Sans";src:url("assets/fonts/calsans.woff2") format("woff2")}
+@font-face{font-family:"Anton";src:url("assets/fonts/anton.woff2") format("woff2")}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"JB";src:url("assets/fonts/jbmono.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0A12}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0B0A12;color:#F4F2FF;font-family:"Inter"}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+.scene{visibility:hidden;opacity:0;overflow:hidden}
+#bg{background:radial-gradient(900px 1200px at 50% 42%,#1A1530 0%,#0B0A12 70%)}
+#grid{background-image:linear-gradient(#765DF614 2px,transparent 2px),linear-gradient(90deg,#765DF614 2px,transparent 2px);background-size:90px 90px;background-position:45px 0}
+.mono{font-family:"JB",monospace;font-size:28px;letter-spacing:.02em;color:#B8A9FF}
+.pu{color:#765DF6}
+.ui-top{position:absolute;left:60px;right:60px;top:230px;display:flex;justify-content:space-between;opacity:.85}
+.rec{display:inline-block;width:16px;height:16px;border-radius:50%;background:#765DF6;margin-right:8px;vertical-align:1px}
+.title{position:absolute;left:0;width:1080px;top:330px;text-align:center;font-family:"Cal Sans";line-height:.95;letter-spacing:-.02em}
+#hk-1{font-size:190px}#hk-2{font-size:150px;color:#B8A9FF}
+#en-1{font-size:200px}
+.panel{position:absolute;left:60px;top:780px;width:960px;height:600px;border-radius:36px;background:#14112299;border:2px solid #765DF633}
+.plab{position:absolute;left:30px;top:-50px}
+.ball{position:absolute;left:0;top:0;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F4F2FF 0%,#B8A9FF 18%,#765DF6 55%,#2E2370 100%);box-shadow:0 0 60px 10px #765DF6aa}
+.ruler{position:absolute;left:60px;right:60px;top:1430px}
+.rl{display:flex;justify-content:space-between;font-size:22px;opacity:.6;margin-bottom:14px}
+.trk{position:relative;height:30px;margin-bottom:10px}.trk i{position:absolute;top:0;height:30px;border-radius:8px;background:#765DF6}
+.ph{position:absolute;top:-10px;width:4px;height:120px;background:#F4F2FF;box-shadow:0 0 12px #F4F2FF}
+.wipe{position:absolute;left:540px;top:960px;width:4400px;height:4400px;margin:-2200px 0 0 -2200px;border-radius:50%;background:#765DF6;transform:scale(0)}
+.slam{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;font-family:"Anton";line-height:.9;text-align:center;letter-spacing:-.01em}
+.corner{position:absolute;right:60px;top:230px;font-size:26px}
+.corner2{position:absolute;left:60px;top:230px;font-size:26px;opacity:.8}
+.outline-word{position:absolute;left:-40px;top:620px;width:1300px;font-family:"Anton";font-size:420px;line-height:1;color:transparent;-webkit-text-stroke:5px #765DF6cc;white-space:nowrap}
+.pxl{position:absolute;left:0;width:1080px;text-align:center;font-family:"Anton";font-size:200px;line-height:1}
+#px-a{top:640px}#px-b{top:860px}
+.bignum{position:absolute;left:0;width:1080px;top:560px;text-align:center;font-family:"Anton";font-size:520px;line-height:1;color:#765DF6;opacity:0}
+.bignum small{font-size:120px;color:#F4F2FF;margin-left:14px}
+.tm{position:absolute;left:0;top:780px;width:1080px;height:300px;opacity:0}
+.tm div{position:absolute;left:0;width:1080px;text-align:center;font-family:"Anton";font-size:250px;line-height:1}
+.tmr,.tmb{mix-blend-mode:screen;opacity:.9}.tmw{color:#F4F2FF}
+#en-glow{position:absolute;left:90px;top:500px;width:900px;height:900px;border-radius:50%;background:radial-gradient(#765DF655 0%,transparent 65%)}
+#en-bot{position:absolute;left:370px;top:620px;transform-origin:50% 100%}#en-bot svg{width:340px;height:auto}
+#en-sub{position:absolute;left:0;width:1080px;top:530px;text-align:center;font-size:36px}
+.cta{position:absolute;left:150px;width:780px;top:1340px;height:120px;border-radius:60px;background:#765DF6;color:#F4F2FF;font:700 46px "Inter";display:flex;align-items:center;justify-content:center;gap:14px;box-shadow:0 0 60px #765DF688}
+.cta b{background:#F4F2FF;color:#765DF6;padding:4px 18px;border-radius:30px}
+#flash{position:absolute;inset:0;background:#F4F2FF;opacity:0;pointer-events:none;mix-blend-mode:screen}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.07}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15.000" data-width="1080" data-height="1920" data-fps="60">
+<div id="cam"><div id="bg" class="full"></div><div id="grid" class="full"></div><div id="s-hook" class="full scene">
+ <div class="ui-top mono"><span>brc_showreel.html</span><span><i class="rec"></i> 60 fps · 1080×1920</span></div>
+ <div id="hk-t" class="title"><div id="hk-1">BRC Studio</div><div id="hk-2"><span class="pu">×</span> Claude</div></div>
+ <div id="hk-panel" class="panel">
+  <div class="mono plab">ease.inOut(<span class="pu">t</span>)</div>
+  <svg width="960" height="600" viewBox="0 0 960 600" style="position:absolute;left:0;top:0">
+   <g stroke="#F4F2FF" stroke-opacity=".08"><line x1="120" y1="60" x2="120" y2="540"/><line x1="210" y1="60" x2="210" y2="540"/><line x1="300" y1="60" x2="300" y2="540"/><line x1="390" y1="60" x2="390" y2="540"/><line x1="480" y1="60" x2="480" y2="540"/><line x1="570" y1="60" x2="570" y2="540"/><line x1="660" y1="60" x2="660" y2="540"/><line x1="750" y1="60" x2="750" y2="540"/><line x1="840" y1="60" x2="840" y2="540"/><line x1="120" y1="80" x2="840" y2="80"/><line x1="120" y1="190" x2="840" y2="190"/><line x1="120" y1="300" x2="840" y2="300"/><line x1="120" y1="410" x2="840" y2="410"/><line x1="120" y1="520" x2="840" y2="520"/></g>
+   <path d="M120 540 L120 60 M100 520 L860 520" stroke="#F4F2FF" stroke-opacity=".35" stroke-width="3" fill="none"/>
+   <path id="hk-cv" d="M120 520 C 420 520, 480 80, 840 80" stroke="#765DF6" stroke-width="9" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+   <line x1="420" y1="520" x2="420" y2="520" stroke="#B8A9FF" stroke-width="3" stroke-dasharray="6 8" opacity=".6"/>
+   <circle cx="420" cy="520" r="12" fill="#0B0A12" stroke="#B8A9FF" stroke-width="4"/><circle cx="480" cy="80" r="12" fill="#0B0A12" stroke="#B8A9FF" stroke-width="4"/>
+   <line x1="120" y1="520" x2="420" y2="520" stroke="#B8A9FF" stroke-width="2" opacity=".5"/><line x1="840" y1="80" x2="480" y2="80" stroke="#B8A9FF" stroke-width="2" opacity=".5"/>
+  </svg>
+  <div id="hk-ball" class="ball"></div>
+ </div>
+ <div class="ruler"><div class="mono rl"><span>00:00</span><span>01:00</span><span>02:00</span><span>03:00</span><span>04:00</span></div>
+  <div class="trk"><i style="left:0;width:24%"></i><i style="left:26%;width:12%"></i><i style="left:40%;width:30%;background:#B8A9FF"></i><i style="left:72%;width:28%"></i></div>
+  <div class="trk"><i style="left:6%;width:40%;background:#2E2370"></i><i style="left:50%;width:46%;background:#2E2370"></i></div>
+  <div id="hk-ph" class="ph"></div></div>
+ <div id="hk-wipe" class="wipe"></div>
+</div><div id="sl0" class="full scene" style="background:#765DF6">
+  <div class="slam" id="sl0t" style="font-size:330px;color:#0B0A12">CLAUDE</div>
+  
+  <div class="mono corner" style="color:#0B0A12">01 / 04</div>
+ </div><div id="sl1" class="full scene" style="background:#0B0A12">
+  <div class="slam" id="sl1t" style="font-size:210px;color:transparent;-webkit-text-stroke:5px #F4F2FF">BRC STUDIO</div>
+  <div class="slam" id="sl1f" style="font-size:210px;color:#F4F2FF;clip-path:inset(0 100% 0 0)">BRC STUDIO</div>
+  <div class="mono corner" style="color:#F4F2FF">02 / 04</div>
+ </div><div id="sl2" class="full scene" style="background:#F4F2FF">
+  <div class="slam" id="sl2t" style="font-size:330px;color:#765DF6">CÓDIGO</div>
+  
+  <div class="mono corner" style="color:#765DF6">03 / 04</div>
+ </div><div id="sl3" class="full scene" style="background:#0B0A12">
+  <div class="slam" id="sl3t" style="font-size:900px;color:#765DF6">×</div>
+  
+  <div class="mono corner" style="color:#765DF6">04 / 04</div>
+ </div><div id="s-glyph" class="full scene"><canvas id="cv-glyph" width="1080" height="1920" class="full"></canvas>
+ <div class="mono corner2">glyph.morph(■ → + → ▲ → BRC)</div></div><div id="s-fluid" class="full scene">
+ <div id="fl-word" class="outline-word">FLUIDO</div>
+ <canvas id="cv-fluid" width="1080" height="1920" class="full"></canvas>
+ <div class="mono corner2">metaballs · Σ r²/d² ≥ 1</div>
+ <div id="fl-cnt" class="mono corner">gotas: <b id="fl-n">1</b></div>
+</div><div id="s-iso" class="full scene"><canvas id="cv-iso" width="1080" height="1920" class="full"></canvas>
+ <div class="mono corner2">z = sin(r − t) · e<sup>−r</sup></div></div><div id="s-pixel" class="full scene">
+ <div id="px-a" class="pxl">CADA PÍXEL</div><div id="px-b" class="pxl pu">ES CÓDIGO.</div>
+ <div id="px-fps" class="bignum"><span id="px-n">00</span><small>fps</small></div>
+ <div id="px-tm" class="tm"><div class="tmr" style="color:#765DF6">TIMING</div><div class="tmb" style="color:#B8A9FF">TIMING</div><div class="tmw">TIMING</div></div>
+ <svg id="px-rings" class="full" viewBox="0 0 1080 1920"><circle class="rg" cx="540" cy="960" r="120" fill="none" stroke="#765DF6" stroke-width="10" opacity="0"/><circle class="rg" cx="540" cy="960" r="240" fill="none" stroke="#765DF6" stroke-width="9" opacity="0"/><circle class="rg" cx="540" cy="960" r="360" fill="none" stroke="#765DF6" stroke-width="8" opacity="0"/><circle class="rg" cx="540" cy="960" r="480" fill="none" stroke="#765DF6" stroke-width="7" opacity="0"/><circle class="rg" cx="540" cy="960" r="600" fill="none" stroke="#765DF6" stroke-width="6" opacity="0"/><circle class="rg" cx="540" cy="960" r="720" fill="none" stroke="#765DF6" stroke-width="5" opacity="0"/><circle class="rg" cx="540" cy="960" r="840" fill="none" stroke="#765DF6" stroke-width="4" opacity="0"/></svg>
+</div><div id="s-end" class="full scene">
+ <div id="en-glow"></div>
+ <div id="en-bot"><svg viewBox="0 0 460 930" width="460" height="930" overflow="visible">
+  <defs><pattern id="m-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.2" fill="#141518"/></pattern></defs>
+  <ellipse cx="230" cy="920" rx="170" ry="18" fill="#141518" opacity=".09"/>
+  <rect x="152" y="770" width="52" height="118" rx="24" fill="#fff" stroke="#141518" stroke-width="7"/>
+      <rect x="116" y="868" width="92" height="50" rx="24" fill="#765DF6" stroke="#141518" stroke-width="7"/><rect x="256" y="770" width="52" height="118" rx="24" fill="#fff" stroke="#141518" stroke-width="7"/>
+      <rect x="226" y="868" width="92" height="50" rx="24" fill="#765DF6" stroke="#141518" stroke-width="7"/>
+  <g id="m-all" transform="translate(0 0)">
+    <rect x="96" y="430" width="268" height="380" rx="74" fill="url(#m-dots)" opacity=".45" transform="translate(16 16)"/>
+    <rect x="96" y="430" width="268" height="380" rx="74" fill="#fff" stroke="#141518" stroke-width="7"/>
+    <rect x="158" y="492" width="144" height="86" rx="24" fill="#765DF6" stroke="#141518" stroke-width="6"/>
+    <text x="230" y="551" text-anchor="middle" font-family="Cal Sans" font-size="46" fill="#fff" letter-spacing="-2">brc</text>
+    <circle cx="186" cy="636" r="11" fill="#141518" opacity=".18"/><circle cx="230" cy="636" r="11" fill="#141518" opacity=".18"/><circle cx="274" cy="636" r="11" fill="#141518" opacity=".18"/>
+    <rect x="200" y="390" width="60" height="52" rx="10" fill="#ECE7DD" stroke="#141518" stroke-width="7"/>
+    <g id="m-head" transform="rotate(5 230 420)">
+      <g id="m-ant" transform="rotate(0 230 146)"><line x1="230" y1="146" x2="230" y2="84" stroke="#141518" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="230" cy="70" r="21" fill="#765DF6" stroke="#141518" stroke-width="7"/></g>
+      <rect x="66" y="142" width="328" height="268" rx="84" fill="url(#m-dots)" opacity=".45" transform="translate(16 14)"/>
+      <rect x="44" y="226" width="40" height="96" rx="16" fill="#765DF6" stroke="#141518" stroke-width="7"/>
+      <rect x="376" y="226" width="40" height="96" rx="16" fill="#765DF6" stroke="#141518" stroke-width="7"/>
+      <rect x="66" y="142" width="328" height="268" rx="84" fill="#fff" stroke="#141518" stroke-width="7"/>
+      <rect x="102" y="180" width="256" height="192" rx="56" fill="#1C1D21" stroke="#141518" stroke-width="6"/>
+      <circle cx="130" cy="330" r="13" fill="#765DF6" opacity=".55"/><circle cx="330" cy="330" r="13" fill="#765DF6" opacity=".55"/>
+      <g id="m-eyes" transform="translate(6 0)">
+        <rect id="m-eL" x="160.1" y="239.05" width="37.800000000000004" height="27.900000000000002" rx="13.950000000000001" fill="#fff"/>
+        <rect id="m-eR" x="262.1" y="239.05" width="37.800000000000004" height="27.900000000000002" rx="13.950000000000001" fill="#fff"/>
+      </g>
+      <path id="m-mo" d="M196 326 Q230 350.0 264 326 Q230 360.0 196 326z" fill="#fff"/>
+      <path d="M128 200 q20 -14 46 -10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".18"/>
+    </g>
+    <g id="m-aUk" transform="translate(104 488) rotate(14)"><line x1="0" y1="0" x2="0" y2="112" stroke="#141518" stroke-width="58" stroke-linecap="round"/>
+        <g id="m-aFk" transform="translate(0 112) rotate(-8)"><line x1="0" y1="0" x2="0" y2="96" stroke="#141518" stroke-width="58" stroke-linecap="round"/><g transform="translate(0 104)"><circle r="36.5" fill="#141518"/></g></g></g><g id="m-bUk" transform="translate(356 488) rotate(-72)"><line x1="0" y1="0" x2="0" y2="112" stroke="#141518" stroke-width="58" stroke-linecap="round"/>
+        <g id="m-bFk" transform="translate(0 112) rotate(-100)"><line x1="0" y1="0" x2="0" y2="96" stroke="#141518" stroke-width="58" stroke-linecap="round"/><g transform="translate(0 104)"><circle r="36.5" fill="#141518"/></g></g></g>
+    <g id="m-aU" transform="translate(104 488) rotate(14)"><line x1="0" y1="0" x2="0" y2="112" stroke="#fff" stroke-width="44" stroke-linecap="round"/>
+        <g id="m-aF" transform="translate(0 112) rotate(-8)"><line x1="0" y1="0" x2="0" y2="96" stroke="#fff" stroke-width="44" stroke-linecap="round"/><g transform="translate(0 104)">
+            <g id="m-afin" opacity="0"><line x1="0" y1="10" x2="0" y2="62" stroke="#141518" stroke-width="28" stroke-linecap="round"/><line x1="0" y1="10" x2="0" y2="62" stroke="#fff" stroke-width="14" stroke-linecap="round"/></g>
+            <g id="m-ath" opacity="0"><line x1="14" y1="4" x2="14" y2="56" stroke="#141518" stroke-width="36" stroke-linecap="round"/><line x1="14" y1="4" x2="14" y2="56" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g>
+            <circle r="33" fill="#fff"/></g></g></g><g id="m-bU" transform="translate(356 488) rotate(-72)"><line x1="0" y1="0" x2="0" y2="112" stroke="#fff" stroke-width="44" stroke-linecap="round"/>
+        <g id="m-bF" transform="translate(0 112) rotate(-100)"><line x1="0" y1="0" x2="0" y2="96" stroke="#fff" stroke-width="44" stroke-linecap="round"/><g transform="translate(0 104)">
+            <g id="m-bfin" opacity="0"><line x1="0" y1="10" x2="0" y2="62" stroke="#141518" stroke-width="28" stroke-linecap="round"/><line x1="0" y1="10" x2="0" y2="62" stroke="#fff" stroke-width="14" stroke-linecap="round"/></g>
+            <g id="m-bth" opacity="1"><line x1="14" y1="4" x2="14" y2="56" stroke="#141518" stroke-width="36" stroke-linecap="round"/><line x1="14" y1="4" x2="14" y2="56" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g>
+            <circle r="33" fill="#fff"/></g></g></g>
+  </g></svg></div>
+ <div id="en-t" class="title" style="top:300px"><div id="en-1">BRC Studio<span class="pu">.</span></div></div>
+ <div id="en-sub" class="mono">hecho con Claude · 100 % código</div>
+ <div id="en-cta" class="cta">Sígueme y comenta <b>CÓDIGO</b></div>
+</div></div>
+<div id="flash"></div>
+<audio id="mus" src="assets/audio/music.wav" data-start="0" data-volume="1"></audio>
+</div>
+<script>
+var tl = gsap.timeline({paused:true});
+tl.set("#s-hook",{autoAlpha:1},0);tl.set("#s-hook",{autoAlpha:0},1.875);tl.fromTo("#hk-cv",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.9375,ease:"power2.inOut"},0.15);tl.fromTo("#hk-ph",{left:"0%"},{left:"100%",duration:1.875,ease:"none"},0);tl.fromTo("#hk-t",{scale:1.08},{scale:1,duration:.5,ease:"expo.out"},0);tl.fromTo("#hk-2",{x:0},{keyframes:[{x:-14,duration:.05},{x:0,duration:.25,ease:"elastic.out(1,.4)"}],immediateRender:false},0.46875);(function(){var P=[[120,520],[420,520],[480,80],[840,80]];
+ function bz(u){var a=1-u;return [a*a*a*P[0][0]+3*a*a*u*P[1][0]+3*a*u*u*P[2][0]+u*u*u*P[3][0],a*a*a*P[0][1]+3*a*a*u*P[1][1]+3*a*u*u*P[2][1]+u*u*u*P[3][1]]}
+ var o={u:0};tl.fromTo(o,{u:0},{u:1,duration:0.9375,ease:"power2.inOut",onUpdate:function(){var q=bz(o.u);gsap.set("#hk-ball",{x:q[0]-34,y:q[1]-34})}},0.15);
+ gsap.set("#hk-ball",{x:86,y:486});})();tl.fromTo("#hk-ball",{scale:0},{scale:1,duration:.3,ease:"back.out(3)"},0.05);tl.to("#hk-ball",{scale:1.6,duration:.12,yoyo:true,repeat:1},1.0875);tl.fromTo("#hk-wipe",{scale:0},{scale:1,duration:0.5625,ease:"expo.in"},1.3125);tl.set("#sl0",{autoAlpha:1},1.875);tl.set("#sl0",{autoAlpha:0},2.3438);tl.fromTo("#sl0t",{scale:1.5,rotation:0},{scale:1,rotation:0,duration:0.375,ease:"expo.out"},1.875);tl.fromTo("#sl0t",{skewX:0},{keyframes:[{skewX:-12,duration:.04},{skewX:0,duration:.18}],immediateRender:false},2.109375);tl.set("#sl1",{autoAlpha:1},2.3438);tl.set("#sl1",{autoAlpha:0},2.8125);tl.fromTo("#sl1t",{scale:1.5,rotation:0},{scale:1,rotation:0,duration:0.375,ease:"expo.out"},2.3438);tl.fromTo("#sl1f",{clipPath:"inset(0 100% 0 0)",scale:1.5},{clipPath:"inset(0 0% 0 0)",scale:1,duration:0.3984375,ease:"expo.out"},2.3438);tl.fromTo("#sl1t",{skewX:0},{keyframes:[{skewX:-12,duration:.04},{skewX:0,duration:.18}],immediateRender:false},2.578175);tl.set("#sl2",{autoAlpha:1},2.8125);tl.set("#sl2",{autoAlpha:0},3.2812);tl.fromTo("#sl2t",{scale:1.5,rotation:0},{scale:1,rotation:0,duration:0.375,ease:"expo.out"},2.8125);tl.fromTo("#sl2t",{skewX:0},{keyframes:[{skewX:-12,duration:.04},{skewX:0,duration:.18}],immediateRender:false},3.046875);tl.set("#sl3",{autoAlpha:1},3.2812);tl.set("#sl3",{autoAlpha:0},3.75);tl.fromTo("#sl3t",{scale:0.3,rotation:-90},{scale:1,rotation:0,duration:0.375,ease:"expo.out"},3.2812);tl.fromTo("#sl3t",{skewX:0},{keyframes:[{skewX:-12,duration:.04},{skewX:0,duration:.18}],immediateRender:false},3.515575);tl.set("#s-glyph",{autoAlpha:1},3.75);tl.set("#s-glyph",{autoAlpha:0},5.625);tl.set("#s-fluid",{autoAlpha:1},5.625);tl.set("#s-fluid",{autoAlpha:0},9.375);tl.fromTo("#fl-word",{scale:1.25,opacity:0},{scale:1,opacity:1,duration:.6,ease:"expo.out"},5.625);tl.to("#fl-word",{x:-60,duration:3.75,ease:"none"},5.625);tl.set("#s-iso",{autoAlpha:1},9.375);tl.set("#s-iso",{autoAlpha:0},11.25);tl.set("#s-pixel",{autoAlpha:1},11.25);tl.set("#s-pixel",{autoAlpha:0},13.125);tl.fromTo("#px-a",{filter:"blur(40px)",opacity:0,scale:1.3},{filter:"blur(0px)",opacity:1,scale:1,duration:0.421875,ease:"expo.out"},11.25);tl.fromTo("#px-b",{filter:"blur(40px)",opacity:0,scale:1.3},{filter:"blur(0px)",opacity:1,scale:1,duration:0.421875,ease:"expo.out"},11.71875);tl.to("#px-a,#px-b",{opacity:0,y:-80,filter:"blur(20px)",duration:.15},12.1075);tl.fromTo("#px-fps",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.2,ease:"back.out(2)"},12.1875);(function(){var o={n:0};tl.fromTo(o,{n:0},{n:60,duration:0.375,ease:"power2.out",onUpdate:function(){document.getElementById("px-n").textContent=String(Math.round(o.n)).padStart(2,"0")}},12.1875);})();tl.to("#px-fps",{opacity:0,scale:1.4,duration:.1},12.6062);tl.fromTo("#px-tm",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.18,ease:"expo.out"},12.6562);tl.fromTo("#px-tm .tmr",{x:0},{x:-18,duration:0.46875,ease:"none"},12.6562);tl.fromTo("#px-tm .tmb",{x:0},{x:18,duration:0.46875,ease:"none"},12.6562);tl.fromTo("#px-rings .rg",{opacity:0,scale:.2,transformOrigin:"540px 960px"},{opacity:.8,scale:1,duration:0.515625,stagger:.04,ease:"expo.out"},12.4219);tl.to("#px-rings .rg",{opacity:0,duration:.2},12.925);tl.set("#s-end",{autoAlpha:1},13.125);tl.set("#s-end",{autoAlpha:0},16.0);tl.fromTo("#en-1",{scale:1.6,opacity:0},{scale:1,opacity:1,duration:.45,ease:"expo.out"},13.125);tl.fromTo("#en-bot",{y:600,rotation:-12},{y:0,rotation:0,duration:.6,ease:"back.out(1.6)"},13.205);tl.fromTo("#en-sub",{opacity:0,y:30},{opacity:1,y:0,duration:.3},13.59375);tl.fromTo("#en-cta",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},14.0625);tl.to("#en-cta",{scale:1.06,duration:.12,yoyo:true,repeat:1},14.53125);tl.fromTo("#m-eR",{scaleY:1,transformOrigin:"50% 50%"},{keyframes:[{scaleY:.1,duration:.08},{scaleY:1,duration:.12}],immediateRender:false},14.296875);tl.fromTo("#en-glow",{scale:.4,opacity:0},{scale:1,opacity:1,duration:.8,ease:"expo.out"},13.125);tl.to("#en-bot",{y:-14,duration:0.234375,yoyo:true,repeat:5,ease:"sine.inOut"},13.825);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},1.875);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},2.3438);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},2.8125);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},3.2812);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},3.75);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},4.2188);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},4.6875);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},5.1562);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},5.625);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},6.0938);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},6.5625);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},7.0312);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},7.5);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},7.9688);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},8.4375);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},8.9062);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},9.375);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},9.8438);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},10.3125);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},10.7812);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},11.25);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},11.7188);tl.fromTo("#cam",{scale:1.018},{scale:1,duration:0.375,ease:"power3.out",immediateRender:false},13.125);tl.fromTo("#flash",{opacity:.85},{opacity:0,duration:.25,ease:"power2.out",immediateRender:false},1.875);tl.fromTo("#flash",{opacity:.85},{opacity:0,duration:.25,ease:"power2.out",immediateRender:false},5.625);tl.fromTo("#flash",{opacity:.85},{opacity:0,duration:.25,ease:"power2.out",immediateRender:false},13.125);
+tl.to({},{duration:.01},14.99);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+<script>// Dibujo en canvas para el showreel. Todo depende SOLO de t (segundos del timeline): determinista.
+(function () {
+  var C = {"B": 0.46875, "BAR": 1.875, "g0": 3.75, "g1": 5.625, "f0": 5.625, "f1": 9.375, "i0": 9.375, "i1": 11.25, "PU": "#765DF6", "LI": "#F4F2FF", "LT": "#B8A9FF", "DP": "#2E2370", "BK": "#0B0A12", "kicks": [1.875, 2.3438, 2.8125, 3.2812, 3.75, 4.2188, 4.6875, 5.1562, 5.625, 6.0938, 6.5625, 7.0312, 7.5, 7.9688, 8.4375, 8.9062, 9.375, 9.8438, 10.3125, 10.7812, 11.25, 11.7188, 13.125]};
+  function hex(h) { return [parseInt(h.substr(1, 2), 16) / 255, parseInt(h.substr(3, 2), 16) / 255, parseInt(h.substr(5, 2), 16) / 255]; }
+  function mix(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
+  function css(c, a) { return "rgba(" + Math.round(c[0] * 255) + "," + Math.round(c[1] * 255) + "," + Math.round(c[2] * 255) + "," + (a == null ? 1 : a) + ")"; }
+  var PU = hex(C.PU), LI = hex(C.LI), LT = hex(C.LT), DP = hex(C.DP), BK = hex(C.BK);
+  function kickEnv(t) { var e = 0; for (var i = 0; i < C.kicks.length; i++) { var d = t - C.kicks[i]; if (d >= 0 && d < 0.4) e = Math.max(e, Math.exp(-d * 12)); } return e; }
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+  // ------------------------------------------------------------ 3. glifos
+  var gc = document.getElementById("cv-glyph"), g = gc.getContext("2d");
+  var BRC = ["111 111 111", "101 101 100", "110 110 100", "101 101 100", "111 101 111"];
+  function inBRC(c, r) { // letras de 3x5 con 1 de hueco, centradas en una rejilla de 12 columnas
+    var x = c - 1, y = r - 8; if (y < 0 || y > 4 || x < 0 || x > 10) return false;
+    var row = BRC[y].replace(/ /g, "0"); // "11101110111"
+    return row[x] === "1";
+  }
+  function drawGlyph(t) {
+    g.clearRect(0, 0, 1080, 1920);
+    if (t < C.g0 || t > C.g1) return;
+    var tt = t - C.g0, k = Math.min(3, Math.floor(tt / C.B)), sub = tt - k * C.B;
+    var pop = 1 + 0.35 * Math.exp(-sub * 14), cell = 90, cols = 12, rows = 22;
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      var x = c * cell + cell / 2, y = r * cell + cell / 2 - 30;
+      var d = Math.hypot(x - 540, y - 960);
+      var w = 0.5 + 0.5 * Math.sin(d * 0.013 - tt * 10);
+      var s = (0.28 + 0.42 * w) * cell * pop;
+      var col = mix(PU, LI, w * 0.8), a = 0.55 + 0.45 * w;
+      if (k === 3) { var on = inBRC(c, r); var q = ease(sub / (C.B * 0.6)); col = on ? mix(col, LI, q) : mix(col, DP, q); a = on ? 1 : a * (1 - 0.7 * q); s = on ? cell * (0.5 + 0.38 * q) : s * (1 - 0.5 * q); }
+      g.fillStyle = css(col, a); g.save(); g.translate(x, y); g.rotate((k === 1 ? 0.785 * w : 0) + (k === 2 ? tt * 2 : 0));
+      if (k === 0 || k === 3) { var rr = s * 0.18; g.beginPath(); g.roundRect(-s / 2, -s / 2, s, s, rr); g.fill(); }
+      else if (k === 1) { var b = s * 0.3; g.fillRect(-s / 2, -b / 2, s, b); g.fillRect(-b / 2, -s / 2, b, s); }
+      else { g.beginPath(); g.moveTo(0, -s * 0.58); g.lineTo(s * 0.5, s * 0.32); g.lineTo(-s * 0.5, s * 0.32); g.closePath(); g.fill(); }
+      g.restore();
+    }
+  }
+
+  // ------------------------------------------------------------ 4. fluido (WebGL metaballs con luz)
+  var fc = document.getElementById("cv-fluid");
+  var gl = fc.getContext("webgl", { preserveDrawingBuffer: true, premultipliedAlpha: true, alpha: true, antialias: true });
+  var NB = 7, prog, uB, uRes, uPu, uLi, uLt, uDp, uGlow;
+  if (gl) {
+    gl.getExtension("OES_standard_derivatives");
+    var vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    var fs = ["#extension GL_OES_standard_derivatives : enable", "precision highp float;",
+      "uniform vec3 b[" + NB + "];uniform vec2 res;uniform vec3 pu,li,lt,dp;uniform float glow;",
+      "void main(){vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);float f=0.;vec2 g=vec2(0.);",
+      "for(int i=0;i<" + NB + ";i++){vec2 d=p-b[i].xy;float dd=dot(d,d)+1.;float v=b[i].z*b[i].z/dd;f+=v;g+=-2.*v*d/dd;}",
+      "float w=fwidth(f);float m=smoothstep(1.-w,1.+w,f);",
+      "vec3 n=normalize(vec3(-g*165./max(f*f,.6),1.));",
+      "vec3 L=normalize(vec3(-.45,-.65,.62));vec3 V=vec3(0.,0.,1.);",
+      "float dif=clamp(dot(n,L),0.,1.);float spe=pow(clamp(dot(reflect(-L,n),V),0.,1.),48.)*1.4+pow(clamp(dot(reflect(-L,n),V),0.,1.),6.)*.18;",
+      "float fr=pow(1.-n.z,2.2);float h=clamp((f-1.)*.6,0.,1.);",
+      "vec3 col=mix(dp,pu,.25+.75*dif);col=mix(col,lt,fr*.55);col+=li*spe*.9;col+=pu*h*.15;",
+      "float sss=smoothstep(1.,3.,f)*.12;col+=lt*sss;",
+      "float o=smoothstep(.35,1.,f)*(1.-m)*glow;",
+      "vec3 c=col*m+pu*o;float a=max(m,o);gl_FragColor=vec4(c,a);}"].join("\n");
+    function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.log(gl.getShaderInfoLog(o)); return o; }
+    prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    uB = gl.getUniformLocation(prog, "b"); uRes = gl.getUniformLocation(prog, "res"); uGlow = gl.getUniformLocation(prog, "glow");
+    gl.uniform3fv(gl.getUniformLocation(prog, "pu"), PU); gl.uniform3fv(gl.getUniformLocation(prog, "li"), LI);
+    gl.uniform3fv(gl.getUniformLocation(prog, "lt"), LT); gl.uniform3fv(gl.getUniformLocation(prog, "dp"), DP);
+    gl.uniform2f(uRes, 1080, 1920);
+  }
+  var nEl = document.getElementById("fl-n");
+  function balls(t) {
+    var tt = t - C.f0, B = C.B, k = kickEnv(t);
+    var split = ease((tt - 0.6 * B) / (1.6 * B)) * (1 - ease((tt - 5.6 * B) / (1.6 * B)));
+    var cx = 540 + 40 * Math.sin(tt * 1.3), cy = 1010 + 30 * Math.sin(tt * 1.9);
+    var R0 = (245 - 75 * split) * (1 + 0.07 * k), out = [cx, cy, R0];
+    for (var i = 0; i < NB - 1; i++) {
+      var a = i * 2 * Math.PI / (NB - 1) + tt * 1.5 + 0.5 * Math.sin(tt * 2 + i);
+      var orb = split * (410 + 60 * Math.sin(tt * 3.1 + i * 1.3));
+      var r = (70 + 30 * split + 14 * Math.sin(tt * 4 + i * 1.7)) * (i % 2 ? 1 : 1.2) * (1 + 0.05 * k);
+      out.push(cx + Math.cos(a) * orb * 0.95, cy + Math.sin(a) * orb * 1.25, r * Math.min(1, split * 1.6));
+    }
+    if (nEl) nEl.textContent = split > 0.55 ? String(NB) : split > 0.25 ? "4" : "1";
+    return out;
+  }
+  function drawFluid(t) {
+    if (!gl) return;
+    gl.viewport(0, 0, 1080, 1920); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (t < C.f0 || t > C.f1) return;
+    var intro = ease((t - C.f0) / 0.35), bb = balls(t);
+    for (var i = 0; i < NB; i++) bb[i * 3 + 2] *= intro;
+    gl.uniform3fv(uB, new Float32Array(bb)); gl.uniform1f(uGlow, 0.35);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  // ------------------------------------------------------------ 5. mapa isométrico con onda
+  var ic = document.getElementById("cv-iso"), x = ic.getContext("2d");
+  function drawIso(t) {
+    x.clearRect(0, 0, 1080, 1920);
+    if (t < C.i0 || t > C.i1) return;
+    var tt = t - C.i0, N = 13, s = 58, cx = 540, cy = 640, mid = (N - 1) / 2;
+    var hit = 0.32, amp = 150 * ease((tt - hit) / 0.25) * Math.exp(-Math.max(0, tt - 1.2) * 0.8);
+    var zoom = 1 + 0.06 * tt; x.save(); x.translate(540, 960); x.scale(zoom, zoom); x.translate(-540, -960);
+    for (var sum = 0; sum <= 2 * (N - 1); sum++) for (var i = 0; i < N; i++) {
+      var j = sum - i; if (j < 0 || j >= N) continue;
+      var r = Math.hypot(i - mid, j - mid);
+      var front = (tt - hit) * 9;
+      var hgt = 26 + (r < front ? amp * Math.sin(r * 0.95 - (tt - hit) * 9) * Math.exp(-r * 0.13) : 0);
+      hgt = Math.max(10, hgt + 40);
+      var px = cx + (i - j) * s * 0.866, py = cy + (i + j) * s * 0.5;
+      var lv = Math.max(0, Math.min(1, (hgt - 40) / 160));
+      var top = mix(mix(LT, PU, 0.35), LI, lv), lf = mix(PU, DP, 0.25), rt = mix(DP, BK, 0.2);
+      if (r < 0.7) top = LI;
+      x.fillStyle = css(top); x.beginPath(); x.moveTo(px, py - hgt); x.lineTo(px + s * 0.866, py + s * 0.5 - hgt); x.lineTo(px, py + s - hgt); x.lineTo(px - s * 0.866, py + s * 0.5 - hgt); x.closePath(); x.fill();
+      x.fillStyle = css(lf); x.beginPath(); x.moveTo(px - s * 0.866, py + s * 0.5 - hgt); x.lineTo(px, py + s - hgt); x.lineTo(px, py + s); x.lineTo(px - s * 0.866, py + s * 0.5); x.closePath(); x.fill();
+      x.fillStyle = css(rt); x.beginPath(); x.moveTo(px + s * 0.866, py + s * 0.5 - hgt); x.lineTo(px, py + s - hgt); x.lineTo(px, py + s); x.lineTo(px + s * 0.866, py + s * 0.5); x.closePath(); x.fill();
+      x.strokeStyle = css(BK, 0.35); x.lineWidth = 1.5; x.stroke();
+    }
+    // chincheta que cae en el centro y dispara la onda
+    var py0 = cy + mid * s - 120, fall = ease(tt / hit), by = -200 + (py0 + 160) * fall;
+    var bounce = tt > hit ? -40 * Math.exp(-(tt - hit) * 6) * Math.abs(Math.sin((tt - hit) * 14)) : 0;
+    x.save(); x.translate(cx, by + bounce);
+    x.fillStyle = css(PU); x.beginPath(); x.arc(0, -70, 56, Math.PI, 0); x.bezierCurveTo(56, -20, 10, 10, 0, 40); x.bezierCurveTo(-10, 10, -56, -20, -56, -70); x.fill();
+    x.fillStyle = css(LI); x.beginPath(); x.arc(0, -72, 22, 0, 7); x.fill(); x.restore();
+    if (tt > hit) { var q = (tt - hit) / 0.5; if (q < 1) { x.strokeStyle = css(LI, 1 - q); x.lineWidth = 8 * (1 - q); x.beginPath(); x.ellipse(cx, py0 + 160, 60 + 380 * q, (60 + 380 * q) * 0.5, 0, 0, 7); x.stroke(); } }
+    x.restore();
+  }
+
+  function renderAt(t) { drawGlyph(t); drawFluid(t); drawIso(t); }
+  window.addEventListener("hf-seek", function (e) { renderAt(e.detail.time); });
+  if (window.__timelines && window.__timelines.main) window.__timelines.main.eventCallback("onUpdate", function () { renderAt(window.__timelines.main.time()); });
+  renderAt(0);
+})();
+</script>
+</body></html>
