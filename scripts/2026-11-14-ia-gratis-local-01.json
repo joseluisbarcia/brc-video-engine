@@ -1,0 +1,396 @@
+{
+ "id": "2026-11-14-ia-gratis-local-01",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.1,
+ "checklist_title": "3 IAs GRATIS · EN TU PC",
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más 🤖",
+  "hold": 2.2
+ },
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
+ "source": "estructura E2 (lista gratis, 'el tres es mi favorito') + idea de competidores 'la versión gratis de una herramienta de pago que corre en tu ordenador'. Estrellas, licencia y actividad con la API de búsqueda de GitHub el 12-nov-2026 (Ollama 186.706 MIT, VoiceStudio 108.380 AGPL-3.0, Upscayl 52.286 AGPL-3.0). Funciones sacadas de cada README: Ollama ejecuta modelos abiertos (Gemma, Qwen, DeepSeek…) en Mac/Windows/Linux; VoiceStudio 'fully-local ElevenLabs alternative' (clonar voz, doblar vídeos, 646 idiomas); Upscayl amplía y mejora imágenes con IA sin perder calidad, Linux/Mac/Windows.",
+ "scenes": [
+  {
+   "label": "// gratis",
+   "chapter": "el gancho",
+   "text": "¿Pagas IA cada mes? Hay tres versiones gratis.",
+   "tts": "¿Pagas IA cada mes? Hay tres versiones gratis.",
+   "hero": "gratis.",
+   "card": "versus",
+   "stamp": {
+    "text": "GRATIS",
+    "at": 0.35,
+    "color": "good",
+    "rot": -7,
+    "hold": 1.6
+   },
+   "poses": [
+    [
+     "start",
+     "señalar"
+    ],
+    [
+     "hero",
+     "sorpresa"
+    ]
+   ],
+   "data": {
+    "bad": {
+     "tag": "DE PAGO",
+     "title": "Chat · Voz · Fotos con IA",
+     "hero": "Suscripción mensual",
+     "flag": "€ CADA MES"
+    },
+    "good": {
+     "tag": "GRATIS",
+     "title": "3 repos de GitHub",
+     "hero": "En tu ordenador",
+     "flag": "✓ 0 €"
+    }
+   },
+   "beats": [
+    {
+     "at": "mes?",
+     "fx": "sticker",
+     "text": "3",
+     "sub": "IAs gratis",
+     "x": 880,
+     "y": 560,
+     "color": "accent",
+     "rot": 9,
+     "hold": 1.4
+    },
+    {
+     "at": "Hay",
+     "fx": "zoom",
+     "k": 1.06
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tu chat",
+   "check": "Chat de IA en casa",
+   "text": "Uno: Ollama. Tu chat de IA, dentro de tu ordenador. ¿Y el dos?",
+   "tts": "Uno: Olama. Tu chat de IA, dentro de tu ordenador. ¿Y el dos?",
+   "hero": "Ollama.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pensar"
+    ]
+   ],
+   "data": {
+    "owner": "ollama",
+    "name": "ollama",
+    "desc": "Ejecuta modelos abiertos en tu ordenador: Gemma, Qwen, DeepSeek y más.",
+    "stars": 186000,
+    "license": "MIT",
+    "lang": "Go",
+    "alt": "Chat de pago",
+    "new_sub": "en Mac, Windows y Linux"
+   },
+   "beats": [
+    {
+     "at": "chat",
+     "fx": "sticker",
+     "text": "Gemma · Qwen",
+     "sub": "DeepSeek y más",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 8,
+     "hold": 1.6
+    },
+    {
+     "at": "dentro",
+     "fx": "zoom",
+     "k": 1.08
+    },
+    {
+     "at": "ordenador.",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    },
+    {
+     "at": "dos?",
+     "fx": "shake"
+    },
+    {
+     "at": "dos?",
+     "fx": "pose",
+     "pose": "pensar"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tu voz",
+   "check": "Adiós ElevenLabs",
+   "text": "Dos: VoiceStudio. Clona voces y dobla vídeos, como ElevenLabs. Y el tres es mi favorito.",
+   "tts": "Dos: Vois Estudio. Clona voces y dobla vídeos, como Iléven Labs. Y el tres es mi favorito.",
+   "hero": "VoiceStudio.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "explica"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "guiño"
+    ]
+   ],
+   "data": {
+    "owner": "debpalash",
+    "name": "VoiceStudio",
+    "desc": "Estudio de voz con IA en tu equipo: clonar, diseñar y doblar voces en 646 idiomas.",
+    "stars": 108000,
+    "license": "AGPL-3.0",
+    "lang": "Python",
+    "alt": "ElevenLabs"
+   },
+   "beats": [
+    {
+     "at": "Clona",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "vídeos,",
+     "fx": "sticker",
+     "text": "646",
+     "sub": "idiomas",
+     "x": 840,
+     "y": 560,
+     "color": "accent",
+     "rot": -7,
+     "hold": 1.2
+    },
+    {
+     "at": "ElevenLabs.",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    },
+    {
+     "at": "favorito.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tus fotos",
+   "check": "Fotos nítidas",
+   "text": "Tres: Upscayl. Amplía fotos borrosas sin perder calidad.",
+   "tts": "Tres: Ápskeil. Amplía fotos borrosas sin perder calidad.",
+   "hero": "Upscayl.",
+   "card": "repo2",
+   "poses": [
+    [
+     "start",
+     "sorpresa"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pulgar"
+    ]
+   ],
+   "data": {
+    "owner": "upscayl",
+    "name": "upscayl",
+    "desc": "Amplía y mejora fotos de baja resolución con IA. Para Windows, Mac y Linux.",
+    "stars": 52000,
+    "license": "AGPL-3.0",
+    "lang": "TypeScript",
+    "alt": "Upscaler de pago"
+   },
+   "beats": [
+    {
+     "at": "hero",
+     "fx": "stamp",
+     "text": "MI FAVORITO",
+     "x": 800,
+     "y": 590,
+     "color": "accent",
+     "rot": -7,
+     "size": 72,
+     "hold": 1.6
+    },
+    {
+     "at": "Amplía",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "borrosas",
+     "fx": "sticker",
+     "text": "Nítidas",
+     "sub": "sin perder calidad",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 7,
+     "hold": 1.2
+    },
+    {
+     "at": "calidad.",
+     "fx": "confetti",
+     "x": 540,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "En tu ordenador",
+   "check": "Sin cuotas",
+   "text": "Sin cuota, sin nube, sin subir tus archivos. ¿Lo mejor?",
+   "tts": "Sin cuota, sin nube, sin subir tus archivos. ¿Lo mejor?",
+   "hero": "nube,",
+   "card": "noentry",
+   "poses": [
+    [
+     "start",
+     "dos_manos"
+    ],
+    [
+     "hero",
+     "celebra"
+    ],
+    [
+     "end",
+     "guiño"
+    ]
+   ],
+   "data": {
+    "items": [
+     {
+      "icon": "💳",
+      "t": "CUOTA",
+      "word": "cuota"
+     },
+     {
+      "icon": "☁️",
+      "t": "NUBE",
+      "word": "nube"
+     },
+     {
+      "icon": "📤",
+      "t": "SUBIDAS",
+      "word": "subir"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "at": "cuota,",
+     "fx": "shake"
+    },
+    {
+     "at": "archivos.",
+     "fx": "stamp",
+     "text": "0 €",
+     "x": 820,
+     "y": 600,
+     "color": "good",
+     "rot": -8,
+     "size": 80,
+     "hold": 1.2
+    },
+    {
+     "at": "mejor?",
+     "fx": "pose",
+     "pose": "sorpresa"
+    },
+    {
+     "at": "mejor?",
+     "fx": "zoom",
+     "k": 1.06
+    }
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Las tres son gratis. Sígueme y comenta IA y te mando los enlaces. Y recuerda:",
+   "tts": "Las tres son gratis. Sígueme y comenta IA y te mando los enlaces. Y recuerda:",
+   "hero": "IA",
+   "card": "cta",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ]
+   ],
+   "data": {
+    "keyword": "IA",
+    "commenter": "tu_negocio",
+    "doc": "3 IAs gratis en tu ordenador",
+    "doc_sub": "Enlaces y cómo instalarlas",
+    "tagline": "IA para negocios"
+   },
+   "beats": [
+    {
+     "at": "gratis.",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    },
+    {
+     "at": "comenta",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "enlaces.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    },
+    {
+     "at": "recuerda:",
+     "fx": "shake"
+    }
+   ]
+  }
+ ],
+ "voice_settings": {
+  "speed": 1.15
+ },
+ "sfx": "punch"
+}
