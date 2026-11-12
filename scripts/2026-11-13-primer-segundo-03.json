@@ -23,8 +23,8 @@
    "hero": "viral.",
    "data": {
     "prompt": "/reel con el gancho en el segundo cero",
-    "screen": "plugins",
-    "screen_caption": "4 plugins gratis para tu web"
+    "screen": "publicar",
+    "screen_caption": "Ningún vídeo de esta cuenta lo edito yo"
    }
   },
   {
@@ -48,7 +48,7 @@
      ]
     ],
     "screen": "analizador",
-    "screen_caption": "Así convierto Claude en una máquina de vídeos"
+    "screen_caption": "De vídeo viral a guion propio"
    }
   },
   {

@@ -22,8 +22,8 @@
    "hero": "edito",
    "data": {
     "prompt": "/reel sin editar nada a mano",
-    "screen": "anatomy",
-    "screen_caption": "Si usas Claude Code, instala esto"
+    "screen": "render",
+    "screen_caption": "Ningún vídeo de esta cuenta lo edito yo"
    }
   },
   {
@@ -146,8 +146,8 @@
       "3 vídeos al día ✓"
      ]
     ],
-    "screen": "repos",
-    "screen_caption": "3 repos gratis para ahorrar"
+    "screen": "cta",
+    "screen_caption": "Ningún vídeo de esta cuenta lo edito yo"
    }
   },
   {

@@ -33,7 +33,7 @@ def build_dark():
         js(f'tl.fromTo("{sel}",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.34,ease:"back.out(2.4)"}},{at:.3f});')
 
     # ------------------------------------------------------------ real phone screens (12-nov noche, Jose: "quiero ver algo en el móvil")
-    SCREENS = ["anatomy", "repos", "plugins", "analizador"]   # frames of our own published reels, engine/assets/img/screens
+    SCREENS = ["render", "publicar", "cta", "analizador"]   # frames of our own reels (serie elegante; anatomy/repos/plugins = robot), engine/assets/img/screens
     HEART = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4h3.2c.8-1.2 2.2-2.4 4.4-2.4 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>'
     BUBBLE = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4 21.5l4.4-2.1c1.1.3 2.3.5 3.6.5 5.5 0 10-3.9 10-8.3S17.5 3 12 3z"/></svg>'
     SHARE = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M13 4.5V9C6 9.5 3 14 2.5 20c2.3-3.4 5.5-5 10.5-5v4.5l8.5-7.5z"/></svg>'
@@ -41,7 +41,7 @@ def build_dark():
         name = d.get("screen") or SCREENS[sum(map(ord, sid)) % len(SCREENS)]
         cap = esc(d.get("screen_caption", "Así hago mis vídeos con Claude"))
         ui = (f'<div class="ui" id="{sid}-ui"><div class="rail"><b>{HEART}</b><b>{BUBBLE}</b><b>{SHARE}</b></div>'
-              f'<div class="cap"><b>{esc(cfg["handle"])}</b><span>{cap}</span></div><i class="tbar"></i></div>') if n_ui else ""
+              f'<div class="pcap"><b>{esc(cfg["handle"])}</b><span>{cap}</span></div><i class="tbar"></i></div>') if n_ui else ""
         return f'<img class="shot" src="assets/img/screens/{name}.jpg">{ui}'
 
     # ------------------------------------------------------------ cards
@@ -306,9 +306,9 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--navy)}}
 .veil{{position:absolute;inset:0;background:#000000e6;backdrop-filter:blur(6px)}} .veil i{{position:absolute;left:0;right:0;top:-3px;height:6px;background:var(--gold);box-shadow:0 0 24px 6px {GOLD}aa}}
 .ui{{position:absolute;inset:0;pointer-events:none}}
 .rail{{position:absolute;right:8px;bottom:70px;display:flex;flex-direction:column;gap:14px}} .rail b{{display:block;width:30px;height:30px;filter:drop-shadow(0 2px 4px #0008)}} .rail svg{{width:100%;height:100%}}
-.cap{{position:absolute;left:12px;right:52px;bottom:16px;font:600 15px/1.25 "BRC Inter";color:#fff;text-shadow:0 1px 4px #000c}} .cap b{{display:block;font-weight:700;font-size:16px}} .cap span{{font-weight:500;opacity:.9}}
+.pcap{{position:absolute;left:12px;right:52px;bottom:16px;font:600 15px/1.25 "BRC Inter";color:#fff;text-shadow:0 1px 4px #000c}} .pcap b{{display:block;font-weight:700;font-size:16px}} .pcap span{{font-weight:500;opacity:.9}}
 .tbar{{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffffee;transform-origin:left}}
-.mscr .ui .cap{{font-size:13px}} .mscr .rail b{{width:26px;height:26px}}
+.mscr .ui .pcap{{font-size:13px}} .mscr .rail b{{width:26px;height:26px}}
 .mini{{position:absolute;border-radius:12px;opacity:0;border:3px solid #141518}}
 .m0{{left:20px;top:22px;width:230px;height:26px;background:#141518;border:none}} .m1{{left:20px;top:60px;width:150px;height:26px;background:#7C5CFF;border:none}}
 .m2{{left:20px;top:110px;width:280px;height:150px;background:#fff}} .m3{{left:20px;top:280px;width:150px;height:160px;border-radius:40px;background:#fff}}
