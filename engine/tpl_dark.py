@@ -32,12 +32,24 @@ def build_dark():
     def popin(sel, at):
         js(f'tl.fromTo("{sel}",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.34,ease:"back.out(2.4)"}},{at:.3f});')
 
+    # ------------------------------------------------------------ real phone screens (12-nov noche, Jose: "quiero ver algo en el móvil")
+    SCREENS = ["anatomy", "repos", "plugins", "analizador"]   # frames of our own published reels, engine/assets/img/screens
+    HEART = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4h3.2c.8-1.2 2.2-2.4 4.4-2.4 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>'
+    BUBBLE = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4 21.5l4.4-2.1c1.1.3 2.3.5 3.6.5 5.5 0 10-3.9 10-8.3S17.5 3 12 3z"/></svg>'
+    SHARE = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M13 4.5V9C6 9.5 3 14 2.5 20c2.3-3.4 5.5-5 10.5-5v4.5l8.5-7.5z"/></svg>'
+    def screen(sid, d, n_ui=True):
+        name = d.get("screen") or SCREENS[sum(map(ord, sid)) % len(SCREENS)]
+        cap = esc(d.get("screen_caption", "Así hago mis vídeos con Claude"))
+        ui = (f'<div class="ui" id="{sid}-ui"><div class="rail"><b>{HEART}</b><b>{BUBBLE}</b><b>{SHARE}</b></div>'
+              f'<div class="cap"><b>{esc(cfg["handle"])}</b><span>{cap}</span></div><i class="tbar"></i></div>') if n_ui else ""
+        return f'<img class="shot" src="assets/img/screens/{name}.jpg">{ui}'
+
     # ------------------------------------------------------------ cards
     def card_machine(s, sid):
         d = s["data"]; st = s["start"]; p = d["prompt"]
         mini = "".join(f'<i id="{sid}-m{k}" class="mini m{k}"></i>' for k in range(6))
         h = f'''<div class="ccard prompt" id="{sid}-pr"><span class="clogo">✳</span><span class="mono pt">{chars(p, sid + "-p")}</span><span id="{sid}-go" class="go">↵</span></div>
-        <div class="phone" id="{sid}-ph"><div class="scr">{mini}</div><div class="bar"><i id="{sid}-pb"></i></div><div class="pct mono" id="{sid}-pc">0%</div></div>'''
+        <div class="phone" id="{sid}-ph"><div class="scr">{screen(sid, d)}<div class="veil" id="{sid}-vl"><i></i></div></div><div class="bar"><i id="{sid}-pb"></i></div><div class="pct mono" id="{sid}-pc">0%</div></div>'''
         js(f'tl.set("#{sid}-pr",{{opacity:1}},0);')
         fast = st == 0 and cfg.get("hook_instant", True)
         step = 0.012 if fast else 0.035
@@ -47,7 +59,12 @@ def build_dark():
         if fast: js(f'tl.set("#{sid}-ph",{{opacity:1}},0);')
         else: inn(f"#{sid}-ph", t1 + 0.1, 80, 0.5)
         t_m = st + 0.02 if fast else t1 + 0.35
-        for k in range(6): js(f'tl.fromTo("#{sid}-m{k}",{{opacity:0,scale:0.6,y:20}},{{opacity:1,scale:1,y:0,duration:0.3,ease:"back.out(2)"}},{t_m + k * (0.12 if fast else 0.22):.3f});')
+        # the render "develops" the real frame top to bottom with the progress bar; the app UI lands at 100 %
+        js(f'tl.fromTo("#{sid}-vl",{{yPercent:{38 if fast else 0}}},{{yPercent:100,duration:1.6,ease:"none"}},{t1 + 0.3:.3f});')
+        js(f'tl.fromTo("#{sid}-ph .shot",{{scale:1.12}},{{scale:1,duration:1.9,ease:"power2.out"}},{st:.3f});')
+        js(f'tl.fromTo("#{sid}-ui",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.35,ease:"expo.out"}},{t1 + 1.95:.3f});')
+        js(f'tl.fromTo("#{sid}-ui .rail b",{{scale:0.4,opacity:0}},{{scale:1,opacity:1,duration:0.3,stagger:0.08,ease:"back.out(2.4)"}},{t1 + 2.0:.3f});')
+        js(f'tl.fromTo("#{sid}-ui .tbar",{{scaleX:0}},{{scaleX:1,duration:{max(1.0, s["dur"] - 2.2):.2f},ease:"none"}},{t1 + 2.0:.3f});')
         js(f'tl.fromTo("#{sid}-pb",{{scaleX:0}},{{scaleX:1,duration:{1.6:.2f},ease:"none"}},{t1 + 0.3:.3f});')
         counter(f"#{sid}-pc", 0, 100, t1 + 0.3, 1.6, "%")
         js(f'tl.to("#{sid}-ph",{{boxShadow:"0 0 0 6px {GOLD}, 0 0 90px {GOLD}88",duration:0.3}},{s["hero_t"]:.3f});')
@@ -74,9 +91,12 @@ def build_dark():
     def card_ficha(s, sid):
         d = s["data"]; st = s["start"]
         rows = "".join(f'''<div class="frow" id="{sid}-f{k}"><span class="fl mono">{esc(r[0])}</span><span class="fv">{chars(r[1], f"{sid}-v{k}-")}</span></div>''' for k, r in enumerate(d["rows"]))
-        h = f'''<div class="fwrap"><div class="mph" id="{sid}-ph"><div class="mscr"><i></i><i></i><i></i><i class="w"></i></div><div class="scan" id="{sid}-sc"></div><span class="vtag mono">VIRAL</span></div>
+        h = f'''<div class="fwrap"><div class="mph" id="{sid}-ph"><div class="mscr">{screen(sid, d)}</div><div class="scan" id="{sid}-sc"></div><span class="vtag mono">VIRAL</span></div>
           <div class="ccard ficha" id="{sid}-fc"><div class="fh mono"><span>ficha.md</span><span class="ok" id="{sid}-ok">✓ analizado</span></div>{rows}</div></div>'''
         inn(f"#{sid}-ph", st + 0.05, 60)
+        js(f'tl.fromTo("#{sid}-ph .shot",{{scale:1.15}},{{scale:1,duration:2.2,ease:"power2.out"}},{st:.3f});')
+        js(f'tl.fromTo("#{sid}-ui .rail b",{{scale:0.4,opacity:0}},{{scale:1,opacity:1,duration:0.3,stagger:0.08,ease:"back.out(2.4)"}},{st + 0.4:.3f});')
+        js(f'tl.fromTo("#{sid}-ui .tbar",{{scaleX:0}},{{scaleX:1,duration:{max(1.0, s["dur"]):.2f},ease:"none"}},{st:.3f});')
         js(f'tl.fromTo("#{sid}-sc",{{y:0,opacity:1}},{{y:330,duration:0.9,ease:"sine.inOut",yoyo:true,repeat:1}},{st + 0.3:.3f});')
         js(f'tl.to("#{sid}-sc",{{opacity:0,duration:0.2}},{st + 2.1:.3f});')
         inn(f"#{sid}-fc", st + 0.25, 50)
@@ -280,8 +300,15 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--navy)}}
 .ch{{opacity:0;white-space:pre-wrap}}
 .prompt{{position:absolute;left:110px;right:110px;top:380px;display:flex;align-items:center;gap:20px;padding:26px 30px;font-size:34px}}
 .clogo{{color:#E8875B;font-size:52px;line-height:1}} .pt{{flex:1}} .go{{width:64px;height:64px;border-radius:18px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font:700 34px "BRC Inter";opacity:0}}
-.phone{{position:absolute;left:350px;top:540px;width:380px;height:600px;border-radius:52px;background:#060912;border:6px solid #2A3557;padding:22px;opacity:0}}
-.scr{{position:relative;width:100%;height:470px;border-radius:30px;background:#F4F0E8;overflow:hidden}}
+.phone{{position:absolute;left:377px;top:520px;width:326px;height:620px;border-radius:52px;background:#060912;border:6px solid #2A3557;padding:22px;opacity:0}}
+.scr{{position:relative;width:100%;height:480px;border-radius:30px;background:#000;overflow:hidden}}
+.shot{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}}
+.veil{{position:absolute;inset:0;background:#000000e6;backdrop-filter:blur(6px)}} .veil i{{position:absolute;left:0;right:0;top:-3px;height:6px;background:var(--gold);box-shadow:0 0 24px 6px {GOLD}aa}}
+.ui{{position:absolute;inset:0;pointer-events:none}}
+.rail{{position:absolute;right:8px;bottom:70px;display:flex;flex-direction:column;gap:14px}} .rail b{{display:block;width:30px;height:30px;filter:drop-shadow(0 2px 4px #0008)}} .rail svg{{width:100%;height:100%}}
+.cap{{position:absolute;left:12px;right:52px;bottom:16px;font:600 15px/1.25 "BRC Inter";color:#fff;text-shadow:0 1px 4px #000c}} .cap b{{display:block;font-weight:700;font-size:16px}} .cap span{{font-weight:500;opacity:.9}}
+.tbar{{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffffee;transform-origin:left}}
+.mscr .ui .cap{{font-size:13px}} .mscr .rail b{{width:26px;height:26px}}
 .mini{{position:absolute;border-radius:12px;opacity:0;border:3px solid #141518}}
 .m0{{left:20px;top:22px;width:230px;height:26px;background:#141518;border:none}} .m1{{left:20px;top:60px;width:150px;height:26px;background:#7C5CFF;border:none}}
 .m2{{left:20px;top:110px;width:280px;height:150px;background:#fff}} .m3{{left:20px;top:280px;width:150px;height:160px;border-radius:40px;background:#fff}}
@@ -295,7 +322,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--navy)}}
 .numc .big{{font:400 420px/0.9 "BRC Display";color:var(--gold)}} .numc .nm{{font:400 110px/1 "Cal Sans";letter-spacing:-.02em;margin-top:24px}} .numc .nsub{{font-size:32px;color:#ffffffaa;margin-top:26px}}
 .fwrap{{position:absolute;left:110px;right:110px;top:380px;display:flex;gap:26px;align-items:flex-start}}
 .mph{{position:relative;flex:0 0 230px;height:410px;border-radius:38px;background:#060912;border:5px solid #2A3557;padding:14px;overflow:hidden;opacity:0}}
-.mscr{{height:100%;border-radius:26px;background:linear-gradient(160deg,#FF7A59,#7C5CFF);padding:18px;display:flex;flex-direction:column;gap:12px}}
+.mscr{{position:relative;height:100%;border-radius:26px;background:#000;overflow:hidden}}
 .mscr i{{display:block;height:20px;border-radius:8px;background:#ffffffcc;width:80%}} .mscr i.w{{height:150px;width:100%;background:#ffffff55;margin-top:20px}}
 .scan{{position:absolute;left:0;right:0;top:20px;height:6px;background:var(--gold);box-shadow:0 0 30px 10px {GOLD}99}}
 .vtag{{position:absolute;right:18px;bottom:22px;font-size:24px;background:var(--bad);padding:6px 12px;border-radius:10px}}

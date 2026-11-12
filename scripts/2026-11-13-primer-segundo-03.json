@@ -1,0 +1,190 @@
+{
+ "id": "2026-11-13-primer-segundo-03",
+ "template": "dark",
+ "palette": "ambar",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más",
+  "hold": 2.2
+ },
+ "pills": [
+  "01 Frase",
+  "02 Tarjeta",
+  "03 Movimiento"
+ ],
+ "source": "Serie elegante (ámbar), estructura E4 con cifras reales de resultados/metricas.md: 33,5 % pasa de 3 s en IG (1er reel); TikTok: 'la mayoría dejaron de ver el vídeo tras 0:01'. Sustituye a primer-segundo-02 (robot) en el hueco del 13-nov 18:00; mismo copy y palabra GANCHO.",
+ "scenes": [
+  {
+   "card": "machine",
+   "text": "Mi primer reel no fue viral. Te digo por qué.",
+   "tts": "Mi primer reel no fue viral. Te digo por qué.",
+   "hero": "viral.",
+   "data": {
+    "prompt": "/reel con el gancho en el segundo cero",
+    "screen": "plugins",
+    "screen_caption": "4 plugins gratis para tu web"
+   }
+  },
+  {
+   "card": "ficha",
+   "text": "Dos de cada tres se iban en tres segundos.",
+   "tts": "Dos de cada tres se iban en tres segundos.",
+   "hero": "segundos.",
+   "data": {
+    "rows": [
+     [
+      "PASAN DE 3 S",
+      "33,5 % en Instagram"
+     ],
+     [
+      "TIKTOK",
+      "la mayoría se va en 0:01"
+     ],
+     [
+      "FOTOGRAMA 0",
+      "casi vacío"
+     ]
+    ],
+    "screen": "analizador",
+    "screen_caption": "Así convierto Claude en una máquina de vídeos"
+   }
+  },
+  {
+   "card": "diff",
+   "text": "¿El fallo? El primer fotograma estaba casi vacío.",
+   "tts": "¿El fallo? El primer fotograma estaba casi vacío.",
+   "hero": "vacío.",
+   "data": {
+    "tag": "fotograma 0",
+    "pairs": [
+     [
+      "Fondo vacío y la frase entrando",
+      "La frase entera desde el principio"
+     ],
+     [
+      "La tarjeta llega a los 2 s",
+      "La tarjeta ya en pantalla"
+     ]
+    ],
+    "beats": [
+     "0,0 s",
+     "frase",
+     "tarjeta",
+     "movimiento"
+    ]
+   }
+  },
+  {
+   "card": "three",
+   "text": "Lo arreglé con tres cambios en el motor.",
+   "tts": "Lo arreglé con tres cambios en el motor.",
+   "hero": "tres",
+   "data": {
+    "items": [
+     {
+      "t": "Frase",
+      "sub": "entera en el fotograma 0"
+     },
+     {
+      "t": "Tarjeta",
+      "sub": "en pantalla desde el inicio"
+     },
+     {
+      "t": "Movimiento",
+      "sub": "se anima desde t = 0"
+     }
+    ]
+   },
+   "pills_in": true
+  },
+  {
+   "card": "num",
+   "text": "Uno: la frase entera desde el principio.",
+   "tts": "Uno: la frase entera desde el principio.",
+   "hero": "entera",
+   "data": {
+    "n": "01",
+    "name": "Frase",
+    "sub": "fotograma 0"
+   },
+   "pill": 0
+  },
+  {
+   "card": "num",
+   "text": "Dos: la tarjeta ya en pantalla.",
+   "tts": "Dos: la tarjeta ya en pantalla.",
+   "hero": "tarjeta",
+   "data": {
+    "n": "02",
+    "name": "Tarjeta",
+    "sub": "sin esperar"
+   },
+   "pill": 1
+  },
+  {
+   "card": "num",
+   "text": "Y tres, la clave: que ya se mueva.",
+   "tts": "Y tres, la clave: que ya se mueva.",
+   "hero": "clave:",
+   "data": {
+    "n": "03",
+    "name": "Movimiento",
+    "sub": "desde t = 0"
+   },
+   "pill": 2
+  },
+  {
+   "card": "render",
+   "text": "Ahora todo sale en el segundo cero.",
+   "tts": "Ahora todo sale en el segundo cero.",
+   "hero": "cero.",
+   "data": {
+    "cmd": "git push → render.yml",
+    "steps": [
+     "Frase entera",
+     "Tarjeta en pantalla",
+     "Movimiento desde 0 s"
+    ],
+    "ok": "Gancho en el fotograma 0"
+   },
+   "pills_done": true
+  },
+  {
+   "card": "human",
+   "text": "¿Funciona? Si sigues aquí, funciona.",
+   "tts": "¿Funciona? Si sigues aquí, funciona.",
+   "hero": "aquí,",
+   "data": {
+    "rows": [
+     [
+      "Frase en el segundo 0",
+      "MOTOR"
+     ],
+     [
+      "Tarjeta moviéndose",
+      "MOTOR"
+     ],
+     [
+      "Seguir viendo",
+      "TÚ"
+     ]
+    ]
+   }
+  },
+  {
+   "card": "cta",
+   "text": "Sígueme y comenta GANCHO y te mando la guía. Y recuerda:",
+   "tts": "Sígueme y comenta GANCHO y te mando la guía. Y recuerda:",
+   "hero": "GANCHO",
+   "data": {
+    "keyword": "GANCHO",
+    "commenter": "tu_negocio",
+    "doc": "El primer segundo",
+    "doc_sub": "Checklist del gancho",
+    "tagline": "Vídeos con Claude"
+   }
+  }
+ ]
+}

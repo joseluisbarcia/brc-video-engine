@@ -160,13 +160,12 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Consecuencia para guiones: la tarjeta tiene que contar su historia MIENTRAS se habla (pocos pasos, 3 como máximo en `claude`/listas), no después. Poner la palabra héroe pronto en la frase cuando la tarjeta necesite tiempo.
 - Golpes visuales: 3–5 por escena (sello, sticker, check, zoom, shake, pose, flechas, confeti…), objetivo motionlint ≥ 2,5/s. Un `at` con palabra repetida coge la PRIMERA aparición: usar "hero" o una palabra única.
 
-## Serie elegante (pilar B desde el 15-nov, A/B de paletas — decisión de Jose, 12-nov noche)
-- Sustituye a la "serie negra" en TODOS los huecos del pilar B (21:00 y las 18:00 de días impares). Pilar A sigue con el robot.
-- Guion: plantilla dark con `"palette": "burdeos"` o `"palette": "ambar"` (sin `bg`, sin `brand`, sin `speed` ni `voice_settings`): el motor pone fondo, acentos, SFX "clean" y la voz.
-  - burdeos = negro #0A0807, oro viejo #B8975A, burdeos #A33A48, crema #F1E9DF.
-  - ambar = grafito #0D0D0D, ámbar #E8A33D, ámbar oscuro #C77F2A, blanco roto #FAFAF7.
-- Qué paleta: la que lleve menos vídeos en claude/publicaciones.md (columna pilar "B-burdeos" / "B-ámbar"); empate → burdeos. Así el A/B queda equilibrado y por franjas mezcladas.
-- Voz: Salva de ElevenLabs SIN acelerar (Jose: "no le pega a nuestra voz"): speed 1.0, stability 0.50, style 0.25, pausas internas recortadas a 0,30 s (no 0,16). Nada de `voice_settings.speed` > 1 en esta serie.
+## Serie elegante (pilar B desde el 13-nov — decisión de Jose, 12-nov noche: "me identifico mucho más con este tipo de vídeos")
+- Sustituye a la "serie negra" en TODOS los huecos del pilar B (21:00 y las 18:00 de días impares). Pilar A sigue con el robot (de momento).
+- Paleta elegida: **Grafito y ámbar** (`"palette": "ambar"`: grafito #0D0D0D, ámbar #E8A33D, ámbar oscuro #C77F2A, blanco roto #FAFAF7). Burdeos (`"palette": "burdeos"`) queda en el motor pero no se usa.
+- Guion: plantilla dark con `"palette": "ambar"` (sin `bg`, sin `brand`, sin `speed` ni `voice_settings`): el motor pone fondo, acentos, SFX "clean" y la voz.
+- Voz: Salva de ElevenLabs SIN acelerar (Jose: "la voz está perfecta" así): speed 1.0, stability 0.50, style 0.25, pausas internas recortadas a 0,30 s.
+- **Móviles con contenido real, nunca tarjetas vacías** (Jose): las tarjetas `machine` y `ficha` muestran en el móvil un fotograma real de uno de nuestros reels (engine/assets/img/screens: anatomy, repos, plugins, analizador) con la interfaz de la app (corazón, comentarios, compartir, @brcstudio.es, texto y barra de progreso). `data.screen` elige la imagen y `data.screen_caption` el texto del post; en `machine` el render "revela" la imagen de arriba abajo con la barra. Para añadir pantallas: fotograma 540×960 de un reel nuestro con ffmpeg a esa carpeta.
 - Sin emojis de robot (follow_toast "Sígueme para más"). Mismo ritmo, re-ganchos, bucle y CTA "Sígueme y comenta PALABRA".
-- Muestras: tests/elegante-burdeos-muestra.json y tests/elegante-ambar-muestra.json (guion de motor-sin-editar-01).
-- Evaluación: a la semana, comparar por paleta % que pasa de 3 s y tiempo medio en TikTok (tarea de métricas). La ganadora va a IG con la tarea de siempre y en ~2 semanas pasa a ser la identidad de BRC Studio.
+- En publicaciones.md, pilar "B-elegante".
+- Evaluación: a la semana, comparar en TikTok la serie elegante con la del robot (% que pasa de 3 s, tiempo medio, seguidores). Lo que gane va a IG con la tarea de siempre y en ~2 semanas pasa a ser la identidad de BRC Studio.
