@@ -4,7 +4,7 @@
  "handle": "@brcstudio.es",
  "voice": "ef_dora",
  "speed": 1.1,
- "checklist_title": "3 IAs GRATIS · EN TU PC",
+ "checklist_title": "3 IAs GRATIS",
  "follow_toast": {
   "at": 6.0,
   "text": "Sígueme para más 🤖",
@@ -106,7 +106,7 @@
     "license": "MIT",
     "lang": "Go",
     "alt": "Chat de pago",
-    "new_sub": "en Mac, Windows y Linux"
+    "new_sub": "Mac · Windows · Linux"
    },
    "beats": [
     {
@@ -128,8 +128,8 @@
     {
      "at": "ordenador.",
      "fx": "check",
-     "x": 200,
-     "y": 600,
+     "x": 900,
+     "y": 470,
      "color": "good"
     },
     {
@@ -194,8 +194,8 @@
     {
      "at": "ElevenLabs.",
      "fx": "check",
-     "x": 200,
-     "y": 600,
+     "x": 900,
+     "y": 470,
      "color": "good"
     },
     {
@@ -366,8 +366,8 @@
     {
      "at": "gratis.",
      "fx": "check",
-     "x": 200,
-     "y": 600,
+     "x": 900,
+     "y": 470,
      "color": "good"
     },
     {
