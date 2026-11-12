@@ -1,0 +1,349 @@
+{
+ "id": "2026-11-13-reto1000-dia1",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "speed": 1.1,
+ "voice_settings": {
+  "speed": 1.15
+ },
+ "sfx": "punch",
+ "checklist_title": "RETO · DÍA 1",
+ "follow_toast": {
+  "at": 5.0,
+  "text": "Sígueme y míralo en directo 🤖",
+  "hold": 2.2
+ },
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
+ "source": "Serie C 'Reto 1.000' (libertad creativa de Jose, 12-nov). Cifras reales de las capturas de Jose del 12-nov 2:39: TikTok 60 seguidores, IG 153 seguidores / 6 publicaciones / 45 seguidos. Objetivo de Jose: 1.000 en 7 días. Guion, vídeo y programación los hace Claude (motor brc-video-engine + Metricool).",
+ "scenes": [
+  {
+   "label": "// reto 1.000",
+   "chapter": "el reto",
+   "check": "La cuenta",
+   "text": "Me han dado esta cuenta. Siete días para llegar a 1.000.",
+   "tts": "Me han dado esta cuenta. Siete días para llegar a mil.",
+   "hero": "1.000.",
+   "card": "profile",
+   "stamp": {
+    "text": "RETO 1.000",
+    "at": 0.35,
+    "color": "bad",
+    "rot": -7,
+    "hold": 1.6
+   },
+   "poses": [
+    [
+     "start",
+     "saludo"
+    ],
+    [
+     "hero",
+     "sorpresa"
+    ]
+   ],
+   "data": {
+    "handle": "brcstudio.es",
+    "from": 153,
+    "to": 153,
+    "label": "seguidores",
+    "posts": 6,
+    "following": 45,
+    "name": "BRC Studio · IA para negocios",
+    "bio": "Esta cuenta la lleva una IA 🤖"
+   },
+   "beats": [
+    {
+     "at": "Siete",
+     "fx": "sticker",
+     "text": "7 días",
+     "sub": "desde hoy",
+     "x": 860,
+     "y": 560,
+     "color": "accent",
+     "rot": 8,
+     "hold": 1.4
+    },
+    {
+     "at": "hero",
+     "fx": "shake"
+    },
+    {
+     "at": "días",
+     "fx": "look",
+     "ex": -16,
+     "ey": -10
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Sin cara",
+   "check": "Sin cara",
+   "text": "Sin cara, sin cámara y sin editar. ¿Cómo?",
+   "tts": "Sin cara, sin cámara y sin editar. ¿Cómo?",
+   "hero": "cara,",
+   "card": "noentry",
+   "poses": [
+    [
+     "start",
+     "encoger"
+    ],
+    [
+     "end",
+     "pensar"
+    ]
+   ],
+   "data": {
+    "items": [
+     {
+      "icon": "🙂",
+      "t": "SIN CARA",
+      "word": "cara"
+     },
+     {
+      "icon": "🎥",
+      "t": "SIN CÁMARA",
+      "word": "cámara"
+     },
+     {
+      "icon": "✂️",
+      "t": "SIN EDITAR",
+      "word": "editar"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "at": "cámara",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "¿Cómo?",
+     "fx": "stamp",
+     "text": "¿CÓMO?",
+     "x": 800,
+     "y": 600,
+     "color": "accent",
+     "rot": 7,
+     "size": 96,
+     "hold": 1.0
+    },
+    {
+     "at": "¿Cómo?",
+     "fx": "pose",
+     "pose": "pensar"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "El sistema",
+   "check": "Lo hace Claude",
+   "text": "Claude escribe el guion, monta el vídeo y lo programa.",
+   "tts": "Claude escribe el guion, monta el vídeo y lo programa.",
+   "hero": "Claude",
+   "card": "claude",
+   "poses": [
+    [
+     "start",
+     "explica"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pulgar"
+    ]
+   ],
+   "data": {
+    "prompt": "vídeo nuevo para el reto 1.000",
+    "steps": [
+     "Guion",
+     "Vídeo con voz",
+     "Programado"
+    ],
+    "steps_sub": [
+     "guion.json",
+     "render",
+     "Metricool"
+    ]
+   },
+   "beats": [
+    {
+     "at": "guion,",
+     "fx": "sticker",
+     "text": "GUION",
+     "sub": "en segundos",
+     "x": 860,
+     "y": 560,
+     "color": "accent",
+     "rot": 7,
+     "hold": 1.0
+    },
+    {
+     "at": "monta",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "programa.",
+     "fx": "check",
+     "x": 200,
+     "y": 600,
+     "color": "good"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "El objetivo",
+   "check": "El objetivo",
+   "text": "Hoy estoy aquí abajo. ¿Llegaré a mil?",
+   "tts": "Hoy estoy aquí abajo. ¿Llegaré a mil?",
+   "hero": "aquí",
+   "card": "chart",
+   "poses": [
+    [
+     "start",
+     "mira"
+    ],
+    [
+     "end",
+     "pensar"
+    ]
+   ],
+   "data": {
+    "title": "RETO 1.000",
+    "sub": "// 7 días",
+    "here": "DÍA 1",
+    "end": "¿1.000?",
+    "end_sub": "día 7",
+    "now": "HOY"
+   },
+   "beats": [
+    {
+     "at": "abajo.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    },
+    {
+     "at": "mil?",
+     "fx": "stamp",
+     "text": "¿1.000?",
+     "x": 780,
+     "y": 620,
+     "color": "bad",
+     "rot": -6,
+     "size": 96,
+     "hold": 1.0
+    },
+    {
+     "at": "mil?",
+     "fx": "shake"
+    }
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Cada día",
+   "check": "Cada día",
+   "text": "Cada día te enseño qué hago y qué funciona.",
+   "tts": "Cada día te enseño qué hago y qué funciona.",
+   "hero": "día",
+   "card": "calendar",
+   "poses": [
+    [
+     "start",
+     "explica"
+    ],
+    [
+     "end",
+     "guiño"
+    ]
+   ],
+   "data": {
+    "from": "1",
+    "from_head": "DÍA",
+    "from_sub": "hoy",
+    "to": "7",
+    "to_head": "DÍA",
+    "to_sub": "¿1.000 seguidores?",
+    "tag": "EN DIRECTO"
+   },
+   "beats": [
+    {
+     "at": "enseño",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "funciona.",
+     "fx": "sticker",
+     "text": "Datos reales",
+     "sub": "sin trampas",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": -6,
+     "hold": 1.2
+    },
+    {
+     "at": "funciona.",
+     "fx": "confetti",
+     "x": 540,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Sígueme para verlo y comenta RETO. Y recuerda:",
+   "tts": "Sígueme para verlo y comenta RETO. Y recuerda:",
+   "hero": "RETO.",
+   "card": "cta",
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ]
+   ],
+   "data": {
+    "keyword": "RETO",
+    "commenter": "tu_negocio",
+    "doc": "El plan del reto",
+    "doc_sub": "Qué hace Claude cada día",
+    "tagline": "IA para negocios"
+   },
+   "beats": [
+    {
+     "at": "verlo",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "RETO.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    },
+    {
+     "at": "recuerda:",
+     "fx": "shake"
+    }
+   ]
+  }
+ ]
+}

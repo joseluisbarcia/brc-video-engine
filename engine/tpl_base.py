@@ -290,7 +290,13 @@ def build_base():
         if title:
             th = f'<div id="{sid}-ttl" class="ttl {"red" if s.get("block") == "alert" else ""}">{esc(title)}</div>'
             js(f'tl.fromTo("#{sid}-ttl",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:0.45,ease:"power3.out"}},{st + 0.55:.3f});')
+        _n0 = len(JS)
         stage.append(f'<div id="{sid}-blk" class="blk {"withbadge" if s.get("block") == "step" else ""}">{th}{CARDSB[s["card"]](s, sid)}</div>')
+        if hook0:  # frame 0 = thumbnail: the hook card is already in place at t=0 (no entrance tween)
+            import re as _re
+            for _k in range(_n0, len(JS)):
+                if JS[_k].startswith(f'tl.fromTo("#{sid}-card",'):
+                    JS[_k] = f'tl.set("#{sid}-card",{{opacity:1,x:0,y:0,scale:1,rotation:0}},0);'
         RB.noc = s.get("card") == "clip"
         RB.beats(s, sid)
         js(f'tl.set("#{sid}-blk",{{opacity:0}},0);tl.set("#{sid}-blk",{{opacity:1}},{st:.3f});tl.set("#{sid}-blk",{{opacity:0}},{en:.3f});')
