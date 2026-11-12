@@ -88,7 +88,7 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 ## Dos series (desde el 11-nov; 3 vídeos al día en TikTok desde el 12-nov)
 - Franjas de TikTok: **15:00** pilar A, **21:00** pilar B y **18:00** alterna (día del mes par → A, impar → B).
 - **Serie robot** (pilar A): recursos gratis (repos, herramientas y webs gratis para negocios). Plantilla `base` con el robot.
-- **Serie negra** (pilar B): creación de vídeos con Claude (el motor, Claude Code, skills, trucos). Plantilla `dark` con `"bg": "black"`: fondo negro puro, dorado como acento, SIN robot. Mismas reglas de gancho, re-ganchos y bucle. No usar el robot en esta serie.
+- **Serie negra** (pilar B hasta el 14-nov; desde el 15-nov ver "Serie elegante" al final): creación de vídeos con Claude (el motor, Claude Code, skills, trucos). Plantilla `dark` con `"bg": "black"`: fondo negro puro, dorado como acento, SIN robot. Mismas reglas de gancho, re-ganchos y bucle. No usar el robot en esta serie.
 
 ## Serie C · "Reto 1.000" (desde el 12-nov, libertad creativa de Jose)
 - Episodio diario a las 21:00 en TikTok + IG: "esta cuenta la lleva Claude", con los seguidores REALES del día en la tarjeta `profile` de la escena 0 (from = to = cifra real). Plantilla base, robot como narrador, palabra RETO, recurso brcstudio.es/r/reto. Detalle, episodios y presupuesto: doc del proyecto `claude/serie-reto-1000.md`.
@@ -159,7 +159,13 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Consecuencia para guiones: la tarjeta tiene que contar su historia MIENTRAS se habla (pocos pasos, 3 como máximo en `claude`/listas), no después. Poner la palabra héroe pronto en la frase cuando la tarjeta necesite tiempo.
 - Golpes visuales: 3–5 por escena (sello, sticker, check, zoom, shake, pose, flechas, confeti…), objetivo motionlint ≥ 2,5/s. Un `at` con palabra repetida coge la PRIMERA aparición: usar "hero" o una palabra única.
 
-## Serie nueva "elegante" (en exploración desde el 12-nov noche, petición de Jose)
-- Sin robot, negro protagonista, toques metálicos (oro champán / ámbar…), más minimalista y profesional; mismo ritmo y recursos visuales (píldoras, prompt, tarjetas, palabra clave, subtítulo resaltado), misma voz pero más natural y modulada, no forzada; sonidos revisados para la serie. Referencia: el vídeo de "máquina de vídeos" (dark navy + oro), el de más views (~1.000 en IG).
-- Propuestas de paleta (artifact "Paletas BRC Studio"): Noche champán #0A0A0A/#C9A96E, Obsidiana y latón #0B0B0C/#B08D57, Tinta y platino #08090B/#D9DCE1, Negro-burdeos-oro viejo #0A0807/#B8975A/#A33A48, Grafito y ámbar #0D0D0D/#E8A33D. Pendiente de que Jose elija; plan: A/B de dos paletas en TikTok, la ganadora a IG, y en ~2 semanas nueva identidad de BRC Studio.
-- Hasta que Jose elija, las tareas programadas siguen con las series de siempre.
+## Serie elegante (pilar B desde el 15-nov, A/B de paletas — decisión de Jose, 12-nov noche)
+- Sustituye a la "serie negra" en TODOS los huecos del pilar B (21:00 y las 18:00 de días impares). Pilar A sigue con el robot.
+- Guion: plantilla dark con `"palette": "burdeos"` o `"palette": "ambar"` (sin `bg`, sin `brand`, sin `speed` ni `voice_settings`): el motor pone fondo, acentos, SFX "clean" y la voz.
+  - burdeos = negro #0A0807, oro viejo #B8975A, burdeos #A33A48, crema #F1E9DF.
+  - ambar = grafito #0D0D0D, ámbar #E8A33D, ámbar oscuro #C77F2A, blanco roto #FAFAF7.
+- Qué paleta: la que lleve menos vídeos en claude/publicaciones.md (columna pilar "B-burdeos" / "B-ámbar"); empate → burdeos. Así el A/B queda equilibrado y por franjas mezcladas.
+- Voz: Salva de ElevenLabs SIN acelerar (Jose: "no le pega a nuestra voz"): speed 1.0, stability 0.50, style 0.25, pausas internas recortadas a 0,30 s (no 0,16). Nada de `voice_settings.speed` > 1 en esta serie.
+- Sin emojis de robot (follow_toast "Sígueme para más"). Mismo ritmo, re-ganchos, bucle y CTA "Sígueme y comenta PALABRA".
+- Muestras: tests/elegante-burdeos-muestra.json y tests/elegante-ambar-muestra.json (guion de motor-sin-editar-01).
+- Evaluación: a la semana, comparar por paleta % que pasa de 3 s y tiempo medio en TikTok (tarea de métricas). La ganadora va a IG con la tarea de siempre y en ~2 semanas pasa a ser la identidad de BRC Studio.
