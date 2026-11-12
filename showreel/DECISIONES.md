@@ -2,7 +2,7 @@
 
 **Entrega:** MP4 vertical de 1080×1920 a 60 fps, de 15,0 s, con audio AAC.
 **Todo por código:** sin modelos de imagen, vídeo ni audio, y sin muestras de sonido.
-Hecho el 12-nov-2026 entre las 19:02 y las 19:17 (unos 15 min, con 4 renders).
+v1 hecha el 12-nov-2026 entre las 19:02 y las 19:17 (unos 15 min, 4 renders). v2 entre las 19:22 y las 19:42 (unos 20 min, 3 renders). En total, unos 35 min.
 
 ## Qué decidí
 
@@ -57,3 +57,24 @@ HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome npx --yes hyperframes@0.9.10 ren
 - **Escenas:** cada una es un bloque de `build.py` con su duración en compases.
 - **Canvas:** el dibujo está en `draw.js`. Es fácil sacar una escena suelta (por ejemplo, el fluido) para usarla en otro reel.
 - **Tiempo de render:** unos 3,5 min en una máquina de 2 núcleos con WebGL por software.
+
+## v2: fuera todo lo que recordaba al original (petición de Jose: «nada de imitaciones»)
+
+| v1 (demasiado parecido) | v2 (propio) |
+|---|---|
+| Gancho: curva de aceleración y una bola | **El código real de este vídeo** subiendo a toda velocidad bajo «BRC Studio × Claude», con «// este vídeo es este código». El cursor morado se hincha y abre la escena |
+| Golpe «CLAUDE» a pantalla completa | Golpes «BRC» · «× CLAUDE» · «CÓDIGO» · «{ }» |
+| Cuadrados, cruces y triángulos | Símbolos de código: `{}` → `</>` → `;` → BRC en píxeles |
+| «FLUIDO» en contorno detrás de las gotas | Lecturas técnicas de cada gota (coordenadas, radio y órbita discontinua), como un depurador |
+| Suelo de cubos con onda de altura | **Ciudad isométrica**: calles y edificios. Cae una chincheta y la ciudad se ilumina en morado al paso del pulso |
+| «TIMING» con colores desdoblados y anillos | **«SIN PLANTILLAS»** con subrayado y barridos de líneas |
+
+**Música v2 (`music.py`):** dark techno minimal. La versión ácida de la v1 queda en `music_acid.py`.
+- Bombo grueso (de 140 a 42 Hz, cola de 0,24 s), con un golpe a 180 Hz para que se oiga en el altavoz del móvil.
+- *Rumble*: cola de sub filtrada por debajo de 110 Hz detrás de cada bombo.
+- Bajo sub en contratiempo, con armónicos suaves hasta 380 Hz.
+- Charles muy oscuro (3–7 kHz) y un rimshot seco en el 4.
+- Dron grave de dos dientes de sierra desafinados que se abre poco a poco.
+- Ruptura de 2 tiempos y golpe final con sub largo.
+- Sin palmadas, sin línea ácida y sin platillos. Techo de agudos a 11 kHz.
+- Energía: el 87 % por debajo de 100 Hz y casi nada por encima de 2 kHz.

@@ -1,11 +1,13 @@
-"""Techno de 15 s a 128 BPM sintetizado desde cero (numpy, sin muestras).
+"""Dark techno minimal de 15 s a 128 BPM, sintetizado desde cero (numpy, sin muestras).
 
-8 compases de 4/4 a 128 BPM = 15,0 s exactos. Estructura (compás = 1,875 s):
-  1      intro: charles, bajo filtrado y redoble que sube -> el gancho
-  2-6    drop: bombo 4/4, palmada en 2 y 4, charles a contratiempo, bajo rodante, línea ácida
-  7      ruptura de 2 tiempos + subida de ruido
-  8      golpe final (bombo + platillo) y cola
-Escribe music.wav (48 kHz, estéreo) y beats.json con los tiempos de cada golpe para el vídeo.
+Pocos elementos y casi sin agudos: lo que manda es el bombo con cola de sub ("rumble") y el bajo.
+8 compases de 4/4 = 15,0 s (compás = 1,875 s):
+  1      intro: rumble filtrado, golpe de bombo ahogado y subida de ruido oscuro
+  2-6    bombo 4/4 + rumble, bajo sub en contratiempo, charles muy oscuro a contratiempo,
+         rimshot seco en el 4, dron grave que se abre poco a poco (compás 4-6)
+  7      ruptura de 2 tiempos: solo dron + subida grave
+  8      golpe final: bombo + sub largo + dron que se apaga
+Escribe music.wav (48 kHz, estéreo) y beats.json con los tiempos de cada bombo.
 """
 import json, sys, wave
 import numpy as np
@@ -14,9 +16,9 @@ SR = 48000
 BPM = 128
 BEAT = 60 / BPM
 BAR = 4 * BEAT
-DUR = 8 * BAR                      # 15.0 s
-N = int(DUR * SR) + SR // 2        # medio segundo de cola
-rng = np.random.default_rng(128)
+DUR = 8 * BAR
+N = int(DUR * SR) + SR // 2
+rng = np.random.default_rng(66)
 L = np.zeros(N); R = np.zeros(N)
 
 
@@ -30,8 +32,7 @@ def put(sig, at, pan=0.0, g=1.0):
     L[a:a + len(s)] += s * (1 - max(0, pan)); R[a:a + len(s)] += s * (1 + min(0, pan))
 
 
-def onepole_lp(x, fc):
-    """Paso bajo de un polo; fc puede ser un array (barrido)."""
+def lp(x, fc):
     fc = np.broadcast_to(np.asarray(fc, float), x.shape)
     a = 1 - np.exp(-2 * np.pi * fc / SR)
     y = np.empty_like(x); z = 0.0
@@ -40,156 +41,117 @@ def onepole_lp(x, fc):
     return y
 
 
-def svf_lp(x, fc, q):
-    """Filtro de estado variable (resonante) para la línea ácida."""
-    fc = np.broadcast_to(np.asarray(fc, float), x.shape)
-    y = np.empty_like(x); lo = bp = 0.0
-    for i in range(len(x)):
-        f = 2 * np.sin(np.pi * min(fc[i], SR / 6) / SR)
-        hi = x[i] - lo - q * bp
-        bp += f * hi; lo += f * bp
-        y[i] = lo
-    return y
+def lp2(x, fc): return lp(lp(x, fc), fc)
 
 
 # ---------------------------------------------------------------- instrumentos
 def kick():
-    q = t_(0.42)
-    f = 46 + 120 * np.exp(-q * 32)
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    body = np.sin(ph) * np.exp(-q / 0.17)
-    click = rng.standard_normal(len(q)) * np.exp(-q / 0.002) * 0.4
-    return np.tanh((body + click) * 1.6) * 0.9
+    """Bombo grueso: caída 140 -> 42 Hz, cuerpo largo, clic suave (sin agudos)."""
+    q = t_(0.55)
+    f = 42 + 98 * np.exp(-q * 22)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-q / 0.24)
+    click = lp(rng.standard_normal(len(q)), 2500) * np.exp(-q / 0.004) * 0.5
+    knock = np.sin(2 * np.pi * 180 * q) * np.exp(-q / 0.03) * 0.35   # 'golpe' a 180 Hz (móvil)
+    return np.tanh((body * 1.25 + click + knock) * 2.2) * 0.95
 
 
-def clap():
-    q = t_(0.3); n = rng.standard_normal(len(q))
-    env = sum(np.exp(-np.maximum(q - d, 0) / 0.008) * (q >= d) for d in (0, 0.011, 0.022)) * 0.5 + np.exp(-q / 0.09) * 0.6
-    bp = n - onepole_lp(n, 900)
-    bp = onepole_lp(bp, 3500)
-    return bp * env * 0.9
-
-
-def hat(open_=False):
-    q = t_(0.16 if open_ else 0.05)
-    n = rng.standard_normal(len(q))
-    hp = n - onepole_lp(n, 7000)
-    return hp * np.exp(-q / (0.05 if open_ else 0.012)) * (0.32 if open_ else 0.26)
-
-
-def bass_note(f, d, cutoff=420):
+def rumble(d=BEAT):
+    """Cola de sub del bombo (el 'rumble' del techno oscuro): ruido y bombo filtrados por debajo de 110 Hz."""
     q = t_(d)
-    saw = 2 * ((q * f) % 1) - 1
-    sub = np.sin(2 * np.pi * f / 2 * q)
-    env = np.minimum(q / 0.004, 1) * np.exp(-q / (d * 0.6))
-    return onepole_lp(saw * 0.5 + sub * 0.8, cutoff) * env * 0.55
+    src = kick()[:len(q)] if len(q) <= len(kick()) else np.pad(kick(), (0, len(q) - len(kick())))
+    n = rng.standard_normal(len(q)) * 0.6
+    y = lp2(np.tanh(src * 3) * 0.6 + n * np.exp(-q / 0.25), 110)
+    env = np.minimum(q / 0.05, 1) * np.exp(-q / (d * 0.55))
+    return np.tanh(y * env * 4) * 0.45
 
 
-def acid_note(f, d, acc):
+def sub(f, d):
     q = t_(d)
-    saw = 2 * ((q * f) % 1) - 1
-    cut = 300 + (1800 + 1600 * acc) * np.exp(-q / 0.07)
-    y = svf_lp(saw, cut, 0.18)
-    return np.tanh(y * 2.2) * np.minimum(q / 0.003, 1) * np.exp(-q / (d * 0.9)) * 0.20
+    y = np.sin(2 * np.pi * f * q) + 0.25 * np.sin(4 * np.pi * f * q)
+    env = np.minimum(q / 0.006, 1) * np.exp(-q / (d * 0.5))
+    saw = lp2(2 * ((q * f * 2) % 1) - 1, 380)            # armónicos para que se oiga en el móvil
+    return (np.tanh(y * 2.6) * 0.8 + saw * 0.35) * env * 0.55
 
 
-def crash():
-    q = t_(2.0); n = rng.standard_normal(len(q))
-    hp = n - onepole_lp(n, 4000)
-    return hp * np.exp(-q / 0.55) * 0.35
+def hat_dark():
+    q = t_(0.06); n = rng.standard_normal(len(q))
+    y = lp(n - lp(n, 3000), 7000)                  # banda 3-7 kHz: sin brillo agresivo
+    return y * np.exp(-q / 0.016) * 0.22
 
 
-def riser(d):
-    q = t_(d); k = q / d; n = rng.standard_normal(len(q))
-    sw = onepole_lp(n, 400 + 9000 * k ** 2)
-    return sw * k ** 2.2 * 0.5
+def rim():
+    q = t_(0.09); n = rng.standard_normal(len(q))
+    tone = np.sin(2 * np.pi * 420 * q) * np.exp(-q / 0.02)
+    return lp(n * np.exp(-q / 0.01) * 0.5 + tone, 3500) * 0.22
 
 
-def roll(d):
-    """Redoble de caja que se acelera (1/8 -> 1/32)."""
-    out = np.zeros(int(d * SR)); t = 0.0; k = 0
-    while t < d:
-        step = BEAT / (2 if t < d / 2 else 4 if t < d * 0.8 else 8)
-        q = t_(0.08); n = rng.standard_normal(len(q))
-        s = (n - onepole_lp(n, 1200)) * np.exp(-q / 0.03) * (0.15 + 0.5 * t / d)
-        a = int(t * SR); out[a:a + len(s)] += s[:len(out) - a]
-        t += step; k += 1
-    return out
+def drone(d, open_from, open_to):
+    """Dos dientes de sierra desafinados en Mi grave con un filtro que se abre poco."""
+    q = t_(d); y = np.zeros(len(q))
+    for f in (82.4, 82.4 * 1.004, 123.5 * 0.998):
+        y += 2 * ((q * f) % 1) - 1
+    cut = open_from + (open_to - open_from) * (q / d)
+    return lp2(y / 3, cut) * np.minimum(q / 0.4, 1) * 0.42
+
+
+def swell(d):
+    q = t_(d); k = q / d
+    y = lp2(rng.standard_normal(len(q)), 120 + 1400 * k ** 2)
+    return y * k ** 2 * 0.9
+
+
+def boom():
+    q = t_(1.8)
+    f = 38 + 60 * np.exp(-q * 9)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-q / 0.7)
+    return np.tanh(y * 1.6) * 0.8
 
 
 # ---------------------------------------------------------------- partitura
-K, CL, HC, HO = kick(), clap(), hat(), hat(True)
+K, HH, RM = kick(), hat_dark(), rim()
+RB = rumble()
 beats = []
-E1, G1, A1, D2 = 41.2, 49.0, 55.0, 73.4        # Mi menor: mi, sol, la, re
-bass_line = [E1, E1, G1, E1, A1, E1, G1, D2]   # una nota por corchea, en contratiempo
-acid_seq = [(164.8, 1), (164.8, 0), (329.6, 1), (164.8, 0), (196.0, 0), (164.8, 1), (246.9, 0), (293.7, 1),
-            (164.8, 0), (329.6, 1), (164.8, 0), (220.0, 0), (164.8, 1), (196.0, 0), (329.6, 1), (246.9, 0)]
+E1, G1 = 41.2, 49.0
+bass = [E1, E1, E1, G1, E1, E1, E1, 36.7]          # mi, mi, mi, sol / mi, mi, mi, re
 
 for bar in range(8):
     b0 = bar * BAR
     for b in range(4):
         t = b0 + b * BEAT
-        drop = 1 <= bar <= 6 and not (bar == 6 and b >= 2)
-        if drop or (bar == 7 and b == 0):
-            put(K, t, g=1.0); beats.append(round(t, 4))
-        if drop and b in (1, 3):
-            put(CL, t, pan=0.1, g=0.8)
-        # charles: cerrados en semicorcheas (intro y drop), abiertos en contratiempo en el drop
-        if bar < 7:
-            for s16 in range(4):
-                g = 0.5 if s16 % 2 == 0 else 0.8
-                if bar == 0 and b < 2 and s16 % 2 == 0: continue
-                put(HC, t + s16 * BEAT / 4, pan=-0.25 if s16 % 2 else 0.25, g=g)
-            if drop: put(HO, t + BEAT / 2, pan=0.3, g=0.9)
-        # bajo rodante en contratiempo (intro filtrado)
-        if bar < 7 and not (bar == 6 and b >= 2):
-            for e in range(2):
-                f = bass_line[(b * 2 + e) % 8]
-                put(bass_note(f * (2 if e else 1), BEAT / 2 * 0.92, 260 if bar == 0 else 620), t + e * BEAT / 2 + (BEAT / 4 if e == 0 else 0), g=0.9)
-    # línea ácida desde el compás 3
-    if 2 <= bar <= 5:
-        for s in range(16):
-            f, acc = acid_seq[s]
-            put(acid_note(f, BEAT / 4 * 0.9, acc + (bar - 2) * 0.3), b0 + s * BEAT / 4, pan=0.15 * ((s % 2) * 2 - 1), g=1.0)
+        main = 1 <= bar <= 6 and not (bar == 6 and b >= 2)
+        if main or (bar == 7 and b == 0):
+            put(K, t); put(RB, t + 0.03, g=0.9); beats.append(round(t, 4))
+        if bar == 0 and b in (0, 2):                              # intro: golpes ahogados
+            put(lp(K, 400), t, g=0.7); put(RB, t + 0.03, g=0.6)
+        if main:
+            put(sub(bass[(bar * 4 + b) % 8], BEAT * 0.45), t + BEAT / 2, g=1.0)
+            put(HH, t + BEAT / 2, pan=0.2, g=0.9 if bar >= 3 else 0.6)
+            if b == 3: put(RM, t + BEAT * 0.75, pan=-0.15)
+        if bar == 0 and b >= 2:
+            put(HH, t + BEAT / 2, g=0.5)
 
-put(roll(BAR * 0.98), 0.0, g=0.9)                          # redoble del gancho
-put(riser(BAR * 0.98), 0.0, g=0.6)
-put(crash(), BAR, pan=-0.2)                                 # entra el drop
-put(crash(), 4 * BAR, pan=0.2, g=0.7)                       # fluido
-put(riser(BAR / 2), 6 * BAR + BAR / 2, g=1.8)               # ruptura
-for s16 in range(8):                                        # charles que se aceleran en la ruptura
-    put(HC, 6 * BAR + BAR / 2 + s16 * BEAT / 4, g=0.4 + 0.08 * s16)
-
-
-def pad(fs, d):
-    q = t_(d); y = np.zeros(len(q))
-    for f in fs:
-        for det in (-0.12, 0.0, 0.12):
-            y += 2 * ((q * f * (1 + det / 100)) % 1) - 1
-    y = onepole_lp(y / (len(fs) * 3), 300 + 2200 * np.minimum(q / 0.6, 1))
-    return y * np.minimum(q / 0.02, 1) * np.exp(-q / 1.1) * 0.5
-
-
-put(pad((164.8, 196.0, 246.9, 329.6), 1.9), 7 * BAR, g=1.0)  # acorde de mi menor del cierre
-put(bass_note(E1, 1.2, 380), 7 * BAR, g=1.0)
-put(crash(), 7 * BAR, g=1.0)                                # golpe final
-put(K, 7 * BAR, g=0.6)
+put(swell(BAR * 0.98), 0.0, g=0.55)                                # subida del gancho
+put(drone(5 * BAR, 180, 900), 2 * BAR, g=0.9)                       # dron que se abre (compases 3-7)
+put(swell(BAR / 2), 6 * BAR + BAR / 2, g=0.8)                       # ruptura
+put(boom(), 7 * BAR, g=1.0)                                         # golpe final
+put(drone(1.9, 600, 140), 7 * BAR, g=0.8)
 
 # ---------------------------------------------------------------- mezcla
 mix = np.stack([L, R], 1)
-# "sidechain" suave: baja todo salvo el bombo tras cada golpe (bombeo techno)
 duck = np.ones(N)
-for b in beats:
-    a = int(b * SR); q = t_(0.2)
-    duck[a:a + len(q)] = np.minimum(duck[a:a + len(q)], 0.55 + 0.45 * (q / 0.2) ** 0.6)
-mix *= duck[:, None] ** 0.5
+for b in beats:                                                     # bombeo sidechain
+    a = int(b * SR); q = t_(0.26)
+    duck[a:a + len(q)] = np.minimum(duck[a:a + len(q)], 0.45 + 0.55 * (q / 0.26) ** 0.7)
+mix *= duck[:, None] ** 0.35
+mix[:, 0] = lp(mix[:, 0], 11000); mix[:, 1] = lp(mix[:, 1], 11000)  # techo de agudos
 fade = np.ones(N); fl = int(0.45 * SR); fade[-fl:] = np.linspace(1, 0, fl)
 mix *= fade[:, None]
-mix = np.tanh(mix * 1.15) / np.tanh(1.15)
+mix = np.tanh(mix * 1.3) / np.tanh(1.3)
 mix /= np.max(np.abs(mix)) / 0.89
 out = sys.argv[1] if len(sys.argv) > 1 else "music.wav"
 with wave.open(out, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((mix * 32767).astype("<i2").tobytes())
-json.dump({"bpm": BPM, "beat": BEAT, "bar": BAR, "dur": DUR, "kicks": beats}, open(out.rsplit("/", 1)[0] + "/beats.json" if "/" in out else "beats.json", "w"))
+json.dump({"bpm": BPM, "beat": BEAT, "bar": BAR, "dur": DUR, "kicks": beats},
+          open(out.rsplit("/", 1)[0] + "/beats.json" if "/" in out else "beats.json", "w"))
 print("ok", out, f"{len(mix) / SR:.2f}s")

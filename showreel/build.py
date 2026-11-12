@@ -38,51 +38,47 @@ def show(sel, a, b):
 # ------------------------------------------------------------------ fondo global
 add(f'''<div id="bg" class="full"></div><div id="grid" class="full"></div>''')
 
-# ------------------------------------------------------------------ 1. GANCHO: editor + curva de easing
+# ------------------------------------------------------------------ 1. GANCHO: el código de este vídeo
+# Frase entera en el frame 0 sobre una pared con el código REAL de este showreel (build.py + draw.js) que sube a
+# toda velocidad. Cada tiempo una línea se ilumina en morado; el cursor de la última línea se hincha y abre la escena 2.
 a0, a1 = bt(0), bt(1)
-CURVE = "M120 520 C 420 520, 480 80, 840 80"
+import html as _h
+_src = [l.rstrip() for l in (open(__file__).read() + "\n" + open(os.path.join(HERE, "draw.js")).read()).splitlines() if l.strip()]
+_src = [l[:58] for l in _src[40:40 + 140]]
+def _hl(l):
+    e = _h.escape(l)
+    for kw in ("def ", "var ", "function", "return", "for ", "if ", "tl.", "gsap", "import "):
+        e = e.replace(kw, f'<b>{kw}</b>')
+    return e
+code = "".join(f'<div class="cl" id="cl{k}"><span class="ln">{k + 1:03d}</span>{_hl(l)}</div>' for k, l in enumerate(_src))
 add(f'''<div id="s-hook" class="full scene">
- <div class="ui-top mono"><span>brc_showreel.html</span><span><i class="rec"></i> 60 fps · 1080×1920</span></div>
- <div id="hk-t" class="title"><div id="hk-1">{CFG["brand"]}</div><div id="hk-2"><span class="pu">×</span> {CFG["partner"]}</div></div>
- <div id="hk-panel" class="panel">
-  <div class="mono plab">ease.inOut(<span class="pu">t</span>)</div>
-  <svg width="960" height="600" viewBox="0 0 960 600" style="position:absolute;left:0;top:0">
-   <g stroke="{LI}" stroke-opacity=".08">{''.join(f'<line x1="{120 + i * 90}" y1="60" x2="{120 + i * 90}" y2="540"/>' for i in range(9))}{''.join(f'<line x1="120" y1="{80 + i * 110}" x2="840" y2="{80 + i * 110}"/>' for i in range(5))}</g>
-   <path d="M120 540 L120 60 M100 520 L860 520" stroke="{LI}" stroke-opacity=".35" stroke-width="3" fill="none"/>
-   <path id="hk-cv" d="{CURVE}" stroke="{PU}" stroke-width="9" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-   <line x1="420" y1="520" x2="420" y2="520" stroke="{LT}" stroke-width="3" stroke-dasharray="6 8" opacity=".6"/>
-   <circle cx="420" cy="520" r="12" fill="{BK}" stroke="{LT}" stroke-width="4"/><circle cx="480" cy="80" r="12" fill="{BK}" stroke="{LT}" stroke-width="4"/>
-   <line x1="120" y1="520" x2="420" y2="520" stroke="{LT}" stroke-width="2" opacity=".5"/><line x1="840" y1="80" x2="480" y2="80" stroke="{LT}" stroke-width="2" opacity=".5"/>
-  </svg>
-  <div id="hk-ball" class="ball"></div>
- </div>
- <div class="ruler"><div class="mono rl">{''.join(f'<span>0{i}:00</span>' for i in range(5))}</div>
-  <div class="trk"><i style="left:0;width:24%"></i><i style="left:26%;width:12%"></i><i style="left:40%;width:30%;background:{LT}"></i><i style="left:72%;width:28%"></i></div>
-  <div class="trk"><i style="left:6%;width:40%;background:{DP}"></i><i style="left:50%;width:46%;background:{DP}"></i></div>
-  <div id="hk-ph" class="ph"></div></div>
+ <div id="hk-code" class="code mono">{code}</div>
+ <div id="hk-fade" class="full"></div>
+ <div class="ui-top mono"><span>brc_showreel.py</span><span><i class="rec"></i> render 60 fps</span></div>
+ <div id="hk-t" class="title" style="top:560px"><div id="hk-1">{CFG["brand"]}</div><div id="hk-2"><span class="pu">×</span> {CFG["partner"]}</div></div>
+ <div id="hk-tag" class="mono" style="position:absolute;left:0;width:1080px;top:990px;text-align:center;font-size:34px;color:{LT}">// este vídeo es este código</div>
+ <div id="hk-cur" class="cur"></div>
  <div id="hk-wipe" class="wipe"></div>
 </div>''')
 show("#s-hook", 0, a1)
-js(f'tl.fromTo("#hk-cv",{{strokeDashoffset:1}},{{strokeDashoffset:0,duration:{2 * B},ease:"power2.inOut"}},{0.15});')
-js(f'tl.fromTo("#hk-ph",{{left:"0%"}},{{left:"100%",duration:{BAR},ease:"none"}},0);')
-js(f'tl.fromTo("#hk-t",{{scale:1.08}},{{scale:1,duration:.5,ease:"expo.out"}},0);')
+js(f'tl.fromTo("#hk-code",{{y:0}},{{y:-2600,duration:{BAR},ease:"power1.in"}},0);')
+for k in range(4):
+    js(f'tl.fromTo("#cl{14 + k * 6}",{{backgroundColor:"{PU}00",color:"{LT}"}},{{backgroundColor:"{PU}",color:"{LI}",duration:.05,immediateRender:false}},{bt(0, k)});')
+    js(f'tl.to("#cl{14 + k * 6}",{{backgroundColor:"{PU}00",color:"{LT}",duration:.3}},{bt(0, k) + 0.12});')
+js(f'tl.fromTo("#hk-t",{{scale:1.06}},{{scale:1,duration:.5,ease:"expo.out"}},0);')
 js(f'tl.fromTo("#hk-2",{{x:0}},{{keyframes:[{{x:-14,duration:.05}},{{x:0,duration:.25,ease:"elastic.out(1,.4)"}}],immediateRender:false}},{B});')
-# la bola recorre la curva (posición calculada en JS con la curva bezier)
-js(f'''(function(){{var P=[[120,520],[420,520],[480,80],[840,80]];
- function bz(u){{var a=1-u;return [a*a*a*P[0][0]+3*a*a*u*P[1][0]+3*a*u*u*P[2][0]+u*u*u*P[3][0],a*a*a*P[0][1]+3*a*a*u*P[1][1]+3*a*u*u*P[2][1]+u*u*u*P[3][1]]}}
- var o={{u:0}};tl.fromTo(o,{{u:0}},{{u:1,duration:{2 * B},ease:"power2.inOut",onUpdate:function(){{var q=bz(o.u);gsap.set("#hk-ball",{{x:q[0]-34,y:q[1]-34}})}}}},0.15);
- gsap.set("#hk-ball",{{x:86,y:486}});}})();''')
-js(f'tl.fromTo("#hk-ball",{{scale:0}},{{scale:1,duration:.3,ease:"back.out(3)"}},0.05);')
-js(f'tl.to("#hk-ball",{{scale:1.6,duration:.12,yoyo:true,repeat:1}},{0.15 + 2 * B});')
-js(f'tl.fromTo("#hk-wipe",{{scale:0}},{{scale:1,duration:{B * 1.2},ease:"expo.in"}},{a1 - B * 1.2});')
+js(f'tl.fromTo("#hk-tag",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.25}},{B * 1.5});')
+js(f'tl.fromTo("#hk-cur",{{opacity:1}},{{opacity:0,duration:.01,repeat:5,yoyo:true,repeatDelay:{B / 2 - 0.01}}},0);')
+js(f'tl.to("#hk-cur",{{scale:9,borderRadius:"50%",duration:{B * 0.9},ease:"expo.in"}},{a1 - B * 1.25});')
+js(f'tl.fromTo("#hk-wipe",{{scale:0}},{{scale:1,duration:{B * 0.6},ease:"expo.in"}},{a1 - B * 0.6});')
 
 # ------------------------------------------------------------------ 2. GOLPES de texto en cada tiempo
 s0 = bt(1)
-SL = [("CLAUDE", PU, BK, "solid"), (CFG["brand"].upper(), BK, LI, "outline"), (CFG["cta_word"], LI, PU, "solid"), ("×", BK, PU, "x")]
+SL = [("BRC", PU, BK, "solid"), ("× " + CFG["partner"].upper(), BK, LI, "outline"), (CFG["cta_word"], LI, PU, "solid"), ("{ }", BK, PU, "x")]
 for k, (txt, bg, fg, kind) in enumerate(SL):
     a, b = bt(1, k), bt(1, k + 1)
-    size = 330 if len(txt) <= 6 else 210
-    if kind == "x": size = 900
+    size = 420 if len(txt) <= 3 else 330 if len(txt) <= 6 else 230
+    if kind == "x": size = 640
     style = f"color:{fg}" if kind != "outline" else f"color:transparent;-webkit-text-stroke:5px {fg}"
     add(f'''<div id="sl{k}" class="full scene" style="background:{bg}">
   <div class="slam" id="sl{k}t" style="font-size:{size}px;{style}">{txt}</div>
@@ -98,25 +94,23 @@ for k, (txt, bg, fg, kind) in enumerate(SL):
 # ------------------------------------------------------------------ 3. CAMPO DE GLIFOS que forma BRC
 g0, g1 = bt(2), bt(3)
 add('''<div id="s-glyph" class="full scene"><canvas id="cv-glyph" width="1080" height="1920" class="full"></canvas>
- <div class="mono corner2">glyph.morph(■ → + → ▲ → BRC)</div></div>''')
+ <div class="mono corner2">glyph.morph({ } → &lt;/&gt; → ; → BRC)</div></div>''')
 show("#s-glyph", g0, g1)
 
 # ------------------------------------------------------------------ 4. FLUIDO (WebGL)
 f0, f1 = bt(3), bt(5)
 add(f'''<div id="s-fluid" class="full scene">
- <div id="fl-word" class="outline-word">{CFG["fluid_word"]}</div>
  <canvas id="cv-fluid" width="1080" height="1920" class="full"></canvas>
+ <canvas id="cv-flab" width="1080" height="1920" class="full"></canvas>
  <div class="mono corner2">metaballs · Σ r²/d² ≥ 1</div>
  <div id="fl-cnt" class="mono corner">gotas: <b id="fl-n">1</b></div>
 </div>''')
 show("#s-fluid", f0, f1)
-js(f'tl.fromTo("#fl-word",{{scale:1.25,opacity:0}},{{scale:1,opacity:1,duration:.6,ease:"expo.out"}},{f0});')
-js(f'tl.to("#fl-word",{{x:-60,duration:{f1 - f0},ease:"none"}},{f0});')
 
 # ------------------------------------------------------------------ 5. MAPA ISOMÉTRICO con onda
 i0, i1 = bt(5), bt(6)
 add('''<div id="s-iso" class="full scene"><canvas id="cv-iso" width="1080" height="1920" class="full"></canvas>
- <div class="mono corner2">z = sin(r − t) · e<sup>−r</sup></div></div>''')
+ <div class="mono corner2">city.light(pin, r = t · v)</div></div>''')
 show("#s-iso", i0, i1)
 
 # ------------------------------------------------------------------ 6. CADA PÍXEL ES CÓDIGO + TIMING
@@ -124,8 +118,8 @@ p0, p1 = bt(6), bt(7)
 add(f'''<div id="s-pixel" class="full scene">
  <div id="px-a" class="pxl">{CFG["pixel_line"][0]}</div><div id="px-b" class="pxl pu">{CFG["pixel_line"][1]}</div>
  <div id="px-fps" class="bignum"><span id="px-n">00</span><small>fps</small></div>
- <div id="px-tm" class="tm"><div class="tmr" style="color:{PU}">TIMING</div><div class="tmb" style="color:{LT}">TIMING</div><div class="tmw">TIMING</div></div>
- <svg id="px-rings" class="full" viewBox="0 0 1080 1920">{''.join(f'<circle class="rg" cx="540" cy="960" r="{120 + i * 120}" fill="none" stroke="{PU}" stroke-width="{10 - i}" opacity="0"/>' for i in range(7))}</svg>
+ <div id="px-sp" class="sp"><div>SIN</div><div class="pu">PLANTILLAS<i id="px-st"></i></div></div>
+ <div id="px-scan" class="full">{''.join(f'<i class="sc" style="top:{i * 160}px"></i>' for i in range(12))}</div>
 </div>''')
 show("#s-pixel", p0, p1)
 js(f'tl.fromTo("#px-a",{{filter:"blur(40px)",opacity:0,scale:1.3}},{{filter:"blur(0px)",opacity:1,scale:1,duration:{B * 0.9},ease:"expo.out"}},{p0});')
@@ -134,10 +128,10 @@ js(f'tl.to("#px-a,#px-b",{{opacity:0,y:-80,filter:"blur(20px)",duration:.15}},{b
 js(f'tl.fromTo("#px-fps",{{opacity:0,scale:.6}},{{opacity:1,scale:1,duration:.2,ease:"back.out(2)"}},{bt(6, 2)});')
 js(f'(function(){{var o={{n:0}};tl.fromTo(o,{{n:0}},{{n:60,duration:{B * 0.8},ease:"power2.out",onUpdate:function(){{document.getElementById("px-n").textContent=String(Math.round(o.n)).padStart(2,"0")}}}},{bt(6, 2)});}})();')
 js(f'tl.to("#px-fps",{{opacity:0,scale:1.4,duration:.1}},{bt(6, 3) - 0.05});')
-js(f'tl.fromTo("#px-tm",{{opacity:0,scale:1.6}},{{opacity:1,scale:1,duration:.18,ease:"expo.out"}},{bt(6, 3)});')
-js(f'tl.fromTo("#px-tm .tmr",{{x:0}},{{x:-18,duration:{B},ease:"none"}},{bt(6, 3)});tl.fromTo("#px-tm .tmb",{{x:0}},{{x:18,duration:{B},ease:"none"}},{bt(6, 3)});')
-js(f'tl.fromTo("#px-rings .rg",{{opacity:0,scale:.2,transformOrigin:"540px 960px"}},{{opacity:.8,scale:1,duration:{B * 1.1},stagger:.04,ease:"expo.out"}},{bt(6, 2.5)});')
-js(f'tl.to("#px-rings .rg",{{opacity:0,duration:.2}},{p1 - 0.2});')
+js(f'tl.fromTo("#px-sp",{{opacity:0,scale:1.5}},{{opacity:1,scale:1,duration:.18,ease:"expo.out"}},{bt(6, 3)});')
+js(f'tl.fromTo("#px-st",{{scaleX:0}},{{scaleX:1,duration:.22,ease:"expo.out"}},{bt(6, 3) + 0.18});')
+js(f'tl.fromTo("#px-scan .sc",{{scaleX:0}},{{scaleX:1,duration:{B * 0.7},stagger:.025,ease:"expo.out",transformOrigin:"0% 50%"}},{bt(6, 2.5)});')
+js(f'tl.to("#px-scan .sc",{{scaleX:0,transformOrigin:"100% 50%",duration:.2,stagger:.01}},{p1 - 0.22});')
 
 # ------------------------------------------------------------------ 7. CIERRE con la mascota
 e0 = bt(7)
@@ -192,6 +186,10 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:{BK}}}
 .rl{{display:flex;justify-content:space-between;font-size:22px;opacity:.6;margin-bottom:14px}}
 .trk{{position:relative;height:30px;margin-bottom:10px}}.trk i{{position:absolute;top:0;height:30px;border-radius:8px;background:{PU}}}
 .ph{{position:absolute;top:-10px;width:4px;height:120px;background:{LI};box-shadow:0 0 12px {LI}}}
+.code{{position:absolute;left:40px;top:300px;width:1000px;font-size:24px;line-height:38px;white-space:pre;color:{LT};opacity:.5}}
+.cl{{padding:0 10px;border-radius:6px}}.cl b{{color:{PU};font-weight:400}}.ln{{display:inline-block;width:70px;color:{PU}88}}
+#hk-fade{{background:linear-gradient({BK} 0%,{BK}00 22%,{BK}00 60%,{BK}ee 100%),radial-gradient(700px 360px at 50% 690px,{BK}f2 0%,{BK}aa 55%,{BK}00 100%)}}
+.cur{{position:absolute;left:520px;top:1080px;width:40px;height:64px;background:{PU};border-radius:4px;box-shadow:0 0 40px {PU}}}
 .wipe{{position:absolute;left:540px;top:960px;width:4400px;height:4400px;margin:-2200px 0 0 -2200px;border-radius:50%;background:{PU};transform:scale(0)}}
 .slam{{position:absolute;left:0;top:0;width:1080px;height:1920px;display:flex;align-items:center;justify-content:center;font-family:"Anton";line-height:.9;text-align:center;letter-spacing:-.01em}}
 .corner{{position:absolute;right:60px;top:230px;font-size:26px}}
@@ -201,7 +199,9 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:{BK}}}
 #px-a{{top:640px}}#px-b{{top:860px}}
 .bignum{{position:absolute;left:0;width:1080px;top:560px;text-align:center;font-family:"Anton";font-size:520px;line-height:1;color:{PU};opacity:0}}
 .bignum small{{font-size:120px;color:{LI};margin-left:14px}}
-.tm{{position:absolute;left:0;top:780px;width:1080px;height:300px;opacity:0}}
+.sp{{position:absolute;left:0;top:700px;width:1080px;text-align:center;font-family:'Anton';font-size:210px;line-height:1;opacity:0}}.sp i{{position:absolute;left:-10px;right:-10px;top:96%;height:16px;background:{LI};transform-origin:0 50%}}.sp div{{position:relative;display:inline-block}}.sp div:first-child{{display:block;font-size:150px;color:{LT}}}
+.sc{{position:absolute;left:0;width:1080px;height:6px;background:{PU}55}}
+.tm{{display:none}}
 .tm div{{position:absolute;left:0;width:1080px;text-align:center;font-family:"Anton";font-size:250px;line-height:1}}
 .tmr,.tmb{{mix-blend-mode:screen;opacity:.9}}.tmw{{color:{LI}}}
 #en-glow{{position:absolute;left:90px;top:500px;width:900px;height:900px;border-radius:50%;background:radial-gradient({PU}55 0%,transparent 65%)}}
