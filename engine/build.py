@@ -16,6 +16,19 @@ _conf = os.path.join(ROOT, "..", "config.json")
 if os.path.exists(_conf):
     for k, v in json.load(open(_conf)).items():
         cfg.setdefault(k, v)
+# Serie "elegante" (12-nov noche, Jose): plantilla dark sin robot con una paleta negra (A/B en TikTok) y voz
+# natural, sin acelerar. "palette": "burdeos" | "ambar". El guion puede sobrescribir cualquier clave.
+PALETTES = {
+    "burdeos": {"bg": "#0A0807", "bg2": "#171211", "card": "#171211", "line": "#2E2422", "gold": "#B8975A",
+                "accent2": "#A33A48", "ink": "#F1E9DF", "mute": "#806F66", "good": "#5E8C6A", "bad": "#A33A48"},
+    "ambar": {"bg": "#0D0D0D", "bg2": "#181818", "card": "#181818", "line": "#2C2C2C", "gold": "#E8A33D",
+              "accent2": "#C77F2A", "ink": "#FAFAF7", "mute": "#7D7D78", "good": "#4FB286", "bad": "#E25C4E"},
+}
+PAL = PALETTES.get(cfg.get("palette", ""))
+if PAL:
+    cfg.setdefault("template", "dark"); cfg.setdefault("gold", PAL["gold"]); cfg.setdefault("sfx", "clean")
+    cfg.setdefault("brand", {}); cfg["brand"].update({"accent": PAL["gold"], "good": PAL["good"], "bad": PAL["bad"],
+                                                      "dark": PAL["bg"], "light": PAL["ink"]})
 USE_EL = bool(os.environ.get("ELEVENLABS_API_KEY")) and bool(cfg.get("elevenlabs_voice_id") or os.environ.get("ELEVENLABS_VOICE_ID"))
 if os.environ.get("DRAFT_VOICE"):
     USE_EL = False  # force free Kokoro for drafts
@@ -25,6 +38,8 @@ os.makedirs(os.path.join(ROOT, "assets/audio"), exist_ok=True)
 
 # ---------------------------------------------------------------- voice
 VOICE_SETTINGS = {"stability": 0.30, "similarity_boost": 0.80, "style": 0.60, "use_speaker_boost": True}
+if PAL:  # serie elegante: voz natural y modulada, no forzada, a velocidad normal (Jose: "no la quiero acelerada")
+    VOICE_SETTINGS = {"stability": 0.50, "similarity_boost": 0.80, "style": 0.25, "use_speaker_boost": True, "speed": 1.0}
 VOICE_SETTINGS.update(cfg.get("voice_settings", {}))
 def tts(text, out, prev="", nxt=""):
     """ElevenLabs if ELEVENLABS_API_KEY + voice id are set, else local Kokoro (free, draft quality)."""
@@ -110,7 +125,7 @@ for i, s in enumerate(cfg["scenes"]):
     _sc = cfg["scenes"]
     _, x, sr = tts(s["tts"], wav, _sc[i - 1]["tts"] if i > 0 else "", _sc[i + 1]["tts"] if i + 1 < len(_sc) else "")
     x, cut = trim_silence(x)
-    x, pcuts = (x, []) if cfg.get("tight_voice") is False else compress_pauses(x, sr)
+    x, pcuts = (x, []) if cfg.get("tight_voice") is False else compress_pauses(x, sr, max_gap=0.30 if PAL else 0.16)
     voices.append((x, sr)); s["vo_dur"] = len(x) / sr
     words = s["text"].split(); hero = s["hero"].split()
     hi = next(k for k in range(len(words)) if words[k:k + len(hero)] == hero)

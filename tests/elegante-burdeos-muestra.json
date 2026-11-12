@@ -1,0 +1,190 @@
+{
+ "id": "elegante-burdeos-muestra",
+ "template": "dark",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más",
+  "hold": 2.2
+ },
+ "pills": [
+  "01 Guion",
+  "02 Render",
+  "03 Publicar"
+ ],
+ "source": "Muestra de la serie elegante (paleta burdeos) con el guion de motor-sin-editar-01; voz natural a velocidad 1.0",
+ "scenes": [
+  {
+   "card": "machine",
+   "text": "Ningún vídeo de esta cuenta lo edito yo. Ni este.",
+   "tts": "Ningún vídeo de esta cuenta lo edito yo. Ni este.",
+   "hero": "edito",
+   "data": {
+    "prompt": "/reel sin editar nada a mano"
+   }
+  },
+  {
+   "card": "three",
+   "pills_in": true,
+   "text": "Lo hace Claude en tres pasos. Te los doy gratis.",
+   "tts": "Lo hace Claude en tres pasos. Te los doy gratis.",
+   "hero": "tres",
+   "data": {
+    "items": [
+     {
+      "t": "Guion",
+      "sub": "un archivo de texto"
+     },
+     {
+      "t": "Render",
+      "sub": "GitHub lo convierte en vídeo"
+     },
+     {
+      "t": "Publicar",
+      "sub": "se programa solo en TikTok"
+     }
+    ]
+   }
+  },
+  {
+   "card": "num",
+   "pill": 0,
+   "text": "Uno: el guion es un archivo de texto.",
+   "tts": "Uno: el guion es un archivo de texto.",
+   "hero": "guion",
+   "data": {
+    "n": "01",
+    "name": "Guion",
+    "sub": "guion.json"
+   }
+  },
+  {
+   "card": "diff",
+   "text": "Claude escribe qué se ve y qué se dice. ¿Y el vídeo?",
+   "tts": "Claude escribe qué se ve y qué se dice. ¿Y el vídeo?",
+   "hero": "dice.",
+   "data": {
+    "tag": "sin editor",
+    "pairs": [
+     [
+      "Cortar clips a mano",
+      "\"text\": lo que se ve"
+     ],
+     [
+      "Poner subtítulos uno a uno",
+      "\"tts\": lo que se dice"
+     ]
+    ],
+    "beats": [
+     "texto",
+     "voz",
+     "tarjeta",
+     "escena"
+    ]
+   }
+  },
+  {
+   "card": "num",
+   "pill": 1,
+   "text": "Dos: GitHub lo renderiza solo.",
+   "tts": "Dos: GitHub lo renderiza solo.",
+   "hero": "renderiza",
+   "data": {
+    "n": "02",
+    "name": "Render",
+    "sub": "GitHub Actions"
+   }
+  },
+  {
+   "card": "render",
+   "text": "Voz, tarjetas y sonido, sin tocar nada. Pero falta lo mejor.",
+   "tts": "Voz, tarjetas y sonido, sin tocar nada. Pero falta lo mejor.",
+   "hero": "nada.",
+   "data": {
+    "cmd": "git push → render.yml",
+    "steps": [
+     "Voz con ElevenLabs",
+     "Tarjetas animadas",
+     "Sonido y bucle"
+    ],
+    "ok": "MP4 listo"
+   }
+  },
+  {
+   "card": "num",
+   "pill": 2,
+   "text": "Tres: se publica solo.",
+   "tts": "Tres: se publica solo.",
+   "hero": "publica",
+   "data": {
+    "n": "03",
+    "name": "Publicar",
+    "sub": "Metricool → TikTok"
+   }
+  },
+  {
+   "card": "ficha",
+   "pills_done": true,
+   "text": "Claude lo revisa y lo programa en TikTok.",
+   "tts": "Claude lo revisa y lo programa en TikTok.",
+   "hero": "programa",
+   "data": {
+    "rows": [
+     [
+      "REVISIÓN",
+      "re-ganchos y ritmo ✓"
+     ],
+     [
+      "PORTADA",
+      "fotograma 0 ✓"
+     ],
+     [
+      "TIKTOK",
+      "3 vídeos al día ✓"
+     ]
+    ]
+   }
+  },
+  {
+   "card": "human",
+   "text": "¿Y tú? Solo decides si te gusta.",
+   "tts": "¿Y tú? Solo decides si te gusta.",
+   "hero": "decides",
+   "data": {
+    "rows": [
+     [
+      "Guion",
+      "CLAUDE"
+     ],
+     [
+      "Render",
+      "CLAUDE"
+     ],
+     [
+      "Publicar",
+      "CLAUDE"
+     ],
+     [
+      "Dar el visto bueno",
+      "TÚ"
+     ]
+    ]
+   }
+  },
+  {
+   "card": "cta",
+   "text": "Sígueme y comenta MOTOR y te mando cómo. Y recuerda:",
+   "tts": "Sígueme y comenta MOTOR y te mando cómo. Y recuerda:",
+   "hero": "MOTOR",
+   "data": {
+    "keyword": "MOTOR",
+    "commenter": "tu_negocio",
+    "doc": "El motor de vídeos",
+    "doc_sub": "Los 3 pasos con Claude",
+    "tagline": "Vídeos con Claude"
+   }
+  }
+ ],
+ "palette": "burdeos"
+}
