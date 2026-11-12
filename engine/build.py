@@ -90,7 +90,7 @@ def word_starts(path):
         prev = c
     return out or None
 
-LEAD, TAIL, END_HOLD = 0.06, 0.10, 1.0  # ritmo (12-nov): casi sin hueco entre frases
+LEAD, TAIL, END_HOLD = 0.06, 0.10, 0.35  # ritmo (12-nov): casi sin hueco entre frases; END_HOLD 1.0→0.35 (12-nov noche: el final quedaba vacío antes del bucle)
 NEED = {"maps-search": 1.0, "ranking": 1.1, "score": 1.9, "checklist": 1.7, "follow": 2.9}
 exec(open(os.path.join(ROOT, "cards_extra.py")).read())  # extra card library
 NEED.update(NEED_EXTRA)
@@ -148,7 +148,7 @@ for i, s in enumerate(cfg["scenes"]):
     spoken = lead + s["vo_dur"] + TAIL
     dur = max(spoken, min(s["hero_end"] - s["start"] + NEED[s["card"]], spoken + MAX_DEAD))
     if i == len(cfg["scenes"]) - 1:  # ritmo 12-nov: ~1 s of CTA hold after the voice (was up to 3.7 s static)
-        dur = max(spoken + END_HOLD, min(s["hero_end"] - s["start"] + NEED[s["card"]], spoken + END_HOLD + 0.4))
+        dur = max(spoken + END_HOLD, min(s["hero_end"] - s["start"] + NEED[s["card"]], spoken + END_HOLD + 0.15))
     s["dur"] = round(dur, 3)
     vo_parts.append((s["vo_start"],) + voices[i])
     t += s["dur"]
@@ -206,13 +206,30 @@ def hat():
 
 # SFX: "minimal" (default, feedback 10-nov): no whoosh/pop/tick/click/swish on transitions or words;
 # only isolated accents (thud on stamps, sparkle on the CTA). "full" restores the old dense layer.
-SFX_MODE = cfg.get("sfx", "punch")   # punch (default, 12-nov): accents on key moments + transitions
-SFX_MIN, SFX_FULL, SFX_PUNCH = SFX_MODE == "minimal", SFX_MODE == "full", SFX_MODE == "punch"
+SFX_MODE = cfg.get("sfx", "clean")   # clean (default, 12-nov noche, Jose: menos sonidos): punch's structure, softer set
+SFX_MIN, SFX_FULL = SFX_MODE == "minimal", SFX_MODE == "full"
+SFX_CLEAN = SFX_MODE == "clean"
+SFX_PUNCH = SFX_MODE in ("punch", "clean")
+if SFX_CLEAN:
+    # Jose (12-nov noche): fewer sounds; keep the transition swish; the bong becomes a short soft tap,
+    # the cymbal crash a soft low thump, no riser, no constant kick bed, no tick/glitch.
+    def bong():  # soft wooden tap (~70 ms), replaces the ringing bell
+        n = int(0.09 * SR); tt = np.arange(n) / SR
+        return (np.sin(2 * np.pi * 880 * tt) * 0.7 + np.sin(2 * np.pi * 1760 * tt) * 0.15) * env(n, 0.001, 0.018) * 0.8
+    def crash():  # soft low thump, no cymbal
+        n = int(0.28 * SR); tt = np.arange(n) / SR
+        return np.sin(2 * np.pi * (58 + 60 * np.exp(-tt * 30)) * tt) * env(n, 0.002, 0.08) * 0.75
+    def riser(d=0.6): return np.zeros(1)
+    def tick(): return np.zeros(1)
+    def glitch(): return np.zeros(1)
+    _kick0, _pop0 = kick, pop
+    def kick(): return _kick0() * 0.45
+    def pop(): return _pop0() * 0.6
 BPM = 116; beat = 60 / BPM
 for k in range(int(TOTAL / beat)):
     bt = k * beat
     if bt > TOTAL - 1.0: break
-    if k % 2 == 0: place(kick(), bt, 0.22)
+    if k % 2 == 0 and not SFX_CLEAN: place(kick(), bt, 0.22)
     if SFX_FULL: place(hat(), bt + beat / 2, 0.035)
 # soft pad (Am7-ish), slow swell
 tt = np.arange(len(mix)) / SR

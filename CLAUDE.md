@@ -133,7 +133,8 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 ## Ganchos continuos y bucle final (todos los vídeos)
 - Re-gancho hablado como mucho cada ~5–6 s: pregunta ("¿Y el tres?", "¿Cuánto cuesta?"), bucle abierto ("Pero falta lo mejor", "el cuatro es el bueno"), cuenta atrás o "atento". `tools/hooklint.py` lo comprueba en cada render (aviso en el log de Actions).
 - Cada pregunta o bucle abierto se cierra después: nada de suspense sin respuesta.
-- Bucle final: la última frase termina abierta (":" o "…", p. ej. "Y recuerda:", "Porque ya sabes:") para enlazar con la frase del gancho, y `tools/loop_end.sh` funde el último fotograma con el fotograma 0 (+0,5 s). Se desactiva con `"loop_end": false` en el guion.
+- **Final sin hueco (12-nov noche, feedback de Jose: "queda mucho espacio en blanco al final")**: la escena del CTA dura la voz + 0,35 s (`END_HOLD`, antes 1 s) y `loop_end.sh` funde en 0,25 s y mantiene el fotograma 0 solo 0,15 s (antes 0,35 + 0,5). Objetivo: menos de 0,8 s de silencio al final; compruébalo con silencedetect en cada vídeo.
+- Bucle final: la última frase termina abierta (":" o "…", p. ej. "Y recuerda:", "Porque ya sabes:") para enlazar con la frase del gancho, y `tools/loop_end.sh` funde el último fotograma con el fotograma 0 (+0,15 s). Se desactiva con `"loop_end": false` en el guion.
 - Frases largas: el titular se reduce solo (52/46 px; 42 px en la escena del CTA) para no pisar la tarjeta.
 
 ## Capa rica (plantilla base, nov 2026 — referencia @adilet.fndr, ~3 eventos visuales/s)
@@ -147,12 +148,18 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 
 ## Voz y sonido (10-nov, actualizado 12-nov)
 - Voz Salva (ElevenLabs) con más entusiasmo por defecto: stability 0.30, similarity 0.80, style 0.60, speaker boost, y previous_text/next_text para que cada frase no arranque plana. Se puede sobrescribir con `"voice_settings": {...}` en el guion.
-- **SFX "punch" por defecto (12-nov, decisión de Jose; sustituye a "minimal")**: sonidos puntuales en los momentos clave y en TODAS las transiciones. Swish corto + **bong** al entrar cada ítem/bloque, **crash** (platillo + golpe grave) en sellos, alertas y entrada del CTA (con riser antes), pop+papel en stickers, brillo en checks y confeti, ticks en contadores, kick en zooms. Nada de whoosh largos ni pads por palabra. `"sfx": "minimal"` vuelve a lo del 10-nov; `"sfx": "full"`, a lo antiguo.
+- **SFX "clean" por defecto (12-nov noche, Jose: "quiero menos sonidos")**: misma estructura que "punch" (swish en TODAS las transiciones), pero el bong pasa a un toque corto y suave (~70 ms), el crash a un golpe grave suave sin platillo, sin riser, sin bombo de fondo continuo, sin ticks de contador ni clics de tecleo, papel ni boing; pop y kick más bajos. `"sfx": "punch"` recupera lo de abajo.
+- Antes (12-nov tarde): **SFX "punch" por defecto (12-nov, decisión de Jose; sustituye a "minimal")**: sonidos puntuales en los momentos clave y en TODAS las transiciones. Swish corto + **bong** al entrar cada ítem/bloque, **crash** (platillo + golpe grave) en sellos, alertas y entrada del CTA (con riser antes), pop+papel en stickers, brillo en checks y confeti, ticks en contadores, kick en zooms. Nada de whoosh largos ni pads por palabra. `"sfx": "minimal"` vuelve a lo del 10-nov; `"sfx": "full"`, a lo antiguo.
 
 ## Ritmo (12-nov, prioritario — feedback de Jose: "muchos espacios vacíos en las transiciones")
-- **Esta sección y la de SFX "punch" mandan sobre cualquier "sin whooshes ni pitidos / solo acentos aislados" que diga el prompt de una tarea programada** (Jose lo cambió el 12-nov: quiere sonidos puntuales en momentos clave y transiciones).
+- **Esta sección y la de SFX "clean" mandan sobre cualquier "sin whooshes ni pitidos / solo acentos aislados" que diga el prompt de una tarea programada** (Jose lo cambió el 12-nov: quiere sonidos puntuales en momentos clave y transiciones).
 - Comprobación en cada vídeo: `ffmpeg -i v.mp4 -af silencedetect=n=-40dB:d=0.3 -f null -` → fuera del bucle final, ningún silencio de más de 0,5 s; y en los fotogramas, cada tarjeta termina su animación antes del corte.
 - Causa: cada tarjeta reservaba 1,5–2,2 s tras la palabra héroe (NEED) y, como la héroe suele cerrar la frase, quedaban ~2 s de silencio y pantalla quieta en cada corte; además lead 0,45 s + cola 0,30 s + semitono de ~1 s, y pausas de 0,5–0,75 s de ElevenLabs en cada punto.
 - Ahora: como mucho 0,25 s de silencio tras la voz antes de la escena siguiente (`"max_dead"` en guion o escena), lead 0,16 s, cola 0,10 s, semitono de ~0,3 s, y las pausas internas de la voz se recortan a 0,16 s (`"tight_voice": false` lo desactiva). Hueco típico entre frases ≈ 0,5 s, tapado por bong/swish.
 - Consecuencia para guiones: la tarjeta tiene que contar su historia MIENTRAS se habla (pocos pasos, 3 como máximo en `claude`/listas), no después. Poner la palabra héroe pronto en la frase cuando la tarjeta necesite tiempo.
 - Golpes visuales: 3–5 por escena (sello, sticker, check, zoom, shake, pose, flechas, confeti…), objetivo motionlint ≥ 2,5/s. Un `at` con palabra repetida coge la PRIMERA aparición: usar "hero" o una palabra única.
+
+## Serie nueva "elegante" (en exploración desde el 12-nov noche, petición de Jose)
+- Sin robot, negro protagonista, toques metálicos (oro champán / ámbar…), más minimalista y profesional; mismo ritmo y recursos visuales (píldoras, prompt, tarjetas, palabra clave, subtítulo resaltado), misma voz pero más natural y modulada, no forzada; sonidos revisados para la serie. Referencia: el vídeo de "máquina de vídeos" (dark navy + oro), el de más views (~1.000 en IG).
+- Propuestas de paleta (artifact "Paletas BRC Studio"): Noche champán #0A0A0A/#C9A96E, Obsidiana y latón #0B0B0C/#B08D57, Tinta y platino #08090B/#D9DCE1, Negro-burdeos-oro viejo #0A0807/#B8975A/#A33A48, Grafito y ámbar #0D0D0D/#E8A33D. Pendiente de que Jose elija; plan: A/B de dos paletas en TikTok, la ganadora a IG, y en ~2 semanas nueva identidad de BRC Studio.
+- Hasta que Jose elija, las tareas programadas siguen con las series de siempre.

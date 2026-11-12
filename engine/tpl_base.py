@@ -48,6 +48,8 @@ def build_base():
     RB = _rb.Rich(_NS(js=js, place=place, pop=pop, kick=kick, whoosh=whoosh, tick=tick, wtime=wtime, esc=esc,
                       chars=chars, typed=typed, counter=counter, W=W, H=H, ACC=ACC, INK=INK, GOOD=GOOD, BAD=BAD,
                       CREAM=CREAM, SR=SR, CURSOR=CURSOR))
+    if SFX_CLEAN:  # "clean" (default): no typing clicks, paper or boing; keep thud, swish and sparkle
+        for _k in ("click", "paper", "boing"): RB.sfx[_k] = lambda *a, **k: np.zeros(1)
     if SFX_MIN:  # "minimal": keep only isolated accents: thud (stamps/key facts) and sparkle (CTA)
         for _k in list(RB.sfx):
             if _k not in ("thud", "sparkle"): RB.sfx[_k] = lambda *a, **k: np.zeros(1)

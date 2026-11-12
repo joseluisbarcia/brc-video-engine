@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Seamless replay: after the last frame, cross-fade into frame 0 (held), so when IG/TikTok
-# loop the video the restart looks continuous. Adds ~0.5 s of silent tail.
-# usage: tools/loop_end.sh in.mp4 out.mp4 [fade=0.35] [hold=0.5]
+# loop the video the restart looks continuous. Adds ~0.15 s of silent tail (12-nov noche: antes 0,5 s + 1 s de CTA quieto).
+# usage: tools/loop_end.sh in.mp4 out.mp4 [fade=0.25] [hold=0.15]
 set -euo pipefail
-in="$1"; out="$2"; fade="${3:-0.35}"; hold="${4:-0.5}"
+in="$1"; out="$2"; fade="${3:-0.25}"; hold="${4:-0.15}"
 d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$in")
 ffmpeg -nostdin -v error -y -i "$in" -filter_complex "
   [0:v]split[a][b];
