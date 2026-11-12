@@ -90,6 +90,10 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - **Serie robot** (pilar A): recursos gratis (repos, herramientas y webs gratis para negocios). Plantilla `base` con el robot.
 - **Serie negra** (pilar B): creación de vídeos con Claude (el motor, Claude Code, skills, trucos). Plantilla `dark` con `"bg": "black"`: fondo negro puro, dorado como acento, SIN robot. Mismas reglas de gancho, re-ganchos y bucle. No usar el robot en esta serie.
 
+## Serie C · "Reto 1.000" (desde el 12-nov, libertad creativa de Jose)
+- Episodio diario a las 21:00 en TikTok + IG: "esta cuenta la lleva Claude", con los seguidores REALES del día en la tarjeta `profile` de la escena 0 (from = to = cifra real). Plantilla base, robot como narrador, palabra RETO, recurso brcstudio.es/r/reto. Detalle, episodios y presupuesto: doc del proyecto `claude/serie-reto-1000.md`.
+- La escena 0 sale completa en el fotograma 0 con cualquier tarjeta (desde el 12-nov la entrada de la tarjeta del gancho se sustituye por un set en t=0).
+
 ## Anatomy (skill de figuras isométricas, MIT, github.com/wheresryan22/anatomy)
 - Instalación: `npx skills add wheresryan22/anatomy -g -a claude-code`, o clonarla en `~/.claude/skills/anatomy`.
 - Las figuras son páginas HTML vivas (requestAnimationFrame). Se graban de forma determinista (reloj falso de Playwright, 1/fps por paso) con:
