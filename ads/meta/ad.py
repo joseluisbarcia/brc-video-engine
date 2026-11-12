@@ -40,6 +40,25 @@ if not globals().get("AD_SCENES"): AD_TAIL = {"analysis": 0.5, "cta": 1.05, "gau
 
 # ------------------------------------------------------------------ voz
 SR = 24000
+PUNCH = cfg.get("sfx") == "punch"          # 12-nov: SFX punch del motor (bong/crash/riser/pop/tick)
+TIGHT = bool(cfg.get("tight_voice"))        # 12-nov: recorta las pausas internas de ElevenLabs a 0,16 s
+HOOK_FULL = bool(cfg.get("hook_full"))      # 12-nov: el gancho entero se lee en el fotograma 0
+def compress_pauses(x, sr, max_gap=0.16, min_gap=0.24, thr=0.012):
+    win = int(0.01 * sr); n_ = len(x) // win
+    if n_ < 3: return x, []
+    loud = np.array([np.sqrt(np.mean(x[k * win:(k + 1) * win] ** 2)) > thr for k in range(n_)])
+    out, cuts, k, last = [], [], 0, 0
+    while k < n_:
+        if not loud[k]:
+            j = k
+            while j < n_ and not loud[j]: j += 1
+            if 0 < k and j < n_ and (j - k) * win / sr > min_gap:
+                keep = int(max_gap * sr); a = k * win + keep // 2; b = j * win - keep // 2
+                out.append(x[last:a]); cuts.append(((a + b) / 2 / sr, (b - a) / sr)); last = b
+            k = j
+        else: k += 1
+    out.append(x[last:])
+    return np.concatenate(out), cuts
 def tts(i):
     s = SCENES[i]; text = s["tts"]
     prev = SCENES[i - 1]["tts"] if i else ""; nxt = SCENES[i + 1]["tts"] if i + 1 < len(SCENES) else ""
@@ -68,6 +87,9 @@ def tts(i):
             if not c.isspace() and pv.isspace(): ws.append(max(0.0, t - cut))
             pv = c
         if len(ws) != nw: ws = [len(x) / SR * k / nw for k in range(nw)]
+        if TIGHT:
+            x, pc = compress_pauses(x, SR)
+            ws = [max(0.0, w_ - sum(d for c, d in pc if c < w_)) for w_ in ws]
         return x, ws
     dur = 0.33 * nw + 0.2
     return np.zeros(int(dur * SR)), [0.05 + 0.33 * k for k in range(nw)]
@@ -99,16 +121,21 @@ n = [0]
 def uid(p):
     n[0] += 1; return f"{p}{n[0]}"
 def pop(sel, at, d=0.42, y=50, sc=0.86, ease="back.out(1.9)"):
+    if PUNCH: accent(at + 0.03, "pop")
     js(f'tl.fromTo("{sel}",{{opacity:0,y:{y},scale:{sc}}},{{opacity:1,y:0,scale:1,duration:{d},ease:"{ease}"}},{at:.3f});')
 def hide(sel, at, d=0.2):
     js(f'tl.to("{sel}",{{opacity:0,y:-30,scale:.96,duration:{d},ease:"power2.in"}},{at:.3f});')
 def kick(at, k=1.06):
     js(f'tl.fromTo("#cam",{{scale:{k}}},{{scale:1,duration:0.45,ease:"power3.out"}},{at:.3f});')
 def shake(at, a=12):
+    if PUNCH: accent(at, "boom")
     js(f'tl.fromTo("#cam",{{x:{a}}},{{x:0,duration:0.42,ease:"elastic.out(1.2,0.25)"}},{at:.3f});')
 def flash(at, col="#ffffff"):
+    if PUNCH: accent(at, "crash")
     js(f'tl.fromTo("#flash",{{opacity:.45,backgroundColor:"{col}"}},{{opacity:0,duration:0.35,ease:"power2.out",immediateRender:false}},{at:.3f});')
 def counter(sel, a, b, at, d, dec=0):
+    if PUNCH:
+        for q in range(max(3, int(d / 0.07))): accent(at + d * (1 - (1 - q / max(3, int(d / 0.07))) ** 2), "tick")
     js(f'(function(){{const el=document.querySelector("{sel}");const o={{v:{a}}};tl.to(o,{{v:{b},duration:{d},ease:"power2.out",onUpdate:()=>{{el.textContent=o.v.toFixed({dec}).replace(".",",")}}}},{at:.3f});}})();')
 def colorize(t_):
     return (t_.replace("<r>", f'<span style="color:{RED}">').replace("</r>", "</span>")
@@ -172,6 +199,7 @@ def shine(sel, t0, t1, every=1.4):
     while t_ < t1 - 0.4:
         js(f'tl.fromTo("#{u}",{{x:-700}},{{x:900,duration:0.7,ease:"power2.inOut",immediateRender:false}},{t_:.3f});'); t_ += every
 def whip_in(sel, at, d=0.32, frm=1100):
+    if PUNCH: accent(at - 0.04, "swish")
     js(f'tl.fromTo("{sel}",{{opacity:1,x:{frm},filter:"blur(14px)"}},{{x:0,filter:"blur(0px)",duration:{d},ease:"power3.out"}},{at:.3f});')
 def whip_out(sel, at, d=0.26, to=-1100):
     js(f'tl.to("{sel}",{{x:{to},filter:"blur(14px)",duration:{d},ease:"power3.in"}},{at:.3f});')
@@ -237,7 +265,11 @@ add(f'''<div id="{hk}" class="abs" style="left:0;top:330px;width:1080px;z-index:
 </div>''')
 js(f'tl.fromTo("#{hk}a,#{hk}b",{{y:0,scale:1}},{{keyframes:[{{y:-22,scale:1.03,duration:0.12}},{{y:0,scale:1,duration:0.22}}],stagger:0.08}},0.02);')
 for k, (el, wi) in enumerate(((f"{hk}c", 2), (f"{hk}d", 3), (f"{hk}e", 4))):
-    js(f'tl.fromTo("#{el}",{{opacity:0,scale:2.4,y:-40,rotation:{(-1) ** k * 8}}},{{opacity:1,scale:1,y:0,rotation:0,duration:0.24,ease:"back.out(2.4)"}},{wt("hook", wi) - 0.07:.3f});')
+    if HOOK_FULL:  # frase entera visible en el frame 0; cada palabra da un golpe cuando se dice
+        js(f'tl.fromTo("#{el}",{{scale:1,y:0}},{{keyframes:[{{scale:1.22,y:-18,rotation:{(-1) ** k * 4},duration:0.1}},{{scale:1,y:0,rotation:0,duration:0.22,ease:"back.out(2.4)"}}],immediateRender:false}},{wt("hook", wi) - 0.05:.3f});')
+        if PUNCH: accent(wt("hook", wi) - 0.02, "pop")
+    else:
+        js(f'tl.fromTo("#{el}",{{opacity:0,scale:2.4,y:-40,rotation:{(-1) ** k * 8}}},{{opacity:1,scale:1,y:0,rotation:0,duration:0.24,ease:"back.out(2.4)"}},{wt("hook", wi) - 0.07:.3f});')
     kick(wt("hook", wi), 1.03 + 0.01 * k)
 js(f'tl.to("#{hk}u path",{{strokeDashoffset:0,duration:0.3,ease:"power2.out"}},{wt("hook", 4) + 0.15:.3f});')
 js(f'tl.to("#{hk}",{{y:-260,opacity:0,scale:.7,duration:0.22,ease:"power3.in"}},{tS - 0.18:.3f});')
@@ -485,11 +517,50 @@ bt = 60 / 100
 for k in range(int(TOTAL / bt)):  # pulso grave muy suave, sin platillos
     a = int(k * bt * SRA); m = int(0.25 * SRA); q = np.arange(m) / SRA
     fx[a:a + m] += (np.sin(2 * np.pi * (50 + 50 * np.exp(-q * 30)) * q) * np.exp(-q / 0.1) * 0.12)[:max(0, nA - a)]
-for at, kind in ACC:
-    a = int(at * SRA); m = int(0.4 * SRA); q = np.arange(m) / SRA
-    s_ = (np.sin(2 * np.pi * (55 + 90 * np.exp(-q * 26)) * q) * np.exp(-q / 0.11) * 0.55) if kind == "thud" else \
-         (sum(np.sin(2 * np.pi * f * q) for f in (523.3, 659.3, 784.0)) / 3 * np.exp(-q / 0.3) * 0.16)
-    fx[a:a + m] += s_[:max(0, nA - a)]
+if PUNCH:  # cada transición cae en un golpe: swish + bong; crash y riser en el cierre
+    for s_c in SCENES[1:]:
+        accent(s_c["start"] - 0.2, "swish"); accent(s_c["start"], "crash" if s_c["id"] == "cta" else "bong")
+        if s_c["id"] == "cta": accent(s_c["start"] - 0.6, "riser")
+_rg = np.random.default_rng(3)
+def _sfx(kind):
+    def q_(d): return np.arange(int(d * SRA)) / SRA
+    if kind == "thud":
+        q = q_(0.4); return np.sin(2 * np.pi * (55 + 90 * np.exp(-q * 26)) * q) * np.exp(-q / 0.11) * 0.55
+    if kind == "soft":
+        q = q_(0.4); return sum(np.sin(2 * np.pi * f * q) for f in (523.3, 659.3, 784.0)) / 3 * np.exp(-q / 0.3) * 0.16
+    if kind == "bong":
+        q = q_(0.9); parts = ((220, 1.0, 0.5), (440 * 1.19, 0.5, 0.32), (220 * 2.76, 0.35, 0.2), (220 * 5.4, 0.18, 0.09))
+        return sum(a * np.sin(2 * np.pi * f * q) * np.exp(-q / d) for f, a, d in parts) * np.minimum(q / 0.002, 1) * 0.55 * 0.32
+    if kind == "crash":
+        q = q_(1.1); no = _rg.standard_normal(len(q)); hi = no - np.convolve(no, np.ones(8) / 8, mode="same")
+        boom = np.sin(2 * np.pi * (48 + 70 * np.exp(-q * 25)) * q) * np.exp(-q / 0.18)
+        return (hi * np.exp(-q / 0.35) * 0.55 + boom * 0.8) * np.minimum(q / 0.001, 1) * 0.32
+    if kind == "boom":
+        q = q_(0.35); return np.sin(2 * np.pi * (52 + 90 * np.exp(-q * 30)) * q) * np.exp(-q / 0.12) * 0.5
+    if kind == "riser":
+        q = q_(0.6); k = np.linspace(0, 1, len(q)); no = _rg.standard_normal(len(q)); lp = np.convolve(no, np.ones(30) / 30, mode="same")
+        return (lp * (1 - k) + (no - lp) * k) * k ** 2 * 0.8 * 0.22
+    if kind == "swish":
+        q = q_(0.24); k = np.linspace(0, 1, len(q)); no = _rg.standard_normal(len(q))
+        bp = np.convolve(no, np.ones(4) / 4, mode="same") - np.convolve(no, np.ones(24) / 24, mode="same")
+        return bp * np.sin(np.pi * k) ** 2 * 0.5 * 0.45
+    if kind == "pop":
+        q = q_(0.12); return np.sin(2 * np.pi * (900 - 500 * q / 0.12) * q) * np.exp(-q / 0.03) * 0.22
+    if kind == "tick":
+        q = q_(0.03); return np.sin(2 * np.pi * 2400 * q) * np.exp(-q / 0.006) * 0.08
+    return np.zeros(1)
+_rank = {"crash": 5, "thud": 4, "boom": 4, "bong": 3, "riser": 0, "swish": 0, "soft": 2, "pop": 1, "tick": 0}
+_keep = []
+for at, kind in sorted(ACC):  # sin amontonar: en 0,12 s solo el golpe más fuerte (riser/swish/tick siempre)
+    if _rank[kind] and any(abs(at - a2) < 0.12 and _rank[k2] for a2, k2 in _keep):
+        j = next(i_ for i_, (a2, k2) in enumerate(_keep) if abs(at - a2) < 0.12 and _rank[k2])
+        if _rank[kind] > _rank[_keep[j][1]]: _keep[j] = (at, kind)
+        continue
+    _keep.append((at, kind))
+for at, kind in _keep:
+    if at < 0 or at > TOTAL: continue
+    s_ = _sfx(kind); a = int(at * SRA)
+    fx[a:a + len(s_)] += s_[:max(0, nA - a)]
 write(os.path.join(ENG, "assets/audio/fx.wav"), fx, SRA)
 
 # ------------------------------------------------------------------ HTML
