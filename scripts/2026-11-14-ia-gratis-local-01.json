@@ -324,11 +324,11 @@
      "at": "archivos.",
      "fx": "stamp",
      "text": "0 €",
-     "x": 820,
-     "y": 600,
+     "x": 780,
+     "y": 1110,
      "color": "good",
      "rot": -8,
-     "size": 80,
+     "size": 70,
      "hold": 1.2
     },
     {
