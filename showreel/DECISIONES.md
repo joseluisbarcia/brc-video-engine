@@ -78,3 +78,15 @@ HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome npx --yes hyperframes@0.9.10 ren
 - Ruptura de 2 tiempos y golpe final con sub largo.
 - Sin palmadas, sin línea ácida y sin platillos. Techo de agudos a 11 kHz.
 - Energía: el 87 % por debajo de 100 Hz y casi nada por encima de 2 kHz.
+
+## v3: la ciudad se sustituye por «la música hecha visible» (petición de Jose)
+
+- **Problema de la ciudad isométrica:** no encajaba en el discurso del vídeo (código → marca).
+- **Escena nueva (9,4–11,3 s):** un osciloscopio circular que lee el `music.wav` real, fotograma a fotograma.
+  - El anillo dibuja la forma de onda y lleva 3 ecos.
+  - Alrededor, 64 barras de espectro simétricas; en la base, un medidor de nivel.
+  - El anillo se hincha con cada bombo.
+  - En el centro, `kick(140 → 42 Hz)` y «sub · 41 Hz · sin muestras». Debajo, «HASTA EL SONIDO».
+- **Cálculo:** los datos se sacan en `build.py` con numpy (FFT de 2048 muestras a 60 fps) y van incrustados en el HTML. El dibujo no depende del audio del navegador: es determinista.
+- **Arreglo:** la forma de onda se atenúa en los extremos para que el anillo cierre sin salto.
+- **Tiempo de la v3:** unos 10 minutos.

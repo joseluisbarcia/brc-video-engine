@@ -107,11 +107,31 @@ add(f'''<div id="s-fluid" class="full scene">
 </div>''')
 show("#s-fluid", f0, f1)
 
-# ------------------------------------------------------------------ 5. MAPA ISOMÉTRICO con onda
+# ------------------------------------------------------------------ 5. LA MÚSICA HECHA VISIBLE
+# Anillo-osciloscopio que lee el music.wav real: forma de onda por fotograma + espectro en 64 bandas.
 i0, i1 = bt(5), bt(6)
-add('''<div id="s-iso" class="full scene"><canvas id="cv-iso" width="1080" height="1920" class="full"></canvas>
- <div class="mono corner2">city.light(pin, r = t · v)</div></div>''')
-show("#s-iso", i0, i1)
+import numpy as _np, wave as _wave
+_w = _wave.open(os.path.join(HERE, "assets/audio/music.wav")); _sr = _w.getframerate()
+_x = _np.frombuffer(_w.readframes(_w.getnframes()), _np.int16).reshape(-1, 2).mean(1) / 32768
+AUD = {"wave": [], "spec": [], "env": [], "fps": 60}
+_bins = _np.geomspace(30, 4000, 65)
+for _f in range(int((i1 - i0) * 60) + 2):
+    c = int((i0 + _f / 60) * _sr); seg = _x[max(0, c - 1024):c + 1024]
+    if len(seg) < 2048: seg = _np.pad(seg, (0, 2048 - len(seg)))
+    wv = seg[512:1536:4][:240]; AUD["wave"].append([round(float(v), 3) for v in wv])
+    X = _np.abs(_np.fft.rfft(seg * _np.hanning(2048))); fr = _np.fft.rfftfreq(2048, 1 / _sr)
+    sp = [float(_np.log10(1e-6 + X[(fr >= _bins[k]) & (fr < _bins[k + 1])].mean() if ((fr >= _bins[k]) & (fr < _bins[k + 1])).any() else 1e-6)) for k in range(64)]
+    AUD["spec"].append([round(max(0.0, min(1.0, (v + 1.0) / 3.2)), 3) for v in sp])
+    AUD["env"].append(round(float(_np.sqrt(_np.mean(seg[768:1280] ** 2))), 4))
+add(f'''<div id="s-aud" class="full scene"><canvas id="cv-aud" width="1080" height="1920" class="full"></canvas>
+ <div class="mono corner2">music.py → numpy · 128 BPM</div>
+ <div id="au-c" class="mono" style="position:absolute;left:0;width:1080px;top:925px;text-align:center;font-size:34px;color:{LI}">kick(<span class="pu">140 → 42 Hz</span>)</div>
+ <div id="au-c2" class="mono" style="position:absolute;left:0;width:1080px;top:975px;text-align:center;font-size:26px;color:{LT}">sub · 41 Hz · sin muestras</div>
+ <div id="au-tag" class="pxl" style="top:1420px;font-size:120px">HASTA EL <span class="pu">SONIDO</span></div>
+</div>''')
+show("#s-aud", i0, i1)
+js(f'tl.fromTo("#au-tag",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.25,ease:"expo.out"}},{bt(5, 1)});')
+js(f'tl.fromTo("#au-c,#au-c2",{{opacity:0}},{{opacity:1,duration:.2}},{i0 + 0.05});')
 
 # ------------------------------------------------------------------ 6. CADA PÍXEL ES CÓDIGO + TIMING
 p0, p1 = bt(6), bt(7)
@@ -216,7 +236,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:{BK}}}
 # ------------------------------------------------------------------ dibujo en canvas (glifos, fluido, mapa)
 DRAW = open(os.path.join(HERE, "draw.js")).read()
 DRAW = DRAW.replace("__CFG__", json.dumps({"B": B, "BAR": BAR, "g0": g0, "g1": g1, "f0": f0, "f1": f1, "i0": i0, "i1": i1,
-                                            "PU": PU, "LI": LI, "LT": LT, "DP": DP, "BK": BK, "kicks": BEATS["kicks"]}))
+                                            "aud": AUD, "PU": PU, "LI": LI, "LT": LT, "DP": DP, "BK": BK, "kicks": BEATS["kicks"]}))
 
 html = f'''<!doctype html>
 <html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>

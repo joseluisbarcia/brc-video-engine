@@ -103,41 +103,41 @@
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  // ------------------------------------------------------------ 5. mapa isométrico con onda
-  var ic = document.getElementById("cv-iso"), x = ic.getContext("2d");
-  function drawIso(t) {
-    x.clearRect(0, 0, 1080, 1920);
+  // ------------------------------------------------------------ 5. la música hecha visible
+  var ac = document.getElementById("cv-aud"), au = ac.getContext("2d"), A = C.aud;
+  function drawAud(t) {
+    au.clearRect(0, 0, 1080, 1920);
     if (t < C.i0 || t > C.i1) return;
-    var tt = t - C.i0, N = 13, s = 58, cx = 540, cy = 640, mid = (N - 1) / 2;
-    var hit = 0.32;
-    var zoom = 1 + 0.06 * tt; x.save(); x.translate(540, 960); x.scale(zoom, zoom); x.translate(-540, -960);
-    for (var sum = 0; sum <= 2 * (N - 1); sum++) for (var i = 0; i < N; i++) {
-      var j = sum - i; if (j < 0 || j >= N) continue;
-      var r = Math.hypot(i - mid, j - mid);
-      var seed = Math.abs(Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1;
-      var base = (i % 4 === 0 || j % 4 === 0) ? 8 : 30 + seed * seed * 190;      // calles bajas, edificios altos
-      var front = Math.max(0, (tt - hit) * 8.5), lit = Math.max(0, Math.min(1, (front - r) / 1.2));
-      var bump = Math.exp(-Math.pow(front - r, 2) * 1.5) * 26 * (tt > hit ? 1 : 0);
-      var hgt = (base + bump) * (0.6 + 0.4 * ease(tt / 0.5));
-      var px = cx + (i - j) * s * 0.866, py = cy + (i + j) * s * 0.5;
-      var road = base < 10;
-      var top = road ? mix(DP, BK, 0.3) : mix(mix(DP, PU, 0.4), LI, lit * (0.55 + 0.45 * seed)), lf = road ? mix(DP, BK, 0.5) : mix(mix(DP, BK, 0.2), PU, lit * 0.8), rt = road ? BK : mix(mix(DP, BK, 0.55), DP, lit);
-      x.fillStyle = css(top); x.beginPath(); x.moveTo(px, py - hgt); x.lineTo(px + s * 0.866, py + s * 0.5 - hgt); x.lineTo(px, py + s - hgt); x.lineTo(px - s * 0.866, py + s * 0.5 - hgt); x.closePath(); x.fill();
-      x.fillStyle = css(lf); x.beginPath(); x.moveTo(px - s * 0.866, py + s * 0.5 - hgt); x.lineTo(px, py + s - hgt); x.lineTo(px, py + s); x.lineTo(px - s * 0.866, py + s * 0.5); x.closePath(); x.fill();
-      x.fillStyle = css(rt); x.beginPath(); x.moveTo(px + s * 0.866, py + s * 0.5 - hgt); x.lineTo(px, py + s - hgt); x.lineTo(px, py + s); x.lineTo(px + s * 0.866, py + s * 0.5); x.closePath(); x.fill();
-      x.strokeStyle = css(BK, 0.35); x.lineWidth = 1.5; x.stroke();
+    var f = Math.max(0, Math.min(A.wave.length - 1, Math.round((t - C.i0) * A.fps)));
+    var W = A.wave[f], S = A.spec[f], e = A.env[f], k = kickEnv(t), cx = 540, cy = 960;
+    var intro = ease((t - C.i0) / 0.2), R = (300 + 70 * k) * intro;
+    // halo
+    var g = au.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 1.9);
+    g.addColorStop(0, css(PU, 0.28 * (0.5 + k))); g.addColorStop(1, css(PU, 0)); au.fillStyle = g; au.fillRect(0, 0, 1080, 1920);
+    // espectro: 64 barras radiales simétricas
+    for (var side = -1; side <= 1; side += 2) for (var i = 0; i < 64; i++) {
+      var ang = -Math.PI / 2 + side * (i + 0.5) / 64 * Math.PI, v = S[i];
+      var r0 = R + 60, r1 = r0 + 14 + Math.min(1, v) * 190 * intro;
+      au.strokeStyle = css(mix(PU, LI, v * 0.9), 0.35 + 0.65 * v); au.lineWidth = 9; au.lineCap = "round";
+      au.beginPath(); au.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0); au.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1); au.stroke();
     }
-    // chincheta que cae en el centro y dispara la onda
-    var py0 = cy + mid * s - 120, fall = ease(tt / hit), by = -200 + (py0 + 160) * fall;
-    var bounce = tt > hit ? -40 * Math.exp(-(tt - hit) * 6) * Math.abs(Math.sin((tt - hit) * 14)) : 0;
-    x.save(); x.translate(cx, by + bounce);
-    x.fillStyle = css(PU); x.beginPath(); x.arc(0, -70, 56, Math.PI, 0); x.bezierCurveTo(56, -20, 10, 10, 0, 40); x.bezierCurveTo(-10, 10, -56, -20, -56, -70); x.fill();
-    x.fillStyle = css(LI); x.beginPath(); x.arc(0, -72, 22, 0, 7); x.fill(); x.restore();
-    if (tt > hit) { var q = (tt - hit) / 0.5; if (q < 1) { x.strokeStyle = css(LI, 1 - q); x.lineWidth = 8 * (1 - q); x.beginPath(); x.ellipse(cx, py0 + 160, 60 + 380 * q, (60 + 380 * q) * 0.5, 0, 0, 7); x.stroke(); } }
-    x.restore();
+    // osciloscopio circular + 3 ecos
+    for (var echo = 3; echo >= 0; echo--) {
+      var fe = Math.max(0, f - echo * 3), WE = A.wave[fe], rr = R - echo * 34;
+      au.strokeStyle = echo ? css(PU, 0.5 - echo * 0.12) : css(LI, 1); au.lineWidth = echo ? 4 : 7;
+      au.beginPath();
+      for (var j = 0; j <= WE.length; j++) {
+        var q = j % WE.length, a2 = q / WE.length * Math.PI * 2 - Math.PI / 2, rad = rr + WE[q] * 120 * Math.sin(Math.PI * q / WE.length);
+        var X = cx + Math.cos(a2) * rad, Y = cy + Math.sin(a2) * rad; if (j) au.lineTo(X, Y); else au.moveTo(X, Y);
+      }
+      au.closePath(); au.stroke();
+    }
+    // medidor de nivel
+    au.fillStyle = css(DP); au.fillRect(140, 1340, 800, 14);
+    au.fillStyle = css(PU); au.fillRect(140, 1340, 800 * Math.min(1, e * 3.2), 14);
   }
 
-  function renderAt(t) { drawGlyph(t); drawFluid(t); drawIso(t); }
+  function renderAt(t) { drawGlyph(t); drawFluid(t); drawAud(t); }
   window.addEventListener("hf-seek", function (e) { renderAt(e.detail.time); });
   if (window.__timelines && window.__timelines.main) window.__timelines.main.eventCallback("onUpdate", function () { renderAt(window.__timelines.main.time()); });
   renderAt(0);
