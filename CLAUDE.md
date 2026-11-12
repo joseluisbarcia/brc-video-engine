@@ -148,6 +148,7 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 
 ## Voz y sonido (10-nov, actualizado 12-nov)
 - Voz Salva (ElevenLabs) con más entusiasmo por defecto: stability 0.30, similarity 0.80, style 0.60, speaker boost, y previous_text/next_text para que cada frase no arranque plana. Se puede sobrescribir con `"voice_settings": {...}` en el guion.
+- **Voz sin acelerar en TODOS los vídeos (12-nov noche, Jose)**: no poner `"voice_settings": {"speed": ...}` por encima de 1.0 ni `"speed"` > 1 en ningún guion nuevo; la voz de Salva suena forzada acelerada.
 - **SFX "clean" por defecto (12-nov noche, Jose: "quiero menos sonidos")**: misma estructura que "punch" (swish en TODAS las transiciones), pero el bong pasa a un toque corto y suave (~70 ms), el crash a un golpe grave suave sin platillo, sin riser, sin bombo de fondo continuo, sin ticks de contador ni clics de tecleo, papel ni boing; pop y kick más bajos. `"sfx": "punch"` recupera lo de abajo.
 - Antes (12-nov tarde): **SFX "punch" por defecto (12-nov, decisión de Jose; sustituye a "minimal")**: sonidos puntuales en los momentos clave y en TODAS las transiciones. Swish corto + **bong** al entrar cada ítem/bloque, **crash** (platillo + golpe grave) en sellos, alertas y entrada del CTA (con riser antes), pop+papel en stickers, brillo en checks y confeti, ticks en contadores, kick en zooms. Nada de whoosh largos ni pads por palabra. `"sfx": "minimal"` vuelve a lo del 10-nov; `"sfx": "full"`, a lo antiguo.
 
