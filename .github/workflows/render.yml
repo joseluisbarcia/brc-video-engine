@@ -85,7 +85,7 @@ jobs:
             [ -z "$f" ] && continue
             name=$(basename "$f" .json)
             echo "::group::$name"
-            if grep -q '"type": *"dub"' "$f"; then python engine/dub.py "$f"; elif grep -q '"type": *"ad"' "$f"; then python ads/meta/ad.py "$f"; else python engine/build.py "$f"; fi
+            if grep -q '"type": *"ugc"' "$f"; then python engine/ugc.py "$f"; elif grep -q '"type": *"dub"' "$f"; then python engine/dub.py "$f"; elif grep -q '"type": *"ad"' "$f"; then python ads/meta/ad.py "$f"; else python engine/build.py "$f"; fi
             python3 tools/hooklint.py "$f" engine/timing.json || true
             (cd engine && npx --yes hyperframes@0.9.10 render -o "../renders/$name.raw.mp4")
             # re-encode for TikTok/IG uploads (standard H.264 High 4.1, faststart, no custom tags)

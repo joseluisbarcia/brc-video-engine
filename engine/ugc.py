@@ -1,0 +1,432 @@
+#!/usr/bin/env python3
+"""Formato "Robot UGC" (14-nov, Jose): pantalla partida, demo arriba, robots hablando a cámara abajo.
+
+Dos personajes: el robot bueno (voz Salva) y su hermano malo (voz "BRC Robot Malo (rasposa)" con filtro
+metálico). Cada línea del guion la dice uno de los dos; el que habla se pone en el centro, el otro se aparta.
+Gancho en los 3 primeros segundos con un truco del robot (de momento: "toctoc", el robot pegado al cristal).
+
+Uso: python3 engine/ugc.py scripts/<guion>.json   (luego: cd engine && npx hyperframes render)
+Guion: {"type": "ugc", "hook": {"trick": "toctoc", "text": "¿ESTÁS AHÍ?"},
+        "lines": [{"who": "bueno"|"malo", "text": "...", "hero": "palabra", "top": "code|prompt|secret|lint|cta",
+                   "data": {...}, "zoom": true}], "keyword": "MÁQUINA"}
+"""
+import json, os, sys, wave, subprocess, hashlib, html, base64, urllib.request
+import numpy as np
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+import mascot as M
+
+W, H, SR = 1080, 1920, 24000
+cfg = json.load(open(sys.argv[1]))
+conf = json.load(open(os.path.join(ROOT, "..", "config.json")))
+KEY = os.environ.get("ELEVENLABS_API_KEY")
+USE_EL = bool(KEY) and not os.environ.get("DRAFT_VOICE")
+VOICES = {"bueno": cfg.get("voice_bueno", conf["elevenlabs_voice_id"]),
+          "malo": cfg.get("voice_malo", "K7ykBLcVGdcdqzV6ts0S")}
+KOKORO = {"bueno": "em_alex", "malo": "em_santa"}
+SETTINGS = {"bueno": {"stability": 0.50, "similarity_boost": 0.80, "style": 0.25, "use_speaker_boost": True, "speed": 1.0},
+            "malo": {"stability": 0.40, "similarity_boost": 0.80, "style": 0.45, "use_speaker_boost": True, "speed": 1.0}}
+ROBOT_FX = ("highpass=f=170,equalizer=f=1600:t=q:w=1.2:g=5,"
+            "aecho=0.8:0.6:6:0.28,acompressor=threshold=-18dB:ratio=3")
+ACC, MAL, INK, PAPER, GOOD = "#7C5CFF", "#E5484D", "#141518", "#F4F0E8", "#2FBF71"
+e = html.escape
+CACHE = os.path.join(ROOT, "assets/audio/cache"); os.makedirs(CACHE, exist_ok=True)
+
+
+# ------------------------------------------------------------------ voice
+def read_wav(p):
+    with wave.open(p) as w:
+        sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    if sr != SR:
+        x = np.interp(np.linspace(0, len(x), int(len(x) * SR / sr)), np.arange(len(x)), x)
+    return x
+
+
+def tts(who, text, prev, nxt):
+    eng = ("el" + VOICES[who] + json.dumps(SETTINGS[who], sort_keys=True)) if USE_EL else ("ko" + KOKORO[who])
+    h = hashlib.sha1((text + eng + who).encode()).hexdigest()[:12]
+    raw, out = f"{CACHE}/u{h}.raw.wav", f"{CACHE}/u{h}.wav"
+    al = None
+    if not os.path.exists(out):
+        if USE_EL:
+            body = {"text": text, "model_id": conf.get("elevenlabs_model", "eleven_multilingual_v2"),
+                    "voice_settings": SETTINGS[who]}
+            if prev: body["previous_text"] = prev
+            if nxt: body["next_text"] = nxt
+            req = urllib.request.Request(
+                f"https://api.elevenlabs.io/v1/text-to-speech/{VOICES[who]}/with-timestamps?output_format=pcm_24000",
+                data=json.dumps(body).encode(), headers={"xi-api-key": KEY, "Content-Type": "application/json"})
+            res = json.loads(urllib.request.urlopen(req, timeout=120).read())
+            json.dump(res.get("alignment") or {}, open(out[:-4] + ".json", "w"))
+            with wave.open(raw, "w") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(base64.b64decode(res["audio_base64"]))
+        else:
+            subprocess.run(["npx", "--yes", "hyperframes@0.9.10", "tts", text, "--voice", KOKORO[who], "-o", raw],
+                           cwd=ROOT, check=True, capture_output=True)
+        af = ROBOT_FX if who == "malo" else "anull"
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-af", af, "-ar", str(SR), "-ac", "1", out], check=True)
+    if os.path.exists(out[:-4] + ".json"):
+        al = json.load(open(out[:-4] + ".json"))
+    return read_wav(out), al
+
+
+def word_times(text, x, al, cut):
+    words = text.split()
+    starts = []
+    if al:
+        prev = " "
+        for c, t in zip(al.get("characters") or [], al.get("character_start_times_seconds") or []):
+            if not c.isspace() and prev.isspace(): starts.append(t)
+            prev = c
+    if len(starts) == len(words):
+        return [max(0.0, t - cut / SR) for t in starts]
+    dur = len(x) / SR; wts = [len(w) + 2 for w in words]; tot = sum(wts); acc = 0; out = []
+    for w_ in wts:
+        out.append(dur * 0.92 * acc / tot); acc += w_
+    return out
+
+
+def trim(x, thr=0.012):
+    idx = np.where(np.abs(x) > thr)[0]
+    if not len(idx): return x, 0
+    a = max(0, idx[0] - 200)
+    return x[a: idx[-1] + 500], a
+
+
+lines = cfg["lines"]
+HOOK_LEAD = 0.42   # the knocks happen before the first word
+t = HOOK_LEAD
+vg = np.zeros(int(60 * SR)); vb = np.zeros_like(vg)
+for i, L in enumerate(lines):
+    x, al = tts(L["who"], L["text"], lines[i - 1]["text"] if i else "", lines[i + 1]["text"] if i + 1 < len(lines) else "")
+    x, cut = trim(x)
+    if i > 0:
+        t += 0.10 if lines[i - 1]["who"] == L["who"] else 0.16
+    L["start"] = round(t, 3); L["dur"] = round(len(x) / SR, 3)
+    L["wt"] = [round(L["start"] + r, 3) for r in word_times(L["text"], x, al, cut)]
+    (vg if L["who"] == "bueno" else vb)[int(t * SR): int(t * SR) + len(x)] += x
+    t += len(x) / SR
+TOTAL = round(t + 0.9, 3)
+n = int(TOTAL * SR); vg, vb = vg[:n], vb[:n]
+for i, L in enumerate(lines):
+    L["end"] = lines[i + 1]["start"] if i + 1 < len(lines) else TOTAL
+
+# ------------------------------------------------------------------ fx bed (no whooshes, no beeps)
+tt = np.arange(n) / SR
+fx = np.zeros(n)
+def place(sig, at, g):
+    a = int(at * SR); b = min(n, a + len(sig)); fx[a:b] += sig[:b - a] * g
+def knock():  # knuckle on glass: short low thud + glassy click
+    m = int(0.16 * SR); k = np.arange(m) / SR
+    thud = np.sin(2 * np.pi * (140 + 260 * np.exp(-k * 60)) * k) * np.exp(-k / 0.035)
+    click = np.sin(2 * np.pi * 2300 * k) * np.exp(-k / 0.006) * 0.35
+    return thud + click
+def thump():
+    m = int(0.3 * SR); k = np.arange(m) / SR
+    return np.sin(2 * np.pi * (55 + 60 * np.exp(-k * 30)) * k) * np.minimum(k / 0.002, 1) * np.exp(-k / 0.09)
+KNOCKS = [0.02, 0.24] if cfg.get("hook", {}).get("trick", "toctoc") == "toctoc" else []
+for k in KNOCKS: place(knock(), k, 0.9)
+pad = sum(np.sin(2 * np.pi * f * tt) for f in (55, 82.4, 110, 164.8)) / 4
+pad *= (0.6 + 0.4 * np.sin(2 * np.pi * tt / 6)) * np.minimum(tt / 1.0, 1) * np.clip((TOTAL - tt) / 0.8, 0, 1)
+fx += pad * 0.045
+for L in lines:
+    if L.get("zoom"): place(thump(), L["start"] - 0.05, 0.5)
+POLE = next((L for L in lines if L["who"] == "malo"), None)
+def wav(p, x):
+    with wave.open(p, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+os.makedirs(os.path.join(ROOT, "assets/audio"), exist_ok=True)
+wav(os.path.join(ROOT, "assets/audio/voice.wav"), (vg + vb) * 0.95)
+
+# ------------------------------------------------------------------ robots
+def evil_svg():
+    s = M.svg(MAL, "b")
+    s = s.replace('<g id="b-ant"', '<g id="b-ant" opacity="0"', 1)
+    mohawk = ('<path d="M150 150 L178 66 L204 140 L230 52 L256 140 L282 66 L310 150 Z" fill="#E5484D" stroke="#141518" stroke-width="7" stroke-linejoin="round"/>')
+    brows = ('<path d="M150 206 L206 224" stroke="#E5484D" stroke-width="12" stroke-linecap="round"/>'
+             '<path d="M310 206 L254 224" stroke="#E5484D" stroke-width="12" stroke-linecap="round"/>')
+    cig = ('<g id="b-cig"><rect x="262" y="334" width="74" height="13" rx="5" fill="#d9d4cc" stroke="#141518" stroke-width="4" transform="rotate(14 262 340)"/>'
+           '<circle cx="334" cy="358" r="8" fill="#FF8A3D" stroke="#141518" stroke-width="3"/>'
+           '<path d="M268 346 q-14 10 -6 22" stroke="#141518" stroke-width="4" fill="none"/></g>')
+    s = s.replace('<path id="b-mo" d="" fill="#fff"/>', '<path id="b-mo" d="" fill="#fff"/>' + brows + cig, 1)
+    s = s.replace('<g id="b-head" transform="rotate(0 230 420)">', '<g id="b-head" transform="rotate(0 230 420)">' + mohawk, 1)
+    jacket = ('<path d="M96 520 Q96 430 170 430 L196 430 L220 600 L200 810 L150 810 Q96 810 96 740 Z" fill="#1C1D21" stroke="#141518" stroke-width="7"/>'
+              '<path d="M364 520 Q364 430 290 430 L264 430 L240 600 L260 810 L310 810 Q364 810 364 740 Z" fill="#1C1D21" stroke="#141518" stroke-width="7"/>'
+              '<circle cx="128" cy="560" r="7" fill="#9aa"/><circle cx="332" cy="560" r="7" fill="#9aa"/>')
+    s = s.replace('<text x="230" y="551"', jacket + '<text x="230" y="551"', 1)
+    can = ('<g transform="translate(-34 -10)"><rect x="0" y="0" width="68" height="104" rx="10" fill="#E8B23A" stroke="#141518" stroke-width="5"/>'
+           '<rect x="0" y="34" width="68" height="40" fill="#141518"/>'
+           '<text x="34" y="62" text-anchor="middle" font-family="BRC Display" font-size="24" fill="#E8B23A">10W40</text>'
+           '<rect x="40" y="-12" width="18" height="16" rx="3" fill="#bbb" stroke="#141518" stroke-width="4"/></g>')
+    s = s.replace('<g id="b-afin"', can + '<g id="b-afin"', 1)
+    return s
+
+
+def rig_js(mid, var):
+    js = M.render_js(mid)
+    js = js.replace("const R =", f"const {var} =").replace("R.look_x = 0; R.look_y = 0;", f"{var}.look_x = 0; {var}.look_y = 0;")
+    js = js.replace("const $m = id =>", f"const $m{var} = id =>").replace("$m(", f"$m{var}(")
+    js = js.replace("function rig()", f"function rig{var}()")
+    import re
+    js = re.sub(r"\bR\.", f"{var}.", js)
+    return js
+
+
+JS = []
+def j(s): JS.append(s)
+P = M.POSES
+state = {"G": dict(P["idle"]), "B": dict(P["idle"])}
+def pose(var, name, at, dur=0.24, extra=None):
+    cur = state[var]; nxt = dict(P[name]) if name in P else dict(cur)
+    if extra: nxt.update(extra)
+    frm = ",".join(f"{k}:{v}" for k, v in cur.items()); too = ",".join(f"{k}:{v}" for k, v in nxt.items())
+    j(f'tl.fromTo({var},{{{frm}}},{{{too},duration:{dur},ease:"back.out(1.9)",onUpdate:rig{var},immediateRender:false}},{at:.3f});')
+    j(f'tl.fromTo({var},{{sq:{nxt["sq"] * 0.93:.3f}}},{{sq:{nxt["sq"]},duration:0.4,ease:"elastic.out(1,0.35)",onUpdate:rig{var},immediateRender:false}},{at + 0.04:.3f});')
+    state[var] = nxt
+
+# stage positions (wrapper boxes 414 x 837, robot scale 0.9)
+RW, RH = 414, 837
+CENTER = (540 - RW / 2, 1075)
+SIDE = {"G": (40 - 40, 1260), "B": (1080 - RW + 40, 1260)}
+FACE = (RW / 2, 250)                       # face point inside the wrapper
+POS = {}
+def goto(var, x, y, sc, at, dur=0.35, ease="expo.out", z=None):
+    """Explicit fromTo between known positions, never two moves of one robot at once (seek-safe)."""
+    cur = POS.get(var)
+    if cur is None:
+        j(f'tl.set("#w{var}",{{left:{x:.1f},top:{y:.1f},scale:{sc}{"," + "zIndex:" + str(z) if z else ""}}},{at:.3f});')
+        POS[var] = {"x": x, "y": y, "s": sc, "busy": at}; return
+    if (cur["x"], cur["y"], cur["s"]) == (x, y, sc): return
+    at = max(at, cur["busy"])
+    zz = f",zIndex:{z}" if z else ""
+    j(f'tl.fromTo("#w{var}",{{left:{cur["x"]:.1f},top:{cur["y"]:.1f},scale:{cur["s"]}}},{{left:{x:.1f},top:{y:.1f},scale:{sc},duration:{dur},ease:"{ease}"{zz},immediateRender:false}},{at:.3f});')
+    POS[var] = {"x": x, "y": y, "s": sc, "busy": at + dur}
+C9 = (CENTER[0], CENTER[1], 1.0)
+S7 = {v: (SIDE[v][0], SIDE[v][1] + 60, 0.62) for v in ("G", "B")}
+
+hook = cfg.get("hook", {"trick": "toctoc", "text": "¿ESTÁS AHÍ?"})
+SPLIT_T = lines[1]["start"] - 0.25 if len(lines) > 1 else 3.0
+# frame 0: the good robot pressed against the glass, face filling the screen
+HS = 2.6
+goto("G", 540 - FACE[0], 860 - FACE[1], HS, 0)
+goto("B", SIDE["B"][0], -1100, 0.75, 0)
+pose("G", "idle", 0.0, 0.01, {"es": 1.15, "smile": 0.5, "sq": 0.97, "ey": -6})
+j(f'tl.set("#fist",{{opacity:1,scale:1}},0);')
+for k in KNOCKS:  # knock knock: a big fist hits the glass from inside the screen, the robot jolts
+    j(f'tl.fromTo("#fist",{{scale:1.18,rotation:-8}},{{scale:1,rotation:0,duration:0.07,ease:"power3.in"}},{max(0, k - 0.07):.3f});')
+    j(f'tl.to("#fist",{{scale:1.12,rotation:-5,duration:0.1,ease:"power2.out"}},{k + 0.01:.3f});')
+    j(f'tl.fromTo("#glass",{{opacity:0.0}},{{opacity:1,duration:0.04}},{k:.3f});')
+    j(f'tl.fromTo("#ring{KNOCKS.index(k)}",{{scale:0.2,opacity:0.9}},{{scale:1.6,opacity:0,duration:0.5,ease:"power2.out"}},{k:.3f});')
+    j(f'tl.fromTo("#root",{{x:0}},{{x:6,duration:0.03,yoyo:true,repeat:3,ease:"none"}},{k:.3f});')
+j(f'tl.fromTo("#crack",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.12,ease:"power3.out"}},{KNOCKS[-1] if KNOCKS else 0:.3f});')
+j(f'tl.fromTo("#fog",{{opacity:0,scale:0.7}},{{opacity:0.55,scale:1,duration:0.5,ease:"power2.out"}},{0.5:.3f});')
+j(f'tl.to("#fog",{{opacity:0,duration:0.6}},{SPLIT_T - 0.4:.3f});')
+j(f'tl.to("#hookt",{{scale:1.06,duration:0.12,yoyo:true,repeat:1}},0.24);')
+j(f'tl.to(["#glass","#crack"],{{opacity:0,duration:0.25}},{SPLIT_T:.3f});')
+FIST_OUT = max(KNOCKS[-1] + 0.35, 0.9) if KNOCKS else 0
+j(f'tl.to("#fist",{{y:700,rotation:25,opacity:0,duration:0.35,ease:"power3.in"}},{FIST_OUT:.3f});')
+j(f'tl.to("#hookt",{{opacity:0,y:-80,duration:0.3,ease:"power2.in"}},{SPLIT_T - 0.05:.3f});')
+# split: the demo panel drops in from the top, the good robot steps back to the stage
+j(f'tl.fromTo("#top",{{y:-980}},{{y:0,duration:0.5,ease:"expo.out"}},{SPLIT_T:.3f});')
+goto("G", *(C9 if lines[1]["who"] == "bueno" else S7["G"]), SPLIT_T, 0.5)
+pose("G", "idle", SPLIT_T + 0.05)
+
+for i, L in enumerate(lines):
+    var = "G" if L["who"] == "bueno" else "B"
+    other = "B" if var == "G" else "G"
+    st = L["start"]
+    if i == 0: continue
+    if L is POLE:  # the bad brother arrives sliding down a fireman's pole
+        j(f'tl.fromTo("#pole",{{scaleY:0}},{{scaleY:1,duration:0.25,ease:"power3.out"}},{st - 0.6:.3f});')
+        POS["B"] = {"x": SIDE["B"][0], "y": -900, "s": 0.9, "busy": 0}
+        j(f'tl.set("#wB",{{left:{SIDE["B"][0]},top:-900,scale:0.9,zIndex:31}},{st - 0.55:.3f});')
+        goto("B", SIDE["B"][0], CENTER[1], 0.9, st - 0.45, 0.42, "power2.in")
+        pose("B", "idle", st - 0.5, 0.05, {"aU": 160, "aF": 10, "bU": -160, "bF": -10})
+        j(f'tl.fromTo(B,{{sq:0.85}},{{sq:1,duration:0.5,ease:"elastic.out(1,0.3)",onUpdate:rigB,immediateRender:false}},{st - 0.03:.3f});')
+        place(thump(), st - 0.03, 0.55)
+        j(f'tl.to("#pole",{{scaleY:0,transformOrigin:"50% 0%",duration:0.3,ease:"power2.in"}},{st + 0.4:.3f});')
+        goto("B", *C9, st + 0.15, 0.4, z=31)
+        goto("G", *S7["G"], st + 0.15, 0.4, z=30)
+        pose("B", "encoger", st + 0.1)
+    else:
+        goto(var, *C9, st - 0.18, 0.35, z=31)
+        goto(other, *S7[other], st - 0.18, 0.35, z=30)
+    if L.get("zoom"):  # comes right up to the glass, as if leaving the screen
+        goto(var, 540 - FACE[0], 900 - FACE[1], 2.9, st - 0.05, 0.28, "back.out(1.6)", z=60)
+        nxt = lines[i + 1]["who"] if i + 1 < len(lines) else L["who"]
+        goto(var, *(C9 if nxt == L["who"] else S7[var]), L["end"] - 0.5, 0.4, "power3.inOut", z=30)
+    # acting: a gesture every ~1.1 s while talking
+    cyc = (["explica", "señalar", "dos_manos", "arriba", "mira"] if var == "G" else ["inclina", "señalar", "encoger", "dos_manos", "guiño"])
+    tg = st + (0.35 if L is not POLE else 0.6); c = i
+    while tg < L["end"] - 0.35:
+        pose(var, L.get("pose") if (L.get("pose") and tg < st + 0.7) else cyc[c % len(cyc)], tg); c += 1; tg += 1.1
+    if i > 0:
+        pose(other, "mira" if other == "G" else "encoger", st + 0.2)
+
+# cigarette smoke (loops while the bad robot is on screen)
+for k in range(5):
+    j(f'tl.fromTo("#sm{k}",{{y:0,x:0,opacity:0,scale:0.4}},{{keyframes:[{{opacity:0.7,duration:0.3}},{{opacity:0,duration:1.1}}],y:-150,x:{20 + 12 * k},scale:1.6,duration:1.4,repeat:{int(TOTAL / 1.4) + 1},ease:"none"}},{0.28 * k:.3f});')
+
+# lip sync per robot (25 fps loudness)
+def env(v):
+    hop = SR // 25
+    en = np.array([np.sqrt(np.mean(v[k:k + hop] ** 2)) for k in range(0, len(v) - hop, hop)])
+    ref = np.percentile(en[en > 1e-4], 90) if np.any(en > 1e-4) else 1
+    mo = np.clip((en / ref - 0.12) / 0.75, 0, 1)
+    return np.round(np.maximum(mo, np.concatenate([[0], mo[:-1]]) * 0.55), 2)
+j("const MOG=[" + ",".join(f"{v:g}" for v in env(vg)) + "];const MOB=[" + ",".join(f"{v:g}" for v in env(vb)) + "];const LS={t:0};")
+j(f'tl.to(LS,{{t:{TOTAL},duration:{TOTAL},ease:"none",onUpdate:()=>{{const f=Math.round(LS.t*25);G.mouth=MOG[f]||0;B.mouth=MOB[f]||0;rigG();rigB();}}}},0);')
+bt = 1.5
+while bt < TOTAL - 0.3:
+    for var in ("G", "B"):
+        j(f'tl.fromTo({var},{{blink:0}},{{blink:1,duration:0.06,yoyo:true,repeat:1,onUpdate:rig{var},immediateRender:false}},{bt + (0.6 if var == "B" else 0):.3f});')
+    bt += 2.7
+j(f'tl.fromTo([G,B],{{bob:0}},{{bob:-10,duration:0.7,ease:"sine.inOut",yoyo:true,repeat:{int(TOTAL / 0.7) + 1},onUpdate:()=>{{rigG();rigB();}}}},0);')
+
+# ------------------------------------------------------------------ captions (chunks of <=4 words, hero in accent)
+caps = []
+for i, L in enumerate(lines):
+    if i == 0: continue   # the hook line lives in the big hook text
+    words = L["text"].split(); hero = L.get("hero", "")
+    col = ACC if L["who"] == "bueno" else MAL
+    chunks = [list(range(a, min(len(words), a + 4))) for a in range(0, len(words), 4)]
+    for ci, ch in enumerate(chunks):
+        cid = f"c{i}_{ci}"
+        spans = "".join(f'<span id="{cid}w{k}" class="cw" style="{"color:" + col if words[k].strip("¿?¡!.,") .lower() == hero.lower() else ""}">{e(words[k])}</span> ' for k in ch)
+        caps.append(f'<div id="{cid}" class="cap">{spans}</div>')
+        a = max(L["start"] + 0.02, L["wt"][ch[0]] - 0.05)
+        b = L["wt"][chunks[ci + 1][0]] - 0.05 if ci + 1 < len(chunks) else L["end"] - 0.02
+        j(f'tl.fromTo("#{cid}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.12,ease:"power3.out"}},{a:.3f});')
+        j(f'tl.set("#{cid}",{{opacity:0}},{b:.3f});')
+        for k in ch:
+            j(f'tl.fromTo("#{cid}w{k}",{{opacity:0.25,scale:0.9}},{{opacity:1,scale:1,duration:0.1,ease:"back.out(2)"}},{L["wt"][k]:.3f});')
+
+# ------------------------------------------------------------------ top panel scenes
+tops = []
+def top_scene(i, L):
+    sid = f"t{i}"; d = L.get("data", {}); kind = L.get("top"); st, en = L["start"], L["end"]
+    if kind == "code":
+        rows = d.get("code", [])
+        body = "".join(f'<div class="cl" id="{sid}l{k}"><span class="ln">{k + 1:02d}</span>{r}</div>' for k, r in enumerate(rows))
+        tops.append(f'<div id="{sid}" class="ts"><div class="tbar"><i></i><i></i><i></i><b>{e(d.get("file", "reel.html"))}</b></div><div class="code">{body}</div></div>')
+        for k in range(len(rows)):
+            j(f'tl.fromTo("#{sid}l{k}",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:0.22,ease:"none"}},{st + 0.05 + k * (en - st - 0.3) / max(1, len(rows)):.3f});')
+    elif kind == "prompt":
+        img = d.get("screen", "render")
+        tops.append(f'''<div id="{sid}" class="ts"><div class="prompt"><span class="pr">›</span><span id="{sid}p" class="ptxt">{e(d.get("prompt", ""))}</span></div>
+        <div class="phone"><div class="scr" id="{sid}s" style="background-image:url(assets/img/screens/{img}.jpg)"></div><div class="pbar"><i id="{sid}b"></i></div><div class="pct" id="{sid}n">0%</div></div></div>''')
+        j(f'tl.fromTo("#{sid}p",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:{min(1.0, (en - st) * 0.35):.2f},ease:"steps(24)"}},{st + 0.05:.3f});')
+        r0 = st + min(1.0, (en - st) * 0.35) + 0.1
+        j(f'tl.fromTo("#{sid}s",{{clipPath:"inset(0 0 100% 0)"}},{{clipPath:"inset(0 0 0% 0)",duration:{en - r0 - 0.1:.2f},ease:"power1.inOut"}},{r0:.3f});')
+        j(f'tl.fromTo("#{sid}b",{{width:"0%"}},{{width:"100%",duration:{en - r0 - 0.1:.2f},ease:"power1.inOut"}},{r0:.3f});')
+        j(f'(function(){{const o={{v:0}};tl.to(o,{{v:100,duration:{en - r0 - 0.1:.2f},ease:"power1.inOut",onUpdate:()=>{{document.getElementById("{sid}n").textContent=Math.round(o.v)+"%"}}}},{r0:.3f});}})();')
+    elif kind == "secret":
+        tops.append(f'<div id="{sid}" class="ts sec"><div class="lock"><svg width="170" height="190" viewBox="0 0 170 190"><path d="M40 85 V60 a45 45 0 0 1 90 0 V85" fill="none" stroke="#E5484D" stroke-width="18"/><rect x="15" y="80" width="140" height="105" rx="22" fill="#E5484D"/><circle cx="85" cy="128" r="14" fill="#141518"/></svg></div><div class="q" id="{sid}q">{e(d.get("text", "LO QUE NADIE CUENTA"))}</div><div class="blur"></div></div>')
+        j(f'tl.fromTo("#{sid}q",{{x:-8}},{{x:8,duration:0.05,yoyo:true,repeat:{int((en - st) / 0.05)},ease:"steps(1)"}},{st:.3f});')
+    elif kind == "lint":
+        items = d.get("items", [])
+        rows = "".join(f'<div class="li" id="{sid}i{k}"><span class="bx" id="{sid}x{k}">✓</span>{e(it)}</div>' for k, it in enumerate(items))
+        tops.append(f'<div id="{sid}" class="ts"><div class="lt">{e(d.get("title", "REVISIÓN AUTOMÁTICA"))}</div>{rows}</div>')
+        for k in range(len(items)):
+            at = st + 0.2 + k * (en - st - 0.5) / max(1, len(items))
+            j(f'tl.fromTo("#{sid}i{k}",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:0.25,ease:"expo.out"}},{at:.3f});')
+            j(f'tl.fromTo("#{sid}x{k}",{{scale:0,backgroundColor:"#333"}},{{scale:1,backgroundColor:"{GOOD}",duration:0.3,ease:"back.out(3)"}},{at + 0.2:.3f});')
+    elif kind == "cta":
+        kw = cfg.get("keyword", "MÁQUINA")
+        tops.append(f'<div id="{sid}" class="ts cta"><div class="cmt"><div class="av"></div><div><b>tú</b><p id="{sid}k">{e(kw)}</p></div></div><div class="fol" id="{sid}f">+ Seguir a @brcstudio.es</div></div>')
+        j(f'tl.fromTo("#{sid}k",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:0.5,ease:"steps(8)"}},{st + 0.3:.3f});')
+        j(f'tl.fromTo("#{sid}f",{{scale:0.6,opacity:0}},{{scale:1,opacity:1,duration:0.35,ease:"back.out(2.5)"}},{st + 0.9:.3f});')
+    else:
+        tops.append(f'<div id="{sid}" class="ts"></div>')
+    j(f'tl.fromTo("#{sid}",{{opacity:0,scale:0.96}},{{opacity:1,scale:1,duration:0.2,ease:"power3.out"}},{st - 0.05:.3f});')
+    j(f'tl.set("#{sid}",{{opacity:0}},{en - 0.03:.3f});')
+for i, L in enumerate(lines):
+    if i > 0: top_scene(i, L)
+
+wav(os.path.join(ROOT, "assets/audio/fx.wav"), fx)
+
+page = f'''<!doctype html>
+<html lang="es" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
+<script src="assets/js/gsap.min.js"></script>
+<style>
+@font-face{{font-family:"Cal Sans";src:url("assets/fonts/calsans.woff2") format("woff2");}}
+@font-face{{font-family:"BRC Mono";src:url("assets/fonts/jbmono.woff2") format("woff2");}}
+@font-face{{font-family:"BRC Inter";src:url("assets/fonts/inter700.woff2") format("woff2");font-weight:700;}}
+@font-face{{font-family:"BRC Display";src:url("assets/fonts/anton.woff2") format("woff2");}}
+@font-face{{font-family:"BRC Display";src:url("assets/fonts/anton-ext.woff2") format("woff2");unicode-range:U+0100-02AF;}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
+#root{{position:relative;width:100%;height:100%;font-family:"BRC Inter",sans-serif;color:{INK};overflow:hidden}}
+#bg{{position:absolute;inset:0;background:{PAPER};background-image:linear-gradient(#14151809 2px,transparent 2px),linear-gradient(90deg,#14151809 2px,transparent 2px);background-size:90px 90px}}
+#grain{{position:absolute;inset:0;background:url(assets/img/grain.png);opacity:.25;mix-blend-mode:multiply;z-index:70;pointer-events:none}}
+#top{{position:absolute;left:30px;top:40px;width:1020px;height:860px;border-radius:44px;background:#141518;border:6px solid {INK};box-shadow:0 18px 0 {INK}22;z-index:10;overflow:hidden}}
+.ts{{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}}
+.tbar{{position:absolute;top:0;left:0;right:0;height:70px;background:#1f2026;display:flex;align-items:center;gap:12px;padding:0 26px}}
+.tbar i{{width:18px;height:18px;border-radius:50%;background:#444}} .tbar i:first-child{{background:#E5484D}} .tbar b{{margin-left:16px;font:700 26px "BRC Mono";color:#aaa}}
+.code{{position:absolute;top:100px;left:34px;right:34px;font:700 34px/1.65 "BRC Mono";color:#d8d8e0}}
+.cl{{white-space:nowrap}} .ln{{color:#555;margin-right:26px}} .k{{color:{ACC}}} .s{{color:{GOOD}}} .c{{color:#E8B23A}}
+.prompt{{width:900px;background:#1f2026;border:3px solid #333;border-radius:24px;padding:22px 28px;font:700 36px "BRC Mono";display:flex;gap:18px;margin-bottom:30px}}
+.pr{{color:{ACC}}} .ptxt{{color:#fff}}
+.phone{{position:relative;width:330px;height:560px;border-radius:40px;border:8px solid #2a2b31;background:#000;overflow:hidden}}
+.scr{{position:absolute;inset:0;background-size:cover;background-position:center}}
+.pbar{{position:absolute;left:0;right:0;bottom:0;height:10px;background:#333}} .pbar i{{display:block;height:100%;background:{ACC}}}
+.pct{{position:absolute;right:-150px;bottom:20px;font:400 70px "BRC Display";color:{ACC}}}
+.sec .lock{{margin-bottom:30px}} .sec .q{{font:400 110px/1 "BRC Display";color:{MAL};text-align:center;width:900px}}
+.lt{{font:700 34px "BRC Mono";color:#888;letter-spacing:.1em;margin-bottom:34px}}
+.li{{display:flex;align-items:center;gap:26px;width:820px;font:700 52px "BRC Inter";margin:16px 0;opacity:0}}
+.bx{{width:70px;height:70px;border-radius:18px;display:grid;place-items:center;font:700 46px "BRC Inter";color:#fff}}
+.cta .cmt{{display:flex;gap:26px;align-items:center;background:#fff;color:{INK};border-radius:34px;padding:26px 40px;border:5px solid {INK}}}
+.cta .av{{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff6a8a)}}
+.cta b{{font:700 34px "BRC Inter";opacity:.6}} .cta p{{font:400 120px/1 "BRC Display";color:{ACC}}}
+.fol{{margin-top:40px;font:700 46px "BRC Inter";background:{ACC};color:#fff;padding:18px 40px;border-radius:24px;opacity:0}}
+.cap{{position:absolute;left:0;right:0;top:930px;text-align:center;font:400 96px/1.05 "BRC Display";text-transform:uppercase;color:{INK};opacity:0;z-index:40;padding:0 40px;-webkit-text-stroke:0}}
+.cw{{display:inline-block}}
+.wr{{position:absolute;width:{RW}px;height:{RH}px;transform-origin:{FACE[0]}px {FACE[1]}px;z-index:30}} .wr svg{{width:{RW}px;height:{RH}px}}
+#hookt{{position:absolute;left:0;right:0;top:110px;text-align:center;font:400 190px/0.95 "BRC Display";color:#fff;-webkit-text-stroke:10px {INK};paint-order:stroke fill;z-index:65;text-shadow:0 14px 0 {INK}}}
+#hookt small{{display:block;font:400 64px/1.05 "BRC Display";margin-top:22px;color:#fff;-webkit-text-stroke:7px {INK};padding:0 60px}}
+#fist{{position:absolute;left:640px;top:990px;width:300px;height:265px;z-index:55;opacity:0;transform-origin:150px 60px}}
+#glass{{position:absolute;inset:0;z-index:50;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff40 38%,transparent 46%,transparent 60%,#ffffff26 64%,transparent 68%);opacity:0}}
+#crack{{position:absolute;left:660px;top:860px;width:420px;height:420px;z-index:52;opacity:0;transform-origin:120px 140px}}
+.ring{{position:absolute;left:700px;top:920px;width:160px;height:160px;border-radius:50%;border:8px solid #ffffffcc;z-index:51;opacity:0}}
+#fog{{position:absolute;left:330px;top:1000px;width:420px;height:240px;border-radius:50%;background:radial-gradient(#ffffffcc,#ffffff00 70%);z-index:51;opacity:0}}
+#pole{{position:absolute;left:{SIDE["B"][0] + RW / 2 - 140:.0f}px;top:0;width:26px;height:1700px;background:linear-gradient(90deg,#888,#eee 40%,#999);border:4px solid {INK};border-radius:13px;transform-origin:50% 0%;z-index:29}}
+.sm{{position:absolute;width:46px;height:46px;border-radius:50%;background:#c9c9c9;opacity:0}}
+#smoke{{position:absolute;left:{FACE[0] + 105}px;top:{FACE[1] + 95}px;width:1px;height:1px}}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
+<div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
+  <div id="bg"></div>
+  <div id="top">{"".join(tops)}</div>
+  <div id="pole"></div>
+  {"".join(caps)}
+  <div id="wG" class="wr">{M.svg(ACC, "g")}</div>
+  <div id="wB" class="wr">{evil_svg()}<div id="smoke">{"".join(f'<div class="sm" id="sm{k}"></div>' for k in range(5))}</div></div>
+  <div id="glass"></div><div id="fog"></div>
+  <div class="ring" id="ring0"></div><div class="ring" id="ring1"></div>
+  <svg id="crack" viewBox="0 0 420 420"><g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9">
+   <path d="M120 140 L40 60 M120 140 L230 90 L330 40 M120 140 L260 210 L400 230 M120 140 L150 300 L120 410 M120 140 L20 220 M230 90 L250 20 M260 210 L300 330"/></g></svg>
+  <svg id="fist" viewBox="0 0 260 230"><g stroke="#141518" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="40" width="220" height="170" rx="56" fill="#fff"/>
+   <path d="M78 44 v70 M132 40 v74 M186 44 v70" fill="none"/>
+   <path d="M30 150 q60 -26 120 6" fill="none"/><rect x="40" y="196" width="180" height="30" rx="12" fill="#7C5CFF"/></g></svg>
+  <div id="hookt">{e(hook.get("text", "¿ESTÁS AHÍ?"))}<small>{e(hook.get("sub", ""))}</small></div>
+  <div id="grain"></div>
+</div>
+<audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
+<audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="0.9"></audio>
+</div>
+<script>
+{rig_js("g", "G")}
+{rig_js("b", "B")}
+const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(JS)}
+rigG(); rigB();
+window.__timelines = window.__timelines || {{}};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script></body></html>'''
+open(os.path.join(ROOT, "index.html"), "w").write(page)
+json.dump({"total": TOTAL, "scenes": [{"start": L["start"], "dur": round(L["end"] - L["start"], 3), "hero_t": L["start"]} for L in lines]},
+          open(os.path.join(ROOT, "timing.json"), "w"), indent=1)
+print("built (ugc)", TOTAL, "s")
