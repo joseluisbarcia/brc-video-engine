@@ -36,7 +36,7 @@ def main():
         if y - x > gap:
             probs.append(f"{y - x:.1f} s sin re-gancho entre {x:.1f} y {y:.1f} s")
     last = norm(beats[-1][1])
-    if cfg.get("loop_end", True) and not re.search(r"(:|,|\.\.\.|…)\s*$", beats[-1][1].strip()):
+    if cfg.get("loop_end", False) and not re.search(r"(:|,|\.\.\.|…)\s*$", beats[-1][1].strip()):
         probs.append("la última frase no deja el bucle abierto hacia el inicio (termina en ':' / ',' / '…')")
     if "sigueme" not in last and "comenta" not in last:
         probs.append("la última frase no pide follow + comentario")

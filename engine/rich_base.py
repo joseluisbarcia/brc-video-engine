@@ -427,7 +427,7 @@ CSS = """
 .bigcount small{font:700 28px "BRC Mono";letter-spacing:.1em;margin-top:6px;background:#141518;color:#fff;padding:6px 14px;border-radius:10px}
 .draw{position:absolute;left:0;top:0;pointer-events:none}
 .chev{position:absolute;width:48px;height:48px;border-left:9px solid;border-top:9px solid;transform:rotate(45deg);opacity:0;border-radius:4px}
-.bigcheck{position:absolute;width:140px;height:140px;border-radius:50%;display:grid;place-items:center;border:5px solid #141518;box-shadow:6px 7px 0 #141518;opacity:0}
+.bigcheck{position:absolute;z-index:47;width:140px;height:140px;border-radius:50%;display:grid;place-items:center;border:5px solid #141518;box-shadow:6px 7px 0 #141518;opacity:0}
 .bigcheck svg{width:96px;height:96px} .bigcheck path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
 .dsh{position:relative;background:transparent !important}
 .dsh::before{content:"";position:absolute;inset:0;transform:translate(20px,24px);border-radius:inherit;z-index:-2;pointer-events:none;

@@ -88,7 +88,7 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 ## Dos series (desde el 11-nov; 3 vídeos al día en TikTok desde el 12-nov)
 - Franjas de TikTok: **15:00** pilar A, **21:00** pilar B y **18:00** alterna (día del mes par → A, impar → B).
 - **Serie robot** (pilar A): recursos gratis (repos, herramientas y webs gratis para negocios). Plantilla `base` con el robot.
-- **Serie negra** (pilar B hasta el 14-nov; desde el 15-nov ver "Serie elegante" al final): creación de vídeos con Claude (el motor, Claude Code, skills, trucos). Plantilla `dark` con `"bg": "black"`: fondo negro puro, dorado como acento, SIN robot. Mismas reglas de gancho, re-ganchos y bucle. No usar el robot en esta serie.
+- **Serie negra** (pilar B hasta el 14-nov; desde el 15-nov ver "Serie elegante" al final): creación de vídeos con Claude (el motor, Claude Code, skills, trucos). Plantilla `dark` con `"bg": "black"`: fondo negro puro, dorado como acento, SIN robot. Mismas reglas de gancho y re-ganchos (sin bucle final). No usar el robot en esta serie.
 
 ## Serie C · "Reto 1.000" (desde el 12-nov, libertad creativa de Jose)
 - Episodio diario a las 21:00 en TikTok + IG: "esta cuenta la lleva Claude", con los seguidores REALES del día en la tarjeta `profile` de la escena 0 (from = to = cifra real). Plantilla base, robot como narrador, palabra RETO, recurso brcstudio.es/r/reto. Detalle, episodios y presupuesto: doc del proyecto `claude/serie-reto-1000.md`.
@@ -130,11 +130,12 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Copy: la palabra de búsqueda al principio de la descripción y en el texto del gancho; 5 hashtags revisados (nada pegado ni sin `#`).
 - A los 7 días: métricas de Metricool a `resultados/metricas.md` del proyecto (IGRE28 % que pasa de 3 s, IGRE24 tiempo medio, IGRE12 guardados; TikTok TKPO15, TKPO13, TKPO16, TKPO21).
 
-## Ganchos continuos y bucle final (todos los vídeos)
+## Ganchos continuos (todos los vídeos) · SIN bucle final (13-nov)
 - Re-gancho hablado como mucho cada ~5–6 s: pregunta ("¿Y el tres?", "¿Cuánto cuesta?"), bucle abierto ("Pero falta lo mejor", "el cuatro es el bueno"), cuenta atrás o "atento". `tools/hooklint.py` lo comprueba en cada render (aviso en el log de Actions).
 - Cada pregunta o bucle abierto se cierra después: nada de suspense sin respuesta.
 - **Final sin hueco (12-nov noche, feedback de Jose: "queda mucho espacio en blanco al final")**: la escena del CTA dura la voz + 0,35 s (`END_HOLD`, antes 1 s) y `loop_end.sh` funde en 0,25 s y mantiene el fotograma 0 solo 0,15 s (antes 0,35 + 0,5). Objetivo: menos de 0,8 s de silencio al final; compruébalo con silencedetect en cada vídeo.
-- Bucle final: la última frase termina abierta (":" o "…", p. ej. "Y recuerda:", "Porque ya sabes:") para enlazar con la frase del gancho, y `tools/loop_end.sh` funde el último fotograma con el fotograma 0 (+0,15 s). Se desactiva con `"loop_end": false` en el guion.
+- **Bucle final ELIMINADO (13-nov, Jose: "no funciona porque nunca enlaza con la frase inicial")**: no se usa en ningún vídeo nuevo. `loop_end` vale `false` por defecto (render.yml y hooklint); la última frase cierra con el CTA y no hay fundido al fotograma 0. Solo si Jose lo pide expresamente: `"loop_end": true`.
+- **Checks por encima del número (13-nov)**: el check grande verde (`fx: check`, `.bigcheck`, z-index 47) siempre queda encima del chip numerado del capítulo (`.chip0`, z-index 45), nunca tapado por él.
 - Frases largas: el titular se reduce solo (52/46 px; 42 px en la escena del CTA) para no pisar la tarjeta.
 
 ## Capa rica (plantilla base, nov 2026 — referencia @adilet.fndr, ~3 eventos visuales/s)
@@ -166,6 +167,6 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Guion: plantilla dark con `"palette": "ambar"` (sin `bg`, sin `brand`, sin `speed` ni `voice_settings`): el motor pone fondo, acentos, SFX "clean" y la voz.
 - Voz: Salva de ElevenLabs SIN acelerar (Jose: "la voz está perfecta" así): speed 1.0, stability 0.50, style 0.25, pausas internas recortadas a 0,30 s.
 - **Móviles con contenido real, nunca tarjetas vacías** (Jose): las tarjetas `machine` y `ficha` muestran en el móvil un fotograma real de uno de nuestros reels (engine/assets/img/screens: render, publicar, cta, analizador; anatomy/repos/plugins llevan el robot, no usarlas en esta serie) con la interfaz de la app (corazón, comentarios, compartir, @brcstudio.es, texto y barra de progreso). `data.screen` elige la imagen y `data.screen_caption` el texto del post; en `machine` el render "revela" la imagen de arriba abajo con la barra. Para añadir pantallas: fotograma 540×960 de un reel nuestro con ffmpeg a esa carpeta.
-- Sin emojis de robot (follow_toast "Sígueme para más"). Mismo ritmo, re-ganchos, bucle y CTA "Sígueme y comenta PALABRA".
+- Sin emojis de robot (follow_toast "Sígueme para más"). Mismo ritmo, re-ganchos y CTA "Sígueme y comenta PALABRA".
 - En publicaciones.md, pilar "B-elegante".
 - Evaluación: a la semana, comparar en TikTok la serie elegante con la del robot (% que pasa de 3 s, tiempo medio, seguidores). Lo que gane va a IG con la tarea de siempre y en ~2 semanas pasa a ser la identidad de BRC Studio.
