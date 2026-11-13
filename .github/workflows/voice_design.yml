@@ -1,0 +1,46 @@
+name: Voice design
+
+# Genera muestras de voces nuevas (ElevenLabs Voice Design) para cada voices/*.json que cambie
+# y las publica en brc-renders/v/voices/ para escucharlas desde el móvil.
+on:
+  push:
+    branches: [main]
+    paths: ["voices/*.json"]
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "voices/<nombre>.json"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Design
+        run: |
+          if [ -n "${{ inputs.file }}" ]; then files="${{ inputs.file }}"; else
+            files=$(git diff --name-only HEAD~1 HEAD -- 'voices/*.json'); fi
+          for f in $files; do [ -f "$f" ] && python3 tools/voice_design.py "$f"; done
+      - name: Publish to brc-renders
+        env:
+          RENDERS_TOKEN: ${{ secrets.RENDERS_TOKEN }}
+        run: |
+          ls renders/voices/* >/dev/null 2>&1 || exit 0
+          git clone -q --depth 1 "https://x-access-token:${RENDERS_TOKEN}@github.com/joseluisbarcia/brc-renders.git" pub
+          mkdir -p pub/v/voices && cp renders/voices/* pub/v/voices/
+          cd pub
+          git config user.name "brc-render-bot"; git config user.email "actions@users.noreply.github.com"
+          git add v; git diff --cached --quiet && exit 0
+          git commit -qm "voices ${GITHUB_SHA::7}"; git push -q origin HEAD:main
+          sha=$(git rev-parse HEAD)
+          for m in v/voices/*; do echo "PUBLIC https://raw.githubusercontent.com/joseluisbarcia/brc-renders/$sha/$m"; done | tee -a "$GITHUB_STEP_SUMMARY"

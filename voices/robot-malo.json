@@ -1,0 +1,8 @@
+{
+  "text": "¿Pagar trescientos euros por un reel? Eso es de pringados, colega. Yo te lo hago con una línea de código mientras me bebo una lata de aceite de motor. Y encima te queda mejor que al listillo de tu editor. Venga, humano, apunta, que no lo pienso repetir.",
+  "filter": "robot",
+  "designs": [
+    {"name": "rasposa", "seed": 7, "description": "Middle-aged man from Spain with a strong Castilian Spanish accent. Gravelly, raspy, hoarse voice, slightly nasal, mid-low pitch. Cocky, sarcastic, arrogant and cheeky, like a street hustler in a Madrid bar. Confident, punchy delivery at normal speed, with a smug laugh in the voice. Slight metallic, robotic edge. Clean studio recording."},
+    {"name": "nasal", "seed": 21, "description": "Man from Spain, Castilian Spanish accent, adult. Very nasal, brassy, loud voice with a raspy edge, medium pitch. Rude, provocative, mocking and full of attitude, like a cartoon antihero who thinks he is better than everyone. Fast-talking but clear, normal speed, never rushed. Slightly tinny, mechanical timbre. Clean studio recording."}
+  ]
+}
