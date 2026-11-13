@@ -1,0 +1,142 @@
+{
+ "id": "2026-11-15-agentes-gratis-01",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "checklist_title": "3 AGENTES GRATIS",
+ "follow_toast": {"at": 6.0, "text": "Sígueme para más 🤖", "hold": 2.2},
+ "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+ "source": "Estructura E2 (lista gratis, 'el tres es mi favorito'). Estrellas, licencia y actividad con la API de búsqueda de GitHub el 13-nov-2026: browser-use 120.857 MIT; langgenius/dify 161.060 (Dify Open Source License, Apache 2.0 con condiciones); harry0703/MoneyPrinterTurbo 142.949 MIT. Funciones de cada README: Browser Use = agente que hace una tarea en un navegador real (demo: reservar un examen de conducir), librería gratis MIT, modelo de pago o local con Ollama; Dify = plataforma para crear asistentes y agentes con flujos visuales y RAG con PDF y documentos, Community Edition autoalojada; MoneyPrinterTurbo = de un tema o palabra clave genera guion, imágenes, subtítulos y música y monta un vídeo corto (9:16), admite Ollama y Edge TTS gratis.",
+ "scenes": [
+  {
+   "label": "// gratis",
+   "chapter": "el gancho",
+   "text": "Tres agentes de IA gratis que trabajan por ti.",
+   "tts": "Tres agentes de IA gratis que trabajan por ti.",
+   "hero": "gratis",
+   "card": "versus",
+   "stamp": {"text": "GRATIS", "at": 0.35, "color": "good", "rot": -7, "hold": 1.6},
+   "poses": [["start", "señalar"], ["hero", "sorpresa"]],
+   "data": {
+    "bad": {"tag": "A MANO", "title": "Webs · Dudas · Vídeos", "hero": "Horas cada semana", "flag": "⏱ TU TIEMPO"},
+    "good": {"tag": "GRATIS", "title": "3 repos de GitHub", "hero": "Lo hace un agente", "flag": "✓ 0 €"}
+   },
+   "beats": [
+    {"at": "agentes", "fx": "sticker", "text": "3", "sub": "agentes gratis", "x": 880, "y": 560, "color": "accent", "rot": 9, "hold": 1.4},
+    {"at": "trabajan", "fx": "zoom", "k": 1.06},
+    {"at": "ti.", "fx": "underline", "box": [180, 300, 720, 120], "color": "accent"}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Navega por ti",
+   "check": "Tareas en webs",
+   "text": "Uno: Browser Use. Le das una tarea y navega por ti. ¿Y el dos?",
+   "tts": "Uno: Bráuser Iús. Le das una tarea y navega por ti. ¿Y el dos?",
+   "hero": "Browser Use.",
+   "card": "repo2",
+   "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pensar"]],
+   "data": {
+    "owner": "browser-use",
+    "name": "browser-use",
+    "desc": "Agente que usa un navegador real: le das una tarea y la hace, como reservar una cita.",
+    "stars": 120000,
+    "license": "MIT",
+    "lang": "Python",
+    "alt": "Hacerlo a mano",
+    "new_sub": "código abierto"
+   },
+   "beats": [
+    {"at": "tarea", "fx": "sticker", "text": "Reserva citas", "sub": "en webs reales", "x": 860, "y": 560, "color": "good", "rot": 8, "hold": 1.6},
+    {"at": "navega", "fx": "zoom", "k": 1.08},
+    {"at": "navega", "fx": "check", "x": 900, "y": 470, "color": "good"},
+    {"at": "dos?", "fx": "shake"},
+    {"at": "dos?", "fx": "pose", "pose": "pensar"}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tu asistente",
+   "check": "Responde con tus PDF",
+   "text": "Dos: Dify. Tu asistente, con tus PDF y documentos. Y el tres es mi favorito.",
+   "tts": "Dos: Difái. Tu asistente, con tus pe de efes y documentos. Y el tres es mi favorito.",
+   "hero": "Dify.",
+   "card": "repo2",
+   "poses": [["start", "explica"], ["hero", "señalar"], ["end", "guiño"]],
+   "data": {
+    "owner": "langgenius",
+    "name": "dify",
+    "desc": "Crea asistentes y agentes con flujos visuales y tus propios documentos.",
+    "stars": 161000,
+    "license": "Licencia Dify",
+    "lang": "Python",
+    "alt": "Chatbot de pago",
+    "new_sub": "en tu servidor"
+   },
+   "beats": [
+    {"at": "asistente,", "fx": "zoom", "k": 1.07},
+    {"at": "documentos.", "fx": "sticker", "text": "PDF", "sub": "y documentos", "x": 840, "y": 560, "color": "accent", "rot": -7, "hold": 1.2},
+    {"at": "documentos.", "fx": "check", "x": 900, "y": 470, "color": "good"},
+    {"at": "favorito.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tus vídeos",
+   "check": "Vídeos desde un tema",
+   "text": "Tres: MoneyPrinterTurbo. Le das un tema y te monta el vídeo.",
+   "tts": "Tres: Mani Prínter Turbo. Le das un tema y te monta el vídeo.",
+   "hero": "MoneyPrinterTurbo.",
+   "card": "repo2",
+   "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
+   "data": {
+    "owner": "harry0703",
+    "name": "MoneyPrinterTurbo",
+    "desc": "De un tema a un vídeo corto: guion, imágenes, subtítulos y música. En vertical.",
+    "stars": 142000,
+    "license": "MIT",
+    "lang": "Python",
+    "alt": "Editor de vídeo",
+    "new_sub": "código abierto"
+   },
+   "beats": [
+    {"at": "hero", "fx": "stamp", "text": "MI FAVORITO", "x": 800, "y": 590, "color": "accent", "rot": -7, "size": 72, "hold": 1.6},
+    {"at": "tema", "fx": "zoom", "k": 1.07},
+    {"at": "monta", "fx": "sticker", "text": "Guion + música", "sub": "y subtítulos", "x": 860, "y": 560, "color": "good", "rot": 7, "hold": 1.2},
+    {"at": "vídeo.", "fx": "confetti", "x": 540, "y": 700}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "La pega",
+   "check": "IA local con Ollama",
+   "text": "¿La pega? Necesitan una IA. Con Ollama, también gratis.",
+   "tts": "¿La pega? Necesitan una IA. Con Olama, también gratis.",
+   "hero": "Ollama,",
+   "card": "term",
+   "poses": [["start", "encoger"], ["hero", "señalar"], ["end", "celebra"]],
+   "data": {"file": "tu ordenador", "cmd": "ollama serve", "lines": ["browser-use", "dify", "MoneyPrinterTurbo"], "ok": "IA local: 0 € al mes"},
+   "beats": [
+    {"at": "pega?", "fx": "shake"},
+    {"at": "Necesitan", "fx": "pose", "pose": "pensar"},
+    {"at": "hero", "fx": "zoom", "k": 1.06},
+    {"at": "también", "fx": "stamp", "text": "0 €", "x": 780, "y": 1110, "color": "good", "rot": -8, "size": 70, "hold": 1.2}
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Los tres son gratis. Sígueme y comenta AGENTES y te mando los enlaces. Y recuerda:",
+   "tts": "Los tres son gratis. Sígueme y comenta AGENTES y te mando los enlaces. Y recuerda:",
+   "hero": "AGENTES",
+   "card": "cta",
+   "poses": [["start", "arriba"]],
+   "data": {"keyword": "AGENTES", "commenter": "tu_negocio", "doc": "3 agentes de IA gratis", "doc_sub": "Enlaces y cómo empezar", "tagline": "IA para negocios"},
+   "beats": [
+    {"at": "son", "fx": "check", "x": 900, "y": 470, "color": "good"},
+    {"at": "comenta", "fx": "zoom", "k": 1.06},
+    {"at": "enlaces.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"},
+    {"at": "recuerda:", "fx": "shake"}
+   ]
+  }
+ ]
+}
