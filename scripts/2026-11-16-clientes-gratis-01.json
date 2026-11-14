@@ -18,7 +18,7 @@
    "stamp": {"text": "GRATIS", "at": 0.35, "color": "good", "rot": -7, "hold": 1.6},
    "poses": [["start", "señalar"], ["hero", "sorpresa"]],
    "data": {
-    "bad": {"tag": "DE PAGO", "title": "Salesforce · Zendesk · DocuSign", "hero": "Cuota cada mes", "flag": "💸 POR USUARIO"},
+    "bad": {"tag": "DE PAGO", "title": "CRM · Soporte · Firmas", "hero": "Cuota cada mes", "flag": "💸 POR USUARIO"},
     "good": {"tag": "GRATIS", "title": "3 repos de GitHub", "hero": "Lo mismo, tuyo", "flag": "✓ 0 € EN LICENCIAS"}
    },
    "beats": [
@@ -57,7 +57,7 @@
   {
    "block": "step",
    "title": "Atiende en un sitio",
-   "check": "WhatsApp, Instagram y email",
+   "check": "Una sola bandeja",
    "text": "Dos: Chatwoot. WhatsApp, Instagram y email en una bandeja. Y el tres te encantará.",
    "tts": "Dos: Chat-wut. Wasap, Instagram e imeil en una bandeja. Y el tres te encantará.",
    "hero": "Chatwoot.",
