@@ -114,6 +114,7 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 ## Recurso gratis de cada vídeo
 - Plantilla HTML del PDF (1 página, fondo crema, tarjetas, logo brc): `tools/recurso_template.html`. Se imprime a PDF con Playwright (`page.pdf`, A4, printBackground).
 - PDF en Drive, carpeta "Recursos Gratis", acceso "cualquiera con el enlace".
+- **Nombre del PDF = PALABRA CLAVE primero (14-nov, Jose)**: `PALABRA - Título - BRC Studio.pdf` (p. ej. `MAQUINA - Prompt de la maquina de videos - BRC Studio.pdf`), y "PALABRA CLAVE: X" arriba en la primera página. Un PDF por palabra clave: si el CTA promete algo, el PDF tiene que existir antes de publicar.
 - Enlace para compartir: `https://brcstudio.es/r/<slug>` (repo brcstudio-web). Muestra la miniatura de BRC Studio y lleva al PDF.
 - Alta de un recurso: añadir `"<slug>": {"title", "url"}` a `recursos.json` de brcstudio-web y hacer commit con `[skip netlify]` (no gasta deploy).
 
