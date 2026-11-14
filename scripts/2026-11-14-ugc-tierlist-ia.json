@@ -1,0 +1,169 @@
+{
+ "type": "ugc",
+ "keyword": "OPINIÓN",
+ "hook": {
+  "trick": "split"
+ },
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "La mejor IA para cada tarea. De peor a mejor.",
+   "hero": "mejor",
+   "top": "tier",
+   "data": {
+    "cat": "¿Cuál es la mejor?",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Para estudiar: ChatGPT, malo. Gemini, bueno. NotebookLM, excelente.",
+   "hero": "NotebookLM,",
+   "top": "tier",
+   "data": {
+    "cat": "Estudiar",
+    "items": [
+     [
+      "ChatGPT",
+      "malo"
+     ],
+     [
+      "Gemini",
+      "bueno"
+     ],
+     [
+      "NotebookLM",
+      "excelente"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#4285F4",
+     "#5f6368"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Páginas web: WordPress, no. Wix, sí. Lovable, perfecto.",
+   "hero": "Lovable,",
+   "top": "tier",
+   "data": {
+    "cat": "Páginas web",
+    "items": [
+     [
+      "WordPress",
+      "no"
+     ],
+     [
+      "Wix",
+      "sí"
+     ],
+     [
+      "Lovable",
+      "perfecto"
+     ]
+    ],
+    "colors": [
+     "#21759b",
+     "#111111",
+     "#ff4f7b"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Vídeos: Sora, horrible. Kling, perfecto. Higgsfield, espectacular.",
+   "hero": "Higgsfield,",
+   "top": "tier",
+   "data": {
+    "cat": "Vídeos",
+    "items": [
+     [
+      "Sora",
+      "horrible"
+     ],
+     [
+      "Kling",
+      "perfecto"
+     ],
+     [
+      "Higgsfield",
+      "espectacular"
+     ]
+    ],
+    "colors": [
+     "#111111",
+     "#00b386",
+     "#c8f02a"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Presentaciones: PowerPoint, fatal. Canva, puede valer. Gamma, brutal.",
+   "hero": "Gamma,",
+   "top": "tier",
+   "data": {
+    "cat": "Presentaciones",
+    "items": [
+     [
+      "PowerPoint",
+      "fatal"
+     ],
+     [
+      "Canva",
+      "puede valer"
+     ],
+     [
+      "Gamma",
+      "brutal"
+     ]
+    ],
+    "colors": [
+     "#c43e1c",
+     "#00c4cc",
+     "#6b4eff"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Textos: ChatGPT, no. Gemini, sí. Claude, el mejor.",
+   "hero": "Claude,",
+   "top": "tier",
+   "data": {
+    "cat": "Textos",
+    "items": [
+     [
+      "ChatGPT",
+      "no"
+     ],
+     [
+      "Gemini",
+      "sí"
+     ],
+     [
+      "Claude",
+      "el mejor"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#4285F4",
+     "#d97757"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "¿Estás de acuerdo? Sígueme y comenta tu opinión.",
+   "hero": "opinión.",
+   "top": "question",
+   "data": {
+    "text": "¿Estás de acuerdo?",
+    "sub": "comenta tu opinión"
+   }
+  }
+ ]
+}

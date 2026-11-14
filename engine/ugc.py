@@ -22,7 +22,7 @@ cfg = json.load(open(sys.argv[1]))
 conf = json.load(open(os.path.join(ROOT, "..", "config.json")))
 KEY = os.environ.get("ELEVENLABS_API_KEY")
 USE_EL = bool(KEY) and not os.environ.get("DRAFT_VOICE")
-VOICES = {"bueno": cfg.get("voice_bueno", conf["elevenlabs_voice_id"]),
+VOICES = {"bueno": cfg.get("voice_bueno", os.environ.get("UGC_VOICE_BUENO") or "CiQ6tvOE3kGNRPlCmd8g"),
           "malo": cfg.get("voice_malo", "K7ykBLcVGdcdqzV6ts0S")}
 KOKORO = {"bueno": "em_alex", "malo": "em_santa"}
 SETTINGS = {"bueno": {"stability": 0.50, "similarity_boost": 0.80, "style": 0.25, "use_speaker_boost": True, "speed": 1.0},
@@ -91,18 +91,19 @@ def trim(x, thr=0.012):
     idx = np.where(np.abs(x) > thr)[0]
     if not len(idx): return x, 0
     a = max(0, idx[0] - 200)
-    return x[a: idx[-1] + 500], a
+    tail = np.where(np.abs(x) > 0.03)[0]          # cut breaths and room tone at the end: fast transitions
+    return x[a: max(idx[0] + 1, tail[-1]) + int(0.06 * SR)], a
 
 
 lines = cfg["lines"]
-HOOK_LEAD = 0.42   # the knocks happen before the first word
+HOOK_LEAD = 0.15 if cfg.get("hook", {}).get("trick") == "split" else 0.42   # the knocks happen before the first word
 t = HOOK_LEAD
 vg = np.zeros(int(60 * SR)); vb = np.zeros_like(vg)
 for i, L in enumerate(lines):
     x, al = tts(L["who"], L["text"], lines[i - 1]["text"] if i else "", lines[i + 1]["text"] if i + 1 < len(lines) else "")
     x, cut = trim(x)
     if i > 0:
-        t += 0.10 if lines[i - 1]["who"] == L["who"] else 0.16
+        t += 0.04 if lines[i - 1]["who"] == L["who"] else 0.08
     L["start"] = round(t, 3); L["dur"] = round(len(x) / SR, 3)
     L["wt"] = [round(L["start"] + r, 3) for r in word_times(L["text"], x, al, cut)]
     (vg if L["who"] == "bueno" else vb)[int(t * SR): int(t * SR) + len(x)] += x
@@ -122,6 +123,16 @@ def knock():  # knuckle on glass: short low thud + glassy click
     thud = np.sin(2 * np.pi * (140 + 260 * np.exp(-k * 60)) * k) * np.exp(-k / 0.035)
     click = np.sin(2 * np.pi * 2300 * k) * np.exp(-k / 0.006) * 0.35
     return thud + click
+def slide(d=0.46):  # metal pole friction, getting faster until the landing
+    m = int(d * SR); k = np.arange(m) / SR
+    rng = np.random.default_rng(7); nz = rng.standard_normal(m)
+    out = np.zeros(m)
+    for f0 in (900, 1750, 2600, 3900):  # resonant metal partials sweeping up with the speed
+        f = f0 * (1 + 0.6 * k / d); ph = 2 * np.pi * np.cumsum(f) / SR
+        out += np.sin(ph) * (0.5 if f0 == 900 else 0.25)
+    out = out * (0.55 + 0.45 * np.abs(np.convolve(nz, np.ones(40) / 40, "same")) * 4) + nz * 0.35
+    env = np.minimum(k / 0.03, 1) * (0.4 + 0.6 * k / d) * np.clip((d - k) / 0.015, 0, 1)
+    return np.tanh(out * env * 1.4) * 0.8
 def thump():
     m = int(0.3 * SR); k = np.arange(m) / SR
     return np.sin(2 * np.pi * (55 + 60 * np.exp(-k * 30)) * k) * np.minimum(k / 0.002, 1) * np.exp(-k / 0.09)
@@ -206,31 +217,39 @@ C9 = (CENTER[0], CENTER[1], 1.0)
 S7 = {v: (SIDE[v][0], SIDE[v][1] + 60, 0.62) for v in ("G", "B")}
 
 hook = cfg.get("hook", {"trick": "toctoc", "text": "¿ESTÁS AHÍ?"})
+SPLIT = hook.get("trick") == "split"
 SPLIT_T = lines[1]["start"] - 0.25 if len(lines) > 1 else 3.0
-# frame 0: the good robot pressed against the glass, face filling the screen
-HS = 2.6
-goto("G", 540 - FACE[0], 860 - FACE[1], HS, 0)
-goto("B", SIDE["B"][0], -1100, 0.75, 0)
-pose("G", "idle", 0.0, 0.01, {"es": 1.15, "smile": 0.5, "sq": 0.97, "ey": -6})
-j(f'tl.set("#fist",{{opacity:1,scale:1}},0);')
-for k in KNOCKS:  # knock knock: a big fist hits the glass from inside the screen, the robot jolts
-    j(f'tl.fromTo("#fist",{{scale:1.18,rotation:-8}},{{scale:1,rotation:0,duration:0.07,ease:"power3.in"}},{max(0, k - 0.07):.3f});')
-    j(f'tl.to("#fist",{{scale:1.12,rotation:-5,duration:0.1,ease:"power2.out"}},{k + 0.01:.3f});')
-    j(f'tl.fromTo("#glass",{{opacity:0.0}},{{opacity:1,duration:0.04}},{k:.3f});')
-    j(f'tl.fromTo("#ring{KNOCKS.index(k)}",{{scale:0.2,opacity:0.9}},{{scale:1.6,opacity:0,duration:0.5,ease:"power2.out"}},{k:.3f});')
-    j(f'tl.fromTo("#root",{{x:0}},{{x:6,duration:0.03,yoyo:true,repeat:3,ease:"none"}},{k:.3f});')
-j(f'tl.fromTo("#crack",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.12,ease:"power3.out"}},{KNOCKS[-1] if KNOCKS else 0:.3f});')
-j(f'tl.fromTo("#fog",{{opacity:0,scale:0.7}},{{opacity:0.55,scale:1,duration:0.5,ease:"power2.out"}},{0.5:.3f});')
-j(f'tl.to("#fog",{{opacity:0,duration:0.6}},{SPLIT_T - 0.4:.3f});')
-j(f'tl.to("#hookt",{{scale:1.06,duration:0.12,yoyo:true,repeat:1}},0.24);')
-j(f'tl.to(["#glass","#crack"],{{opacity:0,duration:0.25}},{SPLIT_T:.3f});')
-FIST_OUT = max(KNOCKS[-1] + 0.35, 0.9) if KNOCKS else 0
-j(f'tl.to("#fist",{{y:700,rotation:25,opacity:0,duration:0.35,ease:"power3.in"}},{FIST_OUT:.3f});')
-j(f'tl.to("#hookt",{{opacity:0,y:-80,duration:0.3,ease:"power2.in"}},{SPLIT_T - 0.05:.3f});')
-# split: the demo panel drops in from the top, the good robot steps back to the stage
-j(f'tl.fromTo("#top",{{y:-980}},{{y:0,duration:0.5,ease:"expo.out"}},{SPLIT_T:.3f});')
-goto("G", *(C9 if lines[1]["who"] == "bueno" else S7["G"]), SPLIT_T, 0.5)
-pose("G", "idle", SPLIT_T + 0.05)
+j('tl.set("#pole",{scaleY:0},0);')
+if SPLIT:  # split screen from frame 0: the panel and the robot are already there
+    goto("G", *C9, 0); goto("B", SIDE["B"][0], -1100, 0.75, 0)
+    j('tl.set("#top",{y:0},0);tl.set(["#hookt","#fist"],{opacity:0},0);')
+    j(f'tl.fromTo("#wG",{{y:260}},{{y:0,duration:0.45,ease:"back.out(1.7)"}},0);')
+    pose("G", "arriba", 0.05)
+else:
+    # frame 0: the good robot pressed against the glass, face filling the screen
+    HS = 2.6
+    goto("G", 540 - FACE[0], 860 - FACE[1], HS, 0)
+    goto("B", SIDE["B"][0], -1100, 0.75, 0)
+    pose("G", "idle", 0.0, 0.01, {"es": 1.15, "smile": 0.5, "sq": 0.97, "ey": -6})
+    j(f'tl.set("#fist",{{opacity:1,scale:1}},0);')
+    for k in KNOCKS:  # knock knock: a big fist hits the glass from inside the screen, the robot jolts
+        j(f'tl.fromTo("#fist",{{scale:1.18,rotation:-8}},{{scale:1,rotation:0,duration:0.07,ease:"power3.in"}},{max(0, k - 0.07):.3f});')
+        j(f'tl.to("#fist",{{scale:1.12,rotation:-5,duration:0.1,ease:"power2.out"}},{k + 0.01:.3f});')
+        j(f'tl.fromTo("#glass",{{opacity:0.0}},{{opacity:1,duration:0.04}},{k:.3f});')
+        j(f'tl.fromTo("#ring{KNOCKS.index(k)}",{{scale:0.2,opacity:0.9}},{{scale:1.6,opacity:0,duration:0.5,ease:"power2.out"}},{k:.3f});')
+        j(f'tl.fromTo("#root",{{x:0}},{{x:6,duration:0.03,yoyo:true,repeat:3,ease:"none"}},{k:.3f});')
+    j(f'tl.fromTo("#crack",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.12,ease:"power3.out"}},{KNOCKS[-1] if KNOCKS else 0:.3f});')
+    j(f'tl.fromTo("#fog",{{opacity:0,scale:0.7}},{{opacity:0.55,scale:1,duration:0.5,ease:"power2.out"}},{0.5:.3f});')
+    j(f'tl.to("#fog",{{opacity:0,duration:0.6}},{SPLIT_T - 0.4:.3f});')
+    j(f'tl.to("#hookt",{{scale:1.06,duration:0.12,yoyo:true,repeat:1}},0.24);')
+    j(f'tl.to(["#glass","#crack"],{{opacity:0,duration:0.25}},{SPLIT_T:.3f});')
+    FIST_OUT = max(KNOCKS[-1] + 0.35, 0.9) if KNOCKS else 0
+    j(f'tl.to("#fist",{{y:700,rotation:25,opacity:0,duration:0.35,ease:"power3.in"}},{FIST_OUT:.3f});')
+    j(f'tl.to("#hookt",{{opacity:0,y:-80,duration:0.3,ease:"power2.in"}},{SPLIT_T - 0.05:.3f});')
+    # split: the demo panel drops in from the top, the good robot steps back to the stage
+    j(f'tl.fromTo("#top",{{y:-980}},{{y:0,duration:0.5,ease:"expo.out"}},{SPLIT_T:.3f});')
+    goto("G", *(C9 if lines[1]["who"] == "bueno" else S7["G"]), SPLIT_T, 0.5)
+    pose("G", "idle", SPLIT_T + 0.05)
 
 for i, L in enumerate(lines):
     var = "G" if L["who"] == "bueno" else "B"
@@ -244,14 +263,16 @@ for i, L in enumerate(lines):
         goto("B", SIDE["B"][0], CENTER[1], 0.9, st - 0.45, 0.42, "power2.in")
         pose("B", "idle", st - 0.5, 0.05, {"aU": 160, "aF": 10, "bU": -160, "bF": -10})
         j(f'tl.fromTo(B,{{sq:0.85}},{{sq:1,duration:0.5,ease:"elastic.out(1,0.3)",onUpdate:rigB,immediateRender:false}},{st - 0.03:.3f});')
-        place(thump(), st - 0.03, 0.55)
+        place(slide(), st - 0.45, 0.85)
+        place(thump(), st - 0.03, 0.75)
         j(f'tl.to("#pole",{{scaleY:0,transformOrigin:"50% 0%",duration:0.3,ease:"power2.in"}},{st + 0.4:.3f});')
         goto("B", *C9, st + 0.15, 0.4, z=31)
         goto("G", *S7["G"], st + 0.15, 0.4, z=30)
         pose("B", "encoger", st + 0.1)
     else:
-        goto(var, *C9, st - 0.18, 0.35, z=31)
-        goto(other, *S7[other], st - 0.18, 0.35, z=30)
+        goto(var, *C9, st - 0.12, 0.25, z=31)
+        if other == "G" or POLE is not None:
+            goto(other, *S7[other], st - 0.12, 0.25, z=30)
     if L.get("zoom"):  # comes right up to the glass, as if leaving the screen
         goto(var, 540 - FACE[0], 1240 - FACE[1], 2.3, st - 0.05, 0.28, "back.out(1.6)", z=60)
         nxt = lines[i + 1]["who"] if i + 1 < len(lines) else L["who"]
@@ -287,7 +308,7 @@ j(f'tl.fromTo([G,B],{{bob:0}},{{bob:-10,duration:0.7,ease:"sine.inOut",yoyo:true
 # ------------------------------------------------------------------ captions (chunks of <=4 words, hero in accent)
 caps = []
 for i, L in enumerate(lines):
-    if i == 0: continue   # the hook line lives in the big hook text
+    if i == 0 and not SPLIT: continue   # the hook line lives in the big hook text
     words = L["text"].split(); hero = L.get("hero", "")
     col = ACC if L["who"] == "bueno" else MAL
     chunks, cur, ln = [], [], 0
@@ -354,6 +375,19 @@ def top_scene(i, L):
         j(f'tl.fromTo("#{sid}shot",{{scale:0,rotation:-12}},{{scale:1,rotation:-4,duration:0.35,ease:"back.out(3)"}},{sh - 0.15:.3f});')
         j(f'tl.fromTo("#{sid}fl",{{opacity:0}},{{opacity:0.9,duration:0.05,yoyo:true,repeat:1}},{sh + 0.25:.3f});')
         j(f'tl.to("#{sid}shot",{{scale:1.08,duration:0.25,yoyo:true,repeat:{max(1, int((en - sh) / 0.5))},ease:"sine.inOut"}},{sh + 0.3:.3f});')
+    elif kind == "tier":   # malo / bueno / excelente, filled as the robot says each name
+        items = d.get("items", [])
+        labs = [("MALO", MAL), ("BUENO", "#E8B23A"), ("EXCELENTE", GOOD)]
+        slots = "".join(f'<div class="tsl"><div class="tlb" style="color:{c}">{t_}</div><div class="tbx" id="{sid}b{k}"><div class="tin" id="{sid}n{k}"><div class="tic" style="background:{d.get("colors", ["#444"] * 3)[k] if k < len(d.get("colors", [])) else "#444"}">{e((items[k][0] if k < len(items) else "?")[0])}</div><div class="tnm">{e(items[k][0]) if k < len(items) else ""}</div><div class="tvd" style="color:{c}">{e(items[k][1]) if k < len(items) else ""}</div></div></div></div>' for k, (t_, c) in enumerate(labs))
+        tops.append(f'<div id="{sid}" class="ts tier"><div class="trow">{slots}</div><div class="tcat" id="{sid}c">{e(d.get("cat", ""))}</div></div>')
+        j(f'tl.fromTo("#{sid}c",{{scale:1.3,opacity:0}},{{scale:1,opacity:1,duration:0.25,ease:"back.out(2)"}},{0 if i == 0 else st:.3f});' if i else f'tl.set("#{sid}c",{{opacity:1}},0);')
+        low = [w.strip("¿?¡!.,:;").lower() for w in L["text"].split()]
+        for k, it in enumerate(items):
+            key = it[0].split()[0].lower()
+            at = L["wt"][low.index(key)] if key in low else st + 0.4 + k * 0.9
+            j(f'tl.fromTo("#{sid}n{k}",{{scale:0,opacity:0,rotation:-10}},{{scale:1,opacity:1,rotation:0,duration:0.3,ease:"back.out(2.6)"}},{at - 0.05:.3f});')
+            j(f'tl.fromTo("#{sid}b{k}",{{y:0}},{{y:-14,duration:0.1,yoyo:true,repeat:1}},{at - 0.05:.3f});')
+            pose("G", ["señalar", "arriba", "dos_manos"][k % 3] if L["who"] == "bueno" else "señalar", at - 0.12, 0.2)
     elif kind == "question":    # the bad brother's objection, as a big open question
         tops.append(f'<div id="{sid}" class="ts qn"><div class="qq" id="{sid}q">{e(d.get("text", ""))}</div><div class="qs">{e(d.get("sub", ""))}</div></div>')
         j(f'tl.fromTo("#{sid}q",{{scale:1.6,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(2)"}},{st + 0.05:.3f});')
@@ -366,10 +400,13 @@ def top_scene(i, L):
             j(f'tl.fromTo("#{sid}m{k}",{{opacity:0,y:40,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.3,ease:"back.out(2)"}},{st + 0.15 + k * (en - st - 0.4) / max(1, len(msgs)):.3f});')
     else:
         tops.append(f'<div id="{sid}" class="ts"></div>')
-    j(f'tl.fromTo("#{sid}",{{opacity:0,scale:0.96}},{{opacity:1,scale:1,duration:0.2,ease:"power3.out"}},{st - 0.05:.3f});')
+    if i == 0:
+        j(f'tl.set("#{sid}",{{opacity:1}},0);')
+    else:
+        j(f'tl.fromTo("#{sid}",{{opacity:0,scale:0.96}},{{opacity:1,scale:1,duration:0.2,ease:"power3.out"}},{st - 0.05:.3f});')
     j(f'tl.set("#{sid}",{{opacity:0}},{en - 0.03:.3f});')
 for i, L in enumerate(lines):
-    if i > 0: top_scene(i, L)
+    if i > 0 or SPLIT: top_scene(i, L)
 
 wav(os.path.join(ROOT, "assets/audio/fx.wav"), fx)
 
@@ -413,6 +450,14 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .pl{{margin:2px 0}} .pl b{{color:#E8B23A}} .pl i{{font-style:normal;color:{ACC}}}
 .shot{{position:absolute;right:30px;bottom:34px;display:flex;align-items:center;gap:16px;background:#FFD23F;color:{INK};border:6px solid {INK};border-radius:24px;padding:14px 26px;font:400 58px "BRC Display";transform-origin:50% 50%}}
 .flash{{position:absolute;inset:0;background:#fff;opacity:0}}
+.tier{{justify-content:space-between;padding:40px 26px 60px}}
+.trow{{display:flex;gap:26px;justify-content:center}} .tsl{{display:flex;flex-direction:column;align-items:center;gap:14px}}
+.tlb{{font:400 58px "BRC Display";letter-spacing:.02em}}
+.tbx{{width:300px;height:360px;border-radius:30px;background:#fff;border:6px solid {INK};display:grid;place-items:center}}
+.tin{{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0}}
+.tic{{width:150px;height:150px;border-radius:36px;display:grid;place-items:center;font:400 104px "BRC Display";color:#fff}}
+.tnm{{font:700 40px "BRC Inter";color:{INK};text-align:center;padding:0 10px;line-height:1.05}} .tvd{{font:400 46px "BRC Display";text-transform:uppercase}}
+.tcat{{font:400 120px/1 "BRC Display";color:#fff;text-align:center;text-transform:uppercase;border:6px dashed {ACC};border-radius:24px;padding:14px 40px;align-self:center}}
 .qq{{font:400 150px/0.95 "BRC Display";color:{MAL};text-align:center;width:960px;text-transform:uppercase}} .qs{{margin-top:26px;font:700 40px "BRC Inter";color:#aaa}}
 .ch{{justify-content:center;gap:22px;padding:0 50px;align-items:stretch}}
 .bub{{max-width:780px;padding:22px 30px;border-radius:30px;font:700 44px/1.2 "BRC Inter";opacity:0}}

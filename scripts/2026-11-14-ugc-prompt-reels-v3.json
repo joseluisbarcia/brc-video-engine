@@ -1,0 +1,99 @@
+{
+ "type": "ugc",
+ "keyword": "MÁQUINA",
+ "hook": {
+  "trick": "toctoc",
+  "text": "¿ESTÁS AHÍ?",
+  "sub": "Te doy el prompt con el que Claude me hace los reels"
+ },
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Estás ahí? Te doy el prompt exacto con el que Claude me hace los reels.",
+   "hero": "prompt"
+  },
+  {
+   "who": "malo",
+   "text": "¿Tú? Si no sabes ni editar, pringado.",
+   "hero": "pringado.",
+   "top": "question",
+   "data": {
+    "text": "¿Sin saber editar?",
+    "sub": "el hermano no se lo cree"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Por eso. Abre Claude Code, pega esto y cambia el tema por el tuyo. Haz captura, que lo quito.",
+   "hero": "captura,",
+   "top": "promptcard",
+   "data": {
+    "title": "PROMPT · CLAUDE CODE",
+    "rows": [
+     "Usa <b>HyperFrames</b> y hazme un reel",
+     "vertical de 20 s sobre <i>[TU TEMA]</i>.",
+     "· Gancho fuerte en el segundo 0",
+     "· Subtítulos palabra a palabra",
+     "· Un cambio visual cada segundo",
+     "· Al final: «comenta <i>[PALABRA]</i>»",
+     "Renderízalo en MP4, 1080×1920."
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "text": "Ya, ¿y cuánto me cuesta eso, listillo?",
+   "hero": "cuesta",
+   "top": "question",
+   "zoom": true,
+   "data": {
+    "text": "¿Cuánto cuesta?",
+    "sub": ""
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "HyperFrames es gratis. Pagas tu plan de Claude, y la voz solo si la quieres.",
+   "hero": "gratis.",
+   "top": "lint",
+   "data": {
+    "title": "LO QUE PAGAS",
+    "items": [
+     "HyperFrames: 0 €",
+     "Claude Code: tu plan",
+     "Voz con IA: opcional"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "text": "¿Y si no sé programar, cerebrito? Que yo solo sé abrir latas.",
+   "hero": "programar,",
+   "top": "question",
+   "data": {
+    "text": "¿Y si no sé programar?",
+    "sub": ""
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "No tocas código. Le pides cambios como a un editor, y lo vuelve a montar.",
+   "hero": "editor,",
+   "top": "chat",
+   "data": {
+    "msgs": [
+     "Hazlo más rápido",
+     "Hecho. Le quito 4 segundos",
+     "Cambia el color a verde",
+     "Listo, lo vuelvo a renderizar"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "text": "Vale, me has callado. Comenta MÁQUINA y te mando la guía con el prompt entero.",
+   "hero": "MÁQUINA",
+   "top": "cta"
+  }
+ ]
+}
