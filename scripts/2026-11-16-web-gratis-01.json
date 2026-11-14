@@ -1,0 +1,141 @@
+{
+ "id": "2026-11-16-web-gratis-01",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "checklist_title": "TU WEB, GRATIS",
+ "follow_toast": {"at": 6.0, "text": "Sígueme para más 🤖", "hold": 2.2},
+ "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+ "source": "Estructura E2 (lista gratis frente a la de pago, 'el tres es el bueno'). Estrellas, licencia y actividad con la API de búsqueda de GitHub el 14-nov-2026: medusajs/medusa 37.233 (núcleo MIT, Enterprise aparte, último push 14-nov), plausible/analytics 29.845 AGPL-3.0 (13-nov), alextselegidis/easyappointments 4.491 GPL-3.0 (13-nov). Funciones de cada README: Medusa = plataforma de comercio de código abierto para tiendas B2B o DTC con productos, carritos, pedidos y pagos (proveedor Stripe), Node 22 + PostgreSQL o Docker, también Medusa Cloud; Plausible = analítica web de código abierto, sin cookies, alternativa a Google Analytics, RGPD, Community Edition gratis autoalojada (la nube es de pago); Easy!Appointments = agenda de citas autoalojada, gratis para uso personal y comercial, gestión de citas y clientes, sincronización con Google Calendar, avisos por email, Docker Compose.",
+ "scenes": [
+  {
+   "label": "// gratis",
+   "chapter": "el gancho",
+   "text": "Tienda, analítica y reservas en tu web. Gratis.",
+   "tts": "Tienda, analítica y reservas en tu web. Gratis.",
+   "hero": "Gratis.",
+   "card": "versus",
+   "stamp": {"text": "GRATIS", "at": 0.35, "color": "good", "rot": -7, "hold": 1.6},
+   "poses": [["start", "señalar"], ["hero", "sorpresa"]],
+   "data": {
+    "bad": {"tag": "DE PAGO", "title": "Tienda · Visitas · Citas", "hero": "Cuota cada mes", "flag": "💸 CADA MES"},
+    "good": {"tag": "GRATIS", "title": "3 repos de GitHub", "hero": "Lo mismo, tuyo", "flag": "✓ 0 € EN LICENCIAS"}
+   },
+   "beats": [
+    {"at": "Tienda,", "fx": "sticker", "text": "3", "sub": "repos gratis", "x": 880, "y": 560, "color": "accent", "rot": 9, "hold": 1.4},
+    {"at": "reservas", "fx": "zoom", "k": 1.06},
+    {"at": "web.", "fx": "underline", "box": [180, 300, 720, 120], "color": "accent"}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tu tienda",
+   "check": "Vende online",
+   "text": "Uno: Medusa. Tu tienda online, con carrito y pagos. ¿Y el dos?",
+   "tts": "Uno: Medusa. Tu tienda online, con carrito y pagos. ¿Y el dos?",
+   "hero": "Medusa.",
+   "card": "repo2",
+   "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pensar"]],
+   "data": {
+    "owner": "medusajs",
+    "name": "medusa",
+    "desc": "Plataforma de comercio de código abierto: productos, carritos, pedidos y pagos.",
+    "stars": 37000,
+    "license": "MIT",
+    "lang": "TypeScript",
+    "alt": "Shopify",
+    "new_sub": "código abierto"
+   },
+   "beats": [
+    {"at": "tienda", "fx": "sticker", "text": "Tienda", "sub": "online", "x": 860, "y": 560, "color": "good", "rot": 8, "hold": 1.4},
+    {"at": "carrito", "fx": "zoom", "k": 1.08},
+    {"at": "pagos.", "fx": "check", "x": 900, "y": 470, "color": "good"},
+    {"at": "dos?", "fx": "shake"},
+    {"at": "dos?", "fx": "pose", "pose": "pensar"}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Mide tus visitas",
+   "check": "Visitas sin cookies",
+   "text": "Dos: Plausible. Tus visitas sin cookies, como Google Analytics. Y el tres es el bueno.",
+   "tts": "Dos: Plausible. Tus visitas sin cookies, como Gugel Analítics. Y el tres es el bueno.",
+   "hero": "Plausible.",
+   "card": "repo2",
+   "poses": [["start", "explica"], ["hero", "señalar"], ["end", "guiño"]],
+   "data": {
+    "owner": "plausible",
+    "name": "analytics",
+    "desc": "Analítica web de código abierto, ligera y sin cookies. Alternativa a Google Analytics.",
+    "stars": 29000,
+    "license": "AGPL",
+    "lang": "Elixir",
+    "alt": "Google Analytics",
+    "new_sub": "código abierto"
+   },
+   "beats": [
+    {"at": "cookies,", "fx": "sticker", "text": "Sin cookies", "sub": "ni banner pesado", "x": 840, "y": 560, "color": "accent", "rot": -7, "hold": 1.2},
+    {"at": "Google", "fx": "zoom", "k": 1.07},
+    {"at": "Analytics.", "fx": "check", "x": 900, "y": 470, "color": "good"},
+    {"at": "bueno.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Reservas solas",
+   "check": "Citas sin llamadas",
+   "text": "Tres: Easy!Appointments. Tus clientes reservan cita solos, con aviso por email.",
+   "tts": "Tres: Isi Apóintments. Tus clientes reservan cita solos, con aviso por imeil.",
+   "hero": "Easy!Appointments.",
+   "card": "repo2",
+   "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
+   "data": {
+    "owner": "alextselegidis",
+    "name": "easyappointments",
+    "desc": "Agenda de citas autoalojada: reservas, clientes, Google Calendar y avisos por email.",
+    "stars": 4400,
+    "license": "GPL",
+    "lang": "PHP",
+    "alt": "Calendly",
+    "new_sub": "código abierto"
+   },
+   "beats": [
+    {"at": "hero", "fx": "stamp", "text": "RESERVADO", "x": 800, "y": 590, "color": "good", "rot": -7, "size": 66, "hold": 1.6},
+    {"at": "reservan", "fx": "zoom", "k": 1.07},
+    {"at": "solos,", "fx": "sticker", "text": "Sin llamadas", "sub": "ni WhatsApps", "x": 860, "y": 560, "color": "accent", "rot": 7, "hold": 1.2},
+    {"at": "email.", "fx": "confetti", "x": 540, "y": 700}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "La pega",
+   "check": "Tus datos, tuyos",
+   "text": "¿La pega? Van en tu servidor. Tus datos, tuyos.",
+   "tts": "¿La pega? Van en tu servidor. Tus datos, tuyos.",
+   "hero": "servidor.",
+   "card": "term",
+   "poses": [["start", "encoger"], ["hero", "señalar"], ["end", "celebra"]],
+   "data": {"file": "tu servidor", "cmd": "docker compose up -d", "lines": ["medusa", "plausible", "easyappointments"], "ok": "Tu web, en tu servidor"},
+   "beats": [
+    {"at": "pega?", "fx": "shake"},
+    {"at": "Van", "fx": "pose", "pose": "pensar"},
+    {"at": "hero", "fx": "zoom", "k": 1.06},
+    {"at": "datos,", "fx": "stamp", "text": "0 €", "x": 780, "y": 1110, "color": "good", "rot": -8, "size": 70, "hold": 1.2}
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Los tres son gratis. Sígueme y comenta WEB y te mando los enlaces.",
+   "tts": "Los tres son gratis. Sígueme y comenta web y te mando los enlaces.",
+   "hero": "WEB",
+   "card": "cta",
+   "poses": [["start", "arriba"], ["hero", "saludo"]],
+   "data": {"keyword": "WEB", "commenter": "tu_negocio", "doc": "3 repos gratis para tu web", "doc_sub": "Enlaces y cómo empezar", "tagline": "IA para negocios"},
+   "beats": [
+    {"at": "son", "fx": "check", "x": 900, "y": 470, "color": "good"},
+    {"at": "comenta", "fx": "zoom", "k": 1.06},
+    {"at": "enlaces.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+   ]
+  }
+ ]
+}
