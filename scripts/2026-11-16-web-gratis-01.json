@@ -82,7 +82,7 @@
   },
   {
    "block": "step",
-   "title": "Reservas solas",
+   "title": "Tu agenda",
    "check": "Citas sin llamadas",
    "text": "Tres: Easy!Appointments. Tus clientes reservan cita solos, con aviso por email.",
    "tts": "Tres: Isi Apóintments. Tus clientes reservan cita solos, con aviso por imeil.",
