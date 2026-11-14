@@ -25,7 +25,7 @@ USE_EL = bool(KEY) and not os.environ.get("DRAFT_VOICE")
 VOICES = {"bueno": cfg.get("voice_bueno", os.environ.get("UGC_VOICE_BUENO") or "CiQ6tvOE3kGNRPlCmd8g"),
           "malo": cfg.get("voice_malo", "K7ykBLcVGdcdqzV6ts0S")}
 KOKORO = {"bueno": "em_alex", "malo": "em_santa"}
-SETTINGS = {"bueno": {"stability": 0.50, "similarity_boost": 0.80, "style": 0.25, "use_speaker_boost": True, "speed": 1.0},
+SETTINGS = {"bueno": {"stability": 0.62, "similarity_boost": 0.80, "style": 0.12, "use_speaker_boost": True, "speed": 1.0},
             "malo": {"stability": 0.40, "similarity_boost": 0.80, "style": 0.45, "use_speaker_boost": True, "speed": 1.0}}
 ROBOT_FX = ("highpass=f=170,equalizer=f=1600:t=q:w=1.2:g=5,"
             "aecho=0.8:0.6:6:0.28,acompressor=threshold=-18dB:ratio=3")
@@ -68,7 +68,24 @@ def tts(who, text, prev, nxt):
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-af", af, "-ar", str(SR), "-ac", "1", out], check=True)
     if os.path.exists(out[:-4] + ".json"):
         al = json.load(open(out[:-4] + ".json"))
-    return read_wav(out), al
+    x = read_wav(out)
+    if al and al.get("character_end_times_seconds"):
+        x = breath_gate(x, al)
+    return x, al
+
+
+def breath_gate(x, al):
+    """Silence everything between words (breaths, gasps, mouth noise). 12 ms fades, words untouched."""
+    cs, ts, te = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+    keep = np.zeros(len(x)); ws = None
+    for c, a, b in zip(cs + [" "], ts + [0], te + [0]):
+        if not c.isspace() and ws is None: ws = a
+        if c.isspace() and ws is not None:
+            keep[max(0, int((ws - 0.035) * SR)): min(len(x), int((pe + 0.06) * SR))] = 1; ws = None
+        if not c.isspace(): pe = b
+    f = int(0.012 * SR); k = np.ones(f) / f
+    keep = np.clip(np.convolve(keep, k, "same"), 0, 1)
+    return x * keep
 
 
 def word_times(text, x, al, cut):
@@ -133,6 +150,10 @@ def slide(d=0.46):  # metal pole friction, getting faster until the landing
     out = out * (0.55 + 0.45 * np.abs(np.convolve(nz, np.ones(40) / 40, "same")) * 4) + nz * 0.35
     env = np.minimum(k / 0.03, 1) * (0.4 + 0.6 * k / d) * np.clip((d - k) / 0.015, 0, 1)
     return np.tanh(out * env * 1.4) * 0.8
+def pluck(f0):  # soft marimba-like note
+    m = int(0.35 * SR); k = np.arange(m) / SR
+    sig = (np.sin(2 * np.pi * f0 * k) + 0.35 * np.sin(2 * np.pi * f0 * 4 * k) * np.exp(-k / 0.02))
+    return sig * np.minimum(k / 0.004, 1) * np.exp(-k / 0.11)
 def thump():
     m = int(0.3 * SR); k = np.arange(m) / SR
     return np.sin(2 * np.pi * (55 + 60 * np.exp(-k * 30)) * k) * np.minimum(k / 0.002, 1) * np.exp(-k / 0.09)
@@ -143,7 +164,7 @@ pad *= (0.6 + 0.4 * np.sin(2 * np.pi * tt / 6)) * np.minimum(tt / 1.0, 1) * np.c
 fx += pad * 0.045
 for L in lines:
     if L.get("zoom"): place(thump(), L["start"] - 0.05, 0.5)
-POLE = next((L for L in lines if L["who"] == "malo"), None)
+POLE = None if cfg.get("cameos") else next((L for L in lines if L["who"] == "malo"), None)
 def wav(p, x):
     with wave.open(p, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
@@ -251,12 +272,30 @@ else:
     goto("G", *(C9 if lines[1]["who"] == "bueno" else S7["G"]), SPLIT_T, 0.5)
     pose("G", "idle", SPLIT_T + 0.05)
 
+CAMEO = {  # (start/exit pose, on-screen pose): left, top, scale, rotation
+    "bottom": ((SIDE["B"][0], 2050, 0.95, 0), (SIDE["B"][0], 1120, 0.95, 0)),
+    "left":   ((-520, 1150, 0.9, 25), (-60, 1150, 0.9, 8)),
+    "right":  ((1120, 1150, 0.95, -25), (SIDE["B"][0] - 20, 1120, 0.95, -8)),
+    "top":    ((520, -1000, 1.3, 180), (520, 330 - FACE[1], 1.3, 180)),   # hanging upside down over the panel
+    "zoom":   ((540 - FACE[0], 2300, 2.3, 0), (540 - FACE[0], 1240 - FACE[1], 2.3, 0)),
+}
+def cameo(L):
+    a, b = CAMEO[L["enter"]]; st, en = L["start"], L["end"]
+    j(f'tl.fromTo("#wB",{{left:{a[0]},top:{a[1]},scale:{a[2]},rotation:{a[3]},zIndex:60}},{{left:{b[0]},top:{b[1]},scale:{b[2]},rotation:{b[3]},duration:0.26,ease:"back.out(1.5)",immediateRender:false}},{st - 0.2:.3f});')
+    j(f'tl.to("#wB",{{left:{a[0]},top:{a[1]},rotation:{a[3]},duration:0.22,ease:"power2.in"}},{en - 0.12:.3f});')
+    j(f'tl.set("#wB",{{rotation:0}},{en + 0.11:.3f});')
+    POS["B"] = {"x": a[0], "y": a[1], "s": a[2], "busy": en + 0.1}
+    place(thump(), st - 0.08, 0.45)
+    pose("G", "mira", st, 0.2); pose("G", "encoger", st + 0.6)
+
 for i, L in enumerate(lines):
     var = "G" if L["who"] == "bueno" else "B"
     other = "B" if var == "G" else "G"
     st = L["start"]
     if i == 0: continue
-    if L is POLE:  # the bad brother arrives sliding down a fireman's pole
+    if L.get("enter") and var == "B":
+        cameo(L)
+    elif L is POLE:  # the bad brother arrives sliding down a fireman's pole
         j(f'tl.fromTo("#pole",{{scaleY:0}},{{scaleY:1,duration:0.25,ease:"power3.out"}},{st - 0.6:.3f});')
         POS["B"] = {"x": SIDE["B"][0], "y": -900, "s": 0.9, "busy": 0}
         j(f'tl.set("#wB",{{left:{SIDE["B"][0]},top:-900,scale:0.9,zIndex:31}},{st - 0.55:.3f});')
@@ -271,7 +310,7 @@ for i, L in enumerate(lines):
         pose("B", "encoger", st + 0.1)
     else:
         goto(var, *C9, st - 0.12, 0.25, z=31)
-        if other == "G" or POLE is not None:
+        if (other == "G" or POLE is not None) and not cfg.get("cameos"):
             goto(other, *S7[other], st - 0.12, 0.25, z=30)
     if L.get("zoom"):  # comes right up to the glass, as if leaving the screen
         goto(var, 540 - FACE[0], 1240 - FACE[1], 2.3, st - 0.05, 0.28, "back.out(1.6)", z=60)
@@ -282,7 +321,7 @@ for i, L in enumerate(lines):
     tg = st + (0.35 if L is not POLE else 0.6); c = i
     while tg < L["end"] - 0.35:
         pose(var, L.get("pose") if (L.get("pose") and tg < st + 0.7) else cyc[c % len(cyc)], tg); c += 1; tg += 1.1
-    if i > 0:
+    if i > 0 and not (cfg.get("cameos") and other == "B"):
         pose(other, "mira" if other == "G" else "encoger", st + 0.2)
 
 # cigarette smoke (loops while the bad robot is on screen)
@@ -387,6 +426,7 @@ def top_scene(i, L):
             at = L["wt"][low.index(key)] if key in low else st + 0.4 + k * 0.9
             j(f'tl.fromTo("#{sid}n{k}",{{scale:0,opacity:0,rotation:-10}},{{scale:1,opacity:1,rotation:0,duration:0.3,ease:"back.out(2.6)"}},{at - 0.05:.3f});')
             j(f'tl.fromTo("#{sid}b{k}",{{y:0}},{{y:-14,duration:0.1,yoyo:true,repeat:1}},{at - 0.05:.3f});')
+            place(pluck((262, 330, 392)[k]), at - 0.05, 0.32)
             pose("G", ["señalar", "arriba", "dos_manos"][k % 3] if L["who"] == "bueno" else "señalar", at - 0.12, 0.2)
     elif kind == "question":    # the bad brother's objection, as a big open question
         tops.append(f'<div id="{sid}" class="ts qn"><div class="qq" id="{sid}q">{e(d.get("text", ""))}</div><div class="qs">{e(d.get("sub", ""))}</div></div>')
@@ -406,6 +446,10 @@ def top_scene(i, L):
         j(f'tl.fromTo("#{sid}",{{opacity:0,scale:0.96}},{{opacity:1,scale:1,duration:0.2,ease:"power3.out"}},{st - 0.05:.3f});')
     j(f'tl.set("#{sid}",{{opacity:0}},{en - 0.03:.3f});')
 for i, L in enumerate(lines):
+    if L.get("top") == "keep": continue
+    k = i + 1
+    while k < len(lines) and lines[k].get("top") == "keep":
+        L["end"] = lines[k]["end"]; k += 1
     if i > 0 or SPLIT: top_scene(i, L)
 
 wav(os.path.join(ROOT, "assets/audio/fx.wav"), fx)
