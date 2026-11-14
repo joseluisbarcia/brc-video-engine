@@ -1,0 +1,7 @@
+{
+  "text": "¡Hola! ¿Estás ahí? Te traigo el prompt exacto con el que Claude me hace los reels. Abre Claude Code, pégalo y cambia el tema por el tuyo. Haz captura, que lo quito enseguida. Y no hace falta saber programar, te lo prometo.",
+  "designs": [
+    {"name": "candida", "seed": 11, "description": "Young man from Spain, around 20 years old, Castilian Spanish accent. Bright, friendly, slightly high-pitched and innocent voice, cheerful and enthusiastic, a bit naive and sweet, like a helpful kid explaining something exciting. Natural pace, warm smile in the voice. Clean studio recording."},
+    {"name": "fresca", "seed": 33, "description": "Young adult from Spain, early twenties, Castilian Spanish accent, light and clear tenor voice. Candid, eager and polite, a nerdy good guy who is genuinely excited to help, soft and kind delivery, natural speed. Clean studio recording."}
+  ]
+}
