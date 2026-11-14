@@ -253,7 +253,7 @@ for i, L in enumerate(lines):
         goto(var, *C9, st - 0.18, 0.35, z=31)
         goto(other, *S7[other], st - 0.18, 0.35, z=30)
     if L.get("zoom"):  # comes right up to the glass, as if leaving the screen
-        goto(var, 540 - FACE[0], 900 - FACE[1], 2.9, st - 0.05, 0.28, "back.out(1.6)", z=60)
+        goto(var, 540 - FACE[0], 1240 - FACE[1], 2.3, st - 0.05, 0.28, "back.out(1.6)", z=60)
         nxt = lines[i + 1]["who"] if i + 1 < len(lines) else L["who"]
         goto(var, *(C9 if nxt == L["who"] else S7[var]), L["end"] - 0.5, 0.4, "power3.inOut", z=30)
     # acting: a gesture every ~1.1 s while talking
@@ -290,7 +290,12 @@ for i, L in enumerate(lines):
     if i == 0: continue   # the hook line lives in the big hook text
     words = L["text"].split(); hero = L.get("hero", "")
     col = ACC if L["who"] == "bueno" else MAL
-    chunks = [list(range(a, min(len(words), a + 4))) for a in range(0, len(words), 4)]
+    chunks, cur, ln = [], [], 0
+    for k, w_ in enumerate(words):   # greedy: one line of caption, never wraps
+        if cur and (ln + len(w_) + 1 > 17 or len(cur) == 4):
+            chunks.append(cur); cur, ln = [], 0
+        cur.append(k); ln += len(w_) + 1
+    if cur: chunks.append(cur)
     for ci, ch in enumerate(chunks):
         cid = f"c{i}_{ci}"
         spans = "".join(f'<span id="{cid}w{k}" class="cw" style="{"color:" + col if words[k].strip("¿?¡!.,") .lower() == hero.lower() else ""}">{e(words[k])}</span> ' for k in ch)
@@ -304,6 +309,7 @@ for i, L in enumerate(lines):
 
 # ------------------------------------------------------------------ top panel scenes
 tops = []
+CAM = '<svg width="64" height="54" viewBox="0 0 64 54"><rect x="3" y="12" width="58" height="39" rx="9" fill="#141518"/><rect x="20" y="4" width="24" height="12" rx="4" fill="#141518"/><circle cx="32" cy="31" r="12" fill="#fff"/><circle cx="32" cy="31" r="6" fill="#141518"/></svg>'
 def top_scene(i, L):
     sid = f"t{i}"; d = L.get("data", {}); kind = L.get("top"); st, en = L["start"], L["end"]
     if kind == "code":
@@ -337,6 +343,27 @@ def top_scene(i, L):
         tops.append(f'<div id="{sid}" class="ts cta"><div class="cmt"><div class="av"></div><div><b>tú</b><p id="{sid}k">{e(kw)}</p></div></div><div class="fol" id="{sid}f">+ Seguir a @brcstudio.es</div></div>')
         j(f'tl.fromTo("#{sid}k",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:0.5,ease:"steps(8)"}},{st + 0.3:.3f});')
         j(f'tl.fromTo("#{sid}f",{{scale:0.6,opacity:0}},{{scale:1,opacity:1,duration:0.35,ease:"back.out(2.5)"}},{st + 0.9:.3f});')
+    elif kind == "promptcard":   # the literal prompt, big enough to screenshot
+        rows = "".join(f'<div class="pl" id="{sid}r{k}">{r}</div>' for k, r in enumerate(d.get("rows", [])))
+        tops.append(f'<div id="{sid}" class="ts pc"><div class="pch"><span class="dot"></span>{e(d.get("title", "PROMPT"))}</div><div class="pcb">{rows}</div>'
+                    f'<div class="shot" id="{sid}shot">{CAM}<span>HAZ CAPTURA</span></div><div class="flash" id="{sid}fl"></div></div>')
+        nr = len(d.get("rows", []))
+        for k in range(nr):
+            j(f'tl.fromTo("#{sid}r{k}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.18,ease:"power3.out"}},{st + 0.1 + k * 0.22:.3f});')
+        sh = L["wt"][[w.strip("¿?¡!.,").lower() for w in L["text"].split()].index("captura")] if "captura" in L["text"].lower() else st + 1.5
+        j(f'tl.fromTo("#{sid}shot",{{scale:0,rotation:-12}},{{scale:1,rotation:-4,duration:0.35,ease:"back.out(3)"}},{sh - 0.15:.3f});')
+        j(f'tl.fromTo("#{sid}fl",{{opacity:0}},{{opacity:0.9,duration:0.05,yoyo:true,repeat:1}},{sh + 0.25:.3f});')
+        j(f'tl.to("#{sid}shot",{{scale:1.08,duration:0.25,yoyo:true,repeat:{max(1, int((en - sh) / 0.5))},ease:"sine.inOut"}},{sh + 0.3:.3f});')
+    elif kind == "question":    # the bad brother's objection, as a big open question
+        tops.append(f'<div id="{sid}" class="ts qn"><div class="qq" id="{sid}q">{e(d.get("text", ""))}</div><div class="qs">{e(d.get("sub", ""))}</div></div>')
+        j(f'tl.fromTo("#{sid}q",{{scale:1.6,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(2)"}},{st + 0.05:.3f});')
+        j(f'tl.fromTo("#{sid}q",{{x:-6}},{{x:6,duration:0.06,yoyo:true,repeat:5,ease:"steps(1)"}},{st + 0.35:.3f});')
+    elif kind == "chat":        # asking Claude for changes like you would ask an editor
+        msgs = d.get("msgs", [])
+        rows = "".join(f'<div class="bub {"me" if k % 2 == 0 else "cl"}" id="{sid}m{k}">{e(m)}</div>' for k, m in enumerate(msgs))
+        tops.append(f'<div id="{sid}" class="ts ch">{rows}</div>')
+        for k in range(len(msgs)):
+            j(f'tl.fromTo("#{sid}m{k}",{{opacity:0,y:40,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.3,ease:"back.out(2)"}},{st + 0.15 + k * (en - st - 0.4) / max(1, len(msgs)):.3f});')
     else:
         tops.append(f'<div id="{sid}" class="ts"></div>')
     j(f'tl.fromTo("#{sid}",{{opacity:0,scale:0.96}},{{opacity:1,scale:1,duration:0.2,ease:"power3.out"}},{st - 0.05:.3f});')
@@ -380,6 +407,16 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .cta .av{{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff6a8a)}}
 .cta b{{font:700 34px "BRC Inter";opacity:.6}} .cta p{{font:400 120px/1 "BRC Display";color:{ACC}}}
 .fol{{margin-top:40px;font:700 46px "BRC Inter";background:{ACC};color:#fff;padding:18px 40px;border-radius:24px;opacity:0}}
+.pc{{justify-content:center;align-items:stretch;padding:30px 26px}}
+.pch{{font:700 30px "BRC Mono";color:#aaa;letter-spacing:.08em;display:flex;align-items:center;gap:14px;margin-bottom:26px}} .pch .dot{{width:18px;height:18px;border-radius:50%;background:{GOOD}}}
+.pcb{{background:#1f2026;border:3px solid #34353d;border-radius:26px;padding:30px 24px;font:700 38px/1.45 "BRC Mono";color:#fff}}
+.pl{{margin:2px 0}} .pl b{{color:#E8B23A}} .pl i{{font-style:normal;color:{ACC}}}
+.shot{{position:absolute;right:30px;bottom:34px;display:flex;align-items:center;gap:16px;background:#FFD23F;color:{INK};border:6px solid {INK};border-radius:24px;padding:14px 26px;font:400 58px "BRC Display";transform-origin:50% 50%}}
+.flash{{position:absolute;inset:0;background:#fff;opacity:0}}
+.qq{{font:400 150px/0.95 "BRC Display";color:{MAL};text-align:center;width:960px;text-transform:uppercase}} .qs{{margin-top:26px;font:700 40px "BRC Inter";color:#aaa}}
+.ch{{justify-content:center;gap:22px;padding:0 50px;align-items:stretch}}
+.bub{{max-width:780px;padding:22px 30px;border-radius:30px;font:700 44px/1.2 "BRC Inter";opacity:0}}
+.bub.me{{align-self:flex-end;background:{ACC};color:#fff;border-bottom-right-radius:8px}} .bub.cl{{align-self:flex-start;background:#2a2b31;color:#fff;border-bottom-left-radius:8px}}
 .cap{{position:absolute;left:0;right:0;top:930px;text-align:center;font:400 96px/1.05 "BRC Display";text-transform:uppercase;color:{INK};opacity:0;z-index:40;padding:0 40px;-webkit-text-stroke:0}}
 .cw{{display:inline-block}}
 .wr{{position:absolute;width:{RW}px;height:{RH}px;transform-origin:{FACE[0]}px {FACE[1]}px;z-index:30}} .wr svg{{width:{RW}px;height:{RH}px}}
