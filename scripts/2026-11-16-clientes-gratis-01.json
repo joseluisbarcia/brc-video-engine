@@ -1,0 +1,141 @@
+{
+ "id": "2026-11-16-clientes-gratis-01",
+ "template": "base",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "checklist_title": "TUS CLIENTES, GRATIS",
+ "follow_toast": {"at": 6.0, "text": "Sígueme para más 🤖", "hold": 2.2},
+ "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+ "source": "Estructura E2 (lista gratis frente a la de pago, 'el tres te va a encantar'). Estrellas, licencia y actividad con la API de búsqueda de GitHub el 14-nov-2026: twentyhq/twenty 60.897 (AGPLv3 con excepciones, partes MIT), chatwoot/chatwoot 39.822 (MIT salvo la carpeta enterprise/), documenso/documenso 15.760 AGPL-3.0. Funciones de cada README: Twenty = CRM de código abierto ('The #1 Open-Source CRM', alternativa a Salesforce), en la nube o autoalojado con Docker Compose; Chatwoot = atención al cliente de código abierto, alternativa a Intercom y Zendesk, una bandeja con chat web, email, Facebook, Instagram, WhatsApp, Telegram, SMS; Documenso = 'The Open Source DocuSign Alternative', autoalojado o en documenso.com.",
+ "scenes": [
+  {
+   "label": "// gratis",
+   "chapter": "el gancho",
+   "text": "Gestiona tus clientes como Salesforce, pero gratis.",
+   "tts": "Gestiona tus clientes como Séilsfors, pero gratis.",
+   "hero": "gratis.",
+   "card": "versus",
+   "stamp": {"text": "GRATIS", "at": 0.35, "color": "good", "rot": -7, "hold": 1.6},
+   "poses": [["start", "señalar"], ["hero", "sorpresa"]],
+   "data": {
+    "bad": {"tag": "DE PAGO", "title": "Salesforce · Zendesk · DocuSign", "hero": "Cuota cada mes", "flag": "💸 POR USUARIO"},
+    "good": {"tag": "GRATIS", "title": "3 repos de GitHub", "hero": "Lo mismo, tuyo", "flag": "✓ 0 € EN LICENCIAS"}
+   },
+   "beats": [
+    {"at": "clientes", "fx": "sticker", "text": "3", "sub": "repos gratis", "x": 880, "y": 560, "color": "accent", "rot": 9, "hold": 1.4},
+    {"at": "Salesforce,", "fx": "zoom", "k": 1.06},
+    {"at": "pero", "fx": "underline", "box": [180, 300, 720, 120], "color": "accent"}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Tu CRM",
+   "check": "Contactos y ventas",
+   "text": "Uno: Twenty. Tu CRM, como Salesforce, pero tuyo. ¿Y el dos?",
+   "tts": "Uno: Tuénti. Tu ce erre eme, como Séilsfors, pero tuyo. ¿Y el dos?",
+   "hero": "Twenty.",
+   "card": "repo2",
+   "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pensar"]],
+   "data": {
+    "owner": "twentyhq",
+    "name": "twenty",
+    "desc": "CRM de código abierto: contactos, empresas, oportunidades y flujos de trabajo.",
+    "stars": 60000,
+    "license": "AGPL",
+    "lang": "TypeScript",
+    "alt": "Salesforce",
+    "new_sub": "código abierto"
+   },
+   "beats": [
+    {"at": "CRM,", "fx": "sticker", "text": "CRM", "sub": "contactos y ventas", "x": 860, "y": 560, "color": "good", "rot": 8, "hold": 1.4},
+    {"at": "tuyo.", "fx": "zoom", "k": 1.08},
+    {"at": "tuyo.", "fx": "check", "x": 900, "y": 470, "color": "good"},
+    {"at": "dos?", "fx": "shake"},
+    {"at": "dos?", "fx": "pose", "pose": "pensar"}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Atiende en un sitio",
+   "check": "WhatsApp, Instagram y email",
+   "text": "Dos: Chatwoot. WhatsApp, Instagram y email en una bandeja. Y el tres te encantará.",
+   "tts": "Dos: Chat-wut. Wasap, Instagram e imeil en una bandeja. Y el tres te encantará.",
+   "hero": "Chatwoot.",
+   "card": "repo2",
+   "poses": [["start", "explica"], ["hero", "señalar"], ["end", "guiño"]],
+   "data": {
+    "owner": "chatwoot",
+    "name": "chatwoot",
+    "desc": "Atención al cliente: chat web, email, WhatsApp, Instagram y más en una sola bandeja.",
+    "stars": 39000,
+    "license": "MIT",
+    "lang": "Ruby",
+    "alt": "Zendesk",
+    "new_sub": "código abierto"
+   },
+   "beats": [
+    {"at": "WhatsApp,", "fx": "zoom", "k": 1.07},
+    {"at": "bandeja.", "fx": "sticker", "text": "1 bandeja", "sub": "para todo", "x": 840, "y": 560, "color": "accent", "rot": -7, "hold": 1.2},
+    {"at": "bandeja.", "fx": "check", "x": 900, "y": 470, "color": "good"},
+    {"at": "encantará.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "Firma online",
+   "check": "Contratos firmados",
+   "text": "Tres: Documenso. Tus clientes firman contratos online, como en DocuSign.",
+   "tts": "Tres: Documenso. Tus clientes firman contratos online, como en Dócusain.",
+   "hero": "Documenso.",
+   "card": "repo2",
+   "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
+   "data": {
+    "owner": "documenso",
+    "name": "documenso",
+    "desc": "La alternativa de código abierto a DocuSign: envía documentos y fírmalos online.",
+    "stars": 15000,
+    "license": "AGPL",
+    "lang": "TypeScript",
+    "alt": "DocuSign",
+    "new_sub": "código abierto"
+   },
+   "beats": [
+    {"at": "hero", "fx": "stamp", "text": "FIRMADO", "x": 800, "y": 590, "color": "good", "rot": -7, "size": 72, "hold": 1.6},
+    {"at": "firman", "fx": "zoom", "k": 1.07},
+    {"at": "contratos", "fx": "sticker", "text": "Sin imprimir", "sub": "ni escanear", "x": 860, "y": 560, "color": "accent", "rot": 7, "hold": 1.2},
+    {"at": "DocuSign.", "fx": "confetti", "x": 540, "y": 700}
+   ]
+  },
+  {
+   "block": "step",
+   "title": "La pega",
+   "check": "Tus datos, tuyos",
+   "text": "¿La pega? Van en tu servidor, con Docker. Tus datos, tuyos.",
+   "tts": "¿La pega? Van en tu servidor, con Dóker. Tus datos, tuyos.",
+   "hero": "Docker.",
+   "card": "term",
+   "poses": [["start", "encoger"], ["hero", "señalar"], ["end", "celebra"]],
+   "data": {"file": "tu servidor", "cmd": "docker compose up -d", "lines": ["twenty", "chatwoot", "documenso"], "ok": "Tus clientes, en tu servidor"},
+   "beats": [
+    {"at": "pega?", "fx": "shake"},
+    {"at": "servidor,", "fx": "pose", "pose": "pensar"},
+    {"at": "hero", "fx": "zoom", "k": 1.06},
+    {"at": "datos,", "fx": "stamp", "text": "0 €", "x": 780, "y": 1110, "color": "good", "rot": -8, "size": 70, "hold": 1.2}
+   ]
+  },
+  {
+   "block": "end",
+   "text": "Los tres son gratis. Sígueme y comenta CLIENTES y te mando los enlaces.",
+   "tts": "Los tres son gratis. Sígueme y comenta CLIENTES y te mando los enlaces.",
+   "hero": "CLIENTES",
+   "card": "cta",
+   "poses": [["start", "arriba"], ["hero", "saludo"]],
+   "data": {"keyword": "CLIENTES", "commenter": "tu_negocio", "doc": "3 repos gratis para tus clientes", "doc_sub": "Enlaces y cómo empezar", "tagline": "IA para negocios"},
+   "beats": [
+    {"at": "son", "fx": "check", "x": 900, "y": 470, "color": "good"},
+    {"at": "comenta", "fx": "zoom", "k": 1.06},
+    {"at": "enlaces.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+   ]
+  }
+ ]
+}
