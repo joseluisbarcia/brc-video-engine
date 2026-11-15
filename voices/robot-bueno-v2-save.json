@@ -1,1 +1,6 @@
-{"save": {"generated_voice_id": "sgnsaM6k2ouAqZP0LpIq", "voice_name": "BRC Robot Bueno (cercana)", "voice_description": "Voz original del robot bueno de BRC: hombre de unos 30, castellano, cercano y seguro."}}
+{"save": {"generated_voice_id": "jO0J4JPBYECaqJV4pJud", "voice_name": "BRC Robot Bueno (locutor)", "voice_description": "Voz original del robot bueno de BRC: hombre de unos 35, castellano, locutor cercano."},
+ "tts": {"voice_id": "jO0J4JPBYECaqJV4pJud", "texts": {
+   "a-video": "Este vídeo lo ha hecho Claude. Un vídeo cada día.",
+   "b-bideo": "Este bídeo lo ha hecho Claude. Un bídeo cada día.",
+   "c-vi-deo": "Este ví-deo lo ha hecho Claude. Un ví-deo cada día.",
+   "d-videos": "Este VÍdeo lo ha hecho Claude. Un VÍdeo cada día."}}}

@@ -55,6 +55,16 @@ def main(path):
                                     "generated_voice_id": s["generated_voice_id"]})
         result["saved_voice_id"] = r.get("voice_id")
         print("VOICE_ID", r.get("voice_id"))
+    if cfg.get("tts"):   # plain TTS clips with a saved voice (pronunciation tests)
+        t = cfg["tts"]
+        for nm, txt in t["texts"].items():
+            req = urllib.request.Request(f"{API}/text-to-speech/{t['voice_id']}?output_format=mp3_44100_128",
+                data=json.dumps({"text": txt, "model_id": t.get("model", "eleven_multilingual_v2"),
+                                 "voice_settings": t.get("settings", {"stability": 0.62, "similarity_boost": 0.8, "style": 0.12})}).encode(),
+                headers={"xi-api-key": KEY, "Content-Type": "application/json"})
+            open(f"{out}/{name}-{nm}.mp3", "wb").write(urllib.request.urlopen(req, timeout=120).read())
+            result["previews"].append({"file": f"{name}-{nm}.mp3", "text": txt})
+            print("TTS", nm)
     for d in cfg.get("designs", []):
         r = design(d["description"], cfg["text"], d.get("seed"))
         for i, p in enumerate(r.get("previews", []), 1):
