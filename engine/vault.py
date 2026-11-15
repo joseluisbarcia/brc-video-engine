@@ -123,21 +123,21 @@ def build(cfg, lines, ctx):
 #bg{{background:radial-gradient(circle at 50% 56%,#4a525b 0,#2a2f35 45%,#121417 100%) !important}}
 #bg::after{{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,#ffffff08 0 4px,transparent 4px 180px),repeating-linear-gradient(0deg,#ffffff06 0 4px,transparent 4px 120px)}}
 .bigw{{color:#fff !important;-webkit-text-stroke:12px {INK} !important;text-shadow:0 10px 0 {INK}}}
-.cap{{top:1615px !important;color:#fff !important;-webkit-text-stroke:8px {INK} !important;paint-order:stroke fill}}
+.cap{{color:#fff !important;-webkit-text-stroke:8px {INK} !important;paint-order:stroke fill}}
 #mcount{{color:#fff !important;-webkit-text-stroke:6px {INK};paint-order:stroke fill}}
-#vault{{position:absolute;left:{540 - VW / 2}px;top:{1080 - VW / 2}px;width:{VW}px;height:{VW}px;z-index:8;perspective:1600px;transform-origin:50% 50%}}
+#vault{{position:absolute;left:{540 - VW / 2}px;top:{1170 - VW / 2}px;width:{VW}px;height:{VW}px;z-index:8;perspective:1600px;transform-origin:50% 50%}}
 #vframe,#vdoor,#vinside{{position:absolute;inset:0}}
 #vdoor{{transform-origin:{C + 400}px {C}px;z-index:3}}
 #vinside{{z-index:1;clip-path:circle(410px at {C}px {C}px)}}
 #vinside .vglow{{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#FFE27A 0,#F5B841 30%,#3a2a05 70%);opacity:0}}
 .gbar{{position:absolute;width:120px;height:52px;background:linear-gradient(#ffe9a3,#e0a82e);border:5px solid {INK};border-radius:8px;transform:skewX(-12deg);opacity:0}}
-#beacon{{position:absolute;left:470px;top:470px;width:140px;height:90px;z-index:9}}
+#beacon{{position:absolute;left:470px;top:560px;width:140px;height:90px;z-index:9}}
 #beacon .bbulb{{position:absolute;left:30px;top:10px;width:80px;height:70px;border-radius:40px 40px 10px 10px;background:{MAL};border:7px solid {INK};opacity:.35}}
 #beacon .bcone{{position:absolute;left:-330px;top:-240px;width:800px;height:560px;background:conic-gradient(from 0deg at 50% 50%,#ff3b3b55 0deg,transparent 40deg,transparent 180deg,#ff3b3b55 220deg,transparent 260deg);opacity:0;border-radius:50%}}
-#vstrip{{position:absolute;left:40px;right:40px;top:1745px;background:{INK};color:#fff;border-radius:26px;padding:16px 28px;font:700 44px/1.2 "BRC Mono";opacity:0;z-index:45;border:5px solid {GOOD}}}
+#vstrip{{position:absolute;left:40px;right:40px;top:470px;background:{INK};color:#fff;border-radius:26px;padding:16px 28px;font:700 44px/1.2 "BRC Mono";opacity:0;z-index:45;border:5px solid {GOOD}}}
 #vstrip b{{color:{GOOD};margin-right:16px}}
-.fbill{{position:absolute;left:460px;top:1040px;width:160px;height:90px;background:#5FBF6A;border:5px solid {INK};border-radius:6px;font:400 64px/80px "BRC Display";color:#2E7D3A;text-align:center;opacity:0;z-index:50}}
-#nope{{top:980px;font-size:190px}}
+.fbill{{position:absolute;left:460px;top:1130px;width:160px;height:90px;background:#5FBF6A;border:5px solid {INK};border-radius:6px;font:400 64px/80px "BRC Display";color:#2E7D3A;text-align:center;opacity:0;z-index:50}}
+#nope{{top:1070px;font-size:190px}}
 #pcard{{z-index:55}}
 '''
     # ---------------------------------------------------------------- choreography

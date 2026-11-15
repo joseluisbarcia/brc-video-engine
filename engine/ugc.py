@@ -492,10 +492,13 @@ for i, L in enumerate(lines):
             chunks.append(cur); cur, ln = [], 0
         cur.append(k); ln += len(w_) + 1
     if cur: chunks.append(cur)
+    ctop = ""   # MACH: captions sit right under the big text (top of screen, safe from the IG/TikTok UI)
+    if MACH and L["who"] == "malo" and L.get("enter") in ("top", "zoom"): ctop = "top:1460px"
+    elif MACH and len(L.get("big", "")) > 12: ctop = "top:520px"   # big text wraps to two lines
     for ci, ch in enumerate(chunks):
         cid = f"c{i}_{ci}"
         spans = "".join(f'<span id="{cid}w{k}" class="cw" style="{"color:" + col if words[k].strip("¿?¡!.,") .lower() == hero.lower() else ""}">{e(words[k])}</span> ' for k in ch)
-        caps.append(f'<div id="{cid}" class="cap">{spans}</div>')
+        caps.append(f'<div id="{cid}" class="cap" style="{ctop}">{spans}</div>')
         a = max(L["start"] + 0.02, L["wt"][ch[0]] - 0.05)
         b = L["wt"][chunks[ci + 1][0]] - 0.05 if ci + 1 < len(chunks) else L["end"] - 0.02
         j(f'tl.fromTo("#{cid}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.12,ease:"power3.out"}},{a:.3f});')
@@ -656,8 +659,8 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 #mach{{position:absolute;width:960px;height:1500px;transform-origin:510px 1020px;z-index:8;background:transparent}}
 #mach svg{{width:960px;height:1500px;overflow:visible}} #mach [data-mod],#mach [data-lid],#mach .phone{{transform-box:view-box}}
 #mach .band .iso-fill,#mach .band .iso-top{{fill:{ACC}!important}} #mach .band .iso-shade{{fill:#5B3FE0!important;opacity:1}}
-.mchip{{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:1500px;opacity:0;z-index:45;background:{INK};color:#fff;border-radius:22px;padding:14px 24px;font:400 52px/1 "BRC Display";text-transform:uppercase;display:flex;gap:16px;align-items:center;border:5px solid {ACC}}} .mchip b{{font-weight:400;color:{ACC}}}
-#bigphone{{position:absolute;left:330px;top:440px;width:420px;height:760px;border-radius:56px;background:#000;border:12px solid {INK};box-shadow:0 30px 0 {INK}33;overflow:hidden;opacity:0;z-index:44}}
+.mchip{{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:470px;opacity:0;z-index:45;background:{INK};color:#fff;border-radius:22px;padding:14px 24px;font:400 52px/1 "BRC Display";text-transform:uppercase;display:flex;gap:16px;align-items:center;border:5px solid {ACC}}} .mchip b{{font-weight:400;color:{ACC}}}
+#bigphone{{position:absolute;left:330px;top:540px;width:420px;height:760px;border-radius:56px;background:#000;border:12px solid {INK};box-shadow:0 30px 0 {INK}33;overflow:hidden;opacity:0;z-index:44}}
 #bigphone .bpscr{{position:absolute;inset:0;background-size:cover;background-position:center}}
 #bigphone .bpui{{position:absolute;right:16px;bottom:120px;display:flex;flex-direction:column;gap:26px;font:700 40px "BRC Inter";color:#fff}}
 #bigphone .bpcap{{position:absolute;left:20px;bottom:40px;font:700 26px "BRC Inter";color:#fff}}
@@ -666,7 +669,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 #nope{{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:760px;font:400 170px/1 "BRC Display";color:{MAL};border:12px solid {MAL};border-radius:20px;padding:6px 30px;background:#fff;opacity:0;z-index:47}}
 #pcard{{position:absolute;left:30px;top:330px;width:1020px;height:900px;border-radius:44px;background:#141518;border:6px solid {INK};opacity:0;z-index:44;overflow:hidden;display:flex;flex-direction:column;color:#fff}}
 #mcount{{position:absolute;left:40px;top:40px;font:400 100px/1 "BRC Display";color:{INK};opacity:0;z-index:45}}
-.cap{{position:absolute;left:0;right:0;top:{1650 if MACH else 930}px;text-align:center;font:400 96px/1.05 "BRC Display";text-transform:uppercase;color:{INK};opacity:0;z-index:40;padding:0 40px;-webkit-text-stroke:0}}
+.cap{{position:absolute;left:0;right:0;top:{345 if MACH else 930}px;text-align:center;font:400 96px/1.05 "BRC Display";text-transform:uppercase;color:{INK};opacity:0;z-index:40;padding:0 40px;-webkit-text-stroke:0}}
 .cw{{display:inline-block}}
 .wr{{position:absolute;width:{RW}px;height:{RH}px;transform-origin:{FACE[0]}px {FACE[1]}px;z-index:30}} .wr svg{{width:{RW}px;height:{RH}px}}
 #hookt{{position:absolute;left:0;right:0;top:110px;text-align:center;font:400 {hook.get("size", 190)}px/0.95 "BRC Display";color:#fff;-webkit-text-stroke:10px {INK};paint-order:stroke fill;z-index:65;text-shadow:0 14px 0 {INK}}}
