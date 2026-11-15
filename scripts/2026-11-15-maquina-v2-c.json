@@ -1,0 +1,119 @@
+{
+ "type": "ugc",
+ "keyword": "MÁQUINA",
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Hago mis reels escribiendo una sola línea. Y esta máquina hace el resto.",
+   "mach": {
+    "explode": true,
+    "at": 0.15
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Son seis piezas. Y la quinta es la que nadie tiene.",
+   "hero": "quinta",
+   "big": "6 PIEZAS"
+  },
+  {
+   "who": "bueno",
+   "text": "Uno: entra una idea, en texto.",
+   "hero": "idea,",
+   "big": "GUION",
+   "mach": {
+    "show": 5
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Dos: le pone la voz.",
+   "hero": "voz.",
+   "big": "VOZ",
+   "mach": {
+    "show": 4
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "top",
+   "text": "¿Y la cara quién la pone, guapo?",
+   "hero": "cara",
+   "big": "¿Y LA CARA?",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Nadie. Tres: lo anima con código, sin editor.",
+   "hero": "código,",
+   "big": "0 EDITORES",
+   "mach": {
+    "show": 3
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Cuatro: subtítulos, palabra a palabra.",
+   "hero": "subtítulos,",
+   "big": "SUBTÍTULOS",
+   "mach": {
+    "show": 2
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y la cinco, la que nadie tiene: revisa su propio gancho antes de salir.",
+   "hero": "gancho",
+   "big": "SE REVISA SOLA",
+   "mach": {
+    "show": 1
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "¿Y si sale mal, listillo?",
+   "hero": "mal,",
+   "big": "¿Y SI FALLA?",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Lo repite. Seis: lo renderiza, y tú solo das el visto bueno.",
+   "hero": "visto",
+   "big": "TÚ SOLO: OK",
+   "mach": {
+    "show": 0
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Todo junto. Y este vídeo ha salido de aquí.",
+   "hero": "aquí.",
+   "big": "HECHO AQUÍ",
+   "mach": {
+    "assemble": true
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Comenta MÁQUINA y te mando el prompt. Venga.",
+   "hero": "MÁQUINA",
+   "big": "COMENTA MÁQUINA",
+   "top": "keep",
+   "mach": {
+    "run": true,
+    "at": -0.6
+   }
+  }
+ ],
+ "hook": {
+  "trick": "machine",
+  "pre_explode": true,
+  "text": "1 LÍNEA = 1 REEL",
+  "sub": "TE LA ENSEÑO POR DENTRO",
+  "size": 200
+ }
+}

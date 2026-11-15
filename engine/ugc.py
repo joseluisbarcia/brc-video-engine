@@ -347,6 +347,9 @@ if MACH:
              f'<div id="mchips">{chips}</div><div id="mcount"></div>'
              f'<div id="bigphone"><div class="bpscr" style="background-image:url(assets/img/screens/render.jpg)"></div><div class="bpui"><span>♥</span><span>💬</span><span>➦</span></div><div class="bpcap">@brcstudio.es · hecho con código</div><div class="bpbar"><i></i></div></div>')
     j(f'tl.set("#mach",{{scale:{ASM["scale"]},y:{ASM["y"]}}},0);')
+    if cfg.get("hook", {}).get("pre_explode"):
+        for m_ in MJ["mods"]:
+            j(f'tl.set(\'#mach [data-mod="{m_["id"]}"]\',{{y:{m_["dy"] * 0.18:.1f}}},0);')
     for n_, Lx in enumerate([L_ for L_ in lines if "show" in (L_.get("mach") or {})]):
         STEP[Lx["mach"]["show"]] = n_ + 1
     def explode(t):
@@ -355,8 +358,8 @@ if MACH:
             j(f'tl.to(\'#mach [data-mod="{m_["id"]}"]\',{{y:{m_["dy"]:.1f},duration:0.6,ease:"back.out(1.6)"}},{t + 0.04 * n:.3f});')
             j(f'tl.to(\'#mach [data-lid="{m_["id"]}"]\',{{y:{m_["lidDy"] * 1.6:.1f},x:{70 if n % 2 else -70},rotation:{4 if n % 2 else -4},duration:0.7,ease:"back.out(1.4)"}},{t + 0.1 + 0.04 * n:.3f});')
         j(f'tl.fromTo("#root",{{x:0,y:0}},{{x:10,y:-6,duration:0.04,yoyo:true,repeat:5,ease:"none"}},{t:.3f});')
-        j(f'tl.to("#hookt",{{opacity:0,y:-60,duration:0.25,ease:"power2.in"}},{t:.3f});')
         place(thump(), t, 1.0); place(knock(), t + 0.05, 0.5); place(knock(), t + 0.18, 0.35)
+    j(f'tl.to("#hookt",{{opacity:0,y:-60,duration:0.25,ease:"power2.in"}},{lines[1]["start"] - 0.15:.3f});')
     def assemble(t):
         for n, m_ in enumerate(mods):
             tt = t + 0.1 * (5 - n)
@@ -384,7 +387,7 @@ if MACH:
         j(f'tl.fromTo("#mach",{{rotation:0}},{{rotation:0.6,duration:0.05,yoyo:true,repeat:9,ease:"none"}},{t:.3f});')
         px, py = MJ["phone"]; sc = ASM["scale"]
         fx_, fy_ = OX + 510 + (px + 46 - 510) * sc, OY + 1020 + (py + 22 - 1020) * sc + ASM["y"]
-        j(f'tl.fromTo("#bigphone",{{x:{fx_ - 540:.0f},y:{fy_ - 820:.0f},scale:0.12,rotation:-25,opacity:1}},{{x:0,y:0,scale:1,rotation:-4,duration:0.7,ease:"back.out(1.4)"}},{t + 0.75:.3f});')
+        j(f'tl.fromTo("#bigphone",{{x:{fx_ - 540:.0f},y:{fy_ - 820:.0f},scale:0.12,rotation:-25,opacity:0}},{{x:0,y:0,scale:1,rotation:-4,opacity:1,duration:0.7,ease:"back.out(1.4)"}},{t + 0.75:.3f});')
         j(f'tl.to("#mach",{{opacity:0.25,duration:0.4}},{t + 0.8:.3f});')
         j(f'tl.fromTo("#bigphone .bpbar i",{{width:"0%"}},{{width:"100%",duration:3,ease:"none"}},{t + 1.3:.3f});')
         place(thump(), t + 1.35, 0.6)
@@ -440,6 +443,16 @@ for i, L in enumerate(lines):
         j(f'tl.set("#{cid}",{{opacity:0}},{b:.3f});')
         for k in ch:
             j(f'tl.fromTo("#{cid}w{k}",{{opacity:0.25,scale:0.9}},{{opacity:1,scale:1,duration:0.1,ease:"back.out(2)"}},{L["wt"][k]:.3f});')
+
+# ------------------------------------------------------------------ big words (1-3 giant words per idea)
+bigs = []
+for i, L in enumerate(lines):
+    if not L.get("big"): continue
+    col = MAL if L["who"] == "malo" else (ACC if not MACH else INK)
+    top_ = (1290 if (MACH and L["who"] == "malo" and L.get("enter") in ("top", "zoom")) else None)
+    bigs.append(f'<div class="bigw" id="bw{i}" style="color:{col}{";top:" + str(top_) + "px" if top_ else ""}">{e(L["big"])}</div>')
+    j(f'tl.fromTo("#bw{i}",{{opacity:0,scale:1.5,rotation:-3}},{{opacity:1,scale:1,rotation:0,duration:0.22,ease:"back.out(2.4)"}},{L["start"] - 0.05:.3f});')
+    j(f'tl.set("#bw{i}",{{opacity:0}},{L["end"] - 0.02:.3f});')
 
 # ------------------------------------------------------------------ top panel scenes
 tops = []
@@ -590,11 +603,12 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 #bigphone .bpui{{position:absolute;right:16px;bottom:120px;display:flex;flex-direction:column;gap:26px;font:700 40px "BRC Inter";color:#fff}}
 #bigphone .bpcap{{position:absolute;left:20px;bottom:40px;font:700 26px "BRC Inter";color:#fff}}
 #bigphone .bpbar{{position:absolute;left:0;right:0;bottom:0;height:10px;background:#ffffff44}} #bigphone .bpbar i{{display:block;height:100%;background:{ACC}}}
-#mcount{{position:absolute;left:40px;top:60px;font:400 150px/1 "BRC Display";color:{INK};opacity:0;z-index:45}}
+.bigw{{position:absolute;left:0;right:0;top:{150 if MACH else 930}px;text-align:center;font:400 {170 if MACH else 120}px/0.95 "BRC Display";text-transform:uppercase;-webkit-text-stroke:8px #fff;paint-order:stroke fill;opacity:0;z-index:46;padding:0 30px}}
+#mcount{{position:absolute;left:40px;top:40px;font:400 100px/1 "BRC Display";color:{INK};opacity:0;z-index:45}}
 .cap{{position:absolute;left:0;right:0;top:{1650 if MACH else 930}px;text-align:center;font:400 96px/1.05 "BRC Display";text-transform:uppercase;color:{INK};opacity:0;z-index:40;padding:0 40px;-webkit-text-stroke:0}}
 .cw{{display:inline-block}}
 .wr{{position:absolute;width:{RW}px;height:{RH}px;transform-origin:{FACE[0]}px {FACE[1]}px;z-index:30}} .wr svg{{width:{RW}px;height:{RH}px}}
-#hookt{{position:absolute;left:0;right:0;top:110px;text-align:center;font:400 190px/0.95 "BRC Display";color:#fff;-webkit-text-stroke:10px {INK};paint-order:stroke fill;z-index:65;text-shadow:0 14px 0 {INK}}}
+#hookt{{position:absolute;left:0;right:0;top:110px;text-align:center;font:400 {hook.get("size", 190)}px/0.95 "BRC Display";color:#fff;-webkit-text-stroke:10px {INK};paint-order:stroke fill;z-index:65;text-shadow:0 14px 0 {INK}}}
 #hookt small{{display:block;font:400 64px/1.05 "BRC Display";margin-top:22px;color:#fff;-webkit-text-stroke:7px {INK};padding:0 60px}}
 #fist{{position:absolute;left:640px;top:990px;width:300px;height:265px;z-index:55;opacity:0;transform-origin:150px 60px}}
 #glass{{position:absolute;inset:0;z-index:50;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff40 38%,transparent 46%,transparent 60%,#ffffff26 64%,transparent 68%);opacity:0}}
@@ -610,6 +624,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
   <div id="bg"></div>
   <div id="top">{"".join(tops)}</div>
   {MHTML}
+  {"".join(bigs)}
   <div id="pole"></div>
   {"".join(caps)}
   <div id="wG" class="wr">{M.svg(ACC, "g")}</div>
