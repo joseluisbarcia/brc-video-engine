@@ -117,14 +117,15 @@ def build(cfg, lines, ctx):
     strip = '<div id="vstrip"><b id="vsk"></b><span id="vsv"></span></div>'
     card = '''<div id="pcard" class="pc"><div class="pch"><span class="dot"></span>PLANTILLA · 6 PIEZAS</div><div class="pcb" id="pcb"></div>
       <div class="shot" id="pshot"><span>HAZ CAPTURA</span></div><div class="flash" id="pfl"></div></div>'''
-    html = (f'<div id="vault"><div id="vframe">{frame}</div>{inside}<div id="vdoor">{door}</div></div>'
-            f'{beacon}<div id="mcount"></div><div id="nope">NO ABRE</div>{strip}<div id="bills">{flying}</div>{card}')
+    html = (f'<div id="vwrap"><div id="vault"><div id="vframe">{frame}</div>{inside}<div id="vdoor">{door}</div></div>'
+            f'{beacon}<div id="nope">NO ABRE</div><div id="bills">{flying}</div></div><div id="mcount"></div>{strip}{card}')
     css = f'''
 #bg{{background:radial-gradient(circle at 50% 56%,#4a525b 0,#2a2f35 45%,#121417 100%) !important}}
 #bg::after{{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,#ffffff08 0 4px,transparent 4px 180px),repeating-linear-gradient(0deg,#ffffff06 0 4px,transparent 4px 120px)}}
 .bigw{{color:#fff !important;-webkit-text-stroke:12px {INK} !important;text-shadow:0 10px 0 {INK}}}
 .cap{{color:#fff !important;-webkit-text-stroke:8px {INK} !important;paint-order:stroke fill}}
 #mcount{{color:#fff !important;-webkit-text-stroke:6px {INK};paint-order:stroke fill}}
+#vwrap{{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1170px;transform:translateY(-185px) scale(0.74);z-index:8}}
 #vault{{position:absolute;left:{540 - VW / 2}px;top:{1170 - VW / 2}px;width:{VW}px;height:{VW}px;z-index:8;perspective:1600px;transform-origin:50% 50%}}
 #vframe,#vdoor,#vinside{{position:absolute;inset:0}}
 #vdoor{{transform-origin:{C + 400}px {C}px;z-index:3}}

@@ -49,8 +49,8 @@ def svg(accent, mid="m"):
             <circle r="33" fill="#fff"/></g>'''
         return f'''<g id="{mid}-{n}U{k}" transform="translate({sx} {sy}) rotate(0)">{seg(112)}
         <g id="{mid}-{n}F{k}" transform="translate(0 112) rotate(0)">{seg(96)}{hand}</g></g>'''
-    legs = "".join(f'''<rect x="{x - 26}" y="770" width="52" height="118" rx="24" fill="#fff" stroke="{INK}" stroke-width="7"/>
-      <rect x="{x - 26 + dx}" y="868" width="92" height="50" rx="24" fill="{accent}" stroke="{INK}" stroke-width="7"/>''' for x, dx in ((178, -36), (282, -30)))
+    legs = "".join(f'''<g id="{mid}-leg{n}"><rect x="{x - 26}" y="770" width="52" height="118" rx="24" fill="#fff" stroke="{INK}" stroke-width="7"/>
+      <rect x="{x - 26 + dx}" y="868" width="92" height="50" rx="24" fill="{accent}" stroke="{INK}" stroke-width="7"/></g>''' for n, (x, dx) in enumerate(((178, -36), (282, -30))))
     return f'''<svg viewBox="0 0 460 930" width="460" height="930" overflow="visible">
   <defs><pattern id="{mid}-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.2" fill="{INK}"/></pattern></defs>
   <ellipse cx="230" cy="920" rx="170" ry="18" fill="{INK}" opacity=".09"/>

@@ -12,6 +12,13 @@
    }
   },
   {
+   "who": "malo",
+   "enter": "left",
+   "early": true,
+   "big": "¿UNA LÍNEA?",
+   "text": "¿Una línea? Anda ya, fantasma."
+  },
+  {
    "who": "bueno",
    "text": "Son seis piezas. Y la quinta es la que nadie tiene.",
    "hero": "quinta",
@@ -114,7 +121,9 @@
   "pre_explode": true,
   "text": "1 LÍNEA = 1 REEL",
   "sub": "TE LA ENSEÑO POR DENTRO",
-  "size": 200
+  "size": 140,
+  "moonwalk": true,
+  "burst": 7
  },
  "voice_bueno": "jO0J4JPBYECaqJV4pJud",
  "rev": 2

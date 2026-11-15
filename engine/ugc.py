@@ -251,9 +251,29 @@ MODEL = hook.get("model", "maquina")
 MJ = json.load(open(os.path.join(ROOT, f"assets/{MODEL}.json"))) if MACH and MODEL != "vault" else None
 SPLIT_T = lines[1]["start"] - 0.25 if len(lines) > 1 else 3.0
 j('tl.set("#pole",{scaleY:0},0);')
-if MACH:  # the machine fills the screen; the good robot only narrates
-    goto("G", -900, 2400, 0.6, 0); goto("B", SIDE["B"][0], -1100, 0.75, 0)
+GB = (540 - RW / 2, 1190, 0.8)   # MACH: good robot at the bottom, centred, UGC style
+if MACH:  # the machine sits in the middle; the good robot presents it from the bottom of the screen
+    goto("B", SIDE["B"][0], -1100, 0.75, 0)
     j('tl.set(["#top","#fist"],{opacity:0},0);')
+    if hook.get("moonwalk"):   # frame 0: he glides in backwards, heel-toe, Michael style
+        MW = hook.get("moonwalk_dur", 2.2)
+        goto("G", 800, GB[1], GB[2], 0)
+        j(f'tl.fromTo("#wG",{{left:800,rotation:-6}},{{left:{GB[0]:.1f},rotation:-6,duration:{MW},ease:"none",immediateRender:false}},0);')
+        j(f'tl.to("#wG",{{rotation:0,duration:0.25,ease:"back.out(2)"}},{MW:.3f});')
+        POS["G"] = {"x": GB[0], "y": GB[1], "s": GB[2], "busy": MW}
+        st_ = 0.0
+        while st_ < MW - 0.1:
+            for n_ in (0, 1):
+                t_ = st_ + n_ * 0.2
+                j(f'tl.fromTo("#g-leg{n_}",{{y:0,rotation:0}},{{y:-30,rotation:-10,svgOrigin:"{230 + (52 if n_ else -52)} 918",duration:0.1,yoyo:true,repeat:1,ease:"sine.inOut"}},{t_:.3f});')
+            st_ += 0.4
+        pose("G", "idle", 0.0, 0.01, {"aU": 30, "aF": -40, "bU": -30, "bF": 40, "head": 8, "smile": 1.0})
+        pose("G", "arriba", MW + 0.05)
+        place(thump(), MW, 0.35)
+    else:
+        goto("G", GB[0], 2400, GB[2], 0)
+        goto("G", *GB, 0.0, 0.3, "back.out(1.6)")
+        pose("G", "sorpresa", 0.05)
 elif SPLIT:  # split screen from frame 0: the panel and the robot are already there
     goto("G", *C9, 0); goto("B", SIDE["B"][0], -1100, 0.75, 0)
     j('tl.set("#top",{y:0},0);tl.set(["#hookt","#fist"],{opacity:0},0);')
@@ -285,6 +305,10 @@ else:
     goto("G", *(C9 if lines[1]["who"] == "bueno" else S7["G"]), SPLIT_T, 0.5)
     pose("G", "idle", SPLIT_T + 0.05)
 
+CAMEO_M = {  # MACH: the good robot owns the bottom centre, so the bad one peeks in from the sides
+    "left":   ((-560, 760, 0.8, 30), (-70, 760, 0.8, 10)),
+    "right":  ((1150, 760, 0.8, -30), (840 - RW / 2 + 60, 760, 0.8, -10)),
+}
 CAMEO = {  # (start/exit pose, on-screen pose): left, top, scale, rotation
     "bottom": ((SIDE["B"][0], 2050, 0.95, 0), (SIDE["B"][0], 1120, 0.95, 0)),
     "left":   ((-520, 1150, 0.9, 25), (-60, 1150, 0.9, 8)),
@@ -293,7 +317,7 @@ CAMEO = {  # (start/exit pose, on-screen pose): left, top, scale, rotation
     "zoom":   ((540 - FACE[0], 2300, 2.3, 0), (540 - FACE[0], 1240 - FACE[1], 2.3, 0)),
 }
 def cameo(L):
-    a, b = CAMEO[L["enter"]]; st, en = L["start"], L["end"]
+    a, b = (CAMEO_M if MACH and L["enter"] in CAMEO_M else CAMEO)[L["enter"]]; st, en = L["start"], L["end"]
     j(f'tl.fromTo("#wB",{{left:{a[0]},top:{a[1]},scale:{a[2]},rotation:{a[3]},zIndex:60}},{{left:{b[0]},top:{b[1]},scale:{b[2]},rotation:{b[3]},duration:0.26,ease:"back.out(1.5)",immediateRender:false}},{st - 0.2:.3f});')
     j(f'tl.to("#wB",{{left:{a[0]},top:{a[1]},rotation:{a[3]},duration:0.22,ease:"power2.in"}},{en - 0.12:.3f});')
     j(f'tl.set("#wB",{{rotation:0}},{en + 0.11:.3f});')
@@ -341,10 +365,13 @@ for i, L in enumerate(lines):
 
 # ------------------------------------------------------------------ the machine
 MHTML = ""; EXTRA_CSS = ""
+MW_S, MW_Y = hook.get("mach_scale", 0.5), hook.get("mach_y", 70)
 if MACH and MODEL == "vault":
     import vault
     _vh, _vc = vault.build(cfg, lines, {"j": j, "place": place, "e": e, "ACC": ACC, "GOOD": GOOD, "MAL": MAL, "INK": INK})
     MHTML = _vh; EXTRA_CSS = _vc
+    j('tl.fromTo("#wG",{y:0},{y:-90,duration:0.14,yoyo:true,repeat:1,ease:"power2.out",immediateRender:false},0.2);')   # jumps at the slam
+    pose("G", "sorpresa", 0.2, 0.12)
 elif MACH and MODEL == "caja":
     SAFE = (500, 760)                                     # svg point of the safe body
     CX, CY = 540 - SAFE[0], 1060 - SAFE[1]
@@ -402,7 +429,7 @@ elif MACH:
     EXP = {"scale": 1.0, "y": 165}           # exploded: all six modules in view
     mods = MJ["mods"]; order = [m_["id"] for m_ in mods]
     chips = "".join(f'<div class="mchip" id="chip{n}">{e(m_["name"])}</div>' for n, m_ in enumerate(mods))
-    MHTML = (f'<div id="mach" class="iso" data-theme="light" style="left:{OX}px;top:{OY}px">{MJ["svg"]}</div>'
+    MHTML = (f'<div id="machwrap"><div id="mach" class="iso" data-theme="light" style="left:{OX}px;top:{OY}px">{MJ["svg"]}</div></div>'
              f'<div id="mchips">{chips}</div><div id="mcount"></div>'
              f'<div id="bigphone"><div class="bpscr" style="background-image:url(assets/img/screens/render.jpg)"></div><div class="bpui"><span>♥</span><span>💬</span><span>➦</span></div><div class="bpcap">@brcstudio.es · hecho con código</div><div class="bpbar"><i></i></div></div>')
     j(f'tl.set("#mach",{{scale:{ASM["scale"]},y:{ASM["y"]}}},0);')
@@ -451,6 +478,16 @@ elif MACH:
         j(f'tl.fromTo("#bigphone .bpbar i",{{width:"0%"}},{{width:"100%",duration:3,ease:"none"}},{t + 1.3:.3f});')
         place(thump(), t + 1.35, 0.6)
         place(thump(), t, 0.6)
+    if hook.get("burst"):   # 1 line in, reels out: phones shoot out of the machine from frame 0
+        NB = hook.get("burst", 7); MHTML += "".join(f'<div class="rcard" id="rc{k}"></div>' for k in range(NB))
+        rng_ = np.random.default_rng(5); ox_, oy_ = hook.get("burst_from", (700, 1260))
+        for k in range(NB):
+            t_ = 0.12 + k * 0.32; tx_ = 80 + rng_.random() * 780; ty_ = 560 + rng_.random() * 500
+            j(f'tl.fromTo("#rc{k}",{{x:{ox_ - 75},y:{oy_ - 133},scale:0.15,rotation:0,opacity:1}},{{x:{tx_:.0f},y:{ty_:.0f},scale:{0.75 + rng_.random() * 0.35:.2f},rotation:{(rng_.random() - 0.5) * 50:.0f},duration:0.45,ease:"back.out(1.4)",immediateRender:false}},{t_:.3f});')
+            j(f'tl.set("#rc{k}",{{opacity:0}},0);')
+            j(f'tl.to("#rc{k}",{{y:"+=1600",rotation:"+=40",opacity:0,duration:0.7,ease:"power2.in"}},{min(t_ + 0.9, lines[1]["start"] - 0.1):.3f});')
+            j(f'tl.fromTo("#machwrap",{{x:0}},{{x:8,duration:0.04,yoyo:true,repeat:3,ease:"none"}},{t_:.3f});')
+            place(pluck((262, 330, 392, 440, 523, 587, 659, 784)[k % 8]), t_, 0.22)
     for i, L in enumerate(lines):
         mc = L.get("mach") or {}
         if mc.get("explode"): explode(L["start"] + mc.get("at", 0))
@@ -493,7 +530,7 @@ for i, L in enumerate(lines):
         cur.append(k); ln += len(w_) + 1
     if cur: chunks.append(cur)
     ctop = ""   # MACH: captions sit right under the big text (top of screen, safe from the IG/TikTok UI)
-    if MACH and L["who"] == "malo" and L.get("enter") in ("top", "zoom"): ctop = "top:1460px"
+    if MACH and L["who"] == "malo" and L.get("enter") == "top": ctop = "top:1030px" if L.get("enter") == "top" else ""
     elif MACH and len(L.get("big", "")) > 12: ctop = "top:520px"   # big text wraps to two lines
     for ci, ch in enumerate(chunks):
         cid = f"c{i}_{ci}"
@@ -511,7 +548,7 @@ bigs = []
 for i, L in enumerate(lines):
     if not L.get("big"): continue
     col = MAL if L["who"] == "malo" else (ACC if not MACH else INK)
-    top_ = (1290 if (MACH and L["who"] == "malo" and L.get("enter") in ("top", "zoom")) else None)
+    top_ = (860 if (MACH and L["who"] == "malo" and L.get("enter") == "top") else None)
     bigs.append(f'<div class="bigw" id="bw{i}" style="color:{col}{";top:" + str(top_) + "px" if top_ else ""}">{e(L["big"])}</div>')
     j(f'tl.fromTo("#bw{i}",{{opacity:0,scale:1.5,rotation:-3}},{{opacity:1,scale:1,rotation:0,duration:0.22,ease:"back.out(2.4)"}},{L["start"] - 0.05:.3f});')
     j(f'tl.set("#bw{i}",{{opacity:0}},{L["end"] - 0.02:.3f});')
@@ -656,10 +693,12 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .bub{{max-width:780px;padding:22px 30px;border-radius:30px;font:700 44px/1.2 "BRC Inter";opacity:0}}
 .bub.me{{align-self:flex-end;background:{ACC};color:#fff;border-bottom-right-radius:8px}} .bub.cl{{align-self:flex-start;background:#2a2b31;color:#fff;border-bottom-left-radius:8px}}
 {ISO_CSS if MACH else ""}
+#machwrap{{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px;transform:translateY({MW_Y}px) scale({MW_S});z-index:8}}
+.rcard{{position:absolute;left:0;top:0;width:150px;height:266px;border-radius:22px;background:#000 url(assets/img/screens/render.jpg) center/cover;border:6px solid {INK};opacity:0;z-index:20;box-shadow:0 12px 0 {INK}33}}
 #mach{{position:absolute;width:960px;height:1500px;transform-origin:510px 1020px;z-index:8;background:transparent}}
 #mach svg{{width:960px;height:1500px;overflow:visible}} #mach [data-mod],#mach [data-lid],#mach .phone{{transform-box:view-box}}
 #mach .band .iso-fill,#mach .band .iso-top{{fill:{ACC}!important}} #mach .band .iso-shade{{fill:#5B3FE0!important;opacity:1}}
-.mchip{{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:470px;opacity:0;z-index:45;background:{INK};color:#fff;border-radius:22px;padding:14px 24px;font:400 52px/1 "BRC Display";text-transform:uppercase;display:flex;gap:16px;align-items:center;border:5px solid {ACC}}} .mchip b{{font-weight:400;color:{ACC}}}
+.mchip{{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:620px;opacity:0;z-index:45;background:{INK};color:#fff;border-radius:22px;padding:14px 24px;font:400 52px/1 "BRC Display";text-transform:uppercase;display:flex;gap:16px;align-items:center;border:5px solid {ACC}}} .mchip b{{font-weight:400;color:{ACC}}}
 #bigphone{{position:absolute;left:330px;top:540px;width:420px;height:760px;border-radius:56px;background:#000;border:12px solid {INK};box-shadow:0 30px 0 {INK}33;overflow:hidden;opacity:0;z-index:44}}
 #bigphone .bpscr{{position:absolute;inset:0;background-size:cover;background-position:center}}
 #bigphone .bpui{{position:absolute;right:16px;bottom:120px;display:flex;flex-direction:column;gap:26px;font:700 40px "BRC Inter";color:#fff}}

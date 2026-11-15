@@ -22,6 +22,13 @@
    }
   },
   {
+   "who": "malo",
+   "enter": "right",
+   "early": true,
+   "big": "¿A PATADAS?",
+   "text": "¿Seis piezas? Yo la abro a patadas."
+  },
+  {
    "who": "bueno",
    "text": "Uno: el rol. Actúa como un experto en lo tuyo.",
    "hero": "rol.",
