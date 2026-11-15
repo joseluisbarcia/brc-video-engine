@@ -22,7 +22,7 @@ cfg = json.load(open(sys.argv[1]))
 conf = json.load(open(os.path.join(ROOT, "..", "config.json")))
 KEY = os.environ.get("ELEVENLABS_API_KEY")
 USE_EL = bool(KEY) and not os.environ.get("DRAFT_VOICE")
-VOICES = {"bueno": cfg.get("voice_bueno", os.environ.get("UGC_VOICE_BUENO") or "CiQ6tvOE3kGNRPlCmd8g"),
+VOICES = {"bueno": cfg.get("voice_bueno", os.environ.get("UGC_VOICE_BUENO") or "jO0J4JPBYECaqJV4pJud"),
           "malo": cfg.get("voice_malo", "K7ykBLcVGdcdqzV6ts0S")}
 KOKORO = {"bueno": "em_alex", "malo": "em_santa"}
 SETTINGS = {"bueno": {"stability": 0.62, "similarity_boost": 0.80, "style": 0.12, "use_speaker_boost": True, "speed": 1.0},
@@ -44,7 +44,13 @@ def read_wav(p):
     return x
 
 
+def fix_es(t):  # "video" sin tilde lo lee "vidéo": siempre "vídeo"
+    import re as _re
+    return _re.sub(r"\b([vV])ideo", lambda m: m.group(1) + "ídeo", t)
+
+
 def tts(who, text, prev, nxt):
+    text, prev, nxt = fix_es(text), fix_es(prev) if prev else prev, fix_es(nxt) if nxt else nxt
     eng = ("el" + VOICES[who] + json.dumps(SETTINGS[who], sort_keys=True)) if USE_EL else ("ko" + KOKORO[who])
     h = hashlib.sha1((text + eng + who).encode()).hexdigest()[:12]
     raw, out = f"{CACHE}/u{h}.raw.wav", f"{CACHE}/u{h}.wav"
@@ -242,7 +248,7 @@ hook = cfg.get("hook", {"trick": "toctoc", "text": "¿ESTÁS AHÍ?"})
 SPLIT = hook.get("trick") == "split"
 MACH = hook.get("trick") == "machine"
 MODEL = hook.get("model", "maquina")
-MJ = json.load(open(os.path.join(ROOT, f"assets/{MODEL}.json"))) if MACH else None
+MJ = json.load(open(os.path.join(ROOT, f"assets/{MODEL}.json"))) if MACH and MODEL != "vault" else None
 SPLIT_T = lines[1]["start"] - 0.25 if len(lines) > 1 else 3.0
 j('tl.set("#pole",{scaleY:0},0);')
 if MACH:  # the machine fills the screen; the good robot only narrates
@@ -334,8 +340,12 @@ for i, L in enumerate(lines):
         pose(other, "mira" if other == "G" else "encoger", st + 0.2)
 
 # ------------------------------------------------------------------ the machine
-MHTML = ""
-if MACH and MODEL == "caja":
+MHTML = ""; EXTRA_CSS = ""
+if MACH and MODEL == "vault":
+    import vault
+    _vh, _vc = vault.build(cfg, lines, {"j": j, "place": place, "e": e, "ACC": ACC, "GOOD": GOOD, "MAL": MAL, "INK": INK})
+    MHTML = _vh; EXTRA_CSS = _vc
+elif MACH and MODEL == "caja":
     SAFE = (500, 760)                                     # svg point of the safe body
     CX, CY = 540 - SAFE[0], 1060 - SAFE[1]
     MHTML = (f'<div id="mach" class="iso" data-theme="light" style="left:{CX:.0f}px;top:{CY:.0f}px;width:{MJ["W"]}px;height:{MJ["H"]}px;transform-origin:{SAFE[0]}px {SAFE[1]}px">{MJ["svg"]}</div>'
@@ -669,6 +679,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 #pole{{position:absolute;left:{SIDE["B"][0] + RW / 2 - 140:.0f}px;top:0;width:26px;height:1700px;background:linear-gradient(90deg,#888,#eee 40%,#999);border:4px solid {INK};border-radius:13px;transform-origin:50% 0%;z-index:29}}
 .sm{{position:absolute;width:46px;height:46px;border-radius:50%;background:#c9c9c9;opacity:0}}
 #smoke{{position:absolute;left:{FACE[0] + 105}px;top:{FACE[1] + 95}px;width:1px;height:1px}}
+{EXTRA_CSS}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
 <div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>

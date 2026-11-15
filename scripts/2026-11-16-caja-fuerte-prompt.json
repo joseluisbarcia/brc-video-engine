@@ -4,18 +4,21 @@
  "cameos": true,
  "hook": {
   "trick": "machine",
-  "model": "caja",
+  "model": "vault",
   "text": "6 PIEZAS",
   "sub": "SIN UNA, CLAUDE NO TE ABRE",
-  "size": 230
+  "size": 230,
+  "hook_formula": "objeto imposible + número"
  },
  "lines": [
   {
    "who": "bueno",
    "text": "Tu prompt falla porque le faltan piezas. Son seis.",
    "mach": {
+    "slam": true,
+    "at": 0.0,
     "fail": true,
-    "at": 1.0
+    "fail_at": 0.75
    }
   },
   {
@@ -118,5 +121,13 @@
    "big": "COMENTA PROMPT",
    "top": "keep"
   }
+ ],
+ "examples": [
+  "«Actúa como abogado laboralista»",
+  "«Tengo una clínica dental en Vigo»",
+  "«Escribe 5 asuntos de email»",
+  "«Algo así: “Tu sonrisa, sin esperas”»",
+  "«Tabla de 3 columnas, máx. 80 palabras»",
+  "«No uses emojis ni inventes datos»"
  ]
 }
