@@ -3,7 +3,7 @@
 # persistent 01/02/03 progress pills, push transitions between cards and a gold razor wipe before each numbered step.
 # exec'd by build.py; uses its globals (cfg, B, W, H, TOTAL, mix, place, pop, whoosh, kick, write_wav...).
 
-NEED_DARK = {"machine": 1.6, "three": 1.3, "num": 0.35, "ficha": 1.8, "diff": 1.7, "render": 2.2, "human": 1.6, "cta": 3.0}
+NEED_DARK = {"hook": 0.8, "machine": 1.6, "three": 1.3, "num": 0.35, "ficha": 1.8, "diff": 1.7, "render": 2.2, "human": 1.6, "cta": 3.0}
 DK_LEAD = {"num": 0.3}
 
 GH = '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>'
@@ -196,7 +196,31 @@ def build_dark():
         place(pop(), tc, 0.4); place(kick(), t_sig + 0.26, 0.4)
         return h
 
-    CARDS_D = {"machine": card_machine, "three": card_three, "num": card_num, "ficha": card_ficha, "diff": card_diff,
+    def card_hook(s, sid):
+        """Gancho del fotograma 1 (15-nov, hooks-brc.md): TEXTO GRANDE (>=140 px, distinto de la voz), una línea que se tacha
+        antes de 0,6 s, móvil con un fotograma real y chips que entran uno tras otro (algo cambia cada ~0,3 s)."""
+        d = s["data"]; st = s["start"]; ht = s["hero_t"]
+        lines = d["big"]; strike = d.get("strike", -1)
+        big = "".join(f'<div class="hb" id="{sid}-h{k}">{esc(t)}{f"<i id={chr(34)}{sid}-x{chr(34)}></i>" if k == strike else ""}</div>' for k, t in enumerate(lines))
+        chips = "".join(f'<div class="hchip" id="{sid}-c{k}"><b>✓</b><span>{esc(c[0])}</span><small class="mono">{esc(c[1])}</small></div>' for k, c in enumerate(d.get("chips", [])))
+        h = f'''<div class="hbig">{big}</div><div class="hwrap"><div class="mph" id="{sid}-ph"><div class="mscr">{screen(sid, d)}</div></div><div class="hchips">{chips}</div></div>'''
+        js(f'tl.set("#{sid}-ph",{{opacity:1}},0);')
+        js(f'tl.fromTo("#{sid}-ph .shot",{{scale:1.18}},{{scale:1,duration:2.4,ease:"power2.out"}},{st:.3f});')
+        js(f'tl.fromTo("#{sid}-ph",{{rotation:-6,y:30}},{{rotation:-2,y:0,duration:0.9,ease:"expo.out"}},{st:.3f});')
+        js(f'tl.fromTo("#{sid}-ui .tbar",{{scaleX:0}},{{scaleX:1,duration:{max(1.0, s["dur"]):.2f},ease:"none"}},{st:.3f});')
+        for k in range(len(lines)):  # texto completo en t=0, con un latido de escala
+            js(f'tl.fromTo("#{sid}-h{k}",{{scale:1.08}},{{scale:1,duration:0.5,ease:"expo.out"}},{st + k * 0.08:.3f});')
+        if strike >= 0:
+            js(f'tl.fromTo("#{sid}-x",{{scaleX:0}},{{scaleX:1,duration:0.22,ease:"power3.in"}},{st + 0.35:.3f});')
+            js(f'tl.to("#{sid}-h{strike}",{{x:-10,duration:0.05,yoyo:true,repeat:3}},{st + 0.57:.3f});')
+            place(kick(), st + 0.55, 0.4)
+        n = len(d.get("chips", []))
+        for k in range(n):
+            js(f'tl.fromTo("#{sid}-c{k}",{{opacity:0,x:120,scale:0.8}},{{opacity:1,x:0,scale:1,duration:0.32,ease:"back.out(2.2)"}},{st + 0.2 + k * 0.3:.3f});')
+        js(f'tl.to("#{sid}-ph",{{boxShadow:"0 0 0 6px {GOLD}, 0 0 90px {GOLD}88",duration:0.3}},{ht:.3f});')
+        return h
+
+    CARDS_D = {"hook": card_hook, "machine": card_machine, "three": card_three, "num": card_num, "ficha": card_ficha, "diff": card_diff,
                "render": card_render, "human": card_human, "cta": card_cta}
 
     # ------------------------------------------------------------ captions: pages of <=6 words, gold box on the spoken word
@@ -364,6 +388,16 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--navy)}}
 .cap{{position:absolute;left:110px;right:110px;top:1225px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;opacity:0;z-index:6}}
 .cap .w{{font:700 66px/1.15 "BRC Inter";letter-spacing:-.02em;padding:2px 12px;border-radius:14px;opacity:0;text-shadow:0 4px 20px #0008}}
 #ftoast{{position:absolute;left:0;right:0;margin:auto;width:max-content;top:1110px;z-index:7;font:700 34px "BRC Inter";color:var(--navy);background:var(--gold);border-radius:22px;padding:12px 26px;opacity:0;white-space:nowrap}}
+.hbig{{position:absolute;left:110px;right:110px;top:330px;text-align:center}}
+.hb{{position:relative;display:inline-block;font:400 164px/0.95 "BRC Display";letter-spacing:.01em;color:#fff;white-space:nowrap;transform-origin:50% 50%}} .hb:nth-child(2){{color:var(--gold)}}
+.hbig .hb{{display:block;width:max-content;margin:0 auto}}
+.hb i{{position:absolute;left:-14px;right:-14px;top:46%;height:16px;border-radius:8px;background:var(--bad);transform-origin:left;transform:scaleX(0);box-shadow:0 0 30px #E5484D88}}
+.hwrap{{position:absolute;left:110px;right:110px;top:700px;display:flex;gap:30px;align-items:center}}
+.hwrap .mph{{flex:0 0 250px;height:440px;opacity:0}}
+.hchips{{flex:1;display:flex;flex-direction:column;gap:18px}}
+.hchip{{display:flex;align-items:center;gap:16px;background:#111830;border:2px solid #ffffff1f;border-radius:24px;padding:18px 22px;opacity:0}}
+.hchip b{{width:46px;height:46px;border-radius:50%;background:var(--good);color:#06240f;display:grid;place-items:center;font:700 28px "BRC Inter"}}
+.hchip span{{font:700 34px "BRC Inter"}} .hchip small{{margin-left:auto;font-size:28px;color:var(--gold)}}
 #wipe{{position:absolute;inset:0;background:var(--gold);z-index:30}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
