@@ -241,7 +241,8 @@ S7 = {v: (SIDE[v][0], SIDE[v][1] + 60, 0.62) for v in ("G", "B")}
 hook = cfg.get("hook", {"trick": "toctoc", "text": "¿ESTÁS AHÍ?"})
 SPLIT = hook.get("trick") == "split"
 MACH = hook.get("trick") == "machine"
-MJ = json.load(open(os.path.join(ROOT, "assets/maquina.json"))) if MACH else None
+MODEL = hook.get("model", "maquina")
+MJ = json.load(open(os.path.join(ROOT, f"assets/{MODEL}.json"))) if MACH else None
 SPLIT_T = lines[1]["start"] - 0.25 if len(lines) > 1 else 3.0
 j('tl.set("#pole",{scaleY:0},0);')
 if MACH:  # the machine fills the screen; the good robot only narrates
@@ -334,7 +335,55 @@ for i, L in enumerate(lines):
 
 # ------------------------------------------------------------------ the machine
 MHTML = ""
-if MACH:
+if MACH and MODEL == "caja":
+    SAFE = (500, 760)                                     # svg point of the safe body
+    CX, CY = 540 - SAFE[0], 1060 - SAFE[1]
+    MHTML = (f'<div id="mach" class="iso" data-theme="light" style="left:{CX:.0f}px;top:{CY:.0f}px;width:{MJ["W"]}px;height:{MJ["H"]}px;transform-origin:{SAFE[0]}px {SAFE[1]}px">{MJ["svg"]}</div>'
+             f'<div id="mcount"></div><div id="nope">NO ABRE</div><div id="pcard" class="pc"><div class="pch"><span class="dot"></span>PLANTILLA · 6 PIEZAS</div><div class="pcb" id="pcb"></div>'
+             f'<div class="shot" id="pshot"><span>HAZ CAPTURA</span></div><div class="flash" id="pfl"></div></div>')
+    j('tl.set("#mach .pin",{y:-900,opacity:0},0);tl.set("#mach",{scale:1.45},0);')
+    hub = MJ["hub"]; hx, hy = CX + hub[0], CY + hub[1]
+    placed = [0]
+    def pin(t, n):
+        placed[0] += 1
+        j(f'tl.fromTo(\'#mach [data-pin="{n}"]\',{{y:-900,opacity:1}},{{y:0,opacity:1,duration:0.38,ease:"bounce.out"}},{t:.3f});')
+        j(f'tl.to(\'#mach [data-pin="{n}"] .iso-fill, #mach [data-pin="{n}"] .iso-top\',{{fill:"{ACC}",duration:0.15}},{t + 0.3:.3f});')
+        j(f'tl.to(\'#mach [data-hole="{n}"] .iso-fill\',{{fill:"{GOOD}",duration:0.15}},{t + 0.3:.3f});')
+        j(f'tl.fromTo("#mach",{{y:0}},{{y:10,duration:0.05,yoyo:true,repeat:1,ease:"none"}},{t + 0.3:.3f});')
+        j(f'tl.set("#mcount",{{textContent:"{placed[0]}/6",opacity:1}},{t:.3f});tl.fromTo("#mcount",{{scale:1.5}},{{scale:1,duration:0.25,ease:"back.out(3)"}},{t + 0.3:.3f});')
+        place(knock(), t + 0.3, 0.8); place(pluck((262, 294, 330, 349, 392, 440)[placed[0] - 1]), t + 0.32, 0.25)
+    def wheel_js(t, deg, dur, ease):
+        return f'tl.to("#mach .wheel",{{rotation:{deg},svgOrigin:"{hub[0]} {hub[1]}",duration:{dur},ease:"{ease}"}},{t:.3f});'
+    def fail(t):
+        j(f'tl.fromTo("#mach .wheel",{{rotation:0}},{{rotation:14,svgOrigin:"{hub[0]} {hub[1]}",duration:0.08,yoyo:true,repeat:3,ease:"power2.inOut"}},{t:.3f});')
+        j(f'tl.fromTo("#nope",{{opacity:0,scale:2,rotation:-14}},{{opacity:1,scale:1,rotation:-8,duration:0.2,ease:"back.out(2)"}},{t + 0.1:.3f});')
+        j(f'tl.to("#nope",{{opacity:0,duration:0.15}},{t + 1.3:.3f});')
+        j(f'tl.fromTo("#mach",{{x:0}},{{x:12,duration:0.04,yoyo:true,repeat:5,ease:"none"}},{t:.3f});')
+        place(knock(), t, 0.7); place(knock(), t + 0.16, 0.6)
+    def open_(t):
+        j(wheel_js(t, 360, 0.7, "power2.inOut"))
+        j(f'tl.to("#mach .door",{{y:{MJ["doorLift"]:.0f},duration:0.5,ease:"back.out(1.6)"}},{t + 0.7:.3f});')
+        j(f'tl.to("#mach .vault-light .iso-fill",{{fill:"#FFE27A",duration:0.3}},{t + 0.7:.3f});')
+        j(f'tl.to("#mach",{{filter:"drop-shadow(0 0 40px #FFE27A)",duration:0.4}},{t + 0.8:.3f});')
+        place(thump(), t + 0.7, 0.9)
+    def card(t, rows, end):
+        j(f'document.getElementById("pcb").innerHTML={json.dumps("".join(f"<div class=pl id=pr{k_}>{r}</div>" for k_, r in enumerate(rows)))};')
+        j(f'tl.fromTo("#pcard",{{opacity:0,y:300,scale:0.6}},{{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)"}},{t:.3f});')
+        j(f'tl.to("#mach",{{opacity:0.2,duration:0.3}},{t:.3f});')
+        for k_ in range(len(rows)):
+            j(f'tl.fromTo("#pr{k_}",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:0.15}},{t + 0.3 + k_ * 0.12:.3f});')
+        j(f'tl.fromTo("#pshot",{{scale:0,rotation:-12}},{{scale:1,rotation:-4,duration:0.35,ease:"back.out(3)"}},{t + 1.2:.3f});')
+        j(f'tl.fromTo("#pfl",{{opacity:0}},{{opacity:0.9,duration:0.05,yoyo:true,repeat:1}},{t + 1.6:.3f});')
+    for i, L in enumerate(lines):
+        mc = L.get("mach") or {}
+        if "pin" in mc: pin(L["start"] + mc.get("at", 0.1), mc["pin"])
+        if mc.get("fail"): fail(L["start"] + mc.get("at", 0.6))
+        if mc.get("open"): open_(L["start"] + mc.get("at", 0.2))
+        if mc.get("card"): card(L["start"] + mc.get("at", 0.0), mc["card"], L["end"])
+    if lines[-1].get("mach", {}).get("card") is None:
+        pass
+    j(f'tl.to("#hookt",{{opacity:0,y:-60,duration:0.25,ease:"power2.in"}},{lines[1]["start"] - 0.15:.3f});')
+elif MACH:
     OX, OY = 540 - 510, 900 - 1020          # svg (510,1020) sits at screen (540,900)
     ASM = {"scale": 1.85, "y": 40}           # assembled: the tower fills the screen
     def cam(px, py, sc, tx=540, ty=820):     # x/y that put svg point (px,py) at screen (tx,ty) at scale sc
@@ -604,6 +653,8 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 #bigphone .bpcap{{position:absolute;left:20px;bottom:40px;font:700 26px "BRC Inter";color:#fff}}
 #bigphone .bpbar{{position:absolute;left:0;right:0;bottom:0;height:10px;background:#ffffff44}} #bigphone .bpbar i{{display:block;height:100%;background:{ACC}}}
 .bigw{{position:absolute;left:0;right:0;top:{150 if MACH else 930}px;text-align:center;font:400 {170 if MACH else 120}px/0.95 "BRC Display";text-transform:uppercase;-webkit-text-stroke:8px #fff;paint-order:stroke fill;opacity:0;z-index:46;padding:0 30px}}
+#nope{{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:760px;font:400 170px/1 "BRC Display";color:{MAL};border:12px solid {MAL};border-radius:20px;padding:6px 30px;background:#fff;opacity:0;z-index:47}}
+#pcard{{position:absolute;left:30px;top:330px;width:1020px;height:900px;border-radius:44px;background:#141518;border:6px solid {INK};opacity:0;z-index:44;overflow:hidden;display:flex;flex-direction:column;color:#fff}}
 #mcount{{position:absolute;left:40px;top:40px;font:400 100px/1 "BRC Display";color:{INK};opacity:0;z-index:45}}
 .cap{{position:absolute;left:0;right:0;top:{1650 if MACH else 930}px;text-align:center;font:400 96px/1.05 "BRC Display";text-transform:uppercase;color:{INK};opacity:0;z-index:40;padding:0 40px;-webkit-text-stroke:0}}
 .cw{{display:inline-block}}

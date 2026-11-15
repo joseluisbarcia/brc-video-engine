@@ -1,0 +1,122 @@
+{
+ "type": "ugc",
+ "keyword": "PROMPT",
+ "cameos": true,
+ "hook": {
+  "trick": "machine",
+  "model": "caja",
+  "text": "6 PIEZAS",
+  "sub": "SIN UNA, CLAUDE NO TE ABRE",
+  "size": 230
+ },
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Tu prompt falla porque le faltan piezas. Son seis.",
+   "mach": {
+    "fail": true,
+    "at": 1.0
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Uno: el rol. Actúa como un experto en lo tuyo.",
+   "hero": "rol.",
+   "big": "1 · ROL",
+   "mach": {
+    "pin": 0
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Dos: el contexto. Quién eres y para quién es.",
+   "hero": "contexto.",
+   "big": "2 · CONTEXTO",
+   "mach": {
+    "pin": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Tres: la tarea, con un verbo concreto.",
+   "hero": "tarea,",
+   "big": "3 · TAREA",
+   "mach": {
+    "pin": 2
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "¿Y la cuatro qué, empollón? ¿Me la salto?",
+   "hero": "salto?",
+   "big": "¿ME LA SALTO?",
+   "top": "keep",
+   "mach": {
+    "fail": true,
+    "at": 0.2
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "La cuatro es la que se salta casi todo el mundo: un ejemplo de lo que quieres.",
+   "hero": "ejemplo",
+   "big": "4 · EJEMPLO",
+   "mach": {
+    "pin": 3,
+    "at": 1.6
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Cinco: el formato. Tabla, lista o cuántas palabras.",
+   "hero": "formato.",
+   "big": "5 · FORMATO",
+   "mach": {
+    "pin": 4
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y seis: los límites. Lo que no debe hacer.",
+   "hero": "límites.",
+   "big": "6 · LÍMITES",
+   "mach": {
+    "pin": 5
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Con las seis, la caja se abre. Y dentro está la respuesta buena.",
+   "hero": "abre.",
+   "big": "ABIERTA",
+   "mach": {
+    "open": true,
+    "at": 0.1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Aquí la tienes entera. Haz captura, que la quito.",
+   "hero": "captura,",
+   "mach": {
+    "card": [
+     "<b>ROL:</b> Actúa como <i>[experto en X]</i>.",
+     "<b>CONTEXTO:</b> Soy <i>[quién]</i>, es para <i>[quién]</i>.",
+     "<b>TAREA:</b> <i>[verbo]</i> + lo que quieres.",
+     "<b>EJEMPLO:</b> Algo así: «<i>[ejemplo]</i>».",
+     "<b>FORMATO:</b> <i>[tabla/lista]</i>, máx. <i>[N]</i> palabras.",
+     "<b>LÍMITES:</b> No <i>[lo que no quieres]</i>."
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Comenta PROMPT y te mando la plantilla. Venga.",
+   "hero": "PROMPT",
+   "big": "COMENTA PROMPT",
+   "top": "keep"
+  }
+ ]
+}
