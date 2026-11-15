@@ -29,6 +29,7 @@ SETTINGS = {"bueno": {"stability": 0.62, "similarity_boost": 0.80, "style": 0.12
             "malo": {"stability": 0.40, "similarity_boost": 0.80, "style": 0.45, "use_speaker_boost": True, "speed": 1.0}}
 ROBOT_FX = ("highpass=f=170,equalizer=f=1600:t=q:w=1.2:g=5,"
             "aecho=0.8:0.6:6:0.28,acompressor=threshold=-18dB:ratio=3")
+ISO_CSS = open(os.path.join(ROOT, "iso/iso.css")).read()
 ACC, MAL, INK, PAPER, GOOD = "#7C5CFF", "#E5484D", "#141518", "#F4F0E8", "#2FBF71"
 e = html.escape
 CACHE = os.path.join(ROOT, "assets/audio/cache"); os.makedirs(CACHE, exist_ok=True)
@@ -239,9 +240,14 @@ S7 = {v: (SIDE[v][0], SIDE[v][1] + 60, 0.62) for v in ("G", "B")}
 
 hook = cfg.get("hook", {"trick": "toctoc", "text": "¿ESTÁS AHÍ?"})
 SPLIT = hook.get("trick") == "split"
+MACH = hook.get("trick") == "machine"
+MJ = json.load(open(os.path.join(ROOT, "assets/maquina.json"))) if MACH else None
 SPLIT_T = lines[1]["start"] - 0.25 if len(lines) > 1 else 3.0
 j('tl.set("#pole",{scaleY:0},0);')
-if SPLIT:  # split screen from frame 0: the panel and the robot are already there
+if MACH:  # the machine fills the screen; the good robot only narrates
+    goto("G", -900, 2400, 0.6, 0); goto("B", SIDE["B"][0], -1100, 0.75, 0)
+    j('tl.set(["#top","#fist"],{opacity:0},0);')
+elif SPLIT:  # split screen from frame 0: the panel and the robot are already there
     goto("G", *C9, 0); goto("B", SIDE["B"][0], -1100, 0.75, 0)
     j('tl.set("#top",{y:0},0);tl.set(["#hookt","#fist"],{opacity:0},0);')
     j(f'tl.fromTo("#wG",{{y:260}},{{y:0,duration:0.45,ease:"back.out(1.7)"}},0);')
@@ -308,6 +314,8 @@ for i, L in enumerate(lines):
         goto("B", *C9, st + 0.15, 0.4, z=31)
         goto("G", *S7["G"], st + 0.15, 0.4, z=30)
         pose("B", "encoger", st + 0.1)
+    elif MACH and var == "G":
+        pass
     else:
         goto(var, *C9, st - 0.12, 0.25, z=31)
         if (other == "G" or POLE is not None) and not cfg.get("cameos"):
@@ -323,6 +331,72 @@ for i, L in enumerate(lines):
         pose(var, L.get("pose") if (L.get("pose") and tg < st + 0.7) else cyc[c % len(cyc)], tg); c += 1; tg += 1.1
     if i > 0 and not (cfg.get("cameos") and other == "B"):
         pose(other, "mira" if other == "G" else "encoger", st + 0.2)
+
+# ------------------------------------------------------------------ the machine
+MHTML = ""
+if MACH:
+    OX, OY = 540 - 510, 900 - 1020          # svg (510,1020) sits at screen (540,900)
+    ASM = {"scale": 1.85, "y": 40}           # assembled: the tower fills the screen
+    def cam(px, py, sc, tx=540, ty=820):     # x/y that put svg point (px,py) at screen (tx,ty) at scale sc
+        return tx - (OX + 510 + (px - 510) * sc), ty - (OY + 1020 + (py - 1020) * sc)
+    STEP = {}
+    EXP = {"scale": 1.0, "y": 165}           # exploded: all six modules in view
+    mods = MJ["mods"]; order = [m_["id"] for m_ in mods]
+    chips = "".join(f'<div class="mchip" id="chip{n}">{e(m_["name"])}</div>' for n, m_ in enumerate(mods))
+    MHTML = (f'<div id="mach" class="iso" data-theme="light" style="left:{OX}px;top:{OY}px">{MJ["svg"]}</div>'
+             f'<div id="mchips">{chips}</div><div id="mcount"></div>'
+             f'<div id="bigphone"><div class="bpscr" style="background-image:url(assets/img/screens/render.jpg)"></div><div class="bpui"><span>♥</span><span>💬</span><span>➦</span></div><div class="bpcap">@brcstudio.es · hecho con código</div><div class="bpbar"><i></i></div></div>')
+    j(f'tl.set("#mach",{{scale:{ASM["scale"]},y:{ASM["y"]}}},0);')
+    for n_, Lx in enumerate([L_ for L_ in lines if "show" in (L_.get("mach") or {})]):
+        STEP[Lx["mach"]["show"]] = n_ + 1
+    def explode(t):
+        j(f'tl.to("#mach",{{scale:{EXP["scale"]},y:{EXP["y"]},duration:0.55,ease:"expo.out"}},{t:.3f});')
+        for n, m_ in enumerate(mods):
+            j(f'tl.to(\'#mach [data-mod="{m_["id"]}"]\',{{y:{m_["dy"]:.1f},duration:0.6,ease:"back.out(1.6)"}},{t + 0.04 * n:.3f});')
+            j(f'tl.to(\'#mach [data-lid="{m_["id"]}"]\',{{y:{m_["lidDy"] * 1.6:.1f},x:{70 if n % 2 else -70},rotation:{4 if n % 2 else -4},duration:0.7,ease:"back.out(1.4)"}},{t + 0.1 + 0.04 * n:.3f});')
+        j(f'tl.fromTo("#root",{{x:0,y:0}},{{x:10,y:-6,duration:0.04,yoyo:true,repeat:5,ease:"none"}},{t:.3f});')
+        j(f'tl.to("#hookt",{{opacity:0,y:-60,duration:0.25,ease:"power2.in"}},{t:.3f});')
+        place(thump(), t, 1.0); place(knock(), t + 0.05, 0.5); place(knock(), t + 0.18, 0.35)
+    def assemble(t):
+        for n, m_ in enumerate(mods):
+            tt = t + 0.1 * (5 - n)
+            j(f'tl.to(\'#mach [data-lid="{m_["id"]}"]\',{{y:0,x:0,rotation:0,duration:0.22,ease:"power3.in"}},{tt - 0.1:.3f});')
+            j(f'tl.to(\'#mach [data-mod="{m_["id"]}"]\',{{y:0,duration:0.25,ease:"power3.in"}},{tt:.3f});')
+            place(knock(), tt + 0.24, 0.55)
+        j(f'tl.to("#mach",{{scale:{ASM["scale"]},x:0,y:{ASM["y"]},duration:0.7,ease:"power3.inOut"}},{t + 0.1:.3f});')
+        j(f'tl.set("#mach [data-mod]",{{opacity:1,filter:"none"}},{t:.3f});')
+        j(f'tl.to(["#mchips .mchip","#mcount"],{{opacity:0,duration:0.15}},{t:.3f});')
+    def show(t, n, end):
+        mid_ = mods[n]["id"]; lx, ly = mods[n]["label"]; k_ = STEP[n]
+        cx, cy = cam(510, ly + mods[n]["dy"], 2.0)
+        j(f'tl.to("#mach",{{scale:2.0,x:{cx:.0f},y:{cy:.0f},duration:0.45,ease:"expo.inOut"}},{t - 0.2:.3f});')
+        j(f'tl.to("#mach [data-mod]",{{opacity:0.5,filter:"none",duration:0.15}},{t - 0.05:.3f});')
+        j(f'tl.to(\'#mach [data-mod="{mid_}"]\',{{opacity:1,filter:"drop-shadow(0 0 22px #7C5CFFcc)",duration:0.15}},{t - 0.05:.3f});')
+        j(f'tl.set(".mchip",{{opacity:0}},{t - 0.05:.3f});')
+        j(f'tl.fromTo("#chip{n}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:0.25,ease:"back.out(2)"}},{t + 0.15:.3f});')
+        j(f'tl.set("#mcount",{{textContent:"{k_}/6",opacity:1}},{t:.3f});')
+        j(f'tl.fromTo("#mcount",{{scale:1.4}},{{scale:1,duration:0.25,ease:"back.out(3)"}},{t:.3f});')
+        place(pluck((262, 294, 330, 349, 392, 440)[k_ - 1]), t + 0.15, 0.3)
+    def run(t):
+        j(f'tl.to("#mach .lamp-g circle, #mach .lamp-g path",{{fill:"{GOOD}",duration:0.1}},{t:.3f});')
+        j(f'tl.to("#mach .oven-glow .iso-fill",{{fill:"#FF8A3D",duration:0.3}},{t:.3f});')
+        j(f'tl.fromTo("#mach .phone",{{x:0,y:0}},{{x:46,y:22,duration:0.5,ease:"back.out(1.8)"}},{t + 0.3:.3f});')
+        j(f'tl.fromTo("#mach",{{rotation:0}},{{rotation:0.6,duration:0.05,yoyo:true,repeat:9,ease:"none"}},{t:.3f});')
+        px, py = MJ["phone"]; sc = ASM["scale"]
+        fx_, fy_ = OX + 510 + (px + 46 - 510) * sc, OY + 1020 + (py + 22 - 1020) * sc + ASM["y"]
+        j(f'tl.fromTo("#bigphone",{{x:{fx_ - 540:.0f},y:{fy_ - 820:.0f},scale:0.12,rotation:-25,opacity:1}},{{x:0,y:0,scale:1,rotation:-4,duration:0.7,ease:"back.out(1.4)"}},{t + 0.75:.3f});')
+        j(f'tl.to("#mach",{{opacity:0.25,duration:0.4}},{t + 0.8:.3f});')
+        j(f'tl.fromTo("#bigphone .bpbar i",{{width:"0%"}},{{width:"100%",duration:3,ease:"none"}},{t + 1.3:.3f});')
+        place(thump(), t + 1.35, 0.6)
+        place(thump(), t, 0.6)
+    for i, L in enumerate(lines):
+        mc = L.get("mach") or {}
+        if mc.get("explode"): explode(L["start"] + mc.get("at", 0))
+        if "show" in mc: show(L["start"] + mc.get("at", 0.05), mc["show"], L["end"])
+        if mc.get("assemble"): assemble(L["start"] + mc.get("at", 0))
+        if mc.get("run"): run(L["start"] + mc.get("at", 0))
+    if lines[0].get("mach", {}).get("explode") is None:
+        pass
 
 # cigarette smoke (loops while the bad robot is on screen)
 for k in range(5):
@@ -506,7 +580,18 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .ch{{justify-content:center;gap:22px;padding:0 50px;align-items:stretch}}
 .bub{{max-width:780px;padding:22px 30px;border-radius:30px;font:700 44px/1.2 "BRC Inter";opacity:0}}
 .bub.me{{align-self:flex-end;background:{ACC};color:#fff;border-bottom-right-radius:8px}} .bub.cl{{align-self:flex-start;background:#2a2b31;color:#fff;border-bottom-left-radius:8px}}
-.cap{{position:absolute;left:0;right:0;top:930px;text-align:center;font:400 96px/1.05 "BRC Display";text-transform:uppercase;color:{INK};opacity:0;z-index:40;padding:0 40px;-webkit-text-stroke:0}}
+{ISO_CSS if MACH else ""}
+#mach{{position:absolute;width:960px;height:1500px;transform-origin:510px 1020px;z-index:8;background:transparent}}
+#mach svg{{width:960px;height:1500px;overflow:visible}} #mach [data-mod],#mach [data-lid],#mach .phone{{transform-box:view-box}}
+#mach .band .iso-fill,#mach .band .iso-top{{fill:{ACC}!important}} #mach .band .iso-shade{{fill:#5B3FE0!important;opacity:1}}
+.mchip{{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:1500px;opacity:0;z-index:45;background:{INK};color:#fff;border-radius:22px;padding:14px 24px;font:400 52px/1 "BRC Display";text-transform:uppercase;display:flex;gap:16px;align-items:center;border:5px solid {ACC}}} .mchip b{{font-weight:400;color:{ACC}}}
+#bigphone{{position:absolute;left:330px;top:440px;width:420px;height:760px;border-radius:56px;background:#000;border:12px solid {INK};box-shadow:0 30px 0 {INK}33;overflow:hidden;opacity:0;z-index:44}}
+#bigphone .bpscr{{position:absolute;inset:0;background-size:cover;background-position:center}}
+#bigphone .bpui{{position:absolute;right:16px;bottom:120px;display:flex;flex-direction:column;gap:26px;font:700 40px "BRC Inter";color:#fff}}
+#bigphone .bpcap{{position:absolute;left:20px;bottom:40px;font:700 26px "BRC Inter";color:#fff}}
+#bigphone .bpbar{{position:absolute;left:0;right:0;bottom:0;height:10px;background:#ffffff44}} #bigphone .bpbar i{{display:block;height:100%;background:{ACC}}}
+#mcount{{position:absolute;left:40px;top:60px;font:400 150px/1 "BRC Display";color:{INK};opacity:0;z-index:45}}
+.cap{{position:absolute;left:0;right:0;top:{1650 if MACH else 930}px;text-align:center;font:400 96px/1.05 "BRC Display";text-transform:uppercase;color:{INK};opacity:0;z-index:40;padding:0 40px;-webkit-text-stroke:0}}
 .cw{{display:inline-block}}
 .wr{{position:absolute;width:{RW}px;height:{RH}px;transform-origin:{FACE[0]}px {FACE[1]}px;z-index:30}} .wr svg{{width:{RW}px;height:{RH}px}}
 #hookt{{position:absolute;left:0;right:0;top:110px;text-align:center;font:400 190px/0.95 "BRC Display";color:#fff;-webkit-text-stroke:10px {INK};paint-order:stroke fill;z-index:65;text-shadow:0 14px 0 {INK}}}
@@ -524,6 +609,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 <div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
   <div id="bg"></div>
   <div id="top">{"".join(tops)}</div>
+  {MHTML}
   <div id="pole"></div>
   {"".join(caps)}
   <div id="wG" class="wr">{M.svg(ACC, "g")}</div>

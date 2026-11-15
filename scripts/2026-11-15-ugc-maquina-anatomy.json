@@ -1,0 +1,19 @@
+{
+  "type": "ugc",
+  "keyword": "MÁQUINA",
+  "cameos": true,
+  "hook": {"trick": "machine", "text": "ESTA MÁQUINA HACE MIS REELS", "sub": ""},
+  "lines": [
+    {"who": "bueno", "text": "Esta máquina hace todos mis reels. Mira por dentro.", "mach": {"explode": true, "at": 1.6}},
+    {"who": "bueno", "text": "Arriba entra una idea: un guion en texto.", "hero": "guion", "mach": {"show": 5}},
+    {"who": "bueno", "text": "Aquí le pone la voz.", "hero": "voz.", "mach": {"show": 4}},
+    {"who": "malo", "enter": "top", "text": "¿Y la cara quién la pone, guapo?", "hero": "cara", "top": "keep"},
+    {"who": "bueno", "text": "Nadie. El motor lo anima con código, sin editor.", "hero": "código,", "mach": {"show": 3}},
+    {"who": "bueno", "text": "Luego los subtítulos, palabra a palabra.", "hero": "subtítulos,", "mach": {"show": 2}},
+    {"who": "bueno", "text": "Y antes de salir, revisa el gancho y el ritmo.", "hero": "gancho", "mach": {"show": 1}},
+    {"who": "malo", "enter": "zoom", "text": "¿Y si sale mal, listillo?", "hero": "mal,", "top": "keep"},
+    {"who": "bueno", "text": "Lo repite. Al final lo renderiza y tú solo das el visto bueno.", "hero": "visto", "mach": {"show": 0}},
+    {"who": "bueno", "text": "Todo junto. Y este vídeo ha salido de aquí.", "hero": "aquí.", "mach": {"assemble": true, "at": 0.0}},
+    {"who": "malo", "enter": "right", "text": "Comenta MÁQUINA y te mando el prompt. Venga.", "hero": "MÁQUINA", "top": "keep", "mach": {"run": true, "at": -0.6}}
+  ]
+}
