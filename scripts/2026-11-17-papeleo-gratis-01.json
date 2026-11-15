@@ -4,8 +4,18 @@
  "handle": "@brcstudio.es",
  "voice": "ef_dora",
  "checklist_title": "PAPELEO, GRATIS",
- "follow_toast": {"at": 6.0, "text": "Sígueme para más 🤖", "hold": 2.2},
- "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más 🤖",
+  "hold": 2.2
+ },
+ "brand": {
+  "accent": "#7C5CFF",
+  "good": "#2FBF71",
+  "bad": "#E5484D",
+  "dark": "#1C1D21",
+  "light": "#F4F0E8"
+ },
  "source": "Estructura E2 (lista gratis frente a la de pago, 'el tres es el bueno'). Estrellas, licencia, lenguaje y actividad con la API de búsqueda de GitHub el 15-nov-2026: paperless-ngx/paperless-ngx 48.127 GPL-3.0 Python (push 15-nov), actualbudget/actual 30.258 MIT TypeScript (14-nov), kimai/kimai 5.164 AGPL-3.0 PHP (13-nov). Funciones de cada README: Paperless-ngx = gestor documental que convierte tus papeles en un archivo online con buscador, docker compose, demo pública; Actual = finanzas personales local-first, 100 % gratis y de código abierto, presupuesto por sobres, apps de escritorio o Docker; Kimai = control de horas de código abierto para freelancers y empresas, tarifas por cliente y proyecto, informes y exportación, Docker. No se menciona la facturación de Kimai (Verifactu).",
  "scenes": [
   {
@@ -15,16 +25,69 @@
    "tts": "Papeles, horas y cuentas de autónomo. Gratis.",
    "hero": "Gratis.",
    "card": "versus",
-   "stamp": {"text": "GRATIS", "at": 0.35, "color": "good", "rot": -7, "hold": 1.6},
-   "poses": [["start", "señalar"], ["hero", "sorpresa"]],
+   "stamp": {
+    "text": "GRATIS",
+    "at": 0.35,
+    "color": "good",
+    "rot": -7,
+    "hold": 1.6
+   },
+   "poses": [
+    [
+     "start",
+     "señalar"
+    ],
+    [
+     "hero",
+     "sorpresa"
+    ]
+   ],
    "data": {
-    "bad": {"tag": "DE PAGO", "title": "Archivo · Horas · Cuentas", "hero": "Cuota cada mes", "flag": "💸 CADA MES"},
-    "good": {"tag": "GRATIS", "title": "3 repos de GitHub", "hero": "Lo mismo, tuyo", "flag": "✓ 0 € EN LICENCIAS"}
+    "bad": {
+     "tag": "DE PAGO",
+     "title": "Archivo · Horas · Cuentas",
+     "hero": "Cuota cada mes",
+     "flag": "💸 CADA MES"
+    },
+    "good": {
+     "tag": "GRATIS",
+     "title": "3 repos de GitHub",
+     "hero": "Lo mismo, tuyo",
+     "flag": "✓ 0 € EN LICENCIAS"
+    }
    },
    "beats": [
-    {"at": "Papeles,", "fx": "sticker", "text": "3", "sub": "repos gratis", "x": 880, "y": 560, "color": "accent", "rot": 9, "hold": 1.4},
-    {"at": "horas", "fx": "zoom", "k": 1.06},
-    {"at": "autónomo.", "fx": "underline", "box": [180, 300, 720, 120], "color": "accent"}
+    {
+     "at": "Papeles,",
+     "fx": "sticker",
+     "text": "3",
+     "sub": "repos gratis",
+     "x": 880,
+     "y": 560,
+     "color": "accent",
+     "rot": 9,
+     "hold": 1.4
+    },
+    {
+     "at": "horas",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "autónomo.",
+     "fx": "underline",
+     "box": [
+      180,
+      300,
+      720,
+      120
+     ],
+     "color": "accent"
+    },
+    {
+     "at": "cuentas",
+     "fx": "shake"
+    }
    ]
   },
   {
@@ -35,7 +98,20 @@
    "tts": "Uno: Péiperles. Tus papeles, en un archivo con buscador. ¿Y el dos?",
    "hero": "Paperless-ngx.",
    "card": "repo2",
-   "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pensar"]],
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pensar"
+    ]
+   ],
    "data": {
     "owner": "paperless-ngx",
     "name": "paperless-ngx",
@@ -43,15 +119,47 @@
     "stars": 48000,
     "license": "GPL",
     "lang": "Python",
-    "alt": "El cajón de papeles",
+    "alt": "Cajones",
     "new_sub": "código abierto"
    },
    "beats": [
-    {"at": "papeles,", "fx": "sticker", "text": "Menos papel", "sub": "y todo a mano", "x": 860, "y": 560, "color": "good", "rot": 8, "hold": 1.4},
-    {"at": "archivo", "fx": "zoom", "k": 1.08},
-    {"at": "buscador.", "fx": "check", "x": 900, "y": 470, "color": "good"},
-    {"at": "dos?", "fx": "shake"},
-    {"at": "dos?", "fx": "pose", "pose": "pensar"}
+    {
+     "at": "papeles,",
+     "fx": "sticker",
+     "text": "Menos papel",
+     "sub": "y todo a mano",
+     "x": 860,
+     "y": 560,
+     "color": "good",
+     "rot": 8,
+     "hold": 1.4
+    },
+    {
+     "at": "archivo",
+     "fx": "zoom",
+     "k": 1.08
+    },
+    {
+     "at": "buscador.",
+     "fx": "check",
+     "x": 900,
+     "y": 470,
+     "color": "good"
+    },
+    {
+     "at": "dos?",
+     "fx": "shake"
+    },
+    {
+     "at": "dos?",
+     "fx": "pose",
+     "pose": "pensar"
+    },
+    {
+     "at": "Uno:",
+     "fx": "zoom",
+     "k": 1.05
+    }
    ]
   },
   {
@@ -62,7 +170,20 @@
    "tts": "Dos: Áctual Báyet. Tu presupuesto, gratis y en tu ordenador. Y el tres es el bueno.",
    "hero": "Budget.",
    "card": "repo2",
-   "poses": [["start", "explica"], ["hero", "señalar"], ["end", "guiño"]],
+   "poses": [
+    [
+     "start",
+     "explica"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "guiño"
+    ]
+   ],
    "data": {
     "owner": "actualbudget",
     "name": "actual",
@@ -74,10 +195,36 @@
     "new_sub": "código abierto"
    },
    "beats": [
-    {"at": "presupuesto,", "fx": "sticker", "text": "Por sobres", "sub": "cada euro, su sitio", "x": 840, "y": 560, "color": "accent", "rot": -7, "hold": 1.2},
-    {"at": "ordenador.", "fx": "zoom", "k": 1.07},
-    {"at": "ordenador.", "fx": "check", "x": 900, "y": 470, "color": "good"},
-    {"at": "bueno.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+    {
+     "at": "presupuesto,",
+     "fx": "sticker",
+     "text": "Por sobres",
+     "sub": "cada euro, su sitio",
+     "x": 840,
+     "y": 560,
+     "color": "accent",
+     "rot": -7,
+     "hold": 1.2
+    },
+    {
+     "at": "ordenador.",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "ordenador.",
+     "fx": "check",
+     "x": 900,
+     "y": 470,
+     "color": "good"
+    },
+    {
+     "at": "bueno.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    }
    ]
   },
   {
@@ -88,7 +235,20 @@
    "tts": "Tres: Kimái. Apuntas tus horas por cliente y sacas el informe.",
    "hero": "Kimai.",
    "card": "repo2",
-   "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
+   "poses": [
+    [
+     "start",
+     "sorpresa"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "pulgar"
+    ]
+   ],
    "data": {
     "owner": "kimai",
     "name": "kimai",
@@ -100,10 +260,46 @@
     "new_sub": "código abierto"
    },
    "beats": [
-    {"at": "hero", "fx": "stamp", "text": "CADA HORA", "x": 800, "y": 590, "color": "good", "rot": -7, "size": 62, "hold": 1.6},
-    {"at": "horas", "fx": "zoom", "k": 1.07},
-    {"at": "cliente", "fx": "sticker", "text": "Por cliente", "sub": "y por proyecto", "x": 860, "y": 560, "color": "accent", "rot": 7, "hold": 1.2},
-    {"at": "informe.", "fx": "confetti", "x": 540, "y": 700}
+    {
+     "at": "hero",
+     "fx": "stamp",
+     "text": "CADA HORA",
+     "x": 780,
+     "y": 960,
+     "color": "good",
+     "rot": -7,
+     "size": 62,
+     "hold": 1.6
+    },
+    {
+     "at": "horas",
+     "fx": "zoom",
+     "k": 1.07
+    },
+    {
+     "at": "cliente",
+     "fx": "sticker",
+     "text": "Por cliente",
+     "sub": "y por proyecto",
+     "x": 860,
+     "y": 560,
+     "color": "accent",
+     "rot": 7,
+     "hold": 1.2
+    },
+    {
+     "at": "informe.",
+     "fx": "confetti",
+     "x": 540,
+     "y": 700
+    },
+    {
+     "at": "Apuntas",
+     "fx": "check",
+     "x": 900,
+     "y": 470,
+     "color": "good"
+    }
    ]
   },
   {
@@ -114,13 +310,63 @@
    "tts": "¿La pega? Los instalas tú, con Dóker. Tus datos, tuyos.",
    "hero": "Docker.",
    "card": "term",
-   "poses": [["start", "encoger"], ["hero", "señalar"], ["end", "celebra"]],
-   "data": {"file": "tu servidor", "cmd": "docker compose up -d", "lines": ["paperless-ngx", "actual", "kimai"], "ok": "Tu papeleo, en tu servidor"},
+   "poses": [
+    [
+     "start",
+     "encoger"
+    ],
+    [
+     "hero",
+     "señalar"
+    ],
+    [
+     "end",
+     "celebra"
+    ]
+   ],
+   "data": {
+    "file": "tu servidor",
+    "cmd": "docker compose up -d",
+    "lines": [
+     "paperless-ngx",
+     "actual",
+     "kimai"
+    ],
+    "ok": "Tu papeleo, en tu servidor"
+   },
    "beats": [
-    {"at": "pega?", "fx": "shake"},
-    {"at": "instalas", "fx": "pose", "pose": "pensar"},
-    {"at": "hero", "fx": "zoom", "k": 1.06},
-    {"at": "datos,", "fx": "stamp", "text": "0 €", "x": 780, "y": 1110, "color": "good", "rot": -8, "size": 70, "hold": 1.2}
+    {
+     "at": "pega?",
+     "fx": "shake"
+    },
+    {
+     "at": "instalas",
+     "fx": "pose",
+     "pose": "pensar"
+    },
+    {
+     "at": "hero",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "datos,",
+     "fx": "stamp",
+     "text": "0 €",
+     "x": 780,
+     "y": 1110,
+     "color": "good",
+     "rot": -8,
+     "size": 70,
+     "hold": 1.2
+    },
+    {
+     "at": "tuyos.",
+     "fx": "check",
+     "x": 900,
+     "y": 470,
+     "color": "good"
+    }
    ]
   },
   {
@@ -129,12 +375,43 @@
    "tts": "Los tres son gratis. Sígueme y comenta papeleo y te mando los enlaces.",
    "hero": "PAPELEO",
    "card": "cta",
-   "poses": [["start", "arriba"], ["hero", "saludo"]],
-   "data": {"keyword": "PAPELEO", "commenter": "tu_negocio", "doc": "3 repos gratis para el papeleo", "doc_sub": "Enlaces y cómo empezar", "tagline": "IA para negocios"},
+   "poses": [
+    [
+     "start",
+     "arriba"
+    ],
+    [
+     "hero",
+     "saludo"
+    ]
+   ],
+   "data": {
+    "keyword": "PAPELEO",
+    "commenter": "tu_negocio",
+    "doc": "3 repos gratis para el papeleo",
+    "doc_sub": "Enlaces y cómo empezar",
+    "tagline": "IA para negocios"
+   },
    "beats": [
-    {"at": "son", "fx": "check", "x": 900, "y": 470, "color": "good"},
-    {"at": "comenta", "fx": "zoom", "k": 1.06},
-    {"at": "enlaces.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+    {
+     "at": "son",
+     "fx": "check",
+     "x": 900,
+     "y": 470,
+     "color": "good"
+    },
+    {
+     "at": "comenta",
+     "fx": "zoom",
+     "k": 1.06
+    },
+    {
+     "at": "enlaces.",
+     "fx": "arrows",
+     "x": 540,
+     "y": 900,
+     "color": "accent"
+    }
    ]
   }
  ]
