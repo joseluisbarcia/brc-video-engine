@@ -365,6 +365,15 @@ for i, L in enumerate(lines):
 
 # ------------------------------------------------------------------ the machine
 MHTML = ""; EXTRA_CSS = ""
+# MACH: big text ≠ subtitles — big text is a rounded Cal Sans sticker (dark box, coloured offset shadow); subtitles stay Anton with stroke
+MACH_CSS = (f'''
+.bigw{{font:400 {hook.get("big_size", 112)}px/1.05 "Cal Sans" !important;-webkit-text-stroke:0 !important;text-shadow:none !important;color:#fff !important}}
+.bigw .bwi{{display:inline-block;background:{INK};color:#fff;padding:10px 36px 20px;border-radius:30px;box-shadow:10px 12px 0 {ACC};transform:rotate(-2deg)}}
+.bigw.bwm .bwi{{background:{MAL};box-shadow:10px 12px 0 {INK};transform:rotate(2deg)}}
+#hookt{{-webkit-text-stroke:0 !important;text-shadow:none !important}}
+#hookt .hkt{{display:inline-block;font-family:"Cal Sans";background:{INK};color:#fff;padding:12px 40px 24px;border-radius:34px;box-shadow:12px 14px 0 {ACC};transform:rotate(-2deg)}}
+#hookt small{{margin-top:34px}}
+''' if MACH else "")
 MW_S, MW_Y = hook.get("mach_scale", 0.5), hook.get("mach_y", 70)
 if MACH and MODEL == "vault":
     import vault
@@ -438,7 +447,47 @@ elif MACH:
             j(f'tl.set(\'#mach [data-mod="{m_["id"]}"]\',{{y:{m_["dy"] * 0.18:.1f}}},0);')
     for n_, Lx in enumerate([L_ for L_ in lines if "show" in (L_.get("mach") or {})]):
         STEP[Lx["mach"]["show"]] = n_ + 1
+    BIG0 = hook.get("mach_start_scale")
+    if BIG0:
+        j(f'tl.set("#machwrap",{{scale:{BIG0},y:{hook.get("mach_start_y", -40)}}},0);')
+        j(f'tl.fromTo("#machwrap",{{rotation:-1.2}},{{rotation:1.2,duration:0.07,yoyo:true,repeat:5,ease:"none"}},0);')
+    NP = hook.get("parts", 0)
+    if NP:
+        shapes = [
+            '<circle cx="50" cy="50" r="30" fill="#fff" stroke="{I}" stroke-width="7"/><circle cx="50" cy="50" r="11" fill="{A}" stroke="{I}" stroke-width="6"/>' + "".join(f'<rect x="44" y="6" width="12" height="16" rx="3" fill="#fff" stroke="{{I}}" stroke-width="5" transform="rotate({a} 50 50)"/>' for a in range(0, 360, 45)),
+            '<rect x="20" y="20" width="60" height="60" rx="10" fill="{I}"/><rect x="34" y="34" width="32" height="32" rx="6" fill="{A}"/>' + "".join(f'<rect x="{x}" y="8" width="6" height="12" fill="{{I}}"/><rect x="{x}" y="80" width="6" height="12" fill="{{I}}"/>' for x in (30, 47, 64)),
+            '<rect x="42" y="10" width="16" height="70" rx="4" fill="#fff" stroke="{I}" stroke-width="6"/><rect x="26" y="6" width="48" height="16" rx="6" fill="{A}" stroke="{I}" stroke-width="6"/>' + "".join(f'<line x1="42" y1="{y}" x2="58" y2="{y + 6}" stroke="{{I}}" stroke-width="4"/>' for y in (34, 46, 58, 70)),
+            '<polyline points="20,15 80,25 20,35 80,45 20,55 80,65 20,75 80,85" fill="none" stroke="{I}" stroke-width="8" stroke-linejoin="round"/>',
+            '<path d="M50 12 L84 30 L84 70 L50 88 L16 70 L16 30 Z" fill="#fff" stroke="{I}" stroke-width="7"/><path d="M16 30 L50 48 L84 30 M50 48 L50 88" fill="none" stroke="{I}" stroke-width="6"/><path d="M50 12 L84 30 L50 48 L16 30 Z" fill="{A}" opacity=".85"/>',
+            '<rect x="14" y="26" width="72" height="48" rx="8" fill="{I}"/>' + "".join(f'<rect x="{x}" y="32" width="10" height="8" rx="2" fill="#fff"/><rect x="{x}" y="60" width="10" height="8" rx="2" fill="#fff"/>' for x in (20, 38, 56, 72)) + '<rect x="24" y="44" width="52" height="12" rx="3" fill="{A}"/>',
+            '<rect x="34" y="14" width="32" height="50" rx="16" fill="#fff" stroke="{I}" stroke-width="7"/><path d="M24 50 Q24 78 50 78 Q76 78 76 50 M50 78 L50 92" fill="none" stroke="{I}" stroke-width="6"/>',
+            '<circle cx="50" cy="50" r="34" fill="{A}" stroke="{I}" stroke-width="7"/><path d="M40 34 L66 50 L40 66 Z" fill="#fff" stroke="{I}" stroke-width="5" stroke-linejoin="round"/>',
+        ]
+        MHTML += '<div id="parts">' + "".join(
+            f'<svg class="part" id="pt{k}" viewBox="0 0 100 100" width="{110 + (k % 3) * 20}" height="{110 + (k % 3) * 20}">'
+            + shapes[k % len(shapes)].replace("{I}", INK).replace("{A}", ACC if k % 2 else "#E8B23A") + '</svg>' for k in range(NP)) + '</div>'
+        rngp = np.random.default_rng(11)
+        SPOTS = []
+        for k in range(NP):   # a ring around the machine, clear of the centre column and of the robot
+            side = -1 if k % 2 == 0 else 1
+            x_ = 540 + side * (300 + rngp.random() * 170) - 65
+            y_ = 600 + (k // 2) * (820 / max(1, NP // 2)) + rngp.random() * 40
+            SPOTS.append((x_, y_))
+    def parts_out(t):
+        for k in range(NP):
+            x_, y_ = SPOTS[k]
+            j(f'tl.fromTo("#pt{k}",{{x:475,y:900,scale:0.2,rotation:0,opacity:1}},{{x:{x_:.0f},y:{y_:.0f},scale:1,rotation:{(k * 77) % 360 - 180},duration:0.55,ease:"back.out(1.5)",immediateRender:false}},{t + 0.02 * k:.3f});')
+            j(f'tl.set("#pt{k}",{{opacity:0}},0);')
+            d_ = 0.9 + 0.1 * (k % 4); t0_ = t + 0.6 + 0.02 * k
+            asm_ = next((L_["start"] + (L_.get("mach") or {}).get("at", 0) for L_ in lines if (L_.get("mach") or {}).get("assemble")), lines[-1]["end"])
+            j(f'tl.to("#pt{k}",{{y:"-=24",rotation:"+=25",duration:{d_:.2f},yoyo:true,repeat:{max(1, int((asm_ - 0.2 - t0_) / d_) // 2 * 2 - 1)},ease:"sine.inOut"}},{t0_:.3f});')
+    def parts_in(t):
+        for k in range(NP):
+            j(f'tl.to("#pt{k}",{{x:475,y:900,scale:0.2,rotation:"+=180",opacity:0,duration:0.35,ease:"power3.in",overwrite:"auto"}},{t + 0.03 * k:.3f});')
     def explode(t):
+        if BIG0:
+            j(f'tl.to("#machwrap",{{scale:{MW_S},y:{MW_Y},rotation:0,duration:0.7,ease:"expo.out"}},{t:.3f});')
+        if NP: parts_out(t + 0.05)
         j(f'tl.to("#mach",{{scale:{EXP["scale"]},y:{EXP["y"]},duration:0.55,ease:"expo.out"}},{t:.3f});')
         for n, m_ in enumerate(mods):
             j(f'tl.to(\'#mach [data-mod="{m_["id"]}"]\',{{y:{m_["dy"]:.1f},duration:0.6,ease:"back.out(1.6)"}},{t + 0.04 * n:.3f});')
@@ -447,6 +496,7 @@ elif MACH:
         place(thump(), t, 1.0); place(knock(), t + 0.05, 0.5); place(knock(), t + 0.18, 0.35)
     j(f'tl.to("#hookt",{{opacity:0,y:-60,duration:0.25,ease:"power2.in"}},{lines[1]["start"] - 0.15:.3f});')
     def assemble(t):
+        if NP: parts_in(t - 0.1)
         for n, m_ in enumerate(mods):
             tt = t + 0.1 * (5 - n)
             j(f'tl.to(\'#mach [data-lid="{m_["id"]}"]\',{{y:0,x:0,rotation:0,duration:0.22,ease:"power3.in"}},{tt - 0.1:.3f});')
@@ -549,7 +599,7 @@ for i, L in enumerate(lines):
     if not L.get("big"): continue
     col = MAL if L["who"] == "malo" else (ACC if not MACH else INK)
     top_ = (860 if (MACH and L["who"] == "malo" and L.get("enter") == "top") else None)
-    bigs.append(f'<div class="bigw" id="bw{i}" style="color:{col}{";top:" + str(top_) + "px" if top_ else ""}">{e(L["big"])}</div>')
+    bigs.append(f'<div class="bigw{" bwm" if L["who"] == "malo" else ""}" id="bw{i}" style="color:{col}{";top:" + str(top_) + "px" if top_ else ""}"><span class="bwi">{e(L["big"])}</span></div>')
     j(f'tl.fromTo("#bw{i}",{{opacity:0,scale:1.5,rotation:-3}},{{opacity:1,scale:1,rotation:0,duration:0.22,ease:"back.out(2.4)"}},{L["start"] - 0.05:.3f});')
     j(f'tl.set("#bw{i}",{{opacity:0}},{L["end"] - 0.02:.3f});')
 
@@ -694,6 +744,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .bub.me{{align-self:flex-end;background:{ACC};color:#fff;border-bottom-right-radius:8px}} .bub.cl{{align-self:flex-start;background:#2a2b31;color:#fff;border-bottom-left-radius:8px}}
 {ISO_CSS if MACH else ""}
 #machwrap{{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px;transform:translateY({MW_Y}px) scale({MW_S});z-index:8}}
+#parts .part{{position:absolute;left:0;top:0;opacity:0;z-index:9;filter:drop-shadow(0 8px 0 #14151822)}}
 .rcard{{position:absolute;left:0;top:0;width:150px;height:266px;border-radius:22px;background:#000 url(assets/img/screens/render.jpg) center/cover;border:6px solid {INK};opacity:0;z-index:20;box-shadow:0 12px 0 {INK}33}}
 #mach{{position:absolute;width:960px;height:1500px;transform-origin:510px 1020px;z-index:8;background:transparent}}
 #mach svg{{width:960px;height:1500px;overflow:visible}} #mach [data-mod],#mach [data-lid],#mach .phone{{transform-box:view-box}}
@@ -722,6 +773,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .sm{{position:absolute;width:46px;height:46px;border-radius:50%;background:#c9c9c9;opacity:0}}
 #smoke{{position:absolute;left:{FACE[0] + 105}px;top:{FACE[1] + 95}px;width:1px;height:1px}}
 {EXTRA_CSS}
+{MACH_CSS}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
 <div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
@@ -741,7 +793,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
    <rect x="20" y="40" width="220" height="170" rx="56" fill="#fff"/>
    <path d="M78 44 v70 M132 40 v74 M186 44 v70" fill="none"/>
    <path d="M30 150 q60 -26 120 6" fill="none"/><rect x="40" y="196" width="180" height="30" rx="12" fill="#7C5CFF"/></g></svg>
-  <div id="hookt">{e(hook.get("text", "¿ESTÁS AHÍ?"))}<small>{e(hook.get("sub", ""))}</small></div>
+  <div id="hookt"><span class="hkt">{e(hook.get("text", "¿ESTÁS AHÍ?"))}</span><small>{e(hook.get("sub", ""))}</small></div>
   <div id="grain"></div>
 </div>
 <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>

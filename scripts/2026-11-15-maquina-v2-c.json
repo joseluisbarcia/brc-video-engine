@@ -106,7 +106,7 @@
   {
    "who": "malo",
    "enter": "right",
-   "text": "Comenta MÁQUINA y te mando el prompt. Venga.",
+   "text": "Comenta MÁQUINA y te mando el prompt. Venga, humano.",
    "hero": "MÁQUINA",
    "big": "COMENTA MÁQUINA",
    "top": "keep",
@@ -121,9 +121,12 @@
   "pre_explode": true,
   "text": "1 LÍNEA = 1 REEL",
   "sub": "TE LA ENSEÑO POR DENTRO",
-  "size": 140,
+  "size": 120,
   "moonwalk": true,
-  "burst": 7
+  "burst": 7,
+  "mach_start_scale": 0.95,
+  "mach_start_y": -60,
+  "parts": 16
  },
  "voice_bueno": "jO0J4JPBYECaqJV4pJud",
  "rev": 2

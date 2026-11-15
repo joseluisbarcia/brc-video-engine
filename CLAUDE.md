@@ -181,3 +181,8 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Fotograma 1: TEXTO GRANDE de 3–6 palabras, distinto de la voz (≥140 px), con algo moviéndose y un golpe antes de 0,6 s. Las 3 primeras palabras dicen de qué va.
 - Re-gancho hablado cada 5–7 s; algo cambia en pantalla cada 0,5–1 s; palabra grande en cada idea (`"big"` en ugc).
 - Prohibido: saludos o "¿estás ahí?" sin contexto, "¿Pagas X? Hay 3 repos gratis", temas solo para creadores, vender el servicio.
+
+## Temas (decisión de Jose, 15-nov — manda sobre el backlog)
+- Funciona: Claude + recursos gratis (repos de GitHub, skills, agentes, prompts, plugins, MCP, IAs gratis en local, "la versión gratis de algo de pago").
+- PROHIBIDO: vídeos sobre cómo hacer reels/contenido viral (ganchos, primer segundo, bucle, re-ganchos, ritmo, métricas, portadas, publicar, motor de vídeos, reto de seguidores). Probado: no funciona ni en IG ni en TikTok.
+- Modo máquina (ugc): el texto grande es una pegatina Cal Sans (caja oscura con sombra de color; roja para el malo) y los subtítulos siguen en Anton con trazo, para que no se confundan. `"mach_start_scale"` arranca con la máquina grande y se aleja al despiezar; `"parts": N` suelta N piezas sueltas (engranajes, chips, tornillos…) alrededor que vuelven al montar.
