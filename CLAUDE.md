@@ -173,3 +173,10 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Sin emojis de robot (follow_toast "Sígueme para más"). Mismo ritmo, re-ganchos y CTA "Sígueme y comenta PALABRA".
 - En publicaciones.md, pilar "B-elegante".
 - Evaluación: a la semana, comparar en TikTok la serie elegante con la del robot (% que pasa de 3 s, tiempo medio, seguidores). Lo que gane va a IG con la tarea de siempre y en ~2 semanas pasa a ser la identidad de BRC Studio.
+
+## Ganchos y re-ganchos (15-nov, Jose: "la clave son los hooks")
+- Antes de escribir un guion, leer en el proyecto `claude/hooks-brc.md` (20 fórmulas + checklist de los 2 primeros segundos) y `claude/reganchos-brc.md`.
+- Cada vídeo usa una fórmula de gancho distinta, sin repetir ninguna en 7 días, y apunta en el guion `"hook_formula": "<nº y nombre>"`.
+- Fotograma 1: TEXTO GRANDE de 3–6 palabras, distinto de la voz (≥140 px), con algo moviéndose y un golpe antes de 0,6 s. Las 3 primeras palabras dicen de qué va.
+- Re-gancho hablado cada 5–7 s; algo cambia en pantalla cada 0,5–1 s; palabra grande en cada idea (`"big"` en ugc).
+- Prohibido: saludos o "¿estás ahí?" sin contexto, "¿Pagas X? Hay 3 repos gratis", temas solo para creadores, vender el servicio.
