@@ -1,0 +1,7 @@
+{
+  "text": "Un editor te cobra trescientos euros por reel. Esta máquina lo hace gratis. Son seis piezas, y la quinta es la que nadie tiene: revisa su propio gancho antes de salir. Haz captura, que te dejo el prompt entero.",
+  "designs": [
+    {"name": "cercana", "seed": 5, "description": "Man from Spain in his early thirties, Castilian Spanish accent. Warm, friendly and confident mid-range voice, clear diction, a bit playful and enthusiastic but grown-up, like a tech YouTuber explaining something cool to a friend. Natural pace, no breathiness. Clean studio recording."},
+    {"name": "locutor", "seed": 17, "description": "Spanish man around 35, Castilian accent, smooth and bright baritone, energetic radio presenter style, friendly and persuasive, crisp articulation, natural speed, never childish. Clean studio recording."}
+  ]
+}
