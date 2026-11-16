@@ -1,0 +1,118 @@
+{
+  "id": "2026-11-18-redes-gratis-01",
+  "template": "base",
+  "handle": "@brcstudio.es",
+  "voice": "ef_dora",
+  "hook_formula": "12 Filtro + orden",
+  "checklist_title": "REDES, GRATIS",
+  "follow_toast": {"at": 6.0, "text": "Sígueme para más 🤖", "hold": 2.2},
+  "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+  "source": "Estrellas, licencia, lenguaje y actividad con la API de búsqueda de GitHub el 16-nov-2026: gitroomhq/postiz-app 41.683 AGPL-3.0 TypeScript (push 15-nov), penpot/penpot 62.395 MPL-2.0 Clojure (15-nov), OpenMontageInc/OpenMontage 80.732 AGPL-3.0 Python (9-nov). README: Postiz = plataforma para programar, automatizar y medir posts en redes, vistas de calendario, versión open source gratis para siempre en tu servidor (Docker), sin límite de canales ni posts, hay que crear tus propias apps de desarrollador en cada red (Meta, YouTube y TikTok pueden tardar semanas), conectores para Claude; Penpot = plataforma de diseño de código abierto, en el navegador o en tu servidor (Docker), servidor MCP; OpenMontage = convierte tu asistente de IA (Claude Code, Cursor, Copilot, Windsurf, Codex) en un estudio de vídeo: guion, voz, música libre, subtítulos palabra a palabra y montaje; ruta gratis con metraje libre y voz local (piper-tts); con proveedores de pago cuesta lo que gastes en ellos.",
+  "scenes": [
+    {
+      "label": "// gratis",
+      "chapter": "el gancho",
+      "text": "¿Llevas las redes de tu negocio? Guarda esto. Gratis.",
+      "tts": "¿Llevas las redes de tu negocio? Guarda esto. Gratis.",
+      "hero": "Gratis.",
+      "card": "versus",
+      "stamp": {"text": "GRATIS", "at": 0.35, "color": "good", "rot": -7, "hold": 1.6},
+      "poses": [["start", "señalar"], ["hero", "sorpresa"]],
+      "data": {
+        "bad": {"tag": "DE PAGO", "title": "Posts · Diseño · Vídeo", "hero": "Cuota cada mes", "flag": "💸 CADA MES"},
+        "good": {"tag": "GRATIS", "title": "3 repos de GitHub", "hero": "Lo mismo, tuyo", "flag": "✓ 0 € EN LICENCIAS"}
+      },
+      "beats": [
+        {"at": "redes", "fx": "sticker", "text": "3", "sub": "repos gratis", "x": 880, "y": 560, "color": "accent", "rot": 9, "hold": 1.4},
+        {"at": "negocio?", "fx": "zoom", "k": 1.06},
+        {"at": "Guarda", "fx": "underline", "box": [180, 300, 720, 120], "color": "accent"},
+        {"at": "esto.", "fx": "shake"}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "Tus posts",
+      "check": "Posts programados",
+      "text": "Uno: Postiz. Programas tus posts en todas tus redes, desde un calendario. ¿Y el diseño?",
+      "tts": "Uno: Póstiz. Programas tus posts en todas tus redes, desde un calendario. ¿Y el diseño?",
+      "hero": "Postiz.",
+      "card": "repo2",
+      "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pensar"]],
+      "data": {"owner": "gitroomhq", "name": "postiz-app", "desc": "Programa, automatiza y mide tus posts en redes sociales.", "stars": 41000, "license": "AGPL", "lang": "TypeScript", "alt": "Apps de pago", "new_sub": "código abierto"},
+      "beats": [
+        {"at": "Programas", "fx": "zoom", "k": 1.05},
+        {"at": "todas", "fx": "sticker", "text": "Sin límite", "sub": "de redes ni posts", "x": 860, "y": 560, "color": "good", "rot": 8, "hold": 1.4},
+        {"at": "calendario.", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "diseño?", "fx": "shake"},
+        {"at": "diseño?", "fx": "pose", "pose": "pensar"}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "Tu diseño",
+      "check": "Diseño sin cuota",
+      "text": "Dos: Penpot. Diseñas tus posts en el navegador, gratis. Y el tres es el bueno.",
+      "tts": "Dos: Pénpot. Diseñas tus posts en el navegador, gratis. Y el tres es el bueno.",
+      "hero": "Penpot.",
+      "card": "repo2",
+      "poses": [["start", "explica"], ["hero", "señalar"], ["end", "guiño"]],
+      "data": {"owner": "penpot", "name": "penpot", "desc": "Plataforma de diseño de código abierto. En el navegador o en tu servidor.", "stars": 62000, "license": "MPL-2.0", "lang": "Clojure", "alt": "Apps de pago", "new_sub": "código abierto"},
+      "beats": [
+        {"at": "Diseñas", "fx": "sticker", "text": "En el navegador", "sub": "sin instalar nada", "x": 840, "y": 560, "color": "accent", "rot": -7, "hold": 1.2},
+        {"at": "navegador,", "fx": "zoom", "k": 1.07},
+        {"at": "gratis.", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "bueno.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "Tus vídeos",
+      "check": "Vídeos con Claude",
+      "text": "Tres: OpenMontage. Claude Code te hace el vídeo: guion, voz y montaje.",
+      "tts": "Tres: Óupen Montásh. Claude Code te hace el vídeo: guion, voz y montaje.",
+      "hero": "OpenMontage.",
+      "card": "repo2",
+      "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
+      "data": {"owner": "OpenMontageInc", "name": "OpenMontage", "desc": "Convierte tu asistente de IA en un estudio de vídeo: guion, voz, subtítulos y montaje.", "stars": 80000, "license": "AGPL", "lang": "Python", "alt": "Editor de vídeo", "new_sub": "código abierto"},
+      "beats": [
+        {"at": "hero", "fx": "stamp", "text": "TU EDITOR", "x": 780, "y": 960, "color": "good", "rot": -7, "size": 62, "hold": 1.6},
+        {"at": "Code", "fx": "zoom", "k": 1.07},
+        {"at": "guion,", "fx": "sticker", "text": "Guion + voz", "sub": "y subtítulos", "x": 860, "y": 560, "color": "accent", "rot": 7, "hold": 1.2},
+        {"at": "montaje.", "fx": "confetti", "x": 540, "y": 700},
+        {"at": "vídeo:", "fx": "check", "x": 900, "y": 470, "color": "good"}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "La pega",
+      "check": "Tus datos, tuyos",
+      "text": "¿La pega? Los instalas tú, en tu ordenador o servidor. Tus datos, tuyos.",
+      "tts": "¿La pega? Los instalas tú, en tu ordenador o servidor. Tus datos, tuyos.",
+      "hero": "servidor.",
+      "card": "term",
+      "poses": [["start", "encoger"], ["hero", "señalar"], ["end", "celebra"]],
+      "data": {"file": "tu ordenador", "cmd": "docker compose up -d", "lines": ["postiz", "penpot", "openmontage"], "ok": "Tus redes, en tu casa"},
+      "beats": [
+        {"at": "pega?", "fx": "shake"},
+        {"at": "instalas", "fx": "pose", "pose": "pensar"},
+        {"at": "hero", "fx": "zoom", "k": 1.06},
+        {"at": "datos,", "fx": "stamp", "text": "0 €", "x": 780, "y": 1110, "color": "good", "rot": -8, "size": 70, "hold": 1.2},
+        {"at": "tuyos.", "fx": "check", "x": 900, "y": 470, "color": "good"}
+      ]
+    },
+    {
+      "block": "end",
+      "text": "Los tres son gratis. Sígueme y comenta REDES y te mando los enlaces.",
+      "tts": "Los tres son gratis. Sígueme y comenta redes y te mando los enlaces.",
+      "hero": "REDES",
+      "card": "cta",
+      "poses": [["start", "arriba"], ["hero", "saludo"]],
+      "data": {"keyword": "REDES", "commenter": "tu_negocio", "doc": "3 repos gratis para tus redes", "doc_sub": "Enlaces y cómo empezar", "tagline": "IA para negocios"},
+      "beats": [
+        {"at": "son", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "comenta", "fx": "zoom", "k": 1.06},
+        {"at": "enlaces.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+      ]
+    }
+  ]
+}
