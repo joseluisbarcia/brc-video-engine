@@ -1,6 +1,6 @@
 {
  "type": "ugc",
- "keyword": "MÁQUINA",
+ "keyword": "REEL",
  "cameos": true,
  "lines": [
   {
@@ -106,9 +106,9 @@
   {
    "who": "malo",
    "enter": "right",
-   "text": "Comenta MÁQUINA y te mando el prompt. Venga, humano.",
-   "hero": "MÁQUINA",
-   "big": "COMENTA MÁQUINA",
+   "text": "Comenta REEL y te mando el prompt. Venga, humano.",
+   "hero": "REEL",
+   "big": "COMENTA REEL",
    "top": "keep",
    "mach": {
     "run": true,
