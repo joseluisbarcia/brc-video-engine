@@ -1,0 +1,118 @@
+{
+  "id": "2026-11-18-nube-gratis-01",
+  "template": "base",
+  "handle": "@brcstudio.es",
+  "voice": "ef_dora",
+  "hook_formula": "2 Lo que pagas frente a lo que pago",
+  "checklist_title": "TU NUBE, GRATIS",
+  "follow_toast": {"at": 6.0, "text": "Sígueme para más 🤖", "hold": 2.2},
+  "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+  "source": "Estrellas, licencia, lenguaje y actividad con la API de búsqueda de GitHub el 16-nov-2026: immich-app/immich 119.323 AGPL-3.0 TypeScript (push 16-nov), nextcloud/server 37.528 AGPL-3.0 PHP (16-nov), dani-garcia/vaultwarden 70.802 AGPL-3.0 Rust (15-nov). README: Immich = gestión de fotos y vídeos autoalojada, copia automática desde el móvil, búsqueda por caras, objetos y metadatos, álbumes compartidos, multiusuario; Nextcloud = archivos, contactos y calendarios en el servidor que elijas, sincronizados entre dispositivos, compartir, cientos de apps; Vaultwarden = servidor alternativo (no oficial) compatible con las apps oficiales de Bitwarden, con organizaciones y contraseñas compartidas, 2FA; se instala con contenedores (Docker) y el web vault exige HTTPS.",
+  "scenes": [
+    {
+      "label": "// gratis",
+      "chapter": "el gancho",
+      "text": "Fotos, archivos y contraseñas: tú pagas cada mes. Yo, gratis.",
+      "tts": "Fotos, archivos y contraseñas: tú pagas cada mes. Yo, gratis.",
+      "hero": "gratis.",
+      "card": "versus",
+      "stamp": {"text": "0 €", "at": 0.35, "color": "good", "rot": -7, "hold": 1.6},
+      "poses": [["start", "señalar"], ["hero", "guiño"]],
+      "data": {
+        "bad": {"tag": "DE PAGO", "title": "Fotos · Archivos · Claves", "hero": "Cuota cada mes", "flag": "💸 CADA MES"},
+        "good": {"tag": "GRATIS", "title": "3 repos de GitHub", "hero": "Tu nube, tuya", "flag": "✓ 0 € EN LICENCIAS"}
+      },
+      "beats": [
+        {"at": "Fotos,", "fx": "sticker", "text": "3", "sub": "repos gratis", "x": 880, "y": 560, "color": "accent", "rot": 9, "hold": 1.4},
+        {"at": "contraseñas:", "fx": "zoom", "k": 1.06},
+        {"at": "pagas", "fx": "underline", "box": [180, 300, 720, 120], "color": "bad"},
+        {"at": "mes.", "fx": "shake"}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "Tus fotos",
+      "check": "Fotos sin cuota",
+      "text": "Uno: Immich. Las fotos del móvil se suben solas a tu servidor. ¿Y los archivos?",
+      "tts": "Uno: Ímich. Las fotos del móvil se suben solas a tu servidor. ¿Y los archivos?",
+      "hero": "Immich.",
+      "card": "repo2",
+      "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pensar"]],
+      "data": {"owner": "immich-app", "name": "immich", "desc": "Tus fotos y vídeos en tu servidor, con copia automática desde el móvil.", "stars": 119000, "license": "AGPL", "lang": "TypeScript", "alt": "Fotos de pago", "new_sub": "código abierto"},
+      "beats": [
+        {"at": "móvil", "fx": "zoom", "k": 1.05},
+        {"at": "solas", "fx": "sticker", "text": "Busca por caras", "sub": "y por objetos", "x": 850, "y": 560, "color": "good", "rot": 8, "hold": 1.4},
+        {"at": "servidor.", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "archivos?", "fx": "shake"},
+        {"at": "archivos?", "fx": "pose", "pose": "pensar"}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "Tus archivos",
+      "check": "Archivos y agenda",
+      "text": "Dos: Nextcloud. Archivos, calendario y contactos en todos tus equipos. Y el tres casi nadie lo conoce.",
+      "tts": "Dos: Nextclaud. Archivos, calendario y contactos en todos tus equipos. Y el tres casi nadie lo conoce.",
+      "hero": "Nextcloud.",
+      "card": "repo2",
+      "poses": [["start", "explica"], ["hero", "señalar"], ["end", "guiño"]],
+      "data": {"owner": "nextcloud", "name": "server", "desc": "Archivos, contactos y calendarios en tu servidor, sincronizados en todos tus equipos.", "stars": 37000, "license": "AGPL", "lang": "PHP", "alt": "Nube de pago", "new_sub": "código abierto"},
+      "beats": [
+        {"at": "Archivos,", "fx": "sticker", "text": "Archivos", "sub": "+ calendario + contactos", "x": 840, "y": 560, "color": "accent", "rot": -7, "hold": 1.2},
+        {"at": "equipos.", "fx": "zoom", "k": 1.07},
+        {"at": "todos", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "conoce.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "Tus claves",
+      "check": "Claves del equipo",
+      "text": "Tres: Vaultwarden. Las contraseñas de tu equipo, con las apps oficiales de Bitwarden.",
+      "tts": "Tres: Vóltguarden. Las contraseñas de tu equipo, con las apps oficiales de Bítguarden.",
+      "hero": "Vaultwarden.",
+      "card": "repo2",
+      "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
+      "data": {"owner": "dani-garcia", "name": "vaultwarden", "desc": "Servidor compatible con las apps de Bitwarden. Contraseñas compartidas con tu equipo.", "stars": 70000, "license": "AGPL", "lang": "Rust", "alt": "Gestor de pago", "new_sub": "código abierto"},
+      "beats": [
+        {"at": "hero", "fx": "stamp", "text": "TUS CLAVES", "x": 780, "y": 960, "color": "good", "rot": -7, "size": 62, "hold": 1.6},
+        {"at": "contraseñas", "fx": "zoom", "k": 1.07},
+        {"at": "equipo,", "fx": "sticker", "text": "Compartidas", "sub": "con tu equipo", "x": 860, "y": 560, "color": "accent", "rot": 7, "hold": 1.2},
+        {"at": "oficiales", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "Bitwarden.", "fx": "confetti", "x": 540, "y": 700}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "La pega",
+      "check": "Tus datos, tuyos",
+      "text": "¿La pega? Van en tu servidor, con Docker. Tus datos, tuyos.",
+      "tts": "¿La pega? Van en tu servidor, con Docker. Tus datos, tuyos.",
+      "hero": "servidor,",
+      "card": "term",
+      "poses": [["start", "encoger"], ["hero", "señalar"], ["end", "celebra"]],
+      "data": {"file": "tu servidor", "cmd": "docker compose up -d", "lines": ["immich", "nextcloud", "vaultwarden"], "ok": "Tu nube, en tu casa"},
+      "beats": [
+        {"at": "pega?", "fx": "shake"},
+        {"at": "Van", "fx": "pose", "pose": "pensar"},
+        {"at": "hero", "fx": "zoom", "k": 1.06},
+        {"at": "datos,", "fx": "stamp", "text": "0 €", "x": 780, "y": 1110, "color": "good", "rot": -8, "size": 70, "hold": 1.2},
+        {"at": "tuyos.", "fx": "check", "x": 900, "y": 470, "color": "good"}
+      ]
+    },
+    {
+      "block": "end",
+      "text": "Los tres son gratis. Sígueme y comenta NUBE y te mando los enlaces.",
+      "tts": "Los tres son gratis. Sígueme y comenta nube y te mando los enlaces.",
+      "hero": "NUBE",
+      "card": "cta",
+      "poses": [["start", "arriba"], ["hero", "saludo"]],
+      "data": {"keyword": "NUBE", "commenter": "tu_negocio", "doc": "Tu nube gratis: 3 repos", "doc_sub": "Enlaces y cómo empezar", "tagline": "IA para negocios"},
+      "beats": [
+        {"at": "son", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "comenta", "fx": "zoom", "k": 1.06},
+        {"at": "enlaces.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+      ]
+    }
+  ]
+}
