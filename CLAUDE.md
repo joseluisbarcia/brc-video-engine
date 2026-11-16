@@ -184,5 +184,7 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 
 ## Temas (decisión de Jose, 15-nov — manda sobre el backlog)
 - Funciona: Claude + recursos gratis (repos de GitHub, skills, agentes, prompts, plugins, MCP, IAs gratis en local, "la versión gratis de algo de pago").
-- PROHIBIDO: vídeos sobre cómo hacer reels/contenido viral (ganchos, primer segundo, bucle, re-ganchos, ritmo, métricas, portadas, publicar, motor de vídeos, reto de seguidores). Probado: no funciona ni en IG ni en TikTok.
+- SÍ: cómo hacer vídeos con Claude de forma práctica (skill, prompt, pasos), planteado como "Todo el mundo hace vídeos con Claude y nadie explica cómo. Yo te lo enseño".
+- PROHIBIDO: consejos genéricos de creador sobre contenido viral (ganchos, primer segundo, bucle, re-ganchos, ritmo, métricas, portadas, publicar, reto de seguidores). Probado: no funciona ni en IG ni en TikTok.
+- Palabras clave únicas: nunca repetir una ya usada (columna "palabra" de claude/publicaciones.md y nombres de los PDF de Recursos Gratis).
 - Modo máquina (ugc): el texto grande es una pegatina Cal Sans (caja oscura con sombra de color; roja para el malo) y los subtítulos siguen en Anton con trazo, para que no se confundan. `"mach_start_scale"` arranca con la máquina grande y se aleja al despiezar; `"parts": N` suelta N piezas sueltas (engranajes, chips, tornillos…) alrededor que vuelven al montar.
