@@ -1,0 +1,81 @@
+{
+ "type": "ugc",
+ "keyword": "CONECTA",
+ "hook": {
+  "trick": "split",
+  "hook_formula": "5 Comparación que pica (tu Claude vs el mío) + ranking de peor a mejor"
+ },
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Tu Claude solo charla. El mío trabaja, con tres conectores gratis.",
+   "hero": "gratis",
+   "top": "tier",
+   "data": {
+    "cat": "Conectores gratis",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Webs: copiar y pegar, lento. Búsqueda, bien. Playwright, entra y hace clic por ti.",
+   "hero": "Playwright",
+   "top": "tier",
+   "data": {
+    "cat": "Navegar webs",
+    "items": [["Copiar y pegar", "lento"], ["Búsqueda web", "bien"], ["Playwright", "top"]],
+    "colors": ["#8a8a8a", "#4285F4", "#2EAD33"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Y eso cuánto cuesta, empollón?",
+   "hero": "cuesta",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Cero euros. Archivos: subirlos uno a uno, un rollo. Proyectos, bien. Filesystem, trabaja en tu carpeta.",
+   "hero": "Filesystem",
+   "top": "tier",
+   "data": {
+    "cat": "Tus archivos",
+    "items": [["Subirlos uno a uno", "un rollo"], ["Proyectos", "bien"], ["Filesystem", "top"]],
+    "colors": ["#8a8a8a", "#d97757", "#141518"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "top",
+   "text": "¿Y el tercero? Seguro que es un rollo.",
+   "hero": "tercero",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Al revés. Si programas: de memoria, se inventa funciones. Buscar la doc, bien. Context 7, la doc al día.",
+   "hero": "Context",
+   "top": "tier",
+   "data": {
+    "cat": "Programar",
+    "items": [["Memoria", "se inventa"], ["Buscar la doc", "bien"], ["Context 7", "top"]],
+    "colors": ["#8a8a8a", "#4285F4", "#059669"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Vale, listillo. Este me lo quedo.",
+   "hero": "quedo",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Sígueme y comenta CONECTA y te mando la guía para instalarlos.",
+   "hero": "CONECTA",
+   "top": "cta"
+  }
+ ],
+ "cameos": true
+}
