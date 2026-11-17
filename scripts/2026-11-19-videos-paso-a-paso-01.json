@@ -6,62 +6,170 @@
  "voice": "ef_dora",
  "hook_formula": "4 Todos lo hacen y nadie lo enseña",
  "pcd": "P2 C2 D2",
- "follow_toast": {"at": 6.0, "text": "Sígueme para más", "hold": 2.2},
- "pills": ["01 Instalar", "02 Pedir", "03 Render"],
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más",
+  "hold": 2.2
+ },
+ "pills": [
+  "01 Instalar",
+  "02 Pedir",
+  "03 Render"
+ ],
  "source": "Serie elegante (pilar B), backlog B 'Paso a paso: vídeos animados con Claude Code (PASOS)'. HyperFrames (heygen-com/hyperframes, 85,4k★ a 17-nov-2026, Apache 2.0): 'free, open-source framework for turning HTML, CSS, media, and seekable animations into deterministic MP4 videos'. README: en Claude Code `claude plugin marketplace add heygen-com/hyperframes` + `claude plugin install hyperframes@hyperframes`, luego `/hyperframes` y pedir el vídeo; render con `npx hyperframes render`; requisitos Node.js 22+ y FFmpeg. Nuestro motor renderiza con HyperFrames (engine/package.json).",
  "scenes": [
-  {"card": "hook",
+  {
+   "card": "hook",
    "text": "Todo el mundo hace vídeos con Claude y nadie explica cómo. Te lo enseño gratis.",
    "tts": "Todo el mundo hace vídeos con Claude y nadie explica cómo. Te lo enseño, gratis.",
    "hero": "enseño",
-   "data": {"big": ["NADIE", "TE LO ENSEÑA"], "strike": 0, "screen": "render", "screen_caption": "Hecho con Claude, sin editor",
-            "chips": [["Instalar", "1 comando"], ["Pedirlo", "1 frase"], ["Render", "MP4"]]}},
-  {"card": "three", "pills_in": true,
-   "text": "Son tres pasos. El tercero es el que nadie cuenta.",
-   "tts": "Son tres pasos. Y el tercero es el que nadie cuenta.",
+   "data": {
+    "big": [
+     "NADIE",
+     "TE LO ENSEÑA"
+    ],
+    "strike": 0,
+    "screen": "render",
+    "screen_caption": "Hecho con Claude, sin editor",
+    "chips": [
+     [
+      "Instalar",
+      "1 comando"
+     ],
+     [
+      "Pedirlo",
+      "1 frase"
+     ],
+     [
+      "Render",
+      "MP4"
+     ]
+    ]
+   }
+  },
+  {
+   "card": "three",
+   "pills_in": true,
+   "text": "Son tres pasos. Y el tercero, nadie lo cuenta.",
+   "tts": "Son tres pasos. Y el tercero, nadie lo cuenta.",
    "hero": "pasos.",
-   "data": {"items": [
-     {"t": "Instala HyperFrames", "sub": "gratis y de código abierto"},
-     {"t": "Pídele el vídeo", "sub": "con una frase a Claude Code"},
-     {"t": "Render a MP4", "sub": "en tu ordenador, sin editor"}]}},
-  {"card": "num", "pill": 0,
+   "data": {
+    "items": [
+     {
+      "t": "Instala HyperFrames",
+      "sub": "gratis y de código abierto"
+     },
+     {
+      "t": "Pídele el vídeo",
+      "sub": "con una frase a Claude Code"
+     },
+     {
+      "t": "Render a MP4",
+      "sub": "en tu ordenador, sin editor"
+     }
+    ]
+   }
+  },
+  {
+   "card": "num",
+   "pill": 0,
    "text": "Uno: instala HyperFrames en Claude Code.",
    "tts": "Uno: instala Háiper Freims en Claude Code.",
    "hero": "HyperFrames",
-   "data": {"n": "01", "name": "HyperFrames", "sub": "plugin gratis · Apache 2.0"}},
-  {"card": "diff",
+   "data": {
+    "n": "01",
+    "name": "HyperFrames",
+    "sub": "plugin gratis · Apache 2.0"
+   }
+  },
+  {
+   "card": "diff",
    "text": "Es de HeyGen, gratis y con 85.000 estrellas. ¿Y luego?",
-   "tts": "Es de Héi Yen, gratis y con más de ochenta y cinco mil estrellas. ¿Y luego?",
+   "tts": "Es de Héi Yen, gratis y con ochenta y cinco mil estrellas. ¿Y luego?",
    "hero": "gratis",
-   "data": {"tag": "antes → ahora",
-    "pairs": [["Editor de vídeo de pago", "HyperFrames, gratis"],
-              ["Plantillas y mil clics", "HTML que escribe Claude"]],
-    "beats": ["HTML", "animación", "render", "MP4"]}},
-  {"card": "num", "pill": 1,
+   "data": {
+    "tag": "antes → ahora",
+    "pairs": [
+     [
+      "Editor de vídeo de pago",
+      "HyperFrames, gratis"
+     ],
+     [
+      "Plantillas y mil clics",
+      "HTML que escribe Claude"
+     ]
+    ],
+    "beats": [
+     "HTML",
+     "animación",
+     "render",
+     "MP4"
+    ]
+   }
+  },
+  {
+   "card": "num",
+   "pill": 1,
    "text": "Dos: pídele el vídeo con una frase.",
-   "tts": "Dos: pídele el vídeo con una sola frase.",
+   "tts": "Dos: pídele el vídeo con una frase.",
    "hero": "frase.",
-   "data": {"n": "02", "name": "Una frase", "sub": "/hyperframes + lo que quieras"}},
-  {"card": "machine",
-   "text": "Claude escribe el HTML y anima cada tarjeta. Atento al tres.",
-   "tts": "Claude escribe el código y anima cada tarjeta él solo. Atento al tres.",
+   "data": {
+    "n": "02",
+    "name": "Una frase",
+    "sub": "/hyperframes + lo que quieras"
+   }
+  },
+  {
+   "card": "machine",
+   "text": "Claude escribe el código y lo anima solo. Atento al tres.",
+   "tts": "Claude escribe el código y lo anima solo. Atento al tres.",
    "hero": "anima",
-   "data": {"prompt": "/hyperframes haz un reel vertical de 20 s con título animado",
-            "screen": "publicar", "screen_caption": "Animado por Claude, sin editor"}},
-  {"card": "num", "pill": 2,
+   "data": {
+    "prompt": "/hyperframes haz un reel vertical de 20 s con título animado",
+    "screen": "publicar",
+    "screen_caption": "Animado por Claude, sin editor"
+   }
+  },
+  {
+   "card": "num",
+   "pill": 2,
    "text": "Tres: lo renderizas a MP4 en tu ordenador.",
    "tts": "Tres: lo renderizas a eme pe cuatro en tu ordenador.",
    "hero": "MP4",
-   "data": {"n": "03", "name": "Render", "sub": "npx hyperframes render"}},
-  {"card": "render", "pills_done": true,
-   "text": "Sin editor y sin pagar. Así salen todos mis vídeos.",
-   "tts": "Sin editor y sin pagar nada. Así salen todos mis vídeos.",
+   "data": {
+    "n": "03",
+    "name": "Render",
+    "sub": "npx hyperframes render"
+   }
+  },
+  {
+   "card": "render",
+   "pills_done": true,
+   "text": "Sin editor y sin pagar. Así salen mis vídeos.",
+   "tts": "Sin editor y sin pagar. Así salen mis vídeos.",
    "hero": "editor",
-   "data": {"cmd": "npx hyperframes render", "steps": ["fotogramas", "audio", "MP4"], "ok": "video.mp4 listo"}},
-  {"card": "cta",
+   "data": {
+    "cmd": "npx hyperframes render",
+    "steps": [
+     "fotogramas",
+     "audio",
+     "MP4"
+    ],
+    "ok": "video.mp4 listo"
+   }
+  },
+  {
+   "card": "cta",
    "text": "Sígueme y comenta PASOS y te mando la guía.",
    "tts": "Sígueme y comenta PASOS y te mando la guía.",
    "hero": "PASOS",
-   "data": {"keyword": "PASOS", "commenter": "tu_negocio", "doc": "Vídeos con Claude, paso a paso", "doc_sub": "Comandos y prompt", "tagline": "Vídeos con Claude"}}
+   "data": {
+    "keyword": "PASOS",
+    "commenter": "tu_negocio",
+    "doc": "Vídeos con Claude, paso a paso",
+    "doc_sub": "Comandos y prompt",
+    "tagline": "Vídeos con Claude"
+   }
+  }
  ]
 }
