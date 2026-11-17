@@ -1,0 +1,119 @@
+{
+  "id": "2026-11-19-reuniones-gratis-01",
+  "template": "base",
+  "handle": "@brcstudio.es",
+  "voice": "ef_dora",
+  "hook_formula": "11 Permiso (no pagues ni por el acta)",
+  "pcd": "P2 C2 D1",
+  "checklist_title": "REUNIONES, GRATIS",
+  "follow_toast": {"at": 6.0, "text": "Sígueme para más 🤖", "hold": 2.2},
+  "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+  "source": "Estrellas, licencia y lenguaje con la API de búsqueda de GitHub el 17-nov-2026: jitsi/jitsi-meet 30.244 Apache-2.0 TypeScript (push 17-nov), excalidraw/excalidraw 135.811 MIT TypeScript (16-nov), Zackriya-Solutions/meetily 32.747 MIT Rust (14-nov). README: Jitsi Meet = videollamadas en el navegador, apps móviles, compartir pantalla, chat, encuestas; meet.jit.si gratis (para abrir la reunión pide cuenta de Google, Facebook o GitHub) o tu propio servidor con Docker; Excalidraw = pizarra virtual de estilo a mano, colaboración en tiempo real y cifrado de extremo a extremo en excalidraw.com, exporta a PNG/SVG; Meetily = asistente de reuniones que graba, transcribe en tiempo real y resume en tu ordenador (Whisper/Parakeet local, sin bot en la reunión), apps para Windows y macOS (Apple Silicon), resúmenes con Ollama local o Claude; alternativa a Otter, Fireflies y Granola. Hay versión PRO de pago aparte.",
+  "scenes": [
+    {
+      "label": "// gratis",
+      "chapter": "el gancho",
+      "text": "Reuniones con clientes: no pagues ni por el acta.",
+      "tts": "Reuniones con clientes: no pagues ni por el acta.",
+      "hero": "acta.",
+      "card": "versus",
+      "stamp": {"text": "0 €", "at": 0.35, "color": "good", "rot": -7, "hold": 1.6},
+      "poses": [["start", "señalar"], ["hero", "guiño"]],
+      "data": {
+        "bad": {"tag": "DE PAGO", "title": "Llamada · Pizarra · Acta", "hero": "Cuota cada mes", "flag": "💸 CADA MES"},
+        "good": {"tag": "GRATIS", "title": "3 repos de GitHub", "hero": "El acta, sola", "flag": "✓ 0 € EN LICENCIAS"}
+      },
+      "beats": [
+        {"at": "Reuniones", "fx": "sticker", "text": "3", "sub": "repos gratis", "x": 880, "y": 560, "color": "accent", "rot": 9, "hold": 1.4},
+        {"at": "clientes:", "fx": "zoom", "k": 1.06},
+        {"at": "pagues", "fx": "underline", "box": [180, 300, 720, 120], "color": "bad"},
+        {"at": "hero", "fx": "shake"}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "La llamada",
+      "check": "Videollamada sin cuota",
+      "text": "Uno: Jitsi Meet. Videollamadas desde el navegador, sin instalar nada. ¿Y la pizarra?",
+      "tts": "Uno: Yitsi Mit. Videollamadas desde el navegador, sin instalar nada. ¿Y la pizarra?",
+      "hero": "Jitsi",
+      "card": "repo2",
+      "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pensar"]],
+      "data": {"owner": "jitsi", "name": "jitsi-meet", "desc": "Videollamadas en el navegador o en el móvil. Pantalla compartida, chat y encuestas.", "stars": 30000, "license": "Apache 2.0", "lang": "TypeScript", "alt": "Videollamada de pago", "new_sub": "código abierto"},
+      "beats": [
+        {"at": "Videollamadas", "fx": "zoom", "k": 1.05},
+        {"at": "navegador,", "fx": "sticker", "text": "Comparte pantalla", "sub": "y chat", "x": 850, "y": 560, "color": "good", "rot": 8, "hold": 1.4},
+        {"at": "instalar", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "pizarra?", "fx": "shake"},
+        {"at": "pizarra?", "fx": "pose", "pose": "pensar"}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "La pizarra",
+      "check": "Pizarra en directo",
+      "text": "Dos: Excalidraw. Dibujas la idea con tu cliente, en directo. Y el tres es el bueno.",
+      "tts": "Dos: Escalidrao. Dibujas la idea con tu cliente, en directo. Y el tres es el bueno.",
+      "hero": "Excalidraw.",
+      "card": "repo2",
+      "poses": [["start", "explica"], ["hero", "señalar"], ["end", "guiño"]],
+      "data": {"owner": "excalidraw", "name": "excalidraw", "desc": "Pizarra virtual de estilo a mano. Colaboración en tiempo real y cifrada.", "stars": 135000, "license": "MIT", "lang": "TypeScript", "alt": "Pizarra de pago", "new_sub": "código abierto"},
+      "beats": [
+        {"at": "Dibujas", "fx": "sticker", "text": "A mano alzada", "sub": "y en equipo", "x": 840, "y": 560, "color": "accent", "rot": -7, "hold": 1.2},
+        {"at": "directo.", "fx": "zoom", "k": 1.07},
+        {"at": "cliente,", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "bueno.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "El acta",
+      "check": "Acta automática",
+      "text": "Tres: Meetily. Transcribe la reunión y te hace el resumen. En tu ordenador.",
+      "tts": "Tres: Mítili. Transcribe la reunión y te hace el resumen. En tu ordenador.",
+      "hero": "Meetily.",
+      "card": "repo2",
+      "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
+      "data": {"owner": "Zackriya-Solutions", "name": "meetily", "desc": "Graba, transcribe y resume tus reuniones en tu ordenador. Sin bot en la llamada.", "stars": 32000, "license": "MIT", "lang": "Rust", "alt": "Notas de pago", "new_sub": "código abierto"},
+      "beats": [
+        {"at": "hero", "fx": "stamp", "text": "SIN BOT", "x": 780, "y": 960, "color": "good", "rot": -7, "size": 62, "hold": 1.6},
+        {"at": "Transcribe", "fx": "zoom", "k": 1.07},
+        {"at": "resumen.", "fx": "sticker", "text": "Resumen", "sub": "listo al colgar", "x": 860, "y": 560, "color": "accent", "rot": 7, "hold": 1.2},
+        {"at": "ordenador.", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "ordenador.", "fx": "confetti", "x": 540, "y": 700}
+      ]
+    },
+    {
+      "block": "step",
+      "title": "La pega",
+      "check": "Avisa antes de grabar",
+      "text": "¿La pega? Meetily va en Windows y Mac. Y avisa antes de grabar.",
+      "tts": "¿La pega? Mítili va en Güindous y Mac. Y avisa antes de grabar.",
+      "hero": "avisa",
+      "card": "term",
+      "poses": [["start", "encoger"], ["hero", "señalar"], ["end", "celebra"]],
+      "data": {"file": "tu ordenador", "cmd": "meetily · nueva reunión", "lines": ["audio: en tu equipo", "transcripción: en directo", "resumen: listo"], "ok": "Acta lista, sin pagar"},
+      "beats": [
+        {"at": "pega?", "fx": "shake"},
+        {"at": "Windows", "fx": "pose", "pose": "pensar"},
+        {"at": "hero", "fx": "zoom", "k": 1.06},
+        {"at": "grabar.", "fx": "stamp", "text": "AVISA", "x": 780, "y": 1110, "color": "bad", "rot": -8, "size": 70, "hold": 1.2},
+        {"at": "Mac.", "fx": "check", "x": 900, "y": 470, "color": "good"}
+      ]
+    },
+    {
+      "block": "end",
+      "text": "Los tres son gratis. Sígueme y comenta ACTA y te mando los enlaces.",
+      "tts": "Los tres son gratis. Sígueme y comenta acta y te mando los enlaces.",
+      "hero": "ACTA",
+      "card": "cta",
+      "poses": [["start", "arriba"], ["hero", "saludo"]],
+      "data": {"keyword": "ACTA", "commenter": "tu_negocio", "doc": "Reuniones gratis: 3 repos", "doc_sub": "Enlaces y cómo empezar", "tagline": "IA para negocios"},
+      "beats": [
+        {"at": "son", "fx": "check", "x": 900, "y": 470, "color": "good"},
+        {"at": "comenta", "fx": "zoom", "k": 1.06},
+        {"at": "enlaces.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+      ]
+    }
+  ]
+}
