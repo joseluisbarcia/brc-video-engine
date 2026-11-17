@@ -1,0 +1,83 @@
+{
+ "type": "ugc",
+ "keyword": "EXCEL",
+ "hook_formula": "10 Dolor en primera persona (copiaba de Claude a Excel a mano) + ranking de peor a mejor",
+ "pcd": "P2 C2 D1",
+ "hook": {
+  "trick": "split",
+  "hook_formula": "10 Dolor en primera persona + ranking de peor a mejor"
+ },
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Copiaba las tablas de Claude a Excel a mano. Con tres skills gratis, ya no.",
+   "hero": "gratis",
+   "top": "tier",
+   "data": {
+    "cat": "Skills gratis de Claude",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Excel: copiar la tabla, un rollo. Pasarla a Sheets, bien. La skill de Excel, te da el archivo con fórmulas.",
+   "hero": "fórmulas",
+   "top": "tier",
+   "data": {
+    "cat": "Hojas de cálculo",
+    "items": [["Copiar la tabla", "un rollo"], ["Sheets", "bien"], ["Skill Excel", "top"]],
+    "colors": ["#8a8a8a", "#0F9D58", "#1D6F42"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Gratis? Seguro que hay truco, cerebrito.",
+   "hero": "truco",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Ni truco: código abierto. Presentaciones: pedir el texto, lento. Una plantilla, bien. La skill de PowerPoint, te da el archivo.",
+   "hero": "PowerPoint,",
+   "top": "tier",
+   "data": {
+    "cat": "Presentaciones",
+    "items": [["Pedir el texto", "lento"], ["Plantilla", "bien"], ["Skill PowerPoint", "top"]],
+    "colors": ["#8a8a8a", "#4285F4", "#C43E1C"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "top",
+   "text": "¿Y la tercera? A que es la más tonta.",
+   "hero": "tercera",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Es la mejor. Webs: por defecto, todas iguales. Pedirle estilo, bien. Frontend design, no parece de plantilla.",
+   "hero": "Frontend",
+   "top": "tier",
+   "data": {
+    "cat": "Diseño web",
+    "items": [["Por defecto", "todas iguales"], ["Pedirle estilo", "bien"], ["Frontend design", "top"]],
+    "colors": ["#8a8a8a", "#4285F4", "#d97757"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Vale, listillo. Me las quedo.",
+   "hero": "quedo",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Sígueme y comenta EXCEL y te mando la guía para instalarlas.",
+   "hero": "EXCEL",
+   "top": "cta"
+  }
+ ],
+ "cameos": true
+}
