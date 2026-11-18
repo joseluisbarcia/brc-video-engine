@@ -35,7 +35,7 @@
         "color": "bad",
         "rot": -6,
         "hold": 1.6,
-        "top": 545
+        "top": 1010
       },
       "poses": [
         [
@@ -54,8 +54,8 @@
       "data": {
         "src": "fire-loop.mp4",
         "bg": "#0d0d0f",
-        "top": 520,
-        "h": 610,
+        "top": 505,
+        "h": 490,
         "credit": "Llama: ejemplo de Anatomy (MIT)"
       },
       "beats": [
