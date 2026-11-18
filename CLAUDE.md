@@ -79,6 +79,7 @@ Código de las tarjetas nuevas: `engine/cards_extra.py`.
 `"template": "dark"` → `engine/tpl_dark.py`. Navy + dorado, sin mascota. Subtítulos por páginas (≤6 palabras) con caja dorada sobre la palabra que se dice (timestamps reales de ElevenLabs), pills de progreso persistentes (`"pills"`, `"pill": k` en la escena número, `"pills_in"`, `"pills_done"`), transición push con desenfoque entre tarjetas y barrido dorado antes de cada número.
 Tarjetas: machine, three, num, ficha, diff, render, human, cta. Para noticias de IA y contenido "cómo lo hago".
 - Tarjeta `hook` (15-nov) para la escena 0: `{"big": ["LÍNEA 1", "LÍNEA 2"], "strike": 0, "screen", "screen_caption", "chips": [[texto, dato], …]}`. TEXTO GRANDE a 164 px (máx. ~12 caracteres por línea), la línea `strike` se tacha en rojo a los 0,35 s, móvil con fotograma real y chips cada 0,3 s. Primer uso: scripts/2026-11-17-publicar-solo-01.json.
+- Variante de luz (18-nov, prueba de luz): `"flame": "fire-loop.mp4"` en la tarjeta `hook` sustituye el móvil por un panel oscuro centrado (`bg`, `top`, `h`, `w`, `credit`) con el MP4 en marcha desde t=0 (el `<video>` va fuera de `#layer`) y reparte hasta 3 chips a izquierda y derecha. Primer uso: scripts/2026-11-20-skill-propia-01.json.
 
 ## Gancho en el fotograma 0 (desde el 9 nov 2026, tras las primeras métricas)
 La mayoría abandona en el primer segundo, así que la escena 0 ya está completa en el fotograma 0: la frase entera visible, la tarjeta en pantalla y animándose desde t=0. `"hook_instant": false` lo desactiva.
