@@ -22,10 +22,10 @@ cfg = json.load(open(sys.argv[1]))
 conf = json.load(open(os.path.join(ROOT, "..", "config.json")))
 KEY = os.environ.get("ELEVENLABS_API_KEY")
 USE_EL = bool(KEY) and not os.environ.get("DRAFT_VOICE")
-VOICES = {"bueno": cfg.get("voice_bueno", os.environ.get("UGC_VOICE_BUENO") or "hyKxCTlAqtnW188CgltM"),
+VOICES = {"bueno": cfg.get("voice_bueno", os.environ.get("UGC_VOICE_BUENO") or "jO0J4JPBYECaqJV4pJud"),
           "malo": cfg.get("voice_malo", "K7ykBLcVGdcdqzV6ts0S")}
 KOKORO = {"bueno": "em_alex", "malo": "em_santa"}
-SETTINGS = {"bueno": {"stability": 0.50, "similarity_boost": 0.80, "style": 0.25, "use_speaker_boost": True, "speed": 1.0},
+SETTINGS = {"bueno": {"stability": 0.62, "similarity_boost": 0.80, "style": 0.12, "use_speaker_boost": True, "speed": 1.0},
             "malo": {"stability": 0.40, "similarity_boost": 0.80, "style": 0.45, "use_speaker_boost": True, "speed": 1.0}}
 ROBOT_FX = ("highpass=f=170,equalizer=f=1600:t=q:w=1.2:g=5,"
             "aecho=0.8:0.6:6:0.28,acompressor=threshold=-18dB:ratio=3")
@@ -248,7 +248,7 @@ hook = cfg.get("hook", {"trick": "toctoc", "text": "¿ESTÁS AHÍ?"})
 SPLIT = hook.get("trick") == "split"
 MACH = hook.get("trick") == "machine"
 MODEL = hook.get("model", "maquina")
-MJ = json.load(open(os.path.join(ROOT, f"assets/{MODEL}.json"))) if MACH and MODEL not in ("vault", "fuel", "clips") else None
+MJ = json.load(open(os.path.join(ROOT, f"assets/{MODEL}.json"))) if MACH and MODEL not in ("vault", "fuel", "clips", "lies") else None
 SPLIT_T = lines[1]["start"] - 0.25 if len(lines) > 1 else 3.0
 j('tl.set("#pole",{scaleY:0},0);')
 GB = (540 - RW / 2, 1190, 0.8)   # MACH: good robot at the bottom, centred, UGC style
@@ -376,7 +376,10 @@ MACH_CSS = (f'''
 ''' if MACH else "")
 MW_S, MW_Y = hook.get("mach_scale", 0.5), hook.get("mach_y", 70)
 OUTER = ""
-if MACH and MODEL == "clips":
+if MACH and MODEL == "lies":
+    import liemach
+    MHTML, EXTRA_CSS, OUTER = liemach.build(cfg, lines, {"j": j, "place": place, "e": e, "ACC": ACC, "GOOD": GOOD, "MAL": MAL, "INK": INK}, TOTAL)
+elif MACH and MODEL == "clips":
     import clipmach
     MHTML, EXTRA_CSS, OUTER = clipmach.build(cfg, lines, {"j": j, "place": place, "e": e, "ACC": ACC, "GOOD": GOOD, "MAL": MAL, "INK": INK}, TOTAL)
 elif MACH and MODEL == "fuel":

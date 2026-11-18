@@ -3,14 +3,13 @@
  "keyword": "MENTIRA",
  "pcd": "P2 C2 D2",
  "hook_formula": "pregunta + dolor (te ha mentido) + número con favorito (el 4 es el más importante)",
- "test": "luz fotograma 0: llama de Anatomy centrada + despiece y montaje (prueba 1/3)",
  "fuentes": [
   "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
  ],
  "cameos": true,
  "hook": {
   "trick": "machine",
-  "model": "clips",
+  "model": "lies",
   "text": "¿LA IA SE INVENTA COSAS?",
   "sub": "SÍ. Y TE DIGO CÓMO EVITARLO",
   "size": 104
@@ -18,7 +17,10 @@
  "lines": [
   {
    "who": "bueno",
-   "text": "¿La IA se inventa cosas?"
+   "text": "¿La IA se inventa cosas?",
+   "mach": {
+    "scene": "lie"
+   }
   },
   {
    "who": "bueno",
@@ -30,20 +32,25 @@
    "big": "PREDICE, NO SABE",
    "text": "No sabe si algo es verdad: predice la palabra más probable. Si le falta un dato, rellena el hueco.",
    "mach": {
-    "explode": true,
-    "at": 0.2
+    "scene": "pred"
    }
   },
   {
    "who": "malo",
    "enter": "left",
    "big": "SI SUENA BIEN, CUELA",
-   "text": "¿Y qué más da? Si suena bien, cuela."
+   "text": "¿Y qué más da? Si suena bien, cuela.",
+   "mach": {
+    "poly": "wild"
+   }
   },
   {
    "who": "bueno",
    "big": "3 PASOS + 1",
-   "text": "Lo arreglas en tres pasos. Y el cuarto es el más importante."
+   "text": "Lo arreglas en tres pasos. Y el cuarto es el más importante.",
+   "mach": {
+    "scene": "steps"
+   }
   },
   {
    "who": "bueno",
@@ -51,7 +58,8 @@
    "text": "Uno: pégale el documento y dile que use solo eso.",
    "mach": {
     "tip": "«Responde usando solo este documento.»",
-    "tip_k": "1 →"
+    "tip_k": "1 →",
+    "scene": "doc"
    }
   },
   {
@@ -60,14 +68,18 @@
    "text": "Dos: dale permiso para no saber. Si no está seguro, que lo diga.",
    "mach": {
     "tip": "«Si no lo sabes, di: no lo sé.»",
-    "tip_k": "2 →"
+    "tip_k": "2 →",
+    "scene": "dunno"
    }
   },
   {
    "who": "malo",
-   "enter": "top",
+   "enter": "right",
    "big": "¿UNA IA HUMILDE?",
-   "text": "¿Una IA diciendo no lo sé? Eso no lo veo yo."
+   "text": "¿Una IA diciendo no lo sé? Eso no lo veo yo.",
+   "mach": {
+    "poly": "wild"
+   }
   },
   {
    "who": "bueno",
@@ -75,31 +87,37 @@
    "text": "Tres: que copie primero las frases exactas del documento, y después responda.",
    "mach": {
     "tip": "«Copia primero las frases exactas. Luego responde.»",
-    "tip_k": "3 →"
+    "tip_k": "3 →",
+    "scene": "quotes"
    }
   },
   {
    "who": "bueno",
    "big": "EL 4 ES EL BUENO",
-   "text": "Con eso ya falla mucho menos. Pero el cuarto es el que más cambia."
+   "text": "Con eso ya falla mucho menos. Pero el cuarto es el que más cambia.",
+   "mach": {
+    "scene": "unlock"
+   }
   },
   {
    "who": "bueno",
    "big": "4 · QUE SE COMPRUEBE",
    "text": "Cuatro: que revise cada frase, busque su cita y borre la que no la tenga.",
    "mach": {
-    "assemble": true,
-    "at": 0.0,
     "tip": "«Busca una cita para cada frase. Borra la que no la tenga.»",
-    "tip_k": "4 →"
+    "tip_k": "4 →",
+    "scene": "check"
    }
   },
   {
    "who": "malo",
    "enter": "zoom",
    "big": "COMENTA MENTIRA",
-   "text": "Sígueme y comenta MENTIRA y te mando los cuatro prompts. Venga, humano."
+   "text": "Sígueme y comenta MENTIRA y te mando los cuatro prompts. Venga, humano.",
+   "mach": {
+    "scene": "cta"
+   }
   }
  ],
- "rev": "voz-salva-2"
+ "rev": "detector-locutor"
 }
