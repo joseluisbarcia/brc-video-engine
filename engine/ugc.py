@@ -122,7 +122,7 @@ def trim(x, thr=0.012):
 lines = cfg["lines"]
 HOOK_LEAD = 0.15 if cfg.get("hook", {}).get("trick") == "split" else 0.42   # the knocks happen before the first word
 t = HOOK_LEAD
-vg = np.zeros(int(60 * SR)); vb = np.zeros_like(vg)
+vg = np.zeros(int(180 * SR)); vb = np.zeros_like(vg)
 for i, L in enumerate(lines):
     x, al = tts(L["who"], L["text"], lines[i - 1]["text"] if i else "", lines[i + 1]["text"] if i + 1 < len(lines) else "")
     x, cut = trim(x)
