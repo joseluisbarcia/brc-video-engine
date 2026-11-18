@@ -660,7 +660,7 @@ def top_scene(i, L):
     elif kind == "tier":   # malo / bueno / excelente, filled as the robot says each name
         items = d.get("items", [])
         labs = [("MALO", MAL), ("BUENO", "#E8B23A"), ("EXCELENTE", GOOD)]
-        slots = "".join(f'<div class="tsl"><div class="tlb" style="color:{c}">{t_}</div><div class="tbx" id="{sid}b{k}"><div class="tin" id="{sid}n{k}"><div class="tic" style="background:{d.get("colors", ["#444"] * 3)[k] if k < len(d.get("colors", [])) else "#444"}">{e((items[k][0] if k < len(items) else "?")[0])}</div><div class="tnm">{e(items[k][0]) if k < len(items) else ""}</div><div class="tvd" style="color:{c}">{e(items[k][1]) if k < len(items) else ""}</div></div></div></div>' for k, (t_, c) in enumerate(labs))
+        slots = "".join(f'<div class="tsl"><div class="tlb" style="color:{c}">{t_}</div><div class="tbx" id="{sid}b{k}"><div class="tin" id="{sid}n{k}"><div class="tic{" tic2" if k < len(items) and len(items[k]) > 2 and len(items[k][2]) > 1 else ""}" style="background:{d.get("colors", ["#444"] * 3)[k] if k < len(d.get("colors", [])) else "#444"}">{e(items[k][2] if k < len(items) and len(items[k]) > 2 else (items[k][0] if k < len(items) else "?")[0])}</div><div class="tnm">{e(items[k][0]) if k < len(items) else ""}</div><div class="tvd" style="color:{c}">{e(items[k][1]) if k < len(items) else ""}</div></div></div></div>' for k, (t_, c) in enumerate(labs))
         tops.append(f'<div id="{sid}" class="ts tier"><div class="trow">{slots}</div><div class="tcat" id="{sid}c">{e(d.get("cat", ""))}</div></div>')
         j(f'tl.fromTo("#{sid}c",{{scale:1.3,opacity:0}},{{scale:1,opacity:1,duration:0.25,ease:"back.out(2)"}},{0 if i == 0 else st:.3f});' if i else f'tl.set("#{sid}c",{{opacity:1}},0);')
         low = [w.strip("¿?¡!.,:;").lower() for w in L["text"].split()]
@@ -743,7 +743,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .tbx{{width:300px;height:360px;border-radius:30px;background:#fff;border:6px solid {INK};display:grid;place-items:center}}
 .tin{{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0}}
 .tic{{width:150px;height:150px;border-radius:36px;display:grid;place-items:center;font:400 104px "BRC Display";color:#fff}}
-.tnm{{font:700 40px "BRC Inter";color:{INK};text-align:center;padding:0 10px;line-height:1.05}} .tvd{{font:400 46px "BRC Display";text-transform:uppercase}}
+.tic2{{font-size:72px}} .tnm{{font:700 40px "BRC Inter";color:{INK};text-align:center;padding:0 10px;line-height:1.05}} .tvd{{font:400 46px "BRC Display";text-transform:uppercase}}
 .tcat{{font:400 120px/1 "BRC Display";color:#fff;text-align:center;text-transform:uppercase;border:6px dashed {ACC};border-radius:24px;padding:14px 40px;align-self:center}}
 .qq{{font:400 150px/0.95 "BRC Display";color:{MAL};text-align:center;width:960px;text-transform:uppercase}} .qs{{margin-top:26px;font:700 40px "BRC Inter";color:#aaa}}
 .ch{{justify-content:center;gap:22px;padding:0 50px;align-items:stretch}}

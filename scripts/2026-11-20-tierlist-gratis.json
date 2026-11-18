@@ -1,0 +1,226 @@
+{
+ "type": "ugc",
+ "keyword": "CHULETA",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "promesa: qué te dan gratis sin pagar; curiosidad: quién gana en cada tarea; disrupción: el malo y los veredictos con datos"
+ },
+ "sources": [
+  "ChatGPT Free texto ilimitado desde ago-2026 (OpenAI, 6-ago)",
+  "ChatGPT Free imágenes 2-3/día aprox.; no crea GPTs",
+  "Gemini Free Nano Banana 2 y Gems gratis",
+  "Claude Free: archivos Word/Excel/PPT, Artifacts, Skills, conectores (feb-2026); límite por sesión de 5 h",
+  "Copilot Free ~15 imágenes rápidas/día; Copilot en Office requiere Microsoft 365"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Lo que te dan gratis ChatGPT, Gemini, Claude y Copilot.",
+   "hero": "gratis",
+   "top": "tier",
+   "data": {
+    "cat": "¿Qué te dan gratis?",
+    "items": []
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Gratis? Ya, y luego te piden la tarjeta.",
+   "hero": "tarjeta.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Para chatear: Claude se corta cada cinco horas. Copilot, a ratos. ChatGPT, sin límite desde agosto.",
+   "hero": "ChatGPT,",
+   "top": "tier",
+   "data": {
+    "cat": "Chatear",
+    "items": [
+     [
+      "Claude",
+      "se corta",
+      "Cl"
+     ],
+     [
+      "Copilot",
+      "a ratos",
+      "Co"
+     ],
+     [
+      "ChatGPT",
+      "sin límite",
+      "GPT"
+     ]
+    ],
+    "colors": [
+     "#d97757",
+     "#0f6cbd",
+     "#10a37f"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Imágenes: ChatGPT, dos o tres al día. Copilot, unas quince. Gemini, con Nano Banana, la mejor gratis.",
+   "hero": "Gemini,",
+   "top": "tier",
+   "data": {
+    "cat": "Imágenes",
+    "items": [
+     [
+      "ChatGPT",
+      "2-3 al día",
+      "GPT"
+     ],
+     [
+      "Copilot",
+      "unas 15",
+      "Co"
+     ],
+     [
+      "Gemini",
+      "Nano Banana",
+      "Ge"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#0f6cbd",
+     "#4285F4"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "top",
+   "text": "¿Nano Banana? ¿Eso se pela o se descarga?",
+   "hero": "pela",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Word, Excel y PowerPoint: Copilot, solo pagando. Gemini, a Google Docs. Claude te los crea gratis.",
+   "hero": "Claude",
+   "top": "tier",
+   "data": {
+    "cat": "Archivos de Office",
+    "items": [
+     [
+      "Copilot",
+      "de pago",
+      "Co"
+     ],
+     [
+      "Gemini",
+      "a Docs",
+      "Ge"
+     ],
+     [
+      "Claude",
+      "te los crea",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#0f6cbd",
+     "#4285F4",
+     "#d97757"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Una mini app sin programar: ChatGPT, a medias. Gemini, con Canvas. Claude, con Artifacts, en un minuto.",
+   "hero": "Artifacts,",
+   "top": "tier",
+   "data": {
+    "cat": "Mini app",
+    "items": [
+     [
+      "ChatGPT",
+      "a medias",
+      "GPT"
+     ],
+     [
+      "Gemini",
+      "Canvas",
+      "Ge"
+     ],
+     [
+      "Claude",
+      "Artifacts",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#4285F4",
+     "#d97757"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Una app en un minuto? Yo tardo eso en encenderme.",
+   "hero": "encenderme.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Tu asistente a medida: ChatGPT ya no te deja crearlo. Claude, con Skills. Gemini, con Gems, el más fácil.",
+   "hero": "Gems,",
+   "top": "tier",
+   "data": {
+    "cat": "Asistente a medida",
+    "items": [
+     [
+      "ChatGPT",
+      "no deja",
+      "GPT"
+     ],
+     [
+      "Claude",
+      "Skills",
+      "Cl"
+     ],
+     [
+      "Gemini",
+      "Gems",
+      "Ge"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#d97757",
+     "#4285F4"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo gratis: ChatGPT para hablar, Gemini para imágenes y Claude para crear.",
+   "hero": "combo",
+   "top": "question",
+   "data": {
+    "text": "Mi combo gratis",
+    "sub": "ChatGPT · Gemini · Claude"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "¿Y Copilot? Nada. Sígueme y comenta CHULETA y te mando la chuleta con todo. Venga, humano.",
+   "hero": "CHULETA",
+   "top": "cta"
+  }
+ ],
+ "cameos": true
+}
