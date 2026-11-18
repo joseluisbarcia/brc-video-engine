@@ -203,6 +203,8 @@ def build_dark():
         lines = d["big"]; strike = d.get("strike", -1)
         big = "".join(f'<div class="hb" id="{sid}-h{k}">{esc(t)}{f"<i id={chr(34)}{sid}-x{chr(34)}></i>" if k == strike else ""}</div>' for k, t in enumerate(lines))
         chips = "".join(f'<div class="hchip" id="{sid}-c{k}"><b>✓</b><span>{esc(c[0])}</span><small class="mono">{esc(c[1])}</small></div>' for k, c in enumerate(d.get("chips", [])))
+        if d.get("flame"):  # prueba de luz (18-nov, Jose): llama luminosa CENTRADA sobre panel oscuro desde el fotograma 0
+            return hook_flame(s, sid, d, big, lines, strike)
         h = f'''<div class="hbig">{big}</div><div class="hwrap"><div class="mph" id="{sid}-ph"><div class="mscr">{screen(sid, d)}</div></div><div class="hchips">{chips}</div></div>'''
         js(f'tl.set("#{sid}-ph",{{opacity:1}},0);')
         js(f'tl.fromTo("#{sid}-ph .shot",{{scale:1.18}},{{scale:1,duration:2.4,ease:"power2.out"}},{st:.3f});')
@@ -218,6 +220,36 @@ def build_dark():
         for k in range(n):
             js(f'tl.fromTo("#{sid}-c{k}",{{opacity:0,x:120,scale:0.8}},{{opacity:1,x:0,scale:1,duration:0.32,ease:"back.out(2.2)"}},{st + 0.2 + k * 0.3:.3f});')
         js(f'tl.to("#{sid}-ph",{{boxShadow:"0 0 0 6px {GOLD}, 0 0 90px {GOLD}88",duration:0.3}},{ht:.3f});')
+        return h
+
+    CLIPV_D = []
+    def hook_flame(s, sid, d, big, lines, strike):
+        """Variante de luz del gancho: TEXTO GRANDE arriba, panel #0d0d0f centrado con un MP4 luminoso (fire-loop.mp4)
+        visible y en marcha desde t=0, chips a izquierda y derecha. El <video> va fuera de #layer (regla de HyperFrames)."""
+        st = s["start"]; en = st + s["dur"]; ht = s["hero_t"]
+        top, ph, pw = d.get("top", 690), d.get("h", 480), d.get("w", 340)
+        left = (W - pw) // 2
+        side = [(110, 0), (W - 110 - 250, 1), (110, 2)]
+        chips = "".join(f'<div class="fchip" id="{sid}-c{k}" style="left:{side[k % 3][0]}px;top:{top + 40 + k * 130}px"><b>✓</b><span>{esc(c[0])}</span><small class="mono">{esc(c[1])}</small></div>'
+                        for k, c in enumerate(d.get("chips", [])[:3]))
+        cred = f'<div class="fcred" style="top:{top + ph + 8}px">{esc(d.get("credit", ""))}</div>' if d.get("credit") else ""
+        h = (f'<div class="hbig">{big}</div><div class="fpanel" id="{sid}-fp" style="left:{left}px;top:{top}px;width:{pw}px;height:{ph}px;background:{d.get("bg", "#0d0d0f")}"></div>'
+             f'{chips}{cred}')
+        CLIPV_D.append(f'<video id="{sid}-v" class="fvid" src="assets/clips/{esc(d["flame"])}" muted playsinline data-media-start="0" '
+                       f'data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="{2 + len(CLIPV_D)}" data-layout-allow-overlap '
+                       f'style="left:{left + 4}px;top:{top + 4}px;width:{pw - 8}px;height:{ph - 8}px"></video>')
+        js(f'tl.fromTo("#{sid}-fp",{{boxShadow:"0 0 0 3px {GOLD}55, 0 0 160px {GOLD}aa"}},{{boxShadow:"0 0 0 3px {GOLD}33, 0 0 90px {GOLD}55",duration:0.9,ease:"power2.out"}},{st:.3f});')
+        js(f'tl.to("#{sid}-fp",{{boxShadow:"0 0 0 5px {GOLD}, 0 0 140px {GOLD}aa",duration:0.25}},{ht:.3f});')
+        js(f'tl.to("#{sid}-v",{{opacity:0,duration:0.24,ease:"power2.in"}},{en - 0.24:.3f});')
+        for k in range(len(lines)):
+            js(f'tl.fromTo("#{sid}-h{k}",{{scale:1.08}},{{scale:1,duration:0.5,ease:"expo.out"}},{st + k * 0.08:.3f});')
+        if strike >= 0:
+            js(f'tl.fromTo("#{sid}-x",{{scaleX:0}},{{scaleX:1,duration:0.22,ease:"power3.in"}},{st + 0.35:.3f});')
+            js(f'tl.to("#{sid}-h{strike}",{{x:-10,duration:0.05,yoyo:true,repeat:3}},{st + 0.57:.3f});')
+            place(kick(), st + 0.55, 0.4)
+        for k in range(min(3, len(d.get("chips", [])))):
+            dx = -120 if side[k % 3][1] != 1 else 120
+            js(f'tl.fromTo("#{sid}-c{k}",{{opacity:0,x:{dx},scale:0.8}},{{opacity:1,x:0,scale:1,duration:0.32,ease:"back.out(2.2)"}},{st + 0.2 + k * 0.3:.3f});')
         return h
 
     CARDS_D = {"hook": card_hook, "machine": card_machine, "three": card_three, "num": card_num, "ficha": card_ficha, "diff": card_diff,
@@ -398,6 +430,12 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--navy)}}
 .hchip{{display:flex;align-items:center;gap:16px;background:#111830;border:2px solid #ffffff1f;border-radius:24px;padding:18px 22px;opacity:0}}
 .hchip b{{width:46px;height:46px;border-radius:50%;background:var(--good);color:#06240f;display:grid;place-items:center;font:700 28px "BRC Inter"}}
 .hchip span{{font:700 34px "BRC Inter"}} .hchip small{{margin-left:auto;font-size:28px;color:var(--gold)}}
+.fpanel{{position:absolute;border-radius:34px;border:2px solid #ffffff1f}}
+.fvid{{position:absolute;z-index:15;object-fit:cover;border-radius:31px}}
+.fchip{{position:absolute;width:250px;display:flex;align-items:center;gap:12px;background:#111830;border:2px solid #ffffff1f;border-radius:22px;padding:14px 16px;opacity:0}}
+.fchip b{{flex:0 0 38px;height:38px;border-radius:50%;background:var(--good);color:#06240f;display:grid;place-items:center;font:700 24px "BRC Inter"}}
+.fchip span{{font:700 28px "BRC Inter"}} .fchip small{{margin-left:auto;font-size:24px;color:var(--gold);white-space:nowrap}}
+.fcred{{position:absolute;left:0;right:0;text-align:center;font:500 20px "BRC Inter";color:#ffffff66}}
 #wipe{{position:absolute;inset:0;background:var(--gold);z-index:30}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
@@ -409,6 +447,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:var(--navy)}}
   {ft_html}
   <div id="wipe"></div>
 </div>
+{"".join(CLIPV_D)}
 <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
 <audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="0.9"></audio>
 </div>

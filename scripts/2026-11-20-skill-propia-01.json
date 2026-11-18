@@ -1,0 +1,179 @@
+{
+ "id": "2026-11-20-skill-propia-01",
+ "template": "dark",
+ "palette": "ambar",
+ "handle": "@brcstudio.es",
+ "voice": "ef_dora",
+ "hook_formula": "17 La objeción",
+ "pcd": "P2 C2 D1",
+ "test": "luz fotograma 0 (prueba 3/3): llama de tobera fire-loop.mp4 centrada en panel #0d0d0f desde el fotograma 0 (hook dark con data.flame)",
+ "follow_toast": {
+  "at": 6.0,
+  "text": "Sígueme para más",
+  "hold": 2.2
+ },
+ "pills": [
+  "01 Instalar",
+  "02 Pedir",
+  "03 Probar"
+ ],
+ "source": "Serie elegante (pilar B), backlog: 'skill-creator: crea tu propia skill'. anthropics/skills (196.967★ a 18-nov-2026). skills/skill-creator/SKILL.md (Apache 2.0, LICENSE.txt): 'Create new skills, modify and improve existing skills, and measure skill performance'; proceso: decidir qué hace, borrador, prompts de prueba, revisar resultados, reescribir, repetir; si dices 'turn this into a skill' extrae el flujo de la conversación; optimiza la descripción para que se active. Va en el plugin example-skills (.claude-plugin/marketplace.json). README: /plugin marketplace add anthropics/skills + /plugin install example-skills@anthropic-agent-skills; en Claude.ai ya vienen en los planes de pago.",
+ "scenes": [
+  {
+   "card": "hook",
+   "text": "¿No sabes programar? Da igual: Claude se escribe sus propias skills. Gratis.",
+   "tts": "¿No sabes programar? Da igual: Claude se escribe sus propias skills. Gratis.",
+   "hero": "skills.",
+   "data": {
+    "big": [
+     "PROGRAMAR",
+     "TU SKILL"
+    ],
+    "strike": 0,
+    "flame": "fire-loop.mp4",
+    "bg": "#0d0d0f",
+    "top": 690,
+    "h": 470,
+    "w": 334,
+    "credit": "Llama: ejemplo de Anatomy (MIT)",
+    "chips": [
+     [
+      "Skill",
+      "tuya"
+     ],
+     [
+      "Código",
+      "0"
+     ],
+     [
+      "Precio",
+      "0 €"
+     ]
+    ]
+   }
+  },
+  {
+   "card": "three",
+   "pills_in": true,
+   "text": "Son tres pasos. Y el tercero, casi nadie lo hace.",
+   "tts": "Son tres pasos. Y el tercero, casi nadie lo hace.",
+   "hero": "pasos.",
+   "data": {
+    "items": [
+     {
+      "t": "Instala skill-creator",
+      "sub": "oficial de Anthropic, gratis"
+     },
+     {
+      "t": "Pídele tu skill",
+      "sub": "con una frase"
+     },
+     {
+      "t": "Que la pruebe sola",
+      "sub": "y se corrija"
+     }
+    ]
+   }
+  },
+  {
+   "card": "num",
+   "pill": 0,
+   "text": "Uno: instala skill-creator, la skill que crea skills.",
+   "tts": "Uno: instala skill creator, la skill que crea skills.",
+   "hero": "skill-creator,",
+   "data": {
+    "n": "01",
+    "name": "skill-creator",
+    "sub": "anthropics/skills · Apache 2.0"
+   }
+  },
+  {
+   "card": "diff",
+   "text": "Es oficial de Anthropic y gratis. ¿Y luego qué?",
+   "tts": "Es oficial de Ánthropic y gratis. ¿Y luego qué?",
+   "hero": "gratis.",
+   "data": {
+    "tag": "antes → ahora",
+    "pairs": [
+     [
+      "Pegar el mismo prompt cada día",
+      "Una skill que lo recuerda"
+     ],
+     [
+      "Escribir el SKILL.md a mano",
+      "Te lo escribe Claude"
+     ]
+    ],
+    "beats": [
+     "oficial",
+     "Apache 2.0",
+     "gratis"
+    ]
+   }
+  },
+  {
+   "card": "num",
+   "pill": 1,
+   "text": "Dos: dile «convierte esto en una skill».",
+   "tts": "Dos: dile, convierte esto en una skill.",
+   "hero": "convierte",
+   "data": {
+    "n": "02",
+    "name": "Una frase",
+    "sub": "«convierte esto en una skill»"
+   }
+  },
+  {
+   "card": "machine",
+   "text": "Te pregunta qué hace y cuándo usarla. Atento al tres.",
+   "tts": "Te pregunta qué hace y cuándo usarla. Atento al tres.",
+   "hero": "pregunta",
+   "data": {
+    "prompt": "convierte lo que hemos hecho en una skill",
+    "screen": "analizador",
+    "screen_caption": "Mi skill, escrita por Claude"
+   }
+  },
+  {
+   "card": "num",
+   "pill": 2,
+   "text": "Tres: la prueba sola y se corrige.",
+   "tts": "Tres: la prueba sola y se corrige.",
+   "hero": "prueba",
+   "data": {
+    "n": "03",
+    "name": "La prueba",
+    "sub": "prompts de prueba y mejora"
+   }
+  },
+  {
+   "card": "render",
+   "pills_done": true,
+   "text": "Borrador, prueba y mejora. Y sin escribir código.",
+   "tts": "Borrador, prueba y mejora. Y sin escribir código.",
+   "hero": "código.",
+   "data": {
+    "cmd": "skill-creator · probando 3 prompts",
+    "steps": [
+     "borrador",
+     "prueba",
+     "mejora"
+    ],
+    "ok": "SKILL.md listo"
+   }
+  },
+  {
+   "card": "cta",
+   "text": "Sígueme y comenta CREA y te mando la guía.",
+   "tts": "Sígueme y comenta CREA y te mando la guía.",
+   "hero": "CREA",
+   "data": {
+    "keyword": "CREA",
+    "commenter": "tu_negocio",
+    "doc": "Tu propia skill de Claude",
+    "doc_sub": "Comandos y frases",
+    "tagline": "Claude práctico y gratis"
+   }
+  }
+ ]
+}
