@@ -116,7 +116,7 @@
    "pill": 1,
    "text": "Dos: dile «convierte esto en una skill».",
    "tts": "Dos: dile, convierte esto en una skill.",
-   "hero": "convierte",
+   "hero": "«convierte",
    "data": {
     "n": "02",
     "name": "Una frase",
