@@ -1,0 +1,32 @@
+{
+ "type": "ugc",
+ "keyword": "MENTIRA",
+ "pcd": "P2 C2 D2",
+ "hook_formula": "pregunta + dolor (te ha mentido) + número con favorito (el 4 es el más importante)",
+ "test": "luz fotograma 0: llama de Anatomy centrada + despiece y montaje (prueba 1/3)",
+ "fuentes": [
+  "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+ ],
+ "cameos": true,
+ "hook": {
+  "trick": "machine",
+  "model": "clips",
+  "text": "¿LA IA SE INVENTA COSAS?",
+  "sub": "SÍ. Y TE DIGO CÓMO EVITARLO",
+  "size": 104
+ },
+ "lines": [
+  {"who": "bueno", "text": "¿La IA se inventa cosas?"},
+  {"who": "bueno", "big": "TE HA MENTIDO HOY", "text": "Tu IA te ha mentido hoy y no te has dado cuenta. Mira por qué, y cómo evitarlo."},
+  {"who": "bueno", "big": "PREDICE, NO SABE", "text": "No sabe si algo es verdad: predice la palabra más probable. Si le falta un dato, rellena el hueco.", "mach": {"explode": true, "at": 0.2}},
+  {"who": "malo", "enter": "left", "big": "SI SUENA BIEN, CUELA", "text": "¿Y qué más da? Si suena bien, cuela."},
+  {"who": "bueno", "big": "3 PASOS + 1", "text": "Lo arreglas en tres pasos. Y el cuarto es el más importante."},
+  {"who": "bueno", "big": "1 · DALE LA FUENTE", "text": "Uno: pégale el documento y dile que use solo eso.", "mach": {"tip": "«Responde usando solo este documento.»", "tip_k": "1 →"}},
+  {"who": "bueno", "big": "2 · QUE DIGA «NO LO SÉ»", "text": "Dos: dale permiso para no saber. Si no está seguro, que lo diga.", "mach": {"tip": "«Si no lo sabes, di: no lo sé.»", "tip_k": "2 →"}},
+  {"who": "malo", "enter": "top", "big": "¿UNA IA HUMILDE?", "text": "¿Una IA diciendo no lo sé? Eso no lo veo yo."},
+  {"who": "bueno", "big": "3 · PRIMERO LAS CITAS", "text": "Tres: que copie primero las frases exactas del documento, y después responda.", "mach": {"tip": "«Copia primero las frases exactas. Luego responde.»", "tip_k": "3 →"}},
+  {"who": "bueno", "big": "EL 4 ES EL BUENO", "text": "Con eso ya falla mucho menos. Pero el cuarto es el que más cambia."},
+  {"who": "bueno", "big": "4 · QUE SE COMPRUEBE", "text": "Cuatro: que revise cada frase, busque su cita y borre la que no la tenga.", "mach": {"assemble": true, "at": 0.0, "tip": "«Busca una cita para cada frase. Borra la que no la tenga.»", "tip_k": "4 →"}},
+  {"who": "malo", "enter": "zoom", "big": "COMENTA MENTIRA", "text": "Sígueme y comenta MENTIRA y te mando los cuatro prompts. Venga, humano."}
+ ]
+}
