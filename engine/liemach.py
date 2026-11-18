@@ -268,7 +268,8 @@ html,body,#root{{background:#0b0c10 !important}}
         if mc.get("tip"):
             a = L["start"] + 0.1
             nxt = lines[i + 1]["start"] if i + 1 < len(lines) else total
-            b = nxt if (i + 1 < len(lines) and (lines[i + 1].get("mach") or {}).get("tip")) else min(nxt + 1.2, total)
+            nm = (lines[i + 1].get("mach") or {}) if i + 1 < len(lines) else {}
+            b = nxt if (nm.get("tip") or nm.get("scene") == "cta") else min(nxt + 1.2, total)
             j(f'tl.set("#vsk",{{textContent:{json.dumps(mc.get("tip_k", "PROMPT →"))}}},{a:.3f});tl.set("#vsv",{{textContent:{json.dumps(mc["tip"])}}},{a:.3f});')
             j(f'tl.fromTo("#vstrip",{{opacity:0,y:40}},{{opacity:1,y:0,duration:0.2,ease:"back.out(2)",immediateRender:false}},{a:.3f});')
             j(f'tl.to("#vstrip",{{opacity:0,duration:0.15}},{b - 0.15:.3f});')
