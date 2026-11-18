@@ -248,7 +248,7 @@ hook = cfg.get("hook", {"trick": "toctoc", "text": "¿ESTÁS AHÍ?"})
 SPLIT = hook.get("trick") == "split"
 MACH = hook.get("trick") == "machine"
 MODEL = hook.get("model", "maquina")
-MJ = json.load(open(os.path.join(ROOT, f"assets/{MODEL}.json"))) if MACH and MODEL != "vault" else None
+MJ = json.load(open(os.path.join(ROOT, f"assets/{MODEL}.json"))) if MACH and MODEL not in ("vault", "fuel") else None
 SPLIT_T = lines[1]["start"] - 0.25 if len(lines) > 1 else 3.0
 j('tl.set("#pole",{scaleY:0},0);')
 GB = (540 - RW / 2, 1190, 0.8)   # MACH: good robot at the bottom, centred, UGC style
@@ -375,7 +375,11 @@ MACH_CSS = (f'''
 #hookt small{{margin-top:34px}}
 ''' if MACH else "")
 MW_S, MW_Y = hook.get("mach_scale", 0.5), hook.get("mach_y", 70)
-if MACH and MODEL == "vault":
+OUTER = ""
+if MACH and MODEL == "fuel":
+    import fuel
+    MHTML, EXTRA_CSS, OUTER = fuel.build(cfg, lines, {"j": j, "place": place, "e": e, "ACC": ACC, "GOOD": GOOD, "MAL": MAL, "INK": INK}, TOTAL)
+elif MACH and MODEL == "vault":
     import vault
     _vh, _vc = vault.build(cfg, lines, {"j": j, "place": place, "e": e, "ACC": ACC, "GOOD": GOOD, "MAL": MAL, "INK": INK})
     MHTML = _vh; EXTRA_CSS = _vc
@@ -776,6 +780,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 {MACH_CSS}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
+{OUTER}
 <div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
   <div id="bg"></div>
   <div id="top">{"".join(tops)}</div>
