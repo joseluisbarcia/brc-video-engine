@@ -6,29 +6,105 @@
   "hook_formula": "8 Número con favorito (el tercero casi nadie lo conoce)",
   "pcd": "P2 C2 D1",
   "checklist_title": "FOTOS, GRATIS",
-  "follow_toast": {"at": 6.0, "text": "Sígueme para más 🤖", "hold": 2.2},
-  "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+  "follow_toast": {
+    "at": 6.0,
+    "text": "Sígueme para más 🤖",
+    "hold": 2.2
+  },
+  "brand": {
+    "accent": "#7C5CFF",
+    "good": "#2FBF71",
+    "bad": "#E5484D",
+    "dark": "#1C1D21",
+    "light": "#F4F0E8"
+  },
   "source": "Estrellas, licencia y lenguaje con la API de búsqueda de GitHub el 18-nov-2026: danielgatis/rembg 25.555 MIT Python (push 6-nov-2026), Sanster/IOPaint 23.288 Apache-2.0 Python (último push 29-abr-2025), Acly/krita-ai-diffusion 10.914 GPL-3.0 Python (push 6-nov-2026). README: rembg = quita el fondo de imágenes, CLI/librería/servidor/Docker, subcomando p para carpetas enteras, funciona en CPU; IOPaint = inpainting/outpainting gratis y de código abierto, autoalojado, CPU, GPU y Apple Silicon, borra objetos, defectos y personas, sustituye objetos y amplía la imagen, interfaz web con `pip3 install iopaint` + `iopaint start --model=lama --device=cpu`; Generative AI for Krita = plugin de Krita (5.2 o superior) con relleno generativo, ampliar, añadir o quitar objetos con texto, local y gratis con modelos abiertos; recomienda gráfica con 6 GB de VRAM (en CPU va muy lento); hay generación en la nube opcional.",
   "scenes": [
     {
       "label": "// gratis",
       "chapter": "el gancho",
-      "text": "Fotos de producto gratis, sin fotógrafo ni Photoshop. El tercero casi nadie lo conoce.",
-      "tts": "Fotos de producto gratis, sin fotógrafo ni Fotoshop. El tercero casi nadie lo conoce.",
+      "text": "Fotos de producto gratis, sin fotógrafo. El tercero nadie lo conoce.",
+      "tts": "Fotos de producto gratis, sin fotógrafo. El tercero nadie lo conoce.",
       "hero": "gratis,",
       "card": "versus",
-      "stamp": {"text": "0 €", "at": 0.35, "color": "good", "rot": -7, "hold": 1.6},
-      "poses": [["start", "señalar"], ["hero", "guiño"], ["end", "tapa_boca"]],
+      "stamp": {
+        "text": "0 €",
+        "at": 0.35,
+        "color": "good",
+        "rot": -7,
+        "hold": 1.6
+      },
+      "poses": [
+        [
+          "start",
+          "señalar"
+        ],
+        [
+          "hero",
+          "guiño"
+        ],
+        [
+          "end",
+          "tapa_boca"
+        ]
+      ],
       "data": {
-        "bad": {"tag": "DE PAGO", "title": "Fotógrafo · Photoshop", "hero": "Cada sesión, a pagar", "flag": "💸 CADA VEZ"},
-        "good": {"tag": "GRATIS", "title": "3 repos de GitHub", "hero": "Fondo, retoque y escena", "flag": "✓ 0 € EN LICENCIAS"}
+        "bad": {
+          "tag": "DE PAGO",
+          "title": "Fotógrafo · Photoshop",
+          "hero": "Cada sesión, a pagar",
+          "flag": "💸 CADA VEZ"
+        },
+        "good": {
+          "tag": "GRATIS",
+          "title": "3 repos de GitHub",
+          "hero": "Fondo, retoque y escena",
+          "flag": "✓ 0 € EN LICENCIAS"
+        }
       },
       "beats": [
-        {"at": "Fotos", "fx": "sticker", "text": "3", "sub": "repos gratis", "x": 880, "y": 560, "color": "accent", "rot": 9, "hold": 1.4},
-        {"at": "producto", "fx": "zoom", "k": 1.06},
-        {"at": "fotógrafo", "fx": "strike", "box": [180, 300, 720, 120], "color": "bad"},
-        {"at": "tercero", "fx": "shake"},
-        {"at": "conoce.", "fx": "pose", "pose": "tapa_boca"}
+        {
+          "at": "Fotos",
+          "fx": "sticker",
+          "text": "3",
+          "sub": "repos gratis",
+          "x": 880,
+          "y": 560,
+          "color": "accent",
+          "rot": 9,
+          "hold": 1.4
+        },
+        {
+          "at": "producto",
+          "fx": "zoom",
+          "k": 1.06
+        },
+        {
+          "at": "fotógrafo.",
+          "fx": "stamp",
+          "text": "SIN FOTÓGRAFO",
+          "x": 560,
+          "y": 1010,
+          "color": "bad",
+          "rot": -6,
+          "size": 56,
+          "hold": 1.0
+        },
+        {
+          "at": "tercero",
+          "fx": "shake"
+        },
+        {
+          "at": "nadie",
+          "fx": "look",
+          "ex": 1,
+          "ey": 0
+        },
+        {
+          "at": "conoce.",
+          "fx": "pose",
+          "pose": "tapa_boca"
+        }
       ]
     },
     {
@@ -39,14 +115,74 @@
       "tts": "Uno: rem be ge. Le quita el fondo a una carpeta entera de fotos. ¿Y lo que sobra?",
       "hero": "rembg.",
       "card": "repo2",
-      "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pensar"]],
-      "data": {"owner": "danielgatis", "name": "rembg", "desc": "Quita el fondo de tus imágenes. Una foto o una carpeta entera, desde la terminal.", "stars": 25000, "license": "MIT", "lang": "Python", "alt": "Quitafondos de pago", "new_sub": "código abierto"},
+      "poses": [
+        [
+          "start",
+          "arriba"
+        ],
+        [
+          "hero",
+          "señalar"
+        ],
+        [
+          "end",
+          "pensar"
+        ]
+      ],
+      "data": {
+        "owner": "danielgatis",
+        "name": "rembg",
+        "desc": "Quita el fondo de tus imágenes. Una foto o una carpeta entera, desde la terminal.",
+        "stars": 25000,
+        "license": "MIT",
+        "lang": "Python",
+        "alt": "Quitafondos de pago",
+        "new_sub": "código abierto"
+      },
       "beats": [
-        {"at": "quita", "fx": "zoom", "k": 1.05},
-        {"at": "carpeta", "fx": "sticker", "text": "Carpeta entera", "sub": "de golpe", "x": 850, "y": 560, "color": "good", "rot": 8, "hold": 1.4},
-        {"at": "fotos.", "fx": "check", "x": 900, "y": 470, "color": "good"},
-        {"at": "sobra?", "fx": "shake"},
-        {"at": "sobra?", "fx": "pose", "pose": "pensar"}
+        {
+          "at": "quita",
+          "fx": "zoom",
+          "k": 1.05
+        },
+        {
+          "at": "carpeta",
+          "fx": "sticker",
+          "text": "Carpeta entera",
+          "sub": "de golpe",
+          "x": 850,
+          "y": 560,
+          "color": "good",
+          "rot": 8,
+          "hold": 1.4
+        },
+        {
+          "at": "fotos.",
+          "fx": "check",
+          "x": 900,
+          "y": 470,
+          "color": "good"
+        },
+        {
+          "at": "sobra?",
+          "fx": "shake"
+        },
+        {
+          "at": "sobra?",
+          "fx": "pose",
+          "pose": "pensar"
+        },
+        {
+          "at": "Uno:",
+          "fx": "pose",
+          "pose": "explica"
+        },
+        {
+          "at": "entera",
+          "fx": "look",
+          "ex": -1,
+          "ey": 0
+        }
       ]
     },
     {
@@ -57,14 +193,81 @@
       "tts": "Dos: Ai o peint. Borras cables, manchas o gente de la foto. Y el tres es el bueno.",
       "hero": "IOPaint.",
       "card": "repo2",
-      "poses": [["start", "explica"], ["hero", "señalar"], ["end", "guiño"]],
-      "data": {"owner": "Sanster", "name": "IOPaint", "desc": "Borra objetos, defectos y personas de tus fotos con IA. En tu ordenador, también sin gráfica.", "stars": 23000, "license": "Apache 2.0", "lang": "Python", "alt": "Retoque de pago", "new_sub": "código abierto"},
+      "poses": [
+        [
+          "start",
+          "explica"
+        ],
+        [
+          "hero",
+          "señalar"
+        ],
+        [
+          "end",
+          "guiño"
+        ]
+      ],
+      "data": {
+        "owner": "Sanster",
+        "name": "IOPaint",
+        "desc": "Borra objetos, defectos y personas de tus fotos con IA. En tu ordenador, también sin gráfica.",
+        "stars": 23000,
+        "license": "Apache 2.0",
+        "lang": "Python",
+        "alt": "Retoque de pago",
+        "new_sub": "código abierto"
+      },
       "beats": [
-        {"at": "cables,", "fx": "no", "box": [760, 520, 220, 120], "color": "bad"},
-        {"at": "manchas", "fx": "sticker", "text": "Borrado", "sub": "con un trazo", "x": 840, "y": 560, "color": "accent", "rot": -7, "hold": 1.2},
-        {"at": "gente", "fx": "zoom", "k": 1.07},
-        {"at": "foto.", "fx": "check", "x": 900, "y": 470, "color": "good"},
-        {"at": "bueno.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+        {
+          "at": "cables,",
+          "fx": "no",
+          "box": [
+            760,
+            520,
+            220,
+            120
+          ],
+          "color": "bad"
+        },
+        {
+          "at": "manchas",
+          "fx": "sticker",
+          "text": "Borrado",
+          "sub": "con un trazo",
+          "x": 840,
+          "y": 560,
+          "color": "accent",
+          "rot": -7,
+          "hold": 1.2
+        },
+        {
+          "at": "gente",
+          "fx": "zoom",
+          "k": 1.07
+        },
+        {
+          "at": "foto.",
+          "fx": "check",
+          "x": 900,
+          "y": 470,
+          "color": "good"
+        },
+        {
+          "at": "bueno.",
+          "fx": "arrows",
+          "x": 540,
+          "y": 900,
+          "color": "accent"
+        },
+        {
+          "at": "Dos:",
+          "fx": "shake"
+        },
+        {
+          "at": "tres",
+          "fx": "pose",
+          "pose": "guiño"
+        }
       ]
     },
     {
@@ -75,14 +278,81 @@
       "tts": "Tres: Krita con IA. Le pides el fondo nuevo y te lo pinta. En tu ordenador.",
       "hero": "Krita",
       "card": "repo2",
-      "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
-      "data": {"owner": "Acly", "name": "krita-ai-diffusion", "desc": "IA generativa dentro de Krita: relleno, ampliar la imagen y quitar o añadir objetos con texto.", "stars": 10000, "license": "GPL-3.0", "lang": "Python", "alt": "Relleno generativo de pago", "new_sub": "código abierto"},
+      "poses": [
+        [
+          "start",
+          "sorpresa"
+        ],
+        [
+          "hero",
+          "señalar"
+        ],
+        [
+          "end",
+          "pulgar"
+        ]
+      ],
+      "data": {
+        "owner": "Acly",
+        "name": "krita-ai-diffusion",
+        "desc": "IA generativa dentro de Krita: relleno, ampliar la imagen y quitar o añadir objetos con texto.",
+        "stars": 10000,
+        "license": "GPL-3.0",
+        "lang": "Python",
+        "alt": "Relleno generativo de pago",
+        "new_sub": "código abierto"
+      },
       "beats": [
-        {"at": "hero", "fx": "stamp", "text": "CON TEXTO", "x": 780, "y": 960, "color": "good", "rot": -7, "size": 62, "hold": 1.6},
-        {"at": "pides", "fx": "zoom", "k": 1.07},
-        {"at": "pinta.", "fx": "sticker", "text": "Fondo nuevo", "sub": "a tu gusto", "x": 860, "y": 560, "color": "accent", "rot": 7, "hold": 1.2},
-        {"at": "ordenador.", "fx": "check", "x": 900, "y": 470, "color": "good"},
-        {"at": "ordenador.", "fx": "confetti", "x": 540, "y": 700}
+        {
+          "at": "hero",
+          "fx": "stamp",
+          "text": "CON TEXTO",
+          "x": 780,
+          "y": 960,
+          "color": "good",
+          "rot": -7,
+          "size": 62,
+          "hold": 1.6
+        },
+        {
+          "at": "pides",
+          "fx": "zoom",
+          "k": 1.07
+        },
+        {
+          "at": "pinta.",
+          "fx": "sticker",
+          "text": "Fondo nuevo",
+          "sub": "a tu gusto",
+          "x": 860,
+          "y": 560,
+          "color": "accent",
+          "rot": 7,
+          "hold": 1.2
+        },
+        {
+          "at": "ordenador.",
+          "fx": "check",
+          "x": 900,
+          "y": 470,
+          "color": "good"
+        },
+        {
+          "at": "ordenador.",
+          "fx": "confetti",
+          "x": 540,
+          "y": 700
+        },
+        {
+          "at": "Tres:",
+          "fx": "shake"
+        },
+        {
+          "at": "fondo",
+          "fx": "look",
+          "ex": 1,
+          "ey": -1
+        }
       ]
     },
     {
@@ -93,14 +363,68 @@
       "tts": "¿La pega? El tres pide una buena gráfica. Los otros dos van sin ella.",
       "hero": "gráfica.",
       "card": "term",
-      "poses": [["start", "encoger"], ["hero", "señalar"], ["end", "celebra"]],
-      "data": {"file": "tu ordenador", "cmd": "rembg p fotos/ sin-fondo/", "lines": ["fondo: fuera", "retoque: hecho", "escena: lista"], "ok": "Fotos listas, sin pagar"},
+      "poses": [
+        [
+          "start",
+          "encoger"
+        ],
+        [
+          "hero",
+          "señalar"
+        ],
+        [
+          "end",
+          "celebra"
+        ]
+      ],
+      "data": {
+        "file": "tu ordenador",
+        "cmd": "rembg p fotos/ sin-fondo/",
+        "lines": [
+          "fondo: fuera",
+          "retoque: hecho",
+          "escena: lista"
+        ],
+        "ok": "Fotos listas, sin pagar"
+      },
       "beats": [
-        {"at": "pega?", "fx": "shake"},
-        {"at": "pide", "fx": "pose", "pose": "pensar"},
-        {"at": "hero", "fx": "stamp", "text": "6 GB", "x": 780, "y": 1110, "color": "bad", "rot": -8, "size": 70, "hold": 1.2},
-        {"at": "otros", "fx": "zoom", "k": 1.06},
-        {"at": "ella.", "fx": "check", "x": 900, "y": 470, "color": "good"}
+        {
+          "at": "pega?",
+          "fx": "shake"
+        },
+        {
+          "at": "pide",
+          "fx": "pose",
+          "pose": "pensar"
+        },
+        {
+          "at": "hero",
+          "fx": "stamp",
+          "text": "6 GB",
+          "x": 780,
+          "y": 1110,
+          "color": "bad",
+          "rot": -8,
+          "size": 70,
+          "hold": 1.2
+        },
+        {
+          "at": "otros",
+          "fx": "zoom",
+          "k": 1.06
+        },
+        {
+          "at": "ella.",
+          "fx": "check",
+          "x": 900,
+          "y": 470,
+          "color": "good"
+        },
+        {
+          "at": "dos",
+          "fx": "pose",
+          "pose": "pulgar"
+        }
       ]
     },
     {
@@ -109,12 +433,52 @@
       "tts": "Los tres son gratis. Sígueme y comenta fotos y te mando los enlaces.",
       "hero": "FOTOS",
       "card": "cta",
-      "poses": [["start", "arriba"], ["hero", "saludo"]],
-      "data": {"keyword": "FOTOS", "commenter": "tu_tienda", "doc": "Fotos de producto gratis", "doc_sub": "Enlaces y cómo empezar", "tagline": "IA para negocios"},
+      "poses": [
+        [
+          "start",
+          "arriba"
+        ],
+        [
+          "hero",
+          "saludo"
+        ]
+      ],
+      "data": {
+        "keyword": "FOTOS",
+        "commenter": "tu_tienda",
+        "doc": "Fotos de producto gratis",
+        "doc_sub": "Enlaces y cómo empezar",
+        "tagline": "IA para negocios"
+      },
       "beats": [
-        {"at": "son", "fx": "check", "x": 900, "y": 470, "color": "good"},
-        {"at": "comenta", "fx": "zoom", "k": 1.06},
-        {"at": "enlaces.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+        {
+          "at": "son",
+          "fx": "check",
+          "x": 900,
+          "y": 470,
+          "color": "good"
+        },
+        {
+          "at": "comenta",
+          "fx": "zoom",
+          "k": 1.06
+        },
+        {
+          "at": "enlaces.",
+          "fx": "arrows",
+          "x": 540,
+          "y": 900,
+          "color": "accent"
+        },
+        {
+          "at": "Sígueme",
+          "fx": "pose",
+          "pose": "celebra"
+        },
+        {
+          "at": "FOTOS",
+          "fx": "shake"
+        }
       ]
     }
   ]
