@@ -8,8 +8,18 @@
   "pcd": "P2 C2 D1",
   "test": "luz fotograma 0 (prueba 2/3): llama de tobera fire-loop.mp4 centrada en tarjeta clip con bg #0d0d0f desde el fotograma 0",
   "checklist_title": "FUEGOS, APAGADOS",
-  "follow_toast": {"at": 6.0, "text": "Sígueme para más 🤖", "hold": 2.2},
-  "brand": {"accent": "#7C5CFF", "good": "#2FBF71", "bad": "#E5484D", "dark": "#1C1D21", "light": "#F4F0E8"},
+  "follow_toast": {
+    "at": 6.0,
+    "text": "Sígueme para más 🤖",
+    "hold": 2.2
+  },
+  "brand": {
+    "accent": "#7C5CFF",
+    "good": "#2FBF71",
+    "bad": "#E5484D",
+    "dark": "#1C1D21",
+    "light": "#F4F0E8"
+  },
   "source": "Estrellas, licencia y lenguaje con la API de búsqueda de GitHub el 18-nov-2026: louislam/uptime-kuma 94.573 MIT JavaScript (push 18-nov-2026), duplicati/duplicati 15.218 núcleo MIT (carpeta proprietary/ aparte) C# (push 17-nov-2026), cryptomator/cryptomator 16.529 GPL-3.0 Java (push 17-nov-2026). README: Uptime Kuma = monitorización autoalojada (HTTP(s), ping, DNS…), avisos por Telegram, Discord, Slack, email y 90+ servicios, comprobación cada 20 s, info del certificado, páginas de estado; Docker o Node. Duplicati = copias de seguridad cifradas (AES-256), incrementales y comprimidas a Google Drive, OneDrive, Dropbox, S3, B2, SFTP…, con programador integrado; Windows, macOS y Linux. Cryptomator = cifrado transparente en tu equipo de los archivos que sincronizas con Dropbox, Google Drive, OneDrive…; unidad virtual, una contraseña por bóveda. Llama: clip raptor-fire de Anatomy (wheresryan22/anatomy, MIT).",
   "scenes": [
     {
@@ -19,16 +29,78 @@
       "tts": "¿Se cae tu web y te avisa un cliente? Apágalo gratis. Y dos fuegos más.",
       "hero": "gratis.",
       "card": "clip",
-      "stamp": {"text": "¿WEB CAÍDA?", "at": 0.35, "color": "bad", "rot": -6, "hold": 1.6, "top": 1170},
-      "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "guiño"]],
-      "data": {"src": "fire-loop.mp4", "bg": "#0d0d0f", "top": 520, "h": 610, "credit": "Llama: ejemplo de Anatomy (MIT)"},
+      "stamp": {
+        "text": "¿WEB CAÍDA?",
+        "at": 0.35,
+        "color": "bad",
+        "rot": -6,
+        "hold": 1.6,
+        "top": 545
+      },
+      "poses": [
+        [
+          "start",
+          "sorpresa"
+        ],
+        [
+          "hero",
+          "señalar"
+        ],
+        [
+          "end",
+          "guiño"
+        ]
+      ],
+      "data": {
+        "src": "fire-loop.mp4",
+        "bg": "#0d0d0f",
+        "top": 520,
+        "h": 610,
+        "credit": "Llama: ejemplo de Anatomy (MIT)"
+      },
       "beats": [
-        {"at": "web", "fx": "zoom", "k": 1.06},
-        {"at": "cliente?", "fx": "shake"},
-        {"at": "cliente?", "fx": "pose", "pose": "tapa_boca"},
-        {"at": "hero", "fx": "sticker", "text": "0 €", "sub": "los tres", "x": 860, "y": 470, "color": "good", "rot": 8, "hold": 1.4},
-        {"at": "fuegos", "fx": "sticker", "text": "3 fuegos", "sub": "de tu negocio", "x": 230, "y": 470, "color": "accent", "rot": -8, "hold": 1.2},
-        {"at": "más.", "fx": "look", "ex": -1, "ey": -1}
+        {
+          "at": "web",
+          "fx": "zoom",
+          "k": 1.06
+        },
+        {
+          "at": "cliente?",
+          "fx": "shake"
+        },
+        {
+          "at": "cliente?",
+          "fx": "pose",
+          "pose": "tapa_boca"
+        },
+        {
+          "at": "hero",
+          "fx": "sticker",
+          "text": "0 €",
+          "sub": "los tres",
+          "x": 860,
+          "y": 470,
+          "color": "good",
+          "rot": 8,
+          "hold": 1.4
+        },
+        {
+          "at": "fuegos",
+          "fx": "sticker",
+          "text": "3 fuegos",
+          "sub": "de tu negocio",
+          "x": 230,
+          "y": 470,
+          "color": "accent",
+          "rot": -8,
+          "hold": 1.2
+        },
+        {
+          "at": "más.",
+          "fx": "look",
+          "ex": -1,
+          "ey": -1
+        }
       ]
     },
     {
@@ -39,15 +111,69 @@
       "tts": "Uno: Uptaim Kuma. Vigila tu web y te avisa por Telegram si cae. ¿Y si se rompe el portátil?",
       "hero": "Kuma.",
       "card": "repo2",
-      "poses": [["start", "arriba"], ["hero", "señalar"], ["end", "pensar"]],
-      "data": {"owner": "louislam", "name": "uptime-kuma", "desc": "Vigila tu web cada 20 segundos y te avisa por Telegram, email o Slack si se cae.", "stars": 94000, "license": "MIT", "lang": "JavaScript", "alt": "Monitor de pago", "new_sub": "código abierto"},
+      "poses": [
+        [
+          "start",
+          "arriba"
+        ],
+        [
+          "hero",
+          "señalar"
+        ],
+        [
+          "end",
+          "pensar"
+        ]
+      ],
+      "data": {
+        "owner": "louislam",
+        "name": "uptime-kuma",
+        "desc": "Vigila tu web cada 20 segundos y te avisa por Telegram, email o Slack si se cae.",
+        "stars": 94000,
+        "license": "MIT",
+        "lang": "JavaScript",
+        "alt": "Monitor de pago",
+        "new_sub": "código abierto"
+      },
       "beats": [
-        {"at": "Uno:", "fx": "pose", "pose": "explica"},
-        {"at": "Vigila", "fx": "zoom", "k": 1.05},
-        {"at": "Telegram", "fx": "sticker", "text": "Aviso", "sub": "al móvil", "x": 850, "y": 560, "color": "good", "rot": 8, "hold": 1.3},
-        {"at": "cae.", "fx": "check", "x": 900, "y": 470, "color": "good"},
-        {"at": "rompe", "fx": "shake"},
-        {"at": "portátil?", "fx": "look", "ex": 1, "ey": 0}
+        {
+          "at": "Uno:",
+          "fx": "pose",
+          "pose": "explica"
+        },
+        {
+          "at": "Vigila",
+          "fx": "zoom",
+          "k": 1.05
+        },
+        {
+          "at": "Telegram",
+          "fx": "sticker",
+          "text": "Aviso",
+          "sub": "al móvil",
+          "x": 850,
+          "y": 560,
+          "color": "good",
+          "rot": 8,
+          "hold": 1.3
+        },
+        {
+          "at": "cae.",
+          "fx": "check",
+          "x": 900,
+          "y": 470,
+          "color": "good"
+        },
+        {
+          "at": "rompe",
+          "fx": "shake"
+        },
+        {
+          "at": "portátil?",
+          "fx": "look",
+          "ex": 1,
+          "ey": 0
+        }
       ]
     },
     {
@@ -58,15 +184,70 @@
       "tts": "Dos: Duplicati. Copias cifradas de tus archivos, solas y a tu nube. Y el tres nadie lo hace.",
       "hero": "Duplicati.",
       "card": "repo2",
-      "poses": [["start", "explica"], ["hero", "señalar"], ["end", "tapa_boca"]],
-      "data": {"owner": "duplicati", "name": "duplicati", "desc": "Copias de seguridad cifradas y automáticas a Google Drive, OneDrive, Dropbox y más.", "stars": 15000, "license": "MIT", "lang": "C#", "alt": "Copias de pago", "new_sub": "código abierto"},
+      "poses": [
+        [
+          "start",
+          "explica"
+        ],
+        [
+          "hero",
+          "señalar"
+        ],
+        [
+          "end",
+          "tapa_boca"
+        ]
+      ],
+      "data": {
+        "owner": "duplicati",
+        "name": "duplicati",
+        "desc": "Copias de seguridad cifradas y automáticas a Google Drive, OneDrive, Dropbox y más.",
+        "stars": 15000,
+        "license": "MIT",
+        "lang": "C#",
+        "alt": "Copias de pago",
+        "new_sub": "código abierto"
+      },
       "beats": [
-        {"at": "Dos:", "fx": "shake"},
-        {"at": "cifradas", "fx": "stamp", "text": "CIFRADAS", "x": 780, "y": 1010, "color": "good", "rot": -7, "size": 58, "hold": 1.1},
-        {"at": "solas", "fx": "zoom", "k": 1.06},
-        {"at": "nube.", "fx": "check", "x": 900, "y": 470, "color": "good"},
-        {"at": "nadie", "fx": "arrows", "x": 540, "y": 900, "color": "accent"},
-        {"at": "hace.", "fx": "pose", "pose": "tapa_boca"}
+        {
+          "at": "Dos:",
+          "fx": "shake"
+        },
+        {
+          "at": "cifradas",
+          "fx": "stamp",
+          "text": "CIFRADAS",
+          "x": 780,
+          "y": 1010,
+          "color": "good",
+          "rot": -7,
+          "size": 58,
+          "hold": 1.1
+        },
+        {
+          "at": "solas",
+          "fx": "zoom",
+          "k": 1.06
+        },
+        {
+          "at": "nube.",
+          "fx": "check",
+          "x": 900,
+          "y": 470,
+          "color": "good"
+        },
+        {
+          "at": "nadie",
+          "fx": "arrows",
+          "x": 540,
+          "y": 900,
+          "color": "accent"
+        },
+        {
+          "at": "hace.",
+          "fx": "pose",
+          "pose": "tapa_boca"
+        }
       ]
     },
     {
@@ -77,15 +258,68 @@
       "tts": "Tres: Cripto mátor. Cifra lo que subes a Drive o Dropbox. Si entran, no leen nada.",
       "hero": "Cryptomator.",
       "card": "repo2",
-      "poses": [["start", "sorpresa"], ["hero", "señalar"], ["end", "pulgar"]],
-      "data": {"owner": "cryptomator", "name": "cryptomator", "desc": "Cifra en tu ordenador los archivos que sincronizas con Dropbox, Google Drive u OneDrive.", "stars": 16000, "license": "GPL-3.0", "lang": "Java", "alt": "Nube sin cifrar", "new_sub": "código abierto"},
+      "poses": [
+        [
+          "start",
+          "sorpresa"
+        ],
+        [
+          "hero",
+          "señalar"
+        ],
+        [
+          "end",
+          "pulgar"
+        ]
+      ],
+      "data": {
+        "owner": "cryptomator",
+        "name": "cryptomator",
+        "desc": "Cifra en tu ordenador los archivos que sincronizas con Dropbox, Google Drive u OneDrive.",
+        "stars": 16000,
+        "license": "GPL-3.0",
+        "lang": "Java",
+        "alt": "Nube sin cifrar",
+        "new_sub": "código abierto"
+      },
       "beats": [
-        {"at": "Tres:", "fx": "shake"},
-        {"at": "Cifra", "fx": "zoom", "k": 1.07},
-        {"at": "Dropbox.", "fx": "sticker", "text": "Candado", "sub": "en tu equipo", "x": 860, "y": 560, "color": "accent", "rot": 7, "hold": 1.2},
-        {"at": "entran,", "fx": "pose", "pose": "dos_manos"},
-        {"at": "nada.", "fx": "stamp", "text": "NO LEEN NADA", "x": 600, "y": 1010, "color": "bad", "rot": -6, "size": 56, "hold": 1.0},
-        {"at": "nada.", "fx": "check", "x": 900, "y": 470, "color": "good"}
+        {
+          "at": "Tres:",
+          "fx": "shake"
+        },
+        {
+          "at": "Cifra",
+          "fx": "zoom",
+          "k": 1.07
+        },
+        {
+          "at": "entran,",
+          "fx": "pose",
+          "pose": "dos_manos"
+        },
+        {
+          "at": "nada.",
+          "fx": "stamp",
+          "text": "NO LEEN NADA",
+          "x": 600,
+          "y": 1010,
+          "color": "bad",
+          "rot": -6,
+          "size": 56,
+          "hold": 1.0
+        },
+        {
+          "at": "nada.",
+          "fx": "check",
+          "x": 900,
+          "y": 470,
+          "color": "good"
+        },
+        {
+          "at": "Dropbox.",
+          "fx": "pose",
+          "pose": "arriba"
+        }
       ]
     },
     {
@@ -96,15 +330,68 @@
       "tts": "¿La pega? El uno necesita un equipo siempre encendido. Los otros dos, no.",
       "hero": "encendido.",
       "card": "term",
-      "poses": [["start", "encoger"], ["hero", "señalar"], ["end", "celebra"]],
-      "data": {"file": "tu servidor", "cmd": "docker compose up -d", "lines": ["web: vigilada", "copias: cifradas", "nube: con candado"], "ok": "Tres fuegos apagados, 0 €"},
+      "poses": [
+        [
+          "start",
+          "encoger"
+        ],
+        [
+          "hero",
+          "señalar"
+        ],
+        [
+          "end",
+          "celebra"
+        ]
+      ],
+      "data": {
+        "file": "tu servidor",
+        "cmd": "docker compose up -d",
+        "lines": [
+          "web: vigilada",
+          "copias: cifradas",
+          "nube: con candado"
+        ],
+        "ok": "Tres fuegos apagados, 0 €"
+      },
       "beats": [
-        {"at": "pega?", "fx": "shake"},
-        {"at": "necesita", "fx": "pose", "pose": "pensar"},
-        {"at": "hero", "fx": "stamp", "text": "24/7", "x": 780, "y": 1110, "color": "bad", "rot": -8, "size": 70, "hold": 1.1},
-        {"at": "otros", "fx": "zoom", "k": 1.06},
-        {"at": "no.", "fx": "check", "x": 900, "y": 470, "color": "good"},
-        {"at": "no.", "fx": "pose", "pose": "pulgar"}
+        {
+          "at": "pega?",
+          "fx": "shake"
+        },
+        {
+          "at": "necesita",
+          "fx": "pose",
+          "pose": "pensar"
+        },
+        {
+          "at": "hero",
+          "fx": "stamp",
+          "text": "24/7",
+          "x": 780,
+          "y": 1110,
+          "color": "bad",
+          "rot": -8,
+          "size": 70,
+          "hold": 1.1
+        },
+        {
+          "at": "otros",
+          "fx": "zoom",
+          "k": 1.06
+        },
+        {
+          "at": "no.",
+          "fx": "check",
+          "x": 900,
+          "y": 470,
+          "color": "good"
+        },
+        {
+          "at": "no.",
+          "fx": "pose",
+          "pose": "pulgar"
+        }
       ]
     },
     {
@@ -113,14 +400,52 @@
       "tts": "Los tres son gratis. Sígueme y comenta fuego y te mando los enlaces.",
       "hero": "FUEGO",
       "card": "cta",
-      "poses": [["start", "arriba"], ["hero", "saludo"]],
-      "data": {"keyword": "FUEGO", "commenter": "tu_negocio", "doc": "3 fuegos que apagas gratis", "doc_sub": "Enlaces y cómo empezar", "tagline": "IA para negocios"},
+      "poses": [
+        [
+          "start",
+          "arriba"
+        ],
+        [
+          "hero",
+          "saludo"
+        ]
+      ],
+      "data": {
+        "keyword": "FUEGO",
+        "commenter": "tu_negocio",
+        "doc": "3 fuegos que apagas gratis",
+        "doc_sub": "Enlaces y cómo empezar",
+        "tagline": "IA para negocios"
+      },
       "beats": [
-        {"at": "son", "fx": "check", "x": 900, "y": 470, "color": "good"},
-        {"at": "Sígueme", "fx": "pose", "pose": "celebra"},
-        {"at": "comenta", "fx": "zoom", "k": 1.06},
-        {"at": "FUEGO", "fx": "shake"},
-        {"at": "enlaces.", "fx": "arrows", "x": 540, "y": 900, "color": "accent"}
+        {
+          "at": "son",
+          "fx": "check",
+          "x": 900,
+          "y": 470,
+          "color": "good"
+        },
+        {
+          "at": "Sígueme",
+          "fx": "pose",
+          "pose": "celebra"
+        },
+        {
+          "at": "comenta",
+          "fx": "zoom",
+          "k": 1.06
+        },
+        {
+          "at": "FUEGO",
+          "fx": "shake"
+        },
+        {
+          "at": "enlaces.",
+          "fx": "arrows",
+          "x": 540,
+          "y": 900,
+          "color": "accent"
+        }
       ]
     }
   ]
