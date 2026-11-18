@@ -185,7 +185,8 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 
 ## Temas (decisión de Jose, 15-nov — manda sobre el backlog)
 - Funciona: Claude + recursos gratis (repos de GitHub, skills, agentes, prompts, plugins, MCP, IAs gratis en local, "la versión gratis de algo de pago").
-- SÍ: cómo hacer vídeos con Claude de forma práctica (skill, prompt, pasos), planteado como "Todo el mundo hace vídeos con Claude y nadie explica cómo. Yo te lo enseño".
+- **18-nov noche (Jose): PROHIBIDO también "cómo hago los vídeos / vídeos con Claude / la máquina de vídeos"** (IG: REEL 139, MOTOR 151 views; TikTok: ~230). Sí: temas básicos de IA y comparativas "de peor a mejor".
+- **Criterios por red (18-nov noche):** TikTok 2 vídeos al día (18:00 y 21:00), nunca republicar un vídeo, éxito = tiempo medio ≥ 5 s y likes (las views no distinguen); sin serie elegante. IG solo publica temas probados en IG (repos para negocio "¿pagas X?", workflows/prompts de Claude, Anatomy, tier list de IA básica) que además hayan funcionado en TikTok (≥ 48 h, ≥ 5 s de media o ≥ 5 likes); si no hay ninguno, ese día no se publica en IG.
 - PROHIBIDO: consejos genéricos de creador sobre contenido viral (ganchos, primer segundo, bucle, re-ganchos, ritmo, métricas, portadas, publicar, reto de seguidores). Probado: no funciona ni en IG ni en TikTok.
 - Palabras clave únicas: nunca repetir una ya usada (columna "palabra" de claude/publicaciones.md y nombres de los PDF de Recursos Gratis).
 - Modo máquina (ugc): el texto grande es una pegatina Cal Sans (caja oscura con sombra de color; roja para el malo) y los subtítulos siguen en Anton con trazo, para que no se confundan. `"mach_start_scale"` arranca con la máquina grande y se aleja al despiezar; `"parts": N` suelta N piezas sueltas (engranajes, chips, tornillos…) alrededor que vuelven al montar.
