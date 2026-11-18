@@ -3,7 +3,7 @@
  "keyword": "LÍMITE",
  "pcd": "P2 C2 D2",
  "hook_formula": "#10 dolor en primera persona + número con favorito (la 3 nadie la hace)",
- "test": "fotograma 0 con llama en movimiento centrada sobre fondo oscuro (prueba 1/3, 19-nov)",
+ "test": "fotograma 0 con llama centrada sobre oscuro + motor Anatomy que se despieza y se monta (prueba 1/3, 19-nov)",
  "fuentes": [
   "https://support.claude.com/en/articles/9797557-usage-limit-best-practices",
   "https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits"
@@ -15,16 +15,67 @@
   "text": "¿SIN CLAUDE EL MIÉRCOLES?",
   "sub": "3 AJUSTES GRATIS · LA 3 NADIE LA HACE",
   "size": 104,
-  "fuel_steps": 3
+  "fuel_steps": 4
  },
  "lines": [
-  {"who": "bueno", "text": "¿Te quedas sin Claude a mitad de semana? Tres ajustes gratis para que te dure.", "mach": {"sputter": true, "at": 0.9}},
-  {"who": "malo", "enter": "left", "big": "¿PAGAR MÁS?", "text": "¿Ajustes? Yo pago más y punto, pringao."},
-  {"who": "bueno", "big": "1 · PROYECTOS", "text": "Uno: lo que le repites siempre, mételo en un Proyecto. Se reutiliza y gasta menos.", "mach": {"boost": 1}},
-  {"who": "bueno", "big": "2 · MENOS ESFUERZO", "text": "Dos: en tareas fáciles, baja el esfuerzo y apaga el razonamiento extendido.", "mach": {"boost": 2}},
-  {"who": "malo", "enter": "top", "big": "¿Y LA 3?", "text": "¿Y la tres? Seguro que es una chorrada."},
-  {"who": "bueno", "big": "3 · APAGA LO QUE SOBRA", "text": "Tres, la que nadie hace: apaga los conectores y la búsqueda web si no los necesitas.", "mach": {"boost": 3, "full": true, "at": 0.15}},
-  {"who": "bueno", "big": "TEMA NUEVO = CHAT NUEVO", "text": "Y de regalo: tema nuevo, chat nuevo. Las conversaciones largas gastan más."},
-  {"who": "malo", "enter": "zoom", "big": "COMENTA LÍMITE", "text": "Comenta LÍMITE y te mando la guía. Venga, humano."}
+  {
+   "who": "bueno",
+   "text": "¿Te quedas sin Claude a mitad de semana? Tres ajustes gratis para que te dure.",
+   "mach": {
+    "sputter": true,
+    "at": 0.9
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "left",
+   "big": "¿PAGAR MÁS?",
+   "text": "¿Ajustes? Yo pago más y punto, pringao."
+  },
+  {
+   "who": "bueno",
+   "big": "1 · PROYECTOS",
+   "text": "Uno: lo que le repites siempre, mételo en un Proyecto. Se reutiliza y gasta menos.",
+   "mach": {
+    "boost": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "big": "2 · MENOS ESFUERZO",
+   "text": "Dos: en tareas fáciles, baja el esfuerzo y apaga el razonamiento extendido.",
+   "mach": {
+    "boost": 2
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "top",
+   "big": "¿Y LA 3?",
+   "text": "¿Y la tres? Seguro que es una chorrada."
+  },
+  {
+   "who": "bueno",
+   "big": "3 · APAGA LO QUE SOBRA",
+   "text": "Tres, la que nadie hace: apaga los conectores y la búsqueda web si no los necesitas.",
+   "mach": {
+    "boost": 3
+   }
+  },
+  {
+   "who": "bueno",
+   "big": "TEMA NUEVO = CHAT NUEVO",
+   "text": "Y de regalo: tema nuevo, chat nuevo. Las conversaciones largas gastan más.",
+   "mach": {
+    "boost": 4,
+    "full": true
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "big": "COMENTA LÍMITE",
+   "text": "Comenta LÍMITE y te mando la guía. Venga, humano."
+  }
  ]
 }
