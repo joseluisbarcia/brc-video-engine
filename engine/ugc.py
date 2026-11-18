@@ -22,10 +22,10 @@ cfg = json.load(open(sys.argv[1]))
 conf = json.load(open(os.path.join(ROOT, "..", "config.json")))
 KEY = os.environ.get("ELEVENLABS_API_KEY")
 USE_EL = bool(KEY) and not os.environ.get("DRAFT_VOICE")
-VOICES = {"bueno": cfg.get("voice_bueno", os.environ.get("UGC_VOICE_BUENO") or "jO0J4JPBYECaqJV4pJud"),
+VOICES = {"bueno": cfg.get("voice_bueno", os.environ.get("UGC_VOICE_BUENO") or "hyKxCTlAqtnW188CgltM"),
           "malo": cfg.get("voice_malo", "K7ykBLcVGdcdqzV6ts0S")}
 KOKORO = {"bueno": "em_alex", "malo": "em_santa"}
-SETTINGS = {"bueno": {"stability": 0.62, "similarity_boost": 0.80, "style": 0.12, "use_speaker_boost": True, "speed": 1.0},
+SETTINGS = {"bueno": {"stability": 0.50, "similarity_boost": 0.80, "style": 0.25, "use_speaker_boost": True, "speed": 1.0},
             "malo": {"stability": 0.40, "similarity_boost": 0.80, "style": 0.45, "use_speaker_boost": True, "speed": 1.0}}
 ROBOT_FX = ("highpass=f=170,equalizer=f=1600:t=q:w=1.2:g=5,"
             "aecho=0.8:0.6:6:0.28,acompressor=threshold=-18dB:ratio=3")
