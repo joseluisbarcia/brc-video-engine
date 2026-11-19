@@ -662,21 +662,43 @@ def top_scene(i, L):
         j(f'tl.to("#{sid}shot",{{scale:1.08,duration:0.25,yoyo:true,repeat:{max(1, int((en - sh) / 0.5))},ease:"sine.inOut"}},{sh + 0.3:.3f});')
     elif kind == "tier":   # malo / bueno / excelente, filled as the robot says each name
         items = d.get("items", [])
-        labs = [("MALO", MAL), ("BUENO", "#E8B23A"), ("EXCELENTE", GOOD)]
-        slots = "".join(f'<div class="tsl"><div class="tlb" style="color:{c}">{t_}</div><div class="tbx" id="{sid}b{k}"><div class="tin" id="{sid}n{k}"><div class="tic{" tic2" if k < len(items) and len(items[k]) > 2 and len(items[k][2]) > 1 else ""}" style="background:{d.get("colors", ["#444"] * 3)[k] if k < len(d.get("colors", [])) else "#444"}">{e(items[k][2] if k < len(items) and len(items[k]) > 2 else (items[k][0] if k < len(items) else "?")[0])}</div><div class="tnm">{e(items[k][0]) if k < len(items) else ""}</div><div class="tvd" style="color:{c}">{e(items[k][1]) if k < len(items) else ""}</div></div></div></div>' for k, (t_, c) in enumerate(labs))
+        labs = [tuple(x) for x in d["labels"]] if d.get("labels") else [("MALO", MAL), ("BUENO", "#E8B23A"), ("EXCELENTE", GOOD)]
+        slots = "".join(f'<div class="tsl"><div class="tlb" style="color:{c}">{t_}</div><div class="tbx" id="{sid}b{k}"><div class="tin" id="{sid}n{k}"><div class="tic{" tic2" if k < len(items) and len(items[k]) > 2 and len(items[k][2]) > 1 else ""}" style="background:{d.get("colors", ["#444"] * 3)[k] if k < len(d.get("colors", [])) else "#444"}">{e(items[k][2] if k < len(items) and len(items[k]) > 2 else (items[k][0] if k < len(items) else "?")[0])}</div><div class="tnm">{e(items[k][0]) if k < len(items) else ""}</div><div class="tvd" style="color:{c}">{e(items[k][1]) if k < len(items) else ""}</div></div><div class="twin" id="{sid}w{k}">GANA</div></div></div>' for k, (t_, c) in enumerate(labs))
         tops.append(f'<div id="{sid}" class="ts tier"><div class="trow">{slots}</div><div class="tcat" id="{sid}c">{e(d.get("cat", ""))}</div></div>')
         j(f'tl.fromTo("#{sid}c",{{scale:1.3,opacity:0}},{{scale:1,opacity:1,duration:0.25,ease:"back.out(2)"}},{0 if i == 0 else st:.3f});' if i else f'tl.set("#{sid}c",{{opacity:1}},0);')
         low = [w.strip("¿?¡!.,:;").lower() for w in L["text"].split()]
         for k, it in enumerate(items):
             key = it[0].split()[0].lower()
             at = L["wt"][low.index(key)] if key in low else st + 0.4 + k * 0.9
+            if d.get("win") is not None: at = st + 0.15 + k * 0.18
             j(f'tl.fromTo("#{sid}n{k}",{{scale:0,opacity:0,rotation:-10}},{{scale:1,opacity:1,rotation:0,duration:0.3,ease:"back.out(2.6)"}},{at - 0.05:.3f});')
             j(f'tl.fromTo("#{sid}b{k}",{{y:0}},{{y:-14,duration:0.1,yoyo:true,repeat:1}},{at - 0.05:.3f});')
             place(pluck((262, 330, 392)[k]), at - 0.05, 0.32)
             pose("G", ["señalar", "arriba", "dos_manos"][k % 3] if L["who"] == "bueno" else "señalar", at - 0.12, 0.2)
+        if d.get("win") is not None:   # A, B or C: one box wins, the others fade
+            w_ = int(d["win"]); ww = (d.get("win_word") or "").strip("¿?¡!.,:;").lower()
+            tw = L["wt"][low.index(ww)] if ww in low else en - 1.2
+            for k in range(len(items)):
+                if k == w_:
+                    j(f'tl.to("#{sid}b{k}",{{scale:1.12,borderColor:"{GOOD}",boxShadow:"0 0 0 10px {GOOD}55",duration:0.25,ease:"back.out(3)"}},{tw:.3f});')
+                    j(f'tl.fromTo("#{sid}w{k}",{{opacity:0,scale:2,rotation:-14}},{{opacity:1,scale:1,rotation:-8,duration:0.2,ease:"power4.in"}},{tw:.3f});')
+                else:
+                    j(f'tl.to("#{sid}b{k}",{{opacity:0.3,scale:0.92,duration:0.25}},{tw:.3f});')
+            place(pluck(523), tw, 0.4)
+    elif kind == "myth":        # statement card + MITO / VERDAD stamp
+        ver = d.get("verdict", "MITO").upper(); vc = MAL if ver == "MITO" else GOOD
+        tops.append(f'<div id="{sid}" class="ts my"><div class="myn">{e(d.get("n", ""))}</div><div class="myc" id="{sid}c">«{e(d.get("text", ""))}»</div>'
+                    f'<div class="mys" id="{sid}s" style="color:{vc};border-color:{vc}">{ver}</div><div class="myw" id="{sid}w">{e(d.get("why", ""))}</div></div>')
+        low = [w.strip("¿?¡!.,:;«»").lower() for w in L["text"].split()]
+        tv = L["wt"][low.index(ver.lower())] if ver.lower() in low else st + (en - st) * 0.45
+        j(f'tl.fromTo("#{sid}c",{{y:30,opacity:0}},{{y:0,opacity:1,duration:0.25,ease:"power3.out"}},{st + 0.02:.3f});')
+        j(f'tl.fromTo("#{sid}s",{{opacity:0,scale:2.6,rotation:-4}},{{opacity:1,scale:1,rotation:-10,duration:0.16,ease:"power4.in"}},{tv - 0.12:.3f});')
+        j(f'tl.to("#{sid}c",{{opacity:0.35,duration:0.2}},{tv:.3f});')
+        j(f'tl.fromTo("#{sid}w",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.25}},{tv + 0.35:.3f});')
+        place(thud() if "thud" in globals() else pluck(140), tv, 0.7)
     elif kind == "question":    # the bad brother's objection, as a big open question
         tops.append(f'<div id="{sid}" class="ts qn"><div class="qq" id="{sid}q">{e(d.get("text", ""))}</div><div class="qs">{e(d.get("sub", ""))}</div></div>')
-        j(f'tl.fromTo("#{sid}q",{{scale:1.6,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(2)"}},{st + 0.05:.3f});')
+        j(f'tl.set("#{sid}q",{{opacity:1}},0);' if i == 0 else f'tl.fromTo("#{sid}q",{{scale:1.6,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(2)"}},{st + 0.05:.3f});')
         j(f'tl.fromTo("#{sid}q",{{x:-6}},{{x:6,duration:0.06,yoyo:true,repeat:5,ease:"steps(1)"}},{st + 0.35:.3f});')
     elif kind == "chat":        # asking Claude for changes like you would ask an editor
         msgs = d.get("msgs", [])
@@ -748,6 +770,11 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .tic{{width:150px;height:150px;border-radius:36px;display:grid;place-items:center;font:400 104px "BRC Display";color:#fff}}
 .tic2{{font-size:72px}} .tnm{{font:700 40px "BRC Inter";color:{INK};text-align:center;padding:0 10px;line-height:1.05}} .tvd{{font:400 46px "BRC Display";text-transform:uppercase}}
 .tcat{{font:400 120px/1 "BRC Display";color:#fff;text-align:center;text-transform:uppercase;border:6px dashed {ACC};border-radius:24px;padding:14px 40px;align-self:center}}
+.twin{{position:absolute;top:-30px;right:-20px;font:400 52px "BRC Display";color:#fff;background:{GOOD};border-radius:14px;padding:4px 16px;opacity:0;transform:rotate(-8deg)}} .tbx{{position:relative}}
+.my{{padding:40px 50px;gap:30px}} .myn{{font:400 54px "BRC Display";color:{ACC};letter-spacing:.06em}}
+.myc{{font:700 74px/1.12 "BRC Inter";color:#fff;text-align:center;width:960px}}
+.mys{{font:400 170px/1 "BRC Display";border:14px solid;border-radius:30px;padding:10px 46px;opacity:0;background:#141518e6}}
+.myw{{font:700 46px/1.2 "BRC Inter";color:#ddd;text-align:center;width:920px;opacity:0}}
 .qq{{font:400 150px/0.95 "BRC Display";color:{MAL};text-align:center;width:960px;text-transform:uppercase}} .qs{{margin-top:26px;font:700 40px "BRC Inter";color:#aaa}}
 .ch{{justify-content:center;gap:22px;padding:0 50px;align-items:stretch}}
 .bub{{max-width:780px;padding:22px 30px;border-radius:30px;font:700 44px/1.2 "BRC Inter";opacity:0}}

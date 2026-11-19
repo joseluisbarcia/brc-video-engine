@@ -1,0 +1,311 @@
+{
+ "type": "ugc",
+ "keyword": "ELIGE",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "A, B o C en 5 tareas; recuento final"
+ },
+ "format": "abc",
+ "serie": "ia-basica",
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "sources": [
+  "opinión de BRC sobre planes gratis a 19-nov-2026; ver PDF CHULETA (Nano Banana en Gemini gratis; Claude crea archivos Office; integración de Gemini con Gmail)"
+ ],
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "ChatGPT, Claude o Gemini. Cinco tareas. Solo puede ganar una.",
+   "hero": "una.",
+   "top": "tier",
+   "data": {
+    "cat": "¿A, B o C?",
+    "items": [],
+    "labels": [
+     [
+      "A",
+      "#9aa0ff"
+     ],
+     [
+      "B",
+      "#9aa0ff"
+     ],
+     [
+      "C",
+      "#9aa0ff"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "ChatGPT. Fin del vídeo.",
+   "hero": "Fin",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Escribir un email difícil, de esos que cuesta empezar. Gana Claude: suena más natural.",
+   "hero": "Claude:",
+   "top": "tier",
+   "data": {
+    "cat": "Un email difícil",
+    "items": [
+     [
+      "ChatGPT",
+      "",
+      "GPT"
+     ],
+     [
+      "Claude",
+      "",
+      "Cl"
+     ],
+     [
+      "Gemini",
+      "",
+      "Ge"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#d97757",
+     "#4285F4"
+    ],
+    "labels": [
+     [
+      "A",
+      "#9aa0ff"
+     ],
+     [
+      "B",
+      "#9aa0ff"
+     ],
+     [
+      "C",
+      "#9aa0ff"
+     ]
+    ],
+    "win": 1,
+    "win_word": "claude:"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Una imagen para tu negocio. Gana Gemini, con Nano Banana.",
+   "hero": "Gemini,",
+   "top": "tier",
+   "data": {
+    "cat": "Una imagen",
+    "items": [
+     [
+      "ChatGPT",
+      "",
+      "GPT"
+     ],
+     [
+      "Claude",
+      "",
+      "Cl"
+     ],
+     [
+      "Gemini",
+      "",
+      "Ge"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#d97757",
+     "#4285F4"
+    ],
+    "labels": [
+     [
+      "A",
+      "#9aa0ff"
+     ],
+     [
+      "B",
+      "#9aa0ff"
+     ],
+     [
+      "C",
+      "#9aa0ff"
+     ]
+    ],
+    "win": 2,
+    "win_word": "gemini,"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Hablarle mientras conduces. Gana ChatGPT: su modo voz es el más fluido.",
+   "hero": "ChatGPT:",
+   "top": "tier",
+   "data": {
+    "cat": "Hablar por voz",
+    "items": [
+     [
+      "ChatGPT",
+      "",
+      "GPT"
+     ],
+     [
+      "Claude",
+      "",
+      "Cl"
+     ],
+     [
+      "Gemini",
+      "",
+      "Ge"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#d97757",
+     "#4285F4"
+    ],
+    "labels": [
+     [
+      "A",
+      "#9aa0ff"
+     ],
+     [
+      "B",
+      "#9aa0ff"
+     ],
+     [
+      "C",
+      "#9aa0ff"
+     ]
+    ],
+    "win": 0,
+    "win_word": "chatgpt:"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Ves? Te lo dije. ChatGPT.",
+   "hero": "dije.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Ordenar tu correo de Gmail. Gana Gemini: ya vive dentro.",
+   "hero": "Gemini:",
+   "top": "tier",
+   "data": {
+    "cat": "Tu Gmail",
+    "items": [
+     [
+      "ChatGPT",
+      "",
+      "GPT"
+     ],
+     [
+      "Claude",
+      "",
+      "Cl"
+     ],
+     [
+      "Gemini",
+      "",
+      "Ge"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#d97757",
+     "#4285F4"
+    ],
+    "labels": [
+     [
+      "A",
+      "#9aa0ff"
+     ],
+     [
+      "B",
+      "#9aa0ff"
+     ],
+     [
+      "C",
+      "#9aa0ff"
+     ]
+    ],
+    "win": 2,
+    "win_word": "gemini:"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y la última: un Excel con fórmulas, listo para descargar. Gana Claude: te da el archivo.",
+   "hero": "Claude:",
+   "top": "tier",
+   "data": {
+    "cat": "Un Excel",
+    "items": [
+     [
+      "ChatGPT",
+      "",
+      "GPT"
+     ],
+     [
+      "Claude",
+      "",
+      "Cl"
+     ],
+     [
+      "Gemini",
+      "",
+      "Ge"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#d97757",
+     "#4285F4"
+    ],
+    "labels": [
+     [
+      "A",
+      "#9aa0ff"
+     ],
+     [
+      "B",
+      "#9aa0ff"
+     ],
+     [
+      "C",
+      "#9aa0ff"
+     ]
+    ],
+    "win": 1,
+    "win_word": "claude:"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Empate entre Claude y Gemini. ¿Tú cuál usas?",
+   "hero": "Empate",
+   "top": "question",
+   "data": {
+    "text": "CLAUDE 2 · GEMINI 2",
+    "sub": "ChatGPT 1 · ¿tú cuál usas?"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Sígueme y comenta ELIGE y te mando qué IA usar para cada tarea. Venga, humano.",
+   "hero": "ELIGE",
+   "top": "cta"
+  }
+ ]
+}

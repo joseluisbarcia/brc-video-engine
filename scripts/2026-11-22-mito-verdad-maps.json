@@ -1,0 +1,113 @@
+{
+ "type": "ugc",
+ "keyword": "MAPS",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 2,
+  "nota": "5 frases que todos creen; la última, la que más gente se cree"
+ },
+ "format": "mito-verdad",
+ "serie": "seo-local",
+ "sources": [
+  "support.google.com/business/answer/7091 (relevancia, distancia, prominencia; no se puede pagar por mejor posición local; reseñas cuentan)",
+  "support.google.com/business/answer/3038177 (nombre sin información innecesaria o suspensión)"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Cinco cosas que crees de Google Maps. ¿Mito o verdad?",
+   "hero": "Maps.",
+   "top": "question",
+   "data": {
+    "text": "¿MITO O VERDAD?",
+    "sub": "Google Maps · 5 frases"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Fácil. Todo verdad. Siguiente.",
+   "hero": "verdad.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Si pagas anuncios de Google, subes en Maps. Mito. Google dice que la posición local no se puede pagar.",
+   "hero": "Mito.",
+   "top": "myth",
+   "data": {
+    "n": "1 / 5",
+    "text": "Si pagas anuncios, subes en Maps",
+    "verdict": "MITO",
+    "why": "Google: la posición local no se puede pedir ni pagar"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Cada persona ve un ranking distinto según desde dónde busca. Verdad. La distancia cuenta.",
+   "hero": "Verdad.",
+   "top": "myth",
+   "data": {
+    "n": "2 / 5",
+    "text": "Cada calle ve un ranking distinto",
+    "verdict": "VERDAD",
+    "why": "Distancia: uno de los 3 factores que Google reconoce"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Meter fontanero urgente Madrid en el nombre de tu ficha te ayuda. Mito. Te la pueden suspender.",
+   "hero": "Mito.",
+   "top": "myth",
+   "data": {
+    "n": "3 / 5",
+    "text": "Palabras clave en el nombre de la ficha",
+    "verdict": "MITO",
+    "why": "Va contra las normas: te pueden suspender la ficha"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y si le pago a uno que me pone quinientas reseñas?",
+   "hero": "quinientas",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Más reseñas y mejor nota te ayudan a salir. Verdad. Pero reales: compradas te pueden borrar la ficha.",
+   "hero": "Verdad.",
+   "top": "myth",
+   "data": {
+    "n": "4 / 5",
+    "text": "Más reseñas y mejor nota te ayudan",
+    "verdict": "VERDAD",
+    "why": "Sí, pero reales. Compradas: fuera"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y la que más gente se cree: si te buscas tú y sales primero, estás bien. Mito. Tú te ves desde tu casa. Tus clientes, desde su calle.",
+   "hero": "Mito.",
+   "top": "myth",
+   "data": {
+    "n": "5 / 5",
+    "text": "Me busco y salgo el primero: estoy bien",
+    "verdict": "MITO",
+    "why": "Tú te ves desde tu casa. Tus clientes, desde su calle"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Sígueme y comenta MAPS y te mando la checklist para revisar tu ficha. Venga, humano.",
+   "hero": "MAPS",
+   "top": "cta"
+  }
+ ]
+}

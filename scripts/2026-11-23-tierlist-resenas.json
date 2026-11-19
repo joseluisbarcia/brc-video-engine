@@ -1,0 +1,177 @@
+{
+ "type": "ugc",
+ "keyword": "ESTRELLAS",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "tier list reseñas, de peor a mejor"
+ },
+ "format": "tier",
+ "serie": "seo-local",
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "sources": [
+  "support.google.com/business/answer/7091 (reseñas cuentan para la posición local)",
+  "política de reseñas de Google: prohibidos los incentivos"
+ ],
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Reseñas de Google: lo que hace todo el mundo, de peor a mejor.",
+   "hero": "Reseñas",
+   "top": "tier",
+   "data": {
+    "cat": "Reseñas de Google",
+    "items": []
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo me las escribo yo. Cinco estrellas. Fácil.",
+   "hero": "Cinco",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Para conseguirlas: comprarlas, malo, te pueden borrar la ficha. Pedirlas de palabra, bueno. Mandar el enlace por WhatsApp al acabar, excelente.",
+   "hero": "Mandar",
+   "top": "tier",
+   "data": {
+    "cat": "Conseguirlas",
+    "items": [
+     [
+      "Comprarlas",
+      "prohibido",
+      "€"
+     ],
+     [
+      "Pedirlas",
+      "bien",
+      "Pe"
+     ],
+     [
+      "Mandar enlace",
+      "WhatsApp",
+      "WA"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Cuándo pedirla: semanas después, malo. Al día siguiente, bueno. Al terminar el trabajo, excelente.",
+   "hero": "terminar",
+   "top": "tier",
+   "data": {
+    "cat": "Cuándo pedirla",
+    "items": [
+     [
+      "Semanas después",
+      "tarde",
+      "3s"
+     ],
+     [
+      "Al día siguiente",
+      "bien",
+      "1d"
+     ],
+     [
+      "Al terminar",
+      "en caliente",
+      "Ya"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y si regalo un descuento por cada reseña?",
+   "hero": "descuento",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Ni se te ocurra: Google prohíbe dar nada a cambio. Responder: no contestar, malo. Un gracias a todas, bueno. Una respuesta personal, excelente.",
+   "hero": "personal,",
+   "top": "tier",
+   "data": {
+    "cat": "Responderlas",
+    "items": [
+     [
+      "No contestar",
+      "nunca",
+      "0"
+     ],
+     [
+      "Un gracias",
+      "genérico",
+      "Gr"
+     ],
+     [
+      "Respuesta personal",
+      "con nombre",
+      "Tú"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y la reseña negativa: contestar en caliente, malo. Pedir perdón y ya, bueno. Disculpa, solución y hablarlo en privado, excelente.",
+   "hero": "solución",
+   "top": "tier",
+   "data": {
+    "cat": "La negativa",
+    "items": [
+     [
+      "Contestar en caliente",
+      "nunca",
+      "!!"
+     ],
+     [
+      "Pedir perdón",
+      "corto",
+      "Pe"
+     ],
+     [
+      "Disculpa y solución",
+      "y privado",
+      "OK"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Sígueme y comenta ESTRELLAS y te mando el mensaje de WhatsApp para pedirlas. Venga, humano.",
+   "hero": "ESTRELLAS",
+   "top": "cta"
+  }
+ ]
+}
