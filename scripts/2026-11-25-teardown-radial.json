@@ -1,6 +1,6 @@
 {
   "type": "film",
-  "rev": "radial-4",
+  "rev": "radial-5",
   "keyword": "RADIAL",
   "pcd": "P2 C2 D2",
   "clips": {"open": "radial-open.mp4", "front": "radial-front.mp4", "cut": "radial-cut.mp4", "explode": "radial-explode.mp4", "hero": "radial-hero.mp4"},

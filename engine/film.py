@@ -134,7 +134,9 @@ for k in range(int(TOTAL / FIRE_DT)):
 pad = sum(np.sin(2 * np.pi * f * tt) for f in (55, 82.4, 110)) / 3
 fx += pad * 0.03 * np.minimum(tt / 1.0, 1) * np.clip((TOTAL - tt) / 0.8, 0, 1)
 
-# ------------------------------------------------------------------ clips (outside #layer: HyperFrames rule)
+# ------------------------------------------------------------------ clips
+# The 3D clips are NOT in the page: HyperFrames (BeginFrame mode in Actions) draws injected video frames above the
+# overlays. The page renders as a transparent MOV and tools/film_compose.py lays it over the clips with ffmpeg.
 JS = []
 def j(s): JS.append(s)
 clips = cfg["clips"]
@@ -144,8 +146,6 @@ for L in lines:
     else: groups.append([L["seg"], L["start"] if groups else 0.0, L["end"]])
 outer = ""
 for gi, (seg, a, b) in enumerate(groups):
-    outer += (f'<video id="v{gi}" src="assets/clips/{clips[seg]}" muted playsinline data-start="{a:.3f}" data-duration="{b - a:.3f}" '
-              f'data-track-index="{2 + gi}" data-layout-allow-overlap style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:cover;z-index:0"></video>')
     if gi: place(thump(70), a, 0.35)
 
 # ------------------------------------------------------------------ overlays
@@ -241,7 +241,7 @@ page = f'''<!doctype html>
 @font-face{{font-family:"BRC Serif";src:url("assets/fonts/iserif-it-ext.woff2") format("woff2");font-style:italic;unicode-range:U+0100-02AF;}}
 @font-face{{font-family:"BRC Mono";src:url("assets/fonts/jbmono.woff2") format("woff2");}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-html,body,#root{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
+html,body,#root{{width:{W}px;height:{H}px;overflow:hidden;background:transparent}}
 #layer{{z-index:10;position:absolute;inset:0}}
 #hk{{position:absolute;left:0;right:0;top:120px;text-align:center;z-index:50}}
 .hk1{{font:700 86px/1 "BRC Inter";letter-spacing:-.03em;color:{INK}}}
@@ -283,4 +283,6 @@ tl.seek(0);
 open(os.path.join(ROOT, "index.html"), "w").write(page)
 json.dump({"total": TOTAL, "scenes": [{"start": L["start"], "dur": round(L["end"] - L["start"], 3), "hero_t": L["start"]} for L in lines]},
           open(os.path.join(ROOT, "timing.json"), "w"), indent=1)
+json.dump({"total": TOTAL, "groups": [{"src": clips[g[0]], "start": round(g[1], 3), "end": round(g[2], 3)} for g in groups]},
+          open(os.path.join(ROOT, "film_groups.json"), "w"), indent=1)
 print("built (film)", TOTAL, "s", [(g[0], round(g[1], 2), round(g[2], 2)) for g in groups])
