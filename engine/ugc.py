@@ -667,10 +667,11 @@ def top_scene(i, L):
         slots = "".join(f'<div class="tsl"><div class="tlb" style="color:{c}">{t_}</div><div class="tbx" id="{sid}b{k}"><div class="tin" id="{sid}n{k}"><div class="tic{" tic2" if k < len(items) and len(items[k]) > 2 and len(items[k][2]) > 1 else ""}" style="background:{d.get("colors", ["#444"] * 3)[k] if k < len(d.get("colors", [])) else "#444"}">{e(items[k][2] if k < len(items) and len(items[k]) > 2 else (items[k][0] if k < len(items) else "?")[0])}</div><div class="tnm">{e(items[k][0]) if k < len(items) else ""}</div><div class="tvd" style="color:{c}">{e(items[k][1]) if k < len(items) else ""}</div></div><div class="twin" id="{sid}w{k}">GANA</div></div></div>' for k, (t_, c) in enumerate(labs))
         tops.append(f'<div id="{sid}" class="ts tier"><div class="trow">{slots}</div><div class="tcat" id="{sid}c">{e(d.get("cat", ""))}</div></div>')
         j(f'tl.fromTo("#{sid}c",{{scale:1.3,opacity:0}},{{scale:1,opacity:1,duration:0.25,ease:"back.out(2)"}},{0 if i == 0 else st:.3f});' if i else f'tl.set("#{sid}c",{{opacity:1}},0);')
-        low = [w.strip("¿?¡!.,:;").lower() for w in L["text"].split()]
+        low = [w.strip("¿?¡!.,:;").lower() for w in L.get("_tx", L["text"]).split()]
+        WT = L.get("_wt", L["wt"])
         for k, it in enumerate(items):
             key = it[0].split()[0].lower()
-            at = L["wt"][low.index(key)] if key in low else st + 0.4 + k * 0.9
+            at = WT[low.index(key)] if key in low else st + 0.4 + k * 0.9
             if d.get("win") is not None: at = st + 0.15 + k * 0.18
             j(f'tl.fromTo("#{sid}n{k}",{{scale:0,opacity:0,rotation:-10}},{{scale:1,opacity:1,rotation:0,duration:0.3,ease:"back.out(2.6)"}},{at - 0.05:.3f});')
             j(f'tl.fromTo("#{sid}b{k}",{{y:0}},{{y:-14,duration:0.1,yoyo:true,repeat:1}},{at - 0.05:.3f});')
@@ -730,8 +731,9 @@ def top_scene(i, L):
 for i, L in enumerate(lines):
     if L.get("top") == "keep": continue
     k = i + 1
+    L["_wt"], L["_tx"] = list(L["wt"]), L["text"]
     while k < len(lines) and lines[k].get("top") == "keep":
-        L["end"] = lines[k]["end"]; k += 1
+        L["end"] = lines[k]["end"]; L["_wt"] += lines[k]["wt"]; L["_tx"] += " " + lines[k]["text"]; k += 1
     if i > 0 or SPLIT: top_scene(i, L)
 
 wav(os.path.join(ROOT, "assets/audio/fx.wav"), fx)
