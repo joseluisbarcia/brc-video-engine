@@ -1,0 +1,165 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Cómo decide Google quién sale en Maps",
+  "output": "maps-factores2.html",
+  "quality_profile": "showcase",
+  "locale": "es",
+  "legend": {
+   "entries": {
+    "external": {
+     "label": "Búsqueda"
+    },
+    "frontend": {
+     "label": "Relevancia"
+    },
+    "cloud": {
+     "label": "Distancia"
+    },
+    "backend": {
+     "label": "Prominencia"
+    },
+    "database": {
+     "label": "Resultado"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "busqueda",
+   "type": "external",
+   "icon": "person",
+   "label": "Alguien busca",
+   "sublabel": "«fontanero cerca»",
+   "pos": [
+    195,
+    20
+   ],
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "relevancia",
+   "type": "frontend",
+   "icon": "flag",
+   "label": "Relevancia",
+   "sublabel": "¿tu ficha encaja?",
+   "pos": [
+    20,
+    170
+   ],
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "distancia",
+   "type": "cloud",
+   "icon": "clock",
+   "label": "Distancia",
+   "sublabel": "¿lo cerca que estás?",
+   "pos": [
+    195,
+    170
+   ],
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "prominencia",
+   "type": "backend",
+   "icon": "briefcase",
+   "label": "Prominencia",
+   "sublabel": "¿lo conocido que eres?",
+   "pos": [
+    370,
+    170
+   ],
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "top3",
+   "type": "database",
+   "icon": "success",
+   "label": "Top 3 del mapa",
+   "sublabel": "lo que ve el cliente",
+   "pos": [
+    195,
+    320
+   ],
+   "size": [
+    150,
+    66
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "b-r",
+   "from": "busqueda",
+   "to": "relevancia",
+   "fromSide": "left",
+   "toSide": "top"
+  },
+  {
+   "id": "b-d",
+   "from": "busqueda",
+   "to": "distancia"
+  },
+  {
+   "id": "b-p",
+   "from": "busqueda",
+   "to": "prominencia",
+   "fromSide": "right",
+   "toSide": "top"
+  },
+  {
+   "id": "r-t",
+   "from": "relevancia",
+   "to": "top3",
+   "fromSide": "bottom",
+   "toSide": "left",
+   "variant": "emphasis"
+  },
+  {
+   "id": "d-t",
+   "from": "distancia",
+   "to": "top3",
+   "variant": "emphasis"
+  },
+  {
+   "id": "p-t",
+   "from": "prominencia",
+   "to": "top3",
+   "fromSide": "bottom",
+   "toSide": "right",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "Lo que no cuenta",
+   "items": [
+    "Pagar anuncios: Google dice que la posición local no se puede pagar"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Fuente",
+   "items": [
+    "Ayuda de Google Business Profile (answer/7091)"
+   ]
+  }
+ ]
+}

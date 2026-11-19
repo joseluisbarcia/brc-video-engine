@@ -195,10 +195,12 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 ## Formatos de elegir en ugc (19-nov)
 - Tier list: `top: "tier"` (cat, items [nombre, veredicto, icono opcional], colors). Ejemplo: scripts/2026-11-23-tierlist-resenas.json.
 - A, B o C: `top: "tier"` con `labels` [["A","#9aa0ff"],["B",…],["C",…]], veredictos vacíos, `win` (0-2) y `win_word` (palabra dicha que dispara el sello GANA). Ejemplo: scripts/2026-11-22-abc-ia-tareas.json.
+- Diagrama de Archify por pasos: `top: "diagram"` con `data` {img (prefijo en engine/assets/img/diagrams/, archivos <img><step>.jpg), step, focus [x,y] 0–1, zoom (>1 acerca, <1 aleja), label, still}. Las imágenes salen de un diagrama de la skill Archify (`archify finalize architecture …`) fotografiado por pasos con Playwright, ocultando nodos y flechas. Ejemplo: scripts/2026-11-25-maps-desde-cero-01.json.
+- `"big"` en la línea 0 se ve ya en el fotograma 0 (gancho "GUARDA ESTO").
 - Mito o verdad: `top: "myth"` con `n`, `text`, `verdict` (MITO/VERDAD), `why`; la palabra MITO/VERDAD en la voz dispara el sello. Ejemplo: scripts/2026-11-22-mito-verdad-maps.json.
 - Backlog y calendario: claude/backlog-formatos-seo-local.md (proyecto de claude.ai).
 
-## Formato film: clip 3D a pantalla completa, sin robots (19-nov, Jose)
+## Formato film: clip 3D a pantalla completa, sin robots (19-nov, Jose) — APARCADO: RADIAL no se publica, Teardown reservado
 - `engine/film.py scripts/<guion>.json` (`"type": "film"`; el workflow lo detecta). Voz del locutor, fondo blanco roto #F7F6F3, texto carbón #1C1D21 (Inter 700), palabra `hero` en serif itálica roja #D7263D, latón #B8862B de apoyo. Sin morado.
 - El vídeo 3D NO va dentro de la página (en Actions los frames de vídeo se pintan encima de los textos): la página se renderiza como MOV transparente y `tools/film_compose.py` la pone sobre los tramos con ffmpeg (el workflow lo hace solo).
 - `clips`: tramos del vídeo 3D en `engine/assets/clips/` (vertical 1080x1920, sin audio, ~6–7 s cada uno). Cada línea dice su `seg`; líneas seguidas con el mismo tramo siguen el mismo vídeo, y al cambiar hay corte duro. Que ningún grupo dure más que su clip.
