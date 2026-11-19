@@ -1,0 +1,137 @@
+{
+ "type": "ugc",
+ "rev": "f1",
+ "keyword": "FACTORES",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 2,
+  "nota": "Guarda esto + qué decide quién sale primero; el malo cree que se paga y Google dice que no"
+ },
+ "hook_formula": "Guarda esto + pregunta (el malo da la respuesta equivocada)",
+ "format": "diagrama-archify",
+ "serie": "seo-local · Maps desde cero 1",
+ "sources": [
+  "support.google.com/business/answer/7091 (relevancia, distancia y prominencia; no se puede pedir ni pagar mejor posición local; reseñas y enlaces cuentan para la prominencia; información completa ayuda a la relevancia)"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Guarda esto: así decide Google a quién enseña primero en Maps.",
+   "hero": "primero",
+   "top": "diagram",
+   "data": {
+    "img": "maps-f",
+    "step": 4,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 0.9,
+    "label": "MAPS DESDE CERO · 1",
+    "still": true
+   },
+   "big": "GUARDA ESTO"
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Fácil. Al que más paga. Siguiente.",
+   "hero": "paga.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Error. Google dice que la posición en Maps no se puede pagar. Mira tres cosas.",
+   "hero": "tres",
+   "top": "diagram",
+   "data": {
+    "img": "maps-f",
+    "step": 0,
+    "focus": [
+     0.5,
+     0.12
+    ],
+    "zoom": 1.0
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Una: relevancia. Si tu ficha encaja con lo que busca la persona. Por eso cuenta tenerla completa.",
+   "hero": "relevancia.",
+   "top": "diagram",
+   "data": {
+    "img": "maps-f",
+    "step": 1,
+    "focus": [
+     0.17,
+     0.5
+    ],
+    "zoom": 1.9
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y si mi taller está en la otra punta?",
+   "hero": "punta?",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Dos: distancia. Lo cerca que estás de quien busca. Por eso cada calle ve un ranking distinto.",
+   "hero": "distancia.",
+   "top": "diagram",
+   "data": {
+    "img": "maps-f",
+    "step": 2,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": 1.9
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Tres: prominencia. Lo conocido que eres: reseñas, nota y webs que hablan de ti.",
+   "hero": "prominencia.",
+   "top": "diagram",
+   "data": {
+    "img": "maps-f",
+    "step": 3,
+    "focus": [
+     0.83,
+     0.5
+    ],
+    "zoom": 1.9
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Las tres juntas deciden quién entra en el top tres del mapa. El que ve tu cliente.",
+   "hero": "top",
+   "top": "diagram",
+   "data": {
+    "img": "maps-f",
+    "step": 4,
+    "focus": [
+     0.5,
+     0.88
+    ],
+    "zoom": 1.6
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Sígueme y comenta FACTORES y te mando la chuleta para revisar los tres en tu ficha. Venga, humano.",
+   "hero": "FACTORES",
+   "top": "cta"
+  }
+ ]
+}

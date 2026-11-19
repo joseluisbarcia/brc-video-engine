@@ -610,8 +610,9 @@ for i, L in enumerate(lines):
     col = MAL if L["who"] == "malo" else (ACC if not MACH else INK)
     top_ = (860 if (MACH and L["who"] == "malo" and L.get("enter") == "top") else None)
     bigs.append(f'<div class="bigw{" bwm" if L["who"] == "malo" else ""}" id="bw{i}" style="color:{col}{";top:" + str(top_) + "px" if top_ else ""}"><span class="bwi">{e(L["big"])}</span></div>')
-    j(f'tl.fromTo("#bw{i}",{{opacity:0,scale:1.5,rotation:-3}},{{opacity:1,scale:1,rotation:0,duration:0.22,ease:"back.out(2.4)"}},{L["start"] - 0.05:.3f});')
-    j(f'tl.set("#bw{i}",{{opacity:0}},{L["end"] - 0.02:.3f});')
+    if i == 0: j(f'tl.set("#bw{i}",{{opacity:1}},0);')   # frame 0 must read
+    else: j(f'tl.fromTo("#bw{i}",{{opacity:0,scale:1.5,rotation:-3}},{{opacity:1,scale:1,rotation:0,duration:0.22,ease:"back.out(2.4)"}},{L["start"] - 0.05:.3f});')
+    j(f'tl.set("#bw{i}",{{opacity:0}},{(L["wt"][2] - 0.05) if i == 0 and len(L["wt"]) > 2 else L["end"] - 0.02:.3f});')
 
 # ------------------------------------------------------------------ top panel scenes
 tops = []
@@ -696,6 +697,19 @@ def top_scene(i, L):
         j(f'tl.to("#{sid}c",{{opacity:0.35,duration:0.2}},{tv:.3f});')
         j(f'tl.fromTo("#{sid}w",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.25}},{tv + 0.35:.3f});')
         place(thud() if "thud" in globals() else pluck(140), tv, 0.7)
+    elif kind == "diagram":     # an Archify diagram, revealed step by step (stills per step), camera eases onto the new part
+        base, k_ = d["img"], int(d.get("step", 0)); fx, fy = d.get("focus", [0.5, 0.5]); z = float(d.get("zoom", 1.3))
+        prev = f'<img class="dgi" src="assets/img/diagrams/{base}{k_ - 1}.jpg">' if k_ > 0 and not d.get("still") else ""
+        tops.append(f'<div id="{sid}" class="ts dgw"><div class="dg" id="{sid}g" style="transform-origin:{fx * 100:.1f}% {fy * 100:.1f}%">{prev}'
+                    f'<img class="dgi" id="{sid}n" src="assets/img/diagrams/{base}{k_}.jpg"></div>'
+                    f'{"<div class=dgt>" + e(d["label"]) + "</div>" if d.get("label") else ""}</div>')
+        if k_ > 0 and not d.get("still"):
+            j(f'tl.fromTo("#{sid}n",{{opacity:0}},{{opacity:1,duration:0.35,ease:"power2.out"}},{st + 0.15:.3f});')
+            place(pluck((330, 392, 440, 523, 587)[k_ % 5]), st + 0.15, 0.3)
+        if z > 1:
+            j(f'tl.fromTo("#{sid}g",{{scale:1}},{{scale:{z},duration:{max(0.6, en - st - 0.6):.2f},ease:"power2.inOut"}},{st + 0.35:.3f});')
+        else:
+            j(f'tl.fromTo("#{sid}g",{{scale:1.25}},{{scale:1,duration:{max(0.6, en - st - 0.6):.2f},ease:"power2.out"}},{st + 0.1:.3f});')
     elif kind == "question":    # the bad brother's objection, as a big open question
         tops.append(f'<div id="{sid}" class="ts qn"><div class="qq" id="{sid}q">{e(d.get("text", ""))}</div><div class="qs">{e(d.get("sub", ""))}</div></div>')
         j(f'tl.set("#{sid}q",{{opacity:1}},0);' if i == 0 else f'tl.fromTo("#{sid}q",{{scale:1.6,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(2)"}},{st + 0.05:.3f});')
@@ -771,6 +785,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .tic2{{font-size:72px}} .tnm{{font:700 40px "BRC Inter";color:{INK};text-align:center;padding:0 10px;line-height:1.05}} .tvd{{font:400 46px "BRC Display";text-transform:uppercase}}
 .tcat{{font:400 120px/1 "BRC Display";color:#fff;text-align:center;text-transform:uppercase;border:6px dashed {ACC};border-radius:24px;padding:14px 40px;align-self:center}}
 .twin{{position:absolute;top:-30px;right:-20px;font:400 52px "BRC Display";color:#fff;background:{GOOD};border-radius:14px;padding:4px 16px;opacity:0;transform:rotate(-8deg)}} .tbx{{position:relative}}
+.dgw{{padding:0}} .dg{{position:absolute;left:26px;right:26px;top:26px;bottom:26px;border-radius:30px;overflow:hidden;background:#fff}} .dgi{{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}} .dgt{{position:absolute;left:46px;top:44px;font:400 34px "BRC Display";letter-spacing:.04em;color:#fff;background:#141518;padding:8px 26px;border-radius:16px}}
 .my{{padding:40px 50px;gap:30px}} .myn{{font:400 54px "BRC Display";color:{ACC};letter-spacing:.06em}}
 .myc{{font:700 74px/1.12 "BRC Inter";color:#fff;text-align:center;width:960px}}
 .mys{{font:400 170px/1 "BRC Display";border:14px solid;border-radius:30px;padding:10px 46px;opacity:0;background:#141518e6}}
