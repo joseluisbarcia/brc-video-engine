@@ -614,6 +614,16 @@ for i, L in enumerate(lines):
     else: j(f'tl.fromTo("#bw{i}",{{opacity:0,scale:1.5,rotation:-3}},{{opacity:1,scale:1,rotation:0,duration:0.22,ease:"back.out(2.4)"}},{L["start"] - 0.05:.3f});')
     j(f'tl.set("#bw{i}",{{opacity:0}},{(L["wt"][2] - 0.05) if i == 0 and len(L["wt"]) > 2 else L["end"] - 0.02:.3f});')
 
+# ------------------------------------------------------------------ oblique stomp stamp ("stamp" on a line; on line 0 it reads at frame 0)
+for i, L in enumerate(lines):
+    if not L.get("stamp"): continue
+    bigs.append(f'<div class="stx" id="sx{i}">{e(L["stamp"])}</div>')
+    t0 = 0 if i == 0 else L["start"] - 0.05
+    j(f'tl.fromTo("#sx{i}",{{opacity:1,scale:1.35,rotation:-4}},{{opacity:1,scale:1,rotation:-11,duration:0.14,ease:"power4.in"}},{t0:.3f});')
+    j(f'tl.fromTo("#root",{{y:0}},{{y:8,duration:0.04,yoyo:true,repeat:1}},{t0 + 0.14:.3f});')
+    place(thud() if "thud" in globals() else pluck(140), t0 + 0.14, 0.6)
+    j(f'tl.to("#sx{i}",{{opacity:0,scale:0.9,duration:0.15}},{L["end"] - 0.15:.3f});')
+
 # ------------------------------------------------------------------ top panel scenes
 tops = []
 CAM = '<svg width="64" height="54" viewBox="0 0 64 54"><rect x="3" y="12" width="58" height="39" rx="9" fill="#141518"/><rect x="20" y="4" width="24" height="12" rx="4" fill="#141518"/><circle cx="32" cy="31" r="12" fill="#fff"/><circle cx="32" cy="31" r="6" fill="#141518"/></svg>'
@@ -790,6 +800,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .dgw{{padding:0}} .dg{{position:absolute;left:26px;right:26px;top:26px;bottom:26px;border-radius:30px;overflow:hidden;background:#fff}} .dgi{{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}} .dgt{{position:absolute;left:46px;top:44px;font:400 34px "BRC Display";letter-spacing:.04em;color:#fff;background:#141518;padding:8px 26px;border-radius:16px}}
 .my{{padding:40px 50px;gap:30px}} .myn{{font:400 54px "BRC Display";color:{ACC};letter-spacing:.06em}}
 .myc{{font:700 74px/1.12 "BRC Inter";color:#fff;text-align:center;width:960px}}
+.stx{{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:690px;z-index:60;font:400 120px/1 "BRC Display";letter-spacing:.03em;color:{MAL};border:12px solid {MAL};border-radius:26px;padding:6px 36px;background:#fff;box-shadow:0 10px 0 #14151833;opacity:0}}
 .mys{{font:400 170px/1 "BRC Display";border:14px solid;border-radius:30px;padding:10px 46px;opacity:0;background:#141518e6}}
 .myw{{font:700 46px/1.2 "BRC Inter";color:#ddd;text-align:center;width:920px;opacity:0}}
 .qq{{font:400 150px/0.95 "BRC Display";color:{MAL};text-align:center;width:960px;text-transform:uppercase}} .qs{{margin-top:26px;font:700 40px "BRC Inter";color:#aaa}}

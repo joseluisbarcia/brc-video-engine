@@ -1,6 +1,6 @@
 {
  "type": "ugc",
- "rev": "f2",
+ "rev": "f3",
  "keyword": "FACTORES",
  "pcd": {
   "P": 2,
@@ -28,7 +28,7 @@
     "text": "¿QUIÉN SALE PRIMERO EN MAPS?",
     "sub": "Maps desde cero · 1"
    },
-   "big": "GUARDA ESTO"
+   "stamp": "GUARDA ESTO"
   },
   {
    "who": "malo",

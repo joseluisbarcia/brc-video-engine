@@ -197,7 +197,7 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - A, B o C: `top: "tier"` con `labels` [["A","#9aa0ff"],["B",…],["C",…]], veredictos vacíos, `win` (0-2) y `win_word` (palabra dicha que dispara el sello GANA). Ejemplo: scripts/2026-11-22-abc-ia-tareas.json.
 - Lista 1-2-3 explicada en varias líneas: `top: "tier"` con labels 1/2/3 y las líneas siguientes en `keep`; las casillas se llenan cuando la voz dice el nombre aunque esté en una línea `keep` (ejemplo: scripts/2026-11-25-maps-desde-cero-01.json).
 - **Visual (Jose, 19-nov noche): solo tarjetas y animaciones de siempre; nada de capturas de otras herramientas.** El `top: "diagram"` (capturas de Archify) existe pero NO se usa: con `data` {img (prefijo en engine/assets/img/diagrams/, archivos <img><step>.jpg), step, focus [x,y] 0–1, zoom (>1 acerca, <1 aleja), label, still}. Las imágenes salen de un diagrama de la skill Archify (`archify finalize architecture …`) fotografiado por pasos con Playwright, ocultando nodos y flechas. Ejemplo: scripts/2026-11-25-maps-desde-cero-01.json.
-- `"big"` en la línea 0 se ve ya en el fotograma 0 (gancho "GUARDA ESTO").
+- Gancho "GUARDA ESTO": `"stamp": "GUARDA ESTO"` en la línea 0 = sello oblicuo rojo que pisa la tarjeta en el fotograma 0 (no usar `big` en la línea 0: se solapa con los subtítulos).
 - Mito o verdad: `top: "myth"` con `n`, `text`, `verdict` (MITO/VERDAD), `why`; la palabra MITO/VERDAD en la voz dispara el sello. Ejemplo: scripts/2026-11-22-mito-verdad-maps.json.
 - Backlog y calendario: claude/backlog-formatos-seo-local.md (proyecto de claude.ai).
 
