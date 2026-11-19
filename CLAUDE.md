@@ -191,3 +191,9 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Palabras clave únicas: nunca repetir una ya usada (columna "palabra" de claude/publicaciones.md y nombres de los PDF de Recursos Gratis).
 - Modo máquina (ugc): el texto grande es una pegatina Cal Sans (caja oscura con sombra de color; roja para el malo) y los subtítulos siguen en Anton con trazo, para que no se confundan. `"mach_start_scale"` arranca con la máquina grande y se aleja al despiezar; `"parts": N` suelta N piezas sueltas (engranajes, chips, tornillos…) alrededor que vuelven al montar.
 - **Método PCD para ganchos (16-nov):** cada gancho se puntúa Promesa, Curiosidad y Disruptividad de 0 a 2 (ver claude/hooks-brc.md, sección 0). Solo se renderiza con ≥ 5/6 y ninguna a 0; se apunta en el guion como `"pcd": "P2 C2 D1"`. La D tiene que estar también en el ángulo (contrario, enemigo, comparación), no solo en la animación.
+
+## Formatos de elegir en ugc (19-nov)
+- Tier list: `top: "tier"` (cat, items [nombre, veredicto, icono opcional], colors). Ejemplo: scripts/2026-11-23-tierlist-resenas.json.
+- A, B o C: `top: "tier"` con `labels` [["A","#9aa0ff"],["B",…],["C",…]], veredictos vacíos, `win` (0-2) y `win_word` (palabra dicha que dispara el sello GANA). Ejemplo: scripts/2026-11-22-abc-ia-tareas.json.
+- Mito o verdad: `top: "myth"` con `n`, `text`, `verdict` (MITO/VERDAD), `why`; la palabra MITO/VERDAD en la voz dispara el sello. Ejemplo: scripts/2026-11-22-mito-verdad-maps.json.
+- Backlog y calendario: claude/backlog-formatos-seo-local.md (proyecto de claude.ai).
