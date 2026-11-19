@@ -242,7 +242,7 @@ page = f'''<!doctype html>
 @font-face{{font-family:"BRC Mono";src:url("assets/fonts/jbmono.woff2") format("woff2");}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body,#root{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
-#layer{{z-index:1}}
+#layer{{z-index:10;position:absolute;inset:0}}
 #hk{{position:absolute;left:0;right:0;top:120px;text-align:center;z-index:50}}
 .hk1{{font:700 86px/1 "BRC Inter";letter-spacing:-.03em;color:{INK}}}
 .hk2{{margin-top:18px;font:700 62px/1.12 "BRC Inter";color:{INK};letter-spacing:-.01em;padding:0 70px}}
@@ -267,7 +267,7 @@ html,body,#root{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
 {outer}
-<div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
+<div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="99" data-layout-allow-overflow data-layout-allow-overlap>
   {"".join(ov)}
 </div>
 <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
