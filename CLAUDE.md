@@ -197,3 +197,13 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - A, B o C: `top: "tier"` con `labels` [["A","#9aa0ff"],["B",…],["C",…]], veredictos vacíos, `win` (0-2) y `win_word` (palabra dicha que dispara el sello GANA). Ejemplo: scripts/2026-11-22-abc-ia-tareas.json.
 - Mito o verdad: `top: "myth"` con `n`, `text`, `verdict` (MITO/VERDAD), `why`; la palabra MITO/VERDAD en la voz dispara el sello. Ejemplo: scripts/2026-11-22-mito-verdad-maps.json.
 - Backlog y calendario: claude/backlog-formatos-seo-local.md (proyecto de claude.ai).
+
+## Formato film: clip 3D a pantalla completa, sin robots (19-nov, Jose)
+- `engine/film.py scripts/<guion>.json` (`"type": "film"`; el workflow lo detecta). Voz del locutor, fondo blanco roto #F7F6F3, texto carbón #1C1D21 (Inter 700), palabra `hero` en serif itálica roja #D7263D, latón #B8862B de apoyo. Sin morado.
+- `clips`: tramos del vídeo 3D en `engine/assets/clips/` (vertical 1080x1920, sin audio, ~6–7 s cada uno). Cada línea dice su `seg`; líneas seguidas con el mismo tramo siguen el mismo vídeo, y al cambiar hay corte duro. Que ningún grupo dure más que su clip.
+- Extras por línea: `order` (fichas que se encienden cuando la voz dice el número), `repo` {name, stars, lic}, `toy` (sello JUGUETE) + `photo` (polaroid con la foto de referencia), `chip`, `cta` (tarjeta roja "COMENTA PALABRA"). El gancho va en `hook.text`/`hook.sub` y se lee en el frame 0.
+- Los clips 3D salen de la skill Teardown: `teardown/<sim>/main.js` → `node ~/.claude/skills/teardown/sims/build.mjs ./teardown/<sim>` → `CHROMIUM=/usr/bin/google-chrome CHROMIUM_EXTRA="--use-angle=swiftshader --enable-unsafe-swiftshader" node ~/.claude/skills/teardown/sims/capture.mjs <sim> --size 540x960 --dpr 2 --fps 30 --out x.mp4` (pásale el NOMBRE, no la ruta .html; en este contenedor es SwiftShader, ~1,2 s por fotograma). `CHROMIUM_EXTRA` es un parche local en `paths.mjs` de la skill. Luego se corta en tramos con ffmpeg (`-an`).
+- Ejemplo: `scripts/2026-11-25-teardown-radial.json` (motor radial de 9 cilindros, `teardown/radial9`).
+
+## Skills instaladas (19-nov)
+- `tools/install-skills.sh` clona y enlaza en `~/.claude/skills`: teardown, blender-skills, text-to-cad, archify, impeccable (y hace npm install donde hace falta). Revisadas: MIT/Apache-2.0, sin llamadas de red salvo localhost. Las tareas programadas que hagan un vídeo de skill lo ejecutan primero.

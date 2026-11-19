@@ -1,0 +1,22 @@
+{
+  "type": "film",
+  "rev": "radial-3",
+  "keyword": "RADIAL",
+  "pcd": "P2 C2 D2",
+  "clips": {"open": "radial-open.mp4", "front": "radial-front.mp4", "cut": "radial-cut.mp4", "explode": "radial-explode.mp4", "hero": "radial-hero.mp4"},
+  "hook": {"text": "UNA FOTO A CLAUDE…", "sub": "…y me devolvió <em>esto</em>"},
+  "lines": [
+    {"seg": "open", "text": "Le pasé a Claude la foto de un motor de avión… y me devolvió esto."},
+    {"seg": "hero", "text": "Guarda el vídeo: la skill se llama Teardown.", "hero": "Teardown",
+     "repo": {"name": "elvarofficial/teardown", "stars": "3,8k", "lic": "MIT"}},
+    {"seg": "front", "text": "Sin foto te saca un juguete. Con una foto de referencia, te saca la máquina de verdad.", "hero": "verdad",
+     "toy": true, "photo": "radial-ref.jpg"},
+    {"seg": "open", "text": "Le preguntas cómo funciona una máquina y te la construye en 3D, en una página que va sin internet.", "hero": "3D"},
+    {"seg": "cut", "text": "Le quitas las paredes y ves cada pieza moviéndose por dentro.", "hero": "dentro"},
+    {"seg": "explode", "text": "La desmontas pieza a pieza y se vuelve a montar.", "hero": "desmontas"},
+    {"seg": "hero", "text": "Y te graba el vídeo, como este.", "hero": "vídeo"},
+    {"seg": "front", "text": "Es gratis, de código abierto, y la usas desde Claude Code.", "hero": "gratis",
+     "chip": "GRATIS · CÓDIGO ABIERTO · CLAUDE CODE"},
+    {"seg": "cut", "text": "Sígueme y comenta RADIAL y te paso el enlace y el prompt exacto que usé.", "hero": "RADIAL", "cta": "RADIAL"}
+  ]
+}
