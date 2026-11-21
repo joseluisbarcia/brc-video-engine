@@ -697,6 +697,34 @@ def top_scene(i, L):
                 else:
                     j(f'tl.to("#{sid}b{k}",{{opacity:0.3,scale:0.92,duration:0.25}},{tw:.3f});')
             place(pluck(523), tw, 0.4)
+    elif kind == "podium":      # worst → best on a podium: 3rd (right) rises first, then 2nd (left), the winner (centre) last
+        items = d.get("items", []); cols = d.get("colors", ["#444"] * 3)
+        PL = [(3, 760, 220, MAL), (2, 60, 320, "#E8B23A"), (1, 410, 370, GOOD)]   # (place, x, height, verdict colour) for item 0, 1, 2
+        cells = ""
+        for k, (pl, x, h, vc) in enumerate(PL):
+            it = items[k] if k < len(items) else None
+            col = cols[k] if k < len(cols) else "#444"
+            cells += (f'<div class="pdo" style="left:{x}px;height:{h}px"><span>{pl}</span></div>'
+                      f'<div class="pdb" id="{sid}b{k}" style="left:{x}px;height:{h}px;background:{col}"><span>{pl}º</span></div>')
+            if it:
+                cells += (f'<div class="pdi" id="{sid}n{k}" style="left:{x}px;bottom:{h + 64}px">'
+                          f'<div class="pdc" style="background:{col}">{e(it[2] if len(it) > 2 else it[0][0])}</div>'
+                          f'<div class="pdn">{e(it[0])}</div><div class="pdv" style="color:{vc}">{e(it[1])}</div></div>')
+        tops.append(f'<div id="{sid}" class="ts pod"><div class="pdt" id="{sid}c">{e(d.get("cat", ""))}</div><div class="pds">{cells}</div></div>')
+        j(f'tl.set("#{sid}c",{{opacity:1}},0);' if i == 0 else f'tl.fromTo("#{sid}c",{{y:-30,opacity:0}},{{y:0,opacity:1,duration:0.25,ease:"back.out(2)"}},{st:.3f});')
+        low = [w.strip("¿?¡!.,:;").lower() for w in L.get("_tx", L["text"]).split()]
+        WT = L.get("_wt", L["wt"])
+        for k, it in enumerate(items):
+            key = it[0].split()[0].lower()
+            at = WT[low.index(key)] if key in low else st + 0.4 + k * 0.9
+            j(f'tl.fromTo("#{sid}b{k}",{{scaleY:0}},{{scaleY:1,duration:0.35,ease:"back.out(1.6)"}},{at - 0.12:.3f});')
+            j(f'tl.fromTo("#{sid}n{k}",{{y:-260,opacity:0}},{{y:0,opacity:1,duration:0.4,ease:"bounce.out"}},{at + 0.05:.3f});')
+            place(pluck((262, 330, 392)[k]), at - 0.1, 0.32)
+            pose("G", ["señalar", "arriba", "dos_manos"][k % 3] if L["who"] == "bueno" else "señalar", at - 0.12, 0.2)
+            if k == 2:
+                j(f'tl.to("#{sid}b{k}",{{boxShadow:"0 0 0 12px {GOOD}66, 0 0 60px {GOOD}",duration:0.3,yoyo:true,repeat:3}},{at + 0.4:.3f});')
+                j(f'tl.fromTo("#{sid}n{k}",{{scale:1}},{{scale:1.08,duration:0.3,yoyo:true,repeat:3,ease:"sine.inOut"}},{at + 0.45:.3f});')
+                place(pluck(523), at + 0.4, 0.35)
     elif kind == "myth":        # statement card + MITO / VERDAD stamp
         ver = d.get("verdict", "MITO").upper(); vc = MAL if ver == "MITO" else GOOD
         tops.append(f'<div id="{sid}" class="ts my"><div class="myn">{e(d.get("n", ""))}</div><div class="myc" id="{sid}c">«{e(d.get("text", ""))}»</div>'
@@ -788,6 +816,12 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .pl{{margin:2px 0}} .pl b{{color:#E8B23A}} .pl i{{font-style:normal;color:{ACC}}}
 .shot{{position:absolute;right:30px;bottom:34px;display:flex;align-items:center;gap:16px;background:#FFD23F;color:{INK};border:6px solid {INK};border-radius:24px;padding:14px 26px;font:400 58px "BRC Display";transform-origin:50% 50%}}
 .flash{{position:absolute;inset:0;background:#fff;opacity:0}}
+.pod{{padding:0}} .pdt{{position:absolute;left:0;right:0;top:34px;text-align:center;font:400 96px/1 "BRC Display";color:#fff;text-transform:uppercase;opacity:0}}
+.pds{{position:absolute;left:0;right:0;bottom:0;height:860px}}
+.pdo{{position:absolute;bottom:40px;width:300px;border:5px dashed #ffffff33;border-bottom:none;border-radius:22px 22px 0 0;display:grid;place-items:center}} .pdo span{{font:400 90px "BRC Display";color:#ffffff22}}
+.pdb{{position:absolute;bottom:40px;width:300px;border-radius:22px 22px 0 0;transform-origin:50% 100%;transform:scaleY(0);display:grid;place-items:center}} .pdb span{{font:400 110px "BRC Display";color:#ffffffdd}}
+.pdi{{position:absolute;width:300px;text-align:center;opacity:0}} .pdc{{width:130px;height:130px;margin:0 auto 10px;border-radius:30px;display:grid;place-items:center;font:400 64px "BRC Display";color:#fff;box-shadow:0 8px 0 #0006}}
+.pdn{{font:700 44px/1.05 "BRC Inter",sans-serif;color:#fff}} .pdv{{font:400 46px/1.05 "BRC Display";text-transform:uppercase;margin-top:6px}}
 .tier{{justify-content:space-between;padding:40px 26px 60px}}
 .trow{{display:flex;gap:26px;justify-content:center}} .tsl{{display:flex;flex-direction:column;align-items:center;gap:14px}}
 .tlb{{font:400 58px "BRC Display";letter-spacing:.02em}}

@@ -1,0 +1,165 @@
+{
+ "type": "ugc",
+ "rev": "podio-1",
+ "keyword": "NEGOCIO",
+ "format": "plantilla-21nov · podio",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "tareas reales de un negocio; quién gana en cada una; el malo y 'la que uso yo'"
+ },
+ "sources": [
+  "NotebookLM responde solo con tus documentos y cita dónde lo dice (Google)",
+  "Gemini gratis con Nano Banana (ver tierlist-gratis)",
+  "Veredictos de tono y resumen: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Tres tareas de tu negocio y qué IA usar en cada una. De peor a mejor.",
+   "hero": "IA",
+   "top": "podium",
+   "data": {
+    "cat": "IA para tu negocio",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y al final te digo la que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 560
+  },
+  {
+   "who": "bueno",
+   "text": "Contestar a un cliente enfadado. Copilot, correcto. Gemini, bien. Claude, el que mejor suena a persona.",
+   "hero": "Claude,",
+   "top": "podium",
+   "data": {
+    "cat": "Cliente enfadado",
+    "items": [
+     [
+      "Copilot",
+      "correcto",
+      "Co"
+     ],
+     [
+      "Gemini",
+      "bien",
+      "Ge"
+     ],
+     [
+      "Claude",
+      "humano",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#0f6cbd",
+     "#4285F4",
+     "#d97757"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Suena a persona? Pues yo sueno a tostadora.",
+   "hero": "tostadora.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Resumir un PDF de cincuenta páginas. ChatGPT, bien. Claude, mejor. NotebookLM, la de Google para estudiar documentos: te dice dónde lo pone.",
+   "hero": "NotebookLM,",
+   "top": "podium",
+   "data": {
+    "cat": "Resumir un PDF",
+    "items": [
+     [
+      "ChatGPT",
+      "bien",
+      "GPT"
+     ],
+     [
+      "Claude",
+      "mejor",
+      "Cl"
+     ],
+     [
+      "NotebookLM",
+      "cita la página",
+      "NB"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#d97757",
+     "#4285F4"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "La imagen para un post. ChatGPT, lento. Copilot, vale. Gemini, con Nano Banana, la mejor gratis.",
+   "hero": "Gemini,",
+   "top": "podium",
+   "data": {
+    "cat": "Imagen para un post",
+    "items": [
+     [
+      "ChatGPT",
+      "lento",
+      "GPT"
+     ],
+     [
+      "Copilot",
+      "vale",
+      "Co"
+     ],
+     [
+      "Gemini",
+      "la mejor",
+      "Ge"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#0f6cbd",
+     "#4285F4"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y cuál hace mi trabajo? Ah, que es este.",
+   "hero": "este.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: Claude para escribir, NotebookLM para leer y Gemini para imágenes. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "CLAUDE · NOTEBOOKLM · GEMINI",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta NEGOCIO y te mando la chuleta. Venga, humano.",
+   "hero": "NEGOCIO",
+   "top": "cta"
+  }
+ ]
+}
