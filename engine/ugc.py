@@ -617,9 +617,9 @@ for i, L in enumerate(lines):
 # ------------------------------------------------------------------ oblique stomp stamp ("stamp" on a line; on line 0 it reads at frame 0)
 for i, L in enumerate(lines):
     if not L.get("stamp"): continue
-    bigs.append(f'<div class="stx" id="sx{i}">{e(L["stamp"])}</div>')
+    bigs.append(f'<div class="stx" id="sx{i}" style="top:{int(L.get("stamp_top", 690))}px">{e(L["stamp"])}</div>')
     t0 = 0 if i == 0 else L["start"] - 0.05
-    j(f'tl.fromTo("#sx{i}",{{opacity:1,scale:1.35,rotation:-4}},{{opacity:1,scale:1,rotation:-11,duration:0.14,ease:"power4.in"}},{t0:.3f});')
+    j(f'tl.fromTo("#sx{i}",{{opacity:1,scale:1.35,rotation:-4}},{{opacity:1,scale:1,rotation:-11,duration:0.14,ease:"power4.in",immediateRender:{"true" if i == 0 else "false"}}},{t0:.3f});')
     j(f'tl.fromTo("#root",{{y:0}},{{y:8,duration:0.04,yoyo:true,repeat:1}},{t0 + 0.14:.3f});')
     place(thud() if "thud" in globals() else pluck(140), t0 + 0.14, 0.6)
     j(f'tl.to("#sx{i}",{{opacity:0,scale:0.9,duration:0.15}},{L["end"] - 0.15:.3f});')
