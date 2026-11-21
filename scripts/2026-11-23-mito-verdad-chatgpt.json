@@ -1,0 +1,109 @@
+{
+ "type": "ugc",
+ "keyword": "DATOS",
+ "pcd": "P2 C2 D1",
+ "hook_formula": "8 número con favorito (la quinta, la de tus datos)",
+ "format": "mito-verdad",
+ "serie": "ia-basica",
+ "sources": [
+  "help.openai.com/en/articles/9275245 (ChatGPT Free Tier FAQ, 20-nov-2026): Free = search the web, upload images or files, create images; unlimited everyday text chats subject to abuse-prevention safeguards; file uploads and image generation have separate usage limits",
+  "help.openai.com/en/articles/5722486 (How your data is used to improve model performance): ChatGPT improves by further training on conversations unless you opt out; opt out via Data Controls; business offerings (Team/Business, Enterprise, API) not used to train"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Cinco cosas que crees de ChatGPT. Y la quinta va de lo que le cuentas.",
+   "hero": "ChatGPT.",
+   "top": "question",
+   "data": {
+    "text": "¿MITO O VERDAD?",
+    "sub": "ChatGPT · 5 frases"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Lo que le cuento es privado. Siguiente.",
+   "hero": "privado.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Si no pagas, ChatGPT no busca en internet. Mito. La versión gratis también busca en la web.",
+   "hero": "Mito.",
+   "top": "myth",
+   "data": {
+    "n": "1 / 5",
+    "text": "Gratis no busca en internet",
+    "verdict": "MITO",
+    "why": "OpenAI: el plan gratis también busca en la web"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Gratis puedes chatear por texto sin límite. Verdad. Lo que tiene límite son los archivos y las imágenes.",
+   "hero": "Verdad.",
+   "top": "myth",
+   "data": {
+    "n": "2 / 5",
+    "text": "Gratis chateas sin límite",
+    "verdict": "VERDAD",
+    "why": "Texto sin límite; archivos e imágenes, con límite"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Para pasarle un PDF tienes que pagar. Mito. Gratis puedes subir archivos, con un límite al día.",
+   "hero": "Mito.",
+   "top": "myth",
+   "data": {
+    "n": "3 / 5",
+    "text": "Para pasarle un PDF hay que pagar",
+    "verdict": "MITO",
+    "why": "Gratis también subes archivos, con límite"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y la quinta qué? ¿Me espían o no?",
+   "hero": "espían",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Con la cuenta de empresa también entrenan con tus chats. Mito. OpenAI no entrena con sus planes de empresa.",
+   "hero": "Mito.",
+   "top": "myth",
+   "data": {
+    "n": "4 / 5",
+    "text": "Con la cuenta de empresa también entrenan",
+    "verdict": "MITO",
+    "why": "OpenAI: los planes de empresa no se usan para entrenar"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y la que más te afecta: en tu cuenta personal, lo que le cuentas puede servir para entrenarlo. Verdad. Salvo que lo desactives en Controles de datos.",
+   "hero": "Verdad.",
+   "top": "myth",
+   "data": {
+    "n": "5 / 5",
+    "text": "Lo que le cuentas puede entrenarlo",
+    "verdict": "VERDAD",
+    "why": "Salvo que lo desactives en Ajustes · Controles de datos"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Sígueme y comenta DATOS y te mando cómo desactivarlo, paso a paso. Venga, humano.",
+   "hero": "DATOS",
+   "top": "cta"
+  }
+ ]
+}
