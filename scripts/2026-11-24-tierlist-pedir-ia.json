@@ -1,0 +1,124 @@
+{
+ "type": "ugc",
+ "keyword": "PLANTILLA",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: respuestas mejores de la IA; C: ¿en qué nivel estás tú?; D: el malo defiende el 'hazme un post' y la IA como empleado nuevo"
+ },
+ "hook_formula": "Tier list de peor a mejor + ¿en cuál estás tú?",
+ "format": "tier",
+ "serie": "ia-basica",
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "sources": [
+  "help.openai.com/en/articles/6654000 (ser específico con contexto, resultado, longitud, formato y estilo; ejemplos del formato; decir qué hacer en vez de qué no hacer)",
+  "platform.claude.com/docs/en/build-with-claude/prompt-engineering (dar contexto y el porqué; ejemplos; 'empleado nuevo brillante sin contexto'; prueba del compañero)"
+ ],
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Cómo le pides las cosas a ChatGPT, de peor a mejor. ¿En cuál estás tú?",
+   "hero": "peor",
+   "top": "tier",
+   "data": {
+    "cat": "Pedirle cosas a la IA",
+    "items": []
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo le pongo hazme un post y a correr.",
+   "hero": "post",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Lo que pides: hazme un post, malo. Un post para mi panadería, bueno. Tres frases, tono cercano, para clientes del barrio, excelente.",
+   "hero": "Tres",
+   "top": "tier",
+   "data": {
+    "cat": "Lo que pides",
+    "items": [
+      ["Hazme un post", "genérico", "?"],
+      ["Para mi panadería", "mejor", "Pa"],
+      ["Largo, tono y público", "al detalle", "3F"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y para qué tanto rollo, si es una máquina?",
+   "hero": "máquina?",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Porque es como un empleado nuevo: no sabe nada de ti. Contexto: nada, malo. Quién eres, bueno. Quién eres y para qué lo quieres, excelente.",
+   "hero": "empleado",
+   "top": "tier",
+   "data": {
+    "cat": "El contexto",
+    "items": [
+      ["Nada", "adivina", "0"],
+      ["Quién eres", "algo", "Yo"],
+      ["Y para qué", "completo", "OK"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Ejemplos: ninguno, malo. Algo tipo lo de siempre, bueno. Pegarle uno que te guste, excelente.",
+   "hero": "Pegarle",
+   "top": "tier",
+   "data": {
+    "cat": "Ejemplos",
+    "items": [
+      ["Ninguno", "a ciegas", "0"],
+      ["Algo tipo…", "vago", "~"],
+      ["Pegar uno", "que te guste", "Ej"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y si no te gusta: repetir lo mismo, malo. Decirle lo que no quieres, bueno. Decirle qué hacer en su lugar, excelente.",
+   "hero": "hacer",
+   "top": "tier",
+   "data": {
+    "cat": "Si no te gusta",
+    "items": [
+      ["Repetir lo mismo", "nada cambia", "↻"],
+      ["Lo que no quieres", "a medias", "No"],
+      ["Qué hacer", "en su lugar", "Sí"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Truco final: si un compañero no entendería tu mensaje, la IA tampoco.",
+   "hero": "compañero",
+   "top": "question",
+   "data": {
+    "text": "¿LO ENTENDERÍA UN COMPAÑERO?",
+    "sub": "si no, la IA tampoco"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Sígueme y comenta PLANTILLA y te mando la plantilla para pedirle cualquier cosa. Venga, humano.",
+   "hero": "PLANTILLA",
+   "top": "cta"
+  }
+ ]
+}
