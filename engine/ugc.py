@@ -649,10 +649,20 @@ def top_scene(i, L):
         j(f'tl.fromTo("#{sid}q",{{x:-8}},{{x:8,duration:0.05,yoyo:true,repeat:{int((en - st) / 0.05)},ease:"steps(1)"}},{st:.3f});')
     elif kind == "lint":
         items = d.get("items", [])
-        rows = "".join(f'<div class="li" id="{sid}i{k}"><span class="bx" id="{sid}x{k}">✓</span>{e(it)}</div>' for k, it in enumerate(items))
-        tops.append(f'<div id="{sid}" class="ts"><div class="lt">{e(d.get("title", "REVISIÓN AUTOMÁTICA"))}</div>{rows}</div>')
+        mark = d.get("mark", "✓")   # "+2" for a scoring checklist
+        rows = "".join(f'<div class="li" id="{sid}i{k}"><span class="bx" id="{sid}x{k}"{" style=font-size:38px" if len(mark) > 1 else ""}>{e(mark)}</span>{e(it)}</div>' for k, it in enumerate(items))
+        sc = d.get("score")   # {"step": 2, "max": 10}: a running total next to the title
+        sch = (f'<div class="lsc"><span id="{sid}sc">0</span><small>/{sc.get("max", 10)}</small></div>' if sc else "")
+        tops.append(f'<div id="{sid}" class="ts"><div class="lt">{e(d.get("title", "REVISIÓN AUTOMÁTICA"))}</div>{sch}{rows}</div>')
+        low = [w.strip("¿?¡!.,:;«»").lower() for w in L.get("_tx", L["text"]).split()]
+        WT = L.get("_wt", L["wt"]); keys = d.get("keys") or []
         for k in range(len(items)):
             at = st + 0.2 + k * (en - st - 0.5) / max(1, len(items))
+            if k < len(keys) and keys[k].lower() in low: at = WT[low.index(keys[k].lower())] - 0.1   # appears as the voice says it
+            if sc:
+                j(f'(function(){{const o={{v:{k * sc.get("step", 2)}}};tl.to(o,{{v:{(k + 1) * sc.get("step", 2)},duration:0.3,ease:"none",onUpdate:()=>{{document.getElementById("{sid}sc").textContent=Math.round(o.v)}},immediateRender:false}},{at + 0.2:.3f});}})();')
+                j(f'tl.fromTo("#{sid}sc",{{scale:1}},{{scale:1.35,duration:0.12,yoyo:true,repeat:1}},{at + 0.2:.3f});')
+                place(pluck((262, 294, 330, 392, 440)[k % 5]), at + 0.2, 0.3)
             j(f'tl.fromTo("#{sid}i{k}",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:0.25,ease:"expo.out"}},{at:.3f});')
             j(f'tl.fromTo("#{sid}x{k}",{{scale:0,backgroundColor:"#333"}},{{scale:1,backgroundColor:"{GOOD}",duration:0.3,ease:"back.out(3)"}},{at + 0.2:.3f});')
     elif kind == "cta":
@@ -804,6 +814,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .pct{{position:absolute;right:-150px;bottom:20px;font:400 70px "BRC Display";color:{ACC}}}
 .sec .lock{{margin-bottom:30px}} .sec .q{{font:400 110px/1 "BRC Display";color:{MAL};text-align:center;width:900px}}
 .lt{{font:700 34px "BRC Mono";color:#888;letter-spacing:.1em;margin-bottom:34px}}
+.lsc{{position:absolute;top:34px;right:44px;font:700 96px "BRC Display";color:{GOOD};line-height:1}} .lsc small{{font-size:48px;color:#888;margin-left:6px}}
 .li{{display:flex;align-items:center;gap:26px;width:820px;font:700 52px "BRC Inter";margin:16px 0;opacity:0}}
 .bx{{width:70px;height:70px;border-radius:18px;display:grid;place-items:center;font:700 46px "BRC Inter";color:#fff}}
 .cta .cmt{{display:flex;gap:26px;align-items:center;background:#fff;color:{INK};border-radius:34px;padding:26px 40px;border:5px solid {INK}}}

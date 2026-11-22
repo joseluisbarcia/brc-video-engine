@@ -1,0 +1,105 @@
+{
+ "type": "ugc",
+ "keyword": "NOTA",
+ "pcd": "P2 C2 D1",
+ "pcd_nota": "Guarda esto + nota concreta de tu ficha (P2); ¿qué nota saco? (C2); el malo se pone un 10 sin abrirla y el nombre con añadidos va contra las normas (D1)",
+ "hook_formula": "Guarda esto + autoevaluación (puntúa la tuya)",
+ "format": "puntua-la-tuya (question + lint con nota)",
+ "serie": "seo-local · fuera de la numeración de Maps desde cero (el ep. 1 sale el 25-nov)",
+ "sources": [
+  "support.google.com/business/answer/7091 (información completa: tipo de empresa, horario incluido el especial; responder a reseñas; añadir fotos y vídeos)",
+  "support.google.com/business/answer/3038177 (nombre real sin información innecesaria; categorías: 'esta empresa ES', no 'TIENE'; horario habitual y especial)",
+  "Opinión de BRC: el umbral 'menos de seis, tienes deberes'"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Guarda esto: puntúa tu ficha de Google del cero al diez.",
+   "hero": "diez.",
+   "top": "question",
+   "data": {
+    "text": "¿QUÉ NOTA SACA TU FICHA?",
+    "sub": "5 preguntas · 2 puntos cada una"
+   },
+   "stamp": "GUARDA ESTO"
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Un diez. No la he abierto nunca, pero un diez.",
+   "hero": "diez.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Ya veremos. Cinco preguntas: cada sí suma dos puntos.",
+   "hero": "dos",
+   "top": "lint",
+   "data": {
+    "title": "TU FICHA DE GOOGLE",
+    "mark": "+2",
+    "score": {"step": 2, "max": 10},
+    "keys": ["categoría", "nombre", "horario", "fotos", "reseñas"],
+    "items": [
+     "Categoría: lo que ERES",
+     "Nombre real, sin añadidos",
+     "Horario y festivos",
+     "Fotos y vídeos reales",
+     "Respondes a las reseñas"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Una: la categoría. Google pide la que dice lo que tu negocio es, no lo que tiene.",
+   "hero": "categoría.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Dos: el nombre. El real, sin servicios ni eslóganes añadidos.",
+   "hero": "nombre.",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y si le pongo fontanero barato al nombre? Más visitas, ¿no?",
+   "hero": "barato",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "No: va contra sus normas y te la pueden suspender. Tres: el horario, festivos incluidos.",
+   "hero": "horario,",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Cuatro: fotos y vídeos de tu trabajo. ¿Y la cinco? Respondes a tus reseñas.",
+   "hero": "reseñas.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Menos de seis, tienes deberes. ¿Cuánto has sacado tú?",
+   "hero": "seis,",
+   "top": "question",
+   "data": {
+    "text": "¿CUÁNTO HAS SACADO?",
+    "sub": "Menos de 6 = deberes (opinión de BRC)"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Sígueme y comenta NOTA y te mando la hoja para puntuar tu ficha. Venga, humano.",
+   "hero": "NOTA",
+   "top": "cta"
+  }
+ ]
+}
