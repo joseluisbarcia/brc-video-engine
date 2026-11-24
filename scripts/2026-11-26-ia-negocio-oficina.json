@@ -1,0 +1,166 @@
+{
+ "type": "ugc",
+ "rev": "podio-2",
+ "keyword": "OFICINA",
+ "format": "plantilla-21nov · podio",
+ "hook_formula": "7 · tier/podio de peor a mejor (variante tareas que te comen la tarde)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "tres tareas de oficina con dolor (te comen la tarde); quién gana en cada una; 'la que uso yo' y el malo"
+ },
+ "sources": [
+  "DeepL traduce archivos Word y PDF manteniendo el formato (deepl.com/features/document-translation)",
+  "Claude crea hojas de Excel con fórmulas (claude.com/blog/create-files; support.claude.com 12111783)",
+  "Puestos y veredictos: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Tres tareas de oficina que te comen la tarde, y qué IA usar en cada una.",
+   "hero": "IA",
+   "top": "podium",
+   "data": {
+    "cat": "IA para tu negocio (2)",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo la que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 560
+  },
+  {
+   "who": "bueno",
+   "text": "Traducir un documento a otro idioma. Google Traductor, literal. ChatGPT, bien. DeepL, el traductor alemán: te devuelve el Word con su formato.",
+   "hero": "DeepL,",
+   "top": "podium",
+   "data": {
+    "cat": "Traducir un documento",
+    "items": [
+     [
+      "Google Traductor",
+      "literal",
+      "GT"
+     ],
+     [
+      "ChatGPT",
+      "bien",
+      "GPT"
+     ],
+     [
+      "DeepL",
+      "mismo formato",
+      "DL"
+     ]
+    ],
+    "colors": [
+     "#4285F4",
+     "#10a37f",
+     "#0f2b46"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Traducir? Yo solo hablo binario.",
+   "hero": "binario.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Hacer un presupuesto. Gemini, correcto. ChatGPT, bien. Claude: te lo devuelve en Excel, con las fórmulas puestas.",
+   "hero": "Claude:",
+   "top": "podium",
+   "data": {
+    "cat": "Hacer un presupuesto",
+    "items": [
+     [
+      "Gemini",
+      "correcto",
+      "Ge"
+     ],
+     [
+      "ChatGPT",
+      "bien",
+      "GPT"
+     ],
+     [
+      "Claude",
+      "Excel con fórmulas",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#4285F4",
+     "#10a37f",
+     "#d97757"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Pasar tickets a una tabla. Copilot, vale. Gemini, bien. ChatGPT: le haces una foto y te lo ordena por columnas.",
+   "hero": "ChatGPT:",
+   "top": "podium",
+   "data": {
+    "cat": "Tickets a una tabla",
+    "items": [
+     [
+      "Copilot",
+      "vale",
+      "Co"
+     ],
+     [
+      "Gemini",
+      "bien",
+      "Ge"
+     ],
+     [
+      "ChatGPT",
+      "foto y columnas",
+      "GPT"
+     ]
+    ],
+    "colors": [
+     "#0f6cbd",
+     "#4285F4",
+     "#10a37f"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Yo los tickets los tiro. Así me va.",
+   "hero": "tiro.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: DeepL para traducir, Claude para presupuestos y ChatGPT para los tickets. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "DEEPL · CLAUDE · CHATGPT",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta OFICINA y te mando la chuleta. Venga, humano.",
+   "hero": "OFICINA",
+   "top": "cta"
+  }
+ ]
+}
