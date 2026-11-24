@@ -1,0 +1,120 @@
+{
+ "type": "ugc",
+ "rev": "top3-1",
+ "keyword": "TOP",
+ "format": "plantilla-21nov · tier",
+ "serie": "seo-local · Maps desde cero 2",
+ "hook_formula": "Tema llano + de peor a mejor + 'lo que miro yo primero' (plantilla 21-nov)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: dónde tienes que salir en Maps; C: qué miro yo primero; D: el cuarto puesto ya no se ve sin pulsar + el malo"
+ },
+ "sources": [
+  "support.google.com/business/answer/7091 (relevancia, distancia y prominencia; el número de reseñas y la nota cuentan para el ranking local; no se puede pagar por mejor posición)",
+  "support.google.com/business/answer/9918094 (Rendimiento del Perfil de Empresa: llamadas, cómo llegar, clics en la web)",
+  "Observado en la búsqueda de Google: el bloque del mapa enseña 3 negocios y el resto sale al pulsar 'Más sitios' (puede variar según búsqueda y dispositivo)",
+  "Orden de peor a mejor en cada tramo: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Tu negocio en Google Maps: del peor puesto al top tres.",
+   "hero": "top",
+   "top": "tier",
+   "data": {
+    "cat": "El top 3 de Maps",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y al final te digo lo que miro yo primero.",
+   "hero": "yo",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Dónde sales. Décimo: hay que bajar mucho. Cuarto: en el buscador, solo si pulsan más sitios. Top tres: sales en el mapa sin pulsar nada.",
+   "hero": "Top",
+   "top": "tier",
+   "data": {
+    "cat": "Dónde sales",
+    "items": [
+     ["Décimo", "hay que bajar", "10"],
+     ["Cuarto", "pulsar más", "4"],
+     ["Top 3", "sin pulsar nada", "3"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Top tres? Yo no salgo ni en las fotos de familia.",
+   "hero": "familia.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Qué ve el cliente. Solo el nombre: poco. Nota y reseñas: bien. Fotos y horario además: lo mejor. Y Google dice que reseñas y nota cuentan para salir.",
+   "hero": "Fotos",
+   "top": "tier",
+   "data": {
+    "cat": "Qué ve el cliente",
+    "items": [
+     ["Solo el nombre", "poco", "Aa"],
+     ["Nota y reseñas", "bien", "4,8"],
+     ["Fotos y horario", "lo mejor", "Ft"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Qué hace después. Ir a tu web: un paso más. Cómo llegar: bien. Llamarte: lo mejor. Y Google te cuenta las llamadas en Rendimiento.",
+   "hero": "Llamarte:",
+   "top": "tier",
+   "data": {
+    "cat": "Qué hace después",
+    "items": [
+     ["Web", "un paso más", "W"],
+     ["Cómo llegar", "bien", "GO"],
+     ["Llamarte", "lo mejor", "TEL"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Llamadas? Yo dejo que salte el buzón.",
+   "hero": "buzón.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: buscarme en el top tres, cuidar las reseñas y mirar las llamadas. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "TOP 3 · RESEÑAS · LLAMADAS",
+    "sub": "lo que miro yo primero"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta TOP y te mando la chuleta. Venga, humano.",
+   "hero": "TOP",
+   "top": "cta"
+  }
+ ]
+}
