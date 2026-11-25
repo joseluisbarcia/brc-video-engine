@@ -69,7 +69,10 @@ def main(path):
         lb = cfg["library"]
         q = urllib.parse.urlencode({k: v for k, v in lb.get("query", {}).items()})
         req = urllib.request.Request(f"{API}/shared-voices?{q}", headers={"xi-api-key": KEY})
-        voices = json.loads(urllib.request.urlopen(req, timeout=60).read()).get("voices", [])
+        try:
+            voices = json.loads(urllib.request.urlopen(req, timeout=60).read()).get("voices", [])
+        except urllib.error.HTTPError as e:
+            print("BIBLIOTECA no accesible con esta clave:", e.code, e.read()[:300]); voices = []
         acc = [a.lower() for a in lb.get("accents", [])]
         ok = [v for v in voices if not acc or any(a in (v.get("accent") or "").lower() for a in acc)]
         ok.sort(key=lambda v: -(v.get("cloned_by_count") or 0))
