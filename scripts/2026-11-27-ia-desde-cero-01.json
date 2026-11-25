@@ -12,7 +12,7 @@
  ],
  "keyword": "PIEZAS",
  "domain": "brcstudio.es",
- "rev": 1,
+ "rev": 2,
  "beats": [
   {
    "text": "Todo el mundo usa *ChatGPT*, pero casi nadie sabe qué es un *prompt*.",
@@ -117,7 +117,7 @@
    "gap": 0.25,
    "vis": {
     "kind": "window",
-    "cps": 34,
+    "cps": 48,
     "reply": "good",
     "parts": [
      [
@@ -136,7 +136,8 @@
       "TONO",
       "cercano y breve."
      ]
-    ]
+    ],
+    "sticker": "ÚTIL"
    }
   },
   {

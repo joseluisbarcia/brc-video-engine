@@ -355,7 +355,7 @@ def V_window(G):
         if v.get("sticker"):
             ts = key_t(Bn, v.get("sticker_at", v["sticker"].lower())) if len(G["beats"]) > 1 else tr + 0.6
             col = GREEN if good else RED
-            rh += f'<div class="sticker big" id="{gid}stk" style="background:{col};left:560px;top:{820 if good else 760}px">{e(v["sticker"])}</div>'
+            rh += f'<div class="sticker big" id="{gid}stk" style="background:{col};left:560px;top:{470 if good else 330}px">{e(v["sticker"])}</div>'
             fr(f"#{gid}stk", ts, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -7}, 0.32, "power4.in")
             sfx("thud", ts + 0.25, 0.5); sfx("click", ts + 0.27)
     send = f'<div class="sendb" id="{gid}send">{ic("send", 40)}</div>'
