@@ -295,7 +295,7 @@ def V_calendar(G):
         pop(f"#{gid}cal .calh", B0["t0"], s=False)
         tu = key_t(B0, "uno")
         to(f"#{gid}d1", tu - 0.05, {"backgroundColor": BLUE, "color": "#fff", "scale": 1.12}, 0.35, "back.out(2)")
-        out += f'<div class="ring" id="{gid}ring" style="left:100px;top:104px"></div><div class="sticker" id="{gid}hoy" style="left:150px;top:70px;transform:rotate(-6deg);font-size:24px">HOY</div>'
+        out += f'<div class="ring" id="{gid}ring" style="left:100px;top:104px"></div><div class="sticker" id="{gid}hoy" style="left:150px;top:70px;transform:rotate(-6deg);font-size:24px;opacity:0">HOY</div>'
         pop(f"#{gid}hoy", tu + 0.1, s=False)
         fr(f"#{gid}ring", tu, {"opacity": 0.9, "scale": 0.6}, {"opacity": 0, "scale": 2.2}, 0.7, "power2.out")
         sfx("tock", tu)
@@ -355,7 +355,7 @@ def V_window(G):
         if v.get("sticker"):
             ts = key_t(Bn, v.get("sticker_at", v["sticker"].lower())) if len(G["beats"]) > 1 else tr + 0.6
             col = GREEN if good else RED
-            rh += f'<div class="sticker big" id="{gid}stk" style="background:{col};left:560px;top:{470 if good else 330}px">{e(v["sticker"])}</div>'
+            rh += f'<div class="sticker big" id="{gid}stk" style="background:{col};left:560px;top:{300 if good else 330}px;opacity:0">{e(v["sticker"])}</div>'
             fr(f"#{gid}stk", ts, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -7}, 0.32, "power4.in")
             sfx("thud", ts + 0.25, 0.5); sfx("click", ts + 0.27)
     send = f'<div class="sendb" id="{gid}send">{ic("send", 40)}</div>'
@@ -418,12 +418,12 @@ def V_compare(G):
     left = (f'<div class="col" id="{gid}L"><span class="mono lab">SIN PIEZAS</span>'
             f'<div class="pp">Hazme un email</div><div class="arrow">↓</div>'
             f'<div class="rr">{"".join(f"<i style=width:{w}%></i>" for w in (90, 70, 80))}</div>'
-            f'<div class="sticker" id="{gid}s1" style="background:{RED};left:60px;top:560px;transform:rotate(-8deg)">GENÉRICO</div></div>')
+            f'<div class="sticker" id="{gid}s1" style="background:{RED};left:60px;top:560px;transform:rotate(-8deg);opacity:0">GENÉRICO</div></div>')
     right = (f'<div class="col" id="{gid}R" style="left:530px"><span class="mono lab" style="color:{BLUE}">CON 4 PIEZAS</span>'
              f'<div class="pp long"><em style="background:{BLUE}"></em>Soy dentista… <em style="background:#8A5CF6"></em>recordar la cita <em style="background:#E8833A"></em>a un paciente mayor <em style="background:{GREEN}"></em>tono cercano</div>'
              f'<div class="arrow" style="color:{BLUE}">↓</div>'
              f'<div class="rr good"><b>Hola, Carmen:</b> le recordamos su cita de mañana a las 10:00. Si necesita cambiarla, llámenos. ¡Un saludo!</div>'
-             f'<div class="sticker" id="{gid}s2" style="background:{GREEN};left:250px;top:610px;transform:rotate(7deg)">ÚTIL</div></div>')
+             f'<div class="sticker" id="{gid}s2" style="background:{GREEN};left:250px;top:610px;transform:rotate(7deg);opacity:0">ÚTIL</div></div>')
     pop(f"#{gid}L", B0["t0"]); pop(f"#{gid}R", td)
     for k, (s, tt_) in enumerate([("s1", td - 0.25), ("s2", td + 0.7)]):
         fr(f"#{gid}{s}", tt_, {"opacity": 0, "scale": 2.2}, {"opacity": 1, "scale": 1}, 0.3, "power4.in")
