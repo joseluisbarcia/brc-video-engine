@@ -1,0 +1,160 @@
+{
+ "type": "explainer",
+ "series": {
+  "name": "IA desde cero",
+  "day": 1,
+  "of": 30
+ },
+ "chapters": [
+  "QUÉ ES",
+  "LA FÓRMULA",
+  "PRUÉBALO"
+ ],
+ "keyword": "PIEZAS",
+ "domain": "brcstudio.es",
+ "rev": 1,
+ "beats": [
+  {
+   "text": "Todo el mundo usa *ChatGPT*, pero casi nadie sabe qué es un *prompt*.",
+   "ch": -1,
+   "vis": {
+    "kind": "wall"
+   }
+  },
+  {
+   "text": "En treinta días te explico la IA *desde cero*. Hoy, día *uno*.",
+   "ch": -1,
+   "vis": {
+    "kind": "calendar",
+    "mode": "intro"
+   }
+  },
+  {
+   "text": "Un prompt es lo que le *escribes* a la IA.",
+   "ch": 0,
+   "vis": {
+    "kind": "window",
+    "prompt": "Hazme un email",
+    "type_at": "escribes",
+    "reply": "generic",
+    "reply_at": "responde",
+    "sticker": "GENÉRICO",
+    "sticker_at": "genérico"
+   }
+  },
+  {
+   "text": "Si escribes poco, te responde algo *genérico*.",
+   "ch": 0
+  },
+  {
+   "text": "Es como pedirle algo a un becario nuevo sin darle *contexto*.",
+   "ch": 0,
+   "vis": {
+    "kind": "intern"
+   }
+  },
+  {
+   "text": "La solución es una fórmula de *cuatro* piezas.",
+   "ch": 1,
+   "vis": {
+    "kind": "bignum",
+    "n": "4",
+    "at": "cuatro"
+   }
+  },
+  {
+   "text": "Quién eres, qué quieres, para quién es y en qué *tono*.",
+   "ch": 1,
+   "vis": {
+    "kind": "checklist",
+    "items": [
+     [
+      "user",
+      "Quién eres",
+      "eres"
+     ],
+     [
+      "target",
+      "Qué quieres",
+      "quieres"
+     ],
+     [
+      "users",
+      "Para quién es",
+      "para"
+     ],
+     [
+      "chat",
+      "En qué tono",
+      "tono"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Mira la *diferencia* con el mismo encargo.",
+   "ch": 1,
+   "vis": {
+    "kind": "compare"
+   }
+  },
+  {
+   "text": "Misma IA. Otra *respuesta*.",
+   "ch": 1,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "Misma IA.",
+     "Otra *respuesta.*"
+    ]
+   }
+  },
+  {
+   "text": "Pruébalo hoy: pide un correo para un cliente con las *cuatro* piezas.",
+   "ch": 2,
+   "gap": 0.25,
+   "vis": {
+    "kind": "window",
+    "cps": 34,
+    "reply": "good",
+    "parts": [
+     [
+      "QUIÉN",
+      "Soy dentista."
+     ],
+     [
+      "QUÉ",
+      "Recuerda la cita de mañana"
+     ],
+     [
+      "PARA QUIÉN",
+      "a un paciente mayor,"
+     ],
+     [
+      "TONO",
+      "cercano y breve."
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Comenta *PIEZAS* y te mando la plantilla para copiar y pegar.",
+   "ch": 2,
+   "vis": {
+    "kind": "cta",
+    "pdf": "Las 4 piezas de un buen prompt"
+   },
+   "gap": 0.6
+  },
+  {
+   "text": "Mañana, día dos: por qué la IA se *inventa* cosas. Sígueme para no perderte ninguno.",
+   "ch": -1,
+   "vis": {
+    "kind": "calendar",
+    "mode": "next"
+   }
+  }
+ ]
+}

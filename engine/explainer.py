@@ -1,0 +1,702 @@
+#!/usr/bin/env python3
+"""Formato "explainer" (25-nov, Jose): serie "IA desde cero · 30 días".
+
+Estilo de referencia: reels de reelfactory.dev (ver claude/estilo-ia-desde-cero.md en el proyecto).
+Un solo lienzo claro con cuadrícula tenue, sin cortes: las tarjetas entran y salen con un barrido con
+desenfoque, subtítulo arriba palabra a palabra (dicho en gris, palabra actual en negrita negra, palabras
+clave en serif cursiva azul), pastillas de capítulo, cuenta atrás arriba a la derecha, golpes en negro,
+fondo musical suave y micro-efectos (clics, tecleo, pops). Voz: robot bueno (locutor). Sin robots.
+
+Uso: python3 engine/explainer.py scripts/<guion>.json   (luego: cd engine && npx hyperframes render)
+Guion: {"type": "explainer", "series": {"name": "IA desde cero", "day": 1, "of": 30},
+        "chapters": ["QUÉ ES", ...], "keyword": "PIEZAS",
+        "beats": [{"text": "Todo el mundo usa *ChatGPT*...", "ch": -1, "vis": {"kind": "wall", ...}}, ...]}
+Una beat sin "vis" sigue en el grupo visual de la anterior. *palabra* = palabra clave (azul serif).
+"""
+import json, os, sys, wave, subprocess, hashlib, html, base64, urllib.request, re
+import numpy as np
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+W, H, SR = 1080, 1920, 24000
+cfg = json.load(open(sys.argv[1]))
+conf = json.load(open(os.path.join(ROOT, "..", "config.json")))
+KEY = os.environ.get("ELEVENLABS_API_KEY")
+USE_EL = bool(KEY) and not os.environ.get("DRAFT_VOICE")
+VOICE = cfg.get("voice", "jO0J4JPBYECaqJV4pJud")      # robot bueno (locutor), decisión 21-nov
+SETTINGS = {"stability": 0.62, "similarity_boost": 0.80, "style": 0.12, "use_speaker_boost": True, "speed": 1.0}
+CACHE = os.path.join(ROOT, "assets/audio/cache"); os.makedirs(CACHE, exist_ok=True)
+e = html.escape
+BLUE, LAV, LAV2, INK, GREY, LINE, RED, GREEN, ORANGE = ("#2F5BEA", "#DCE3FD", "#EEF1FE", "#121214",
+                                                         "#B9BAC2", "#E4E6ED", "#E5484D", "#22B573", "#F26B3A")
+
+
+# ------------------------------------------------------------------ voice
+def clean(t):
+    return re.sub(r"\b([vV])ideo", lambda m: m.group(1) + "ídeo", t.replace("*", ""))
+
+
+def read_wav(p):
+    with wave.open(p) as w:
+        sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    if sr != SR:
+        x = np.interp(np.linspace(0, len(x), int(len(x) * SR / sr)), np.arange(len(x)), x)
+    return x
+
+
+def tts(text, prev, nxt):
+    text = clean(text)
+    h = hashlib.sha1((text + VOICE + json.dumps(SETTINGS, sort_keys=True) + "x").encode()).hexdigest()[:12]
+    out = f"{CACHE}/x{h}.wav"
+    if USE_EL:
+        if not os.path.exists(out):
+            body = {"text": text, "model_id": conf.get("elevenlabs_model", "eleven_multilingual_v2"), "voice_settings": SETTINGS}
+            if prev: body["previous_text"] = clean(prev)
+            if nxt: body["next_text"] = clean(nxt)
+            req = urllib.request.Request(
+                f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=pcm_24000",
+                data=json.dumps(body).encode(), headers={"xi-api-key": KEY, "Content-Type": "application/json"})
+            res = json.loads(urllib.request.urlopen(req, timeout=120).read())
+            json.dump(res.get("alignment") or {}, open(out[:-4] + ".json", "w"))
+            with wave.open(out, "w") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(base64.b64decode(res["audio_base64"]))
+        return read_wav(out), json.load(open(out[:-4] + ".json"))
+    # borrador local sin clave: silencio con la duración estimada (2,9 palabras/s)
+    n = len(text.split()); d = n / 2.9 + 0.25
+    return np.zeros(int(d * SR)), None
+
+
+def gate(x, al):   # silencio entre palabras (respiraciones), palabras intactas
+    cs, ts, te = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+    keep = np.zeros(len(x)); ws = None; pe = 0
+    for c, a, b in zip(cs + [" "], ts + [0], te + [0]):
+        if not c.isspace() and ws is None: ws = a
+        if c.isspace() and ws is not None:
+            keep[max(0, int((ws - 0.035) * SR)): min(len(x), int((pe + 0.06) * SR))] = 1; ws = None
+        if not c.isspace(): pe = b
+    f = int(0.012 * SR)
+    return x * np.clip(np.convolve(keep, np.ones(f) / f, "same"), 0, 1)
+
+
+def word_starts(text, x, al):
+    words = clean(text).split()
+    st = []
+    if al:
+        prev = " "
+        for c, t in zip(al.get("characters") or [], al.get("character_start_times_seconds") or []):
+            if not c.isspace() and prev.isspace(): st.append(t)
+            prev = c
+    if len(st) == len(words):
+        return st
+    dur = len(x) / SR; wts = [len(w) + 2 for w in words]; tot = sum(wts); acc = 0; out = []
+    for w_ in wts:
+        out.append(0.05 + (dur - 0.3) * acc / tot); acc += w_
+    return out
+
+
+def trim(x, thr=0.012):
+    idx = np.where(np.abs(x) > thr)[0]
+    if not len(idx): return x, 0
+    a = max(0, idx[0] - 200); tail = np.where(np.abs(x) > 0.03)[0]
+    return x[a: max(idx[0] + 1, tail[-1]) + int(0.06 * SR)], a
+
+
+beats = cfg["beats"]
+t = 0.12
+voice = np.zeros(int(200 * SR))
+for i, B in enumerate(beats):
+    x, al = tts(B["text"], beats[i - 1]["text"] if i else "", beats[i + 1]["text"] if i + 1 < len(beats) else "")
+    if al and al.get("character_end_times_seconds"):
+        x = gate(x, al)
+    st = word_starts(B["text"], x, al)
+    x, cut = trim(x) if USE_EL else (x, 0)
+    if i: t += B.get("gap", 0.10)
+    B["t0"] = round(t, 3)
+    B["wt"] = [round(t + max(0.0, s - cut / SR), 3) for s in st]
+    B["words"] = B["text"].split()
+    voice[int(t * SR): int(t * SR) + len(x)] += x
+    t += len(x) / SR
+    B["t1"] = round(t, 3)
+TOTAL = round(t + cfg.get("tail", 1.4), 3)
+N = int(TOTAL * SR); voice = voice[:N]
+for i, B in enumerate(beats):
+    B["end"] = beats[i + 1]["t0"] if i + 1 < len(beats) else TOTAL
+
+
+def key_t(B, k, default=None):
+    """time of the first word in beat B that starts with k (case/accents loose)."""
+    k = k.lower().strip("*")
+    for w, tt in zip(B["words"], B["wt"]):
+        if re.sub(r"[^\wáéíóúñü]", "", w.lower()).startswith(k):
+            return tt
+    return B["t0"] if default is None else default
+
+
+# ------------------------------------------------------------------ sound
+tt = np.arange(N) / SR
+fx = np.zeros(N)
+EV = []
+def sfx(kind, at, g=1.0): EV.append((kind, at, g))
+def env_exp(m, tau): k = np.arange(m) / SR; return k, np.exp(-k / tau)
+rng = np.random.default_rng(3)
+def s_click():
+    k, d = env_exp(int(0.03 * SR), 0.004)
+    return (np.sin(2 * np.pi * 3200 * k) * 0.6 + rng.standard_normal(len(k)) * 0.4) * d
+def s_tick():
+    k, d = env_exp(int(0.02 * SR), 0.0025)
+    return (np.sin(2 * np.pi * (2400 + rng.uniform(-300, 300)) * k) * 0.5 + rng.standard_normal(len(k)) * 0.5) * d
+def s_pop():
+    k, d = env_exp(int(0.09 * SR), 0.03)
+    return np.sin(2 * np.pi * (380 + 520 * np.exp(-k * 45)) * k) * d * np.minimum(k / 0.002, 1)
+def s_tock():
+    k, d = env_exp(int(0.08 * SR), 0.018)
+    return (np.sin(2 * np.pi * 1050 * k) + 0.4 * np.sin(2 * np.pi * 2630 * k)) * d
+def s_swoosh(dur=0.26):
+    m = int(dur * SR); k = np.arange(m) / SR
+    nz = rng.standard_normal(m); out = np.zeros(m); y = 0.0
+    a = 0.08
+    for j in range(m):   # one-pole low-pass, cutoff rises then falls
+        c = a + 0.25 * np.sin(np.pi * j / m)
+        y += c * (nz[j] - y); out[j] = y
+    return out * np.sin(np.pi * k / dur) ** 2 * 1.6
+def s_thud():
+    k, d = env_exp(int(0.35 * SR), 0.11)
+    return np.sin(2 * np.pi * (48 + 70 * np.exp(-k * 28)) * k) * d * np.minimum(k / 0.002, 1)
+SND = {"click": (s_click, 0.22), "tick": (s_tick, 0.10), "pop": (s_pop, 0.30), "tock": (s_tock, 0.20),
+       "swoosh": (s_swoosh, 0.10), "thud": (s_thud, 0.55)}
+
+
+def mix_sfx():
+    for kind, at, g in EV:
+        f, base = SND[kind]; sig = f(); a = int(max(0, at) * SR); b = min(N, a + len(sig))
+        if b > a: fx[a:b] += sig[: b - a] * base * g
+    # music bed: soft electric-piano chords + sub, 96 bpm, very low under the voice
+    beat = 60 / 96; bar = beat * 4
+    chords = [(220.0, 261.6, 329.6, 392.0), (174.6, 220.0, 261.6, 329.6), (130.8, 196.0, 261.6, 329.6), (196.0, 246.9, 293.7, 392.0)]
+    bed = np.zeros(N)
+    for bi in range(int(TOTAL / bar) + 2):
+        ch = chords[bi % 4]
+        for q in range(4):
+            a = int((bi * bar + q * beat) * SR)
+            if a >= N: break
+            m = min(N - a, int(beat * 1.6 * SR)); k = np.arange(m) / SR
+            note = sum(np.sin(2 * np.pi * f * k) * (1 if j else 1.2) for j, f in enumerate(ch)) / 4
+            note += 0.25 * np.sin(2 * np.pi * ch[0] / 2 * k)
+            bed[a: a + m] += note * np.exp(-k / 0.45) * np.minimum(k / 0.006, 1) * (1.0 if q in (0, 2) else 0.6)
+        a = int(bi * bar * SR); m = min(max(0, N - a), int(bar * SR)); k = np.arange(m) / SR
+        if m: bed[a: a + m] += np.sin(2 * np.pi * ch[0] / 4 * k) * 0.5 * np.minimum(k / 0.05, 1) * np.exp(-k / 1.4)
+    fade = np.minimum(tt / 0.6, 1) * np.clip((TOTAL - tt) / 1.0, 0, 1)
+    return fx + bed * fade * 0.028
+
+
+# ------------------------------------------------------------------ html helpers
+JS, CSS_EXTRA = [], []
+def j(s): JS.append(s)
+def fr(sel, at, frm, to, dur=0.45, ease="back.out(1.5)"):
+    j(f'tl.fromTo("{sel}",{json.dumps(frm)},Object.assign({json.dumps(to)},{{duration:{dur},ease:"{ease}",immediateRender:false}}),{at:.3f});')
+def to(sel, at, vars, dur=0.4, ease="expo.out"):
+    j(f'tl.to("{sel}",Object.assign({json.dumps(vars)},{{duration:{dur},ease:"{ease}"}}),{at:.3f});')
+def st_(sel, at, vars):
+    j(f'tl.set("{sel}",{json.dumps(vars)},{at:.3f});')
+def pop(sel, at, s=True, y=26):
+    fr(sel, at, {"opacity": 0, "scale": 0.86, "y": y}, {"opacity": 1, "scale": 1, "y": 0}, 0.42)
+    if s: sfx("pop", at)
+
+
+ICON = {
+    "user": '<svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="9" fill="currentColor"/><path d="M7 43c2-10 9-15 17-15s15 5 17 15z" fill="currentColor"/></svg>',
+    "target": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>',
+    "users": '<svg viewBox="0 0 48 48"><circle cx="17" cy="16" r="7" fill="currentColor"/><circle cx="33" cy="18" r="6" fill="currentColor" opacity=".55"/><path d="M3 40c1-8 7-12 14-12s13 4 14 12z" fill="currentColor"/><path d="M30 40c0-5-2-8-4-10 2-1 4-2 7-2 6 0 11 4 12 12z" fill="currentColor" opacity=".55"/></svg>',
+    "chat": '<svg viewBox="0 0 48 48"><path d="M6 10h36v22H20l-9 8v-8H6z" fill="currentColor"/><circle cx="16" cy="21" r="2.6" fill="#fff"/><circle cx="24" cy="21" r="2.6" fill="#fff"/><circle cx="32" cy="21" r="2.6" fill="#fff"/></svg>',
+    "spark": '<svg viewBox="0 0 48 48"><path d="M24 2c1.6 11 5 14.4 16 16-11 1.6-14.4 5-16 16-1.6-11-5-14.4-16-16 11-1.6 14.4-5 16-16z" fill="currentColor"/><path d="M39 30c.7 4.6 2.1 6 6.7 6.7-4.6.7-6 2.1-6.7 6.7-.7-4.6-2.1-6-6.7-6.7 4.6-.7 6-2.1 6.7-6.7z" fill="currentColor"/></svg>',
+    "check": '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25l8 8 16-17"/></svg>',
+    "x": '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M15 15l18 18M33 15L15 33"/></svg>',
+    "send": '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 36V12M13 22l11-11 11 11"/></svg>',
+    "doc": '<svg viewBox="0 0 48 48"><path d="M10 4h20l10 10v30H10z" fill="currentColor"/><path d="M30 4v10h10" fill="#fff" opacity=".5"/><rect x="16" y="22" width="18" height="3" rx="1.5" fill="#fff"/><rect x="16" y="29" width="18" height="3" rx="1.5" fill="#fff"/><rect x="16" y="36" width="11" height="3" rx="1.5" fill="#fff"/></svg>',
+    "heart": '<svg viewBox="0 0 48 48"><path d="M24 42S5 30 5 17a9.5 9.5 0 0119-3 9.5 9.5 0 0119 3c0 13-19 25-19 25z" fill="currentColor"/></svg>',
+    "q": '<svg viewBox="0 0 48 48"><text x="24" y="38" text-anchor="middle" font-family="BRC Inter" font-weight="700" font-size="38" fill="currentColor">?</text></svg>',
+}
+def ic(name, size, color=INK, extra=""):
+    return f'<span class="ic" style="width:{size}px;height:{size}px;color:{color};{extra}">{ICON[name]}</span>'
+
+
+def win(inner, w, h, x=None, y=None, cls="", tab="Chat", style=""):
+    pos = f"left:{(W - w) / 2 if x is None else x}px;top:{y}px;" if y is not None else ""
+    return (f'<div class="win {cls}" style="{pos}width:{w}px;height:{h}px;{style}">'
+            f'<div class="wbar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>'
+            f'<span class="tabs"><b>{tab}</b></span>{ic("spark", 34, ORANGE, "margin-left:auto")}</div>{inner}</div>')
+
+
+def typed(gid, text, at, cps=26, sound=True):
+    """text typed char by char into spans; returns (html, end time)."""
+    spans = []; t_ = at
+    for k, ch in enumerate(text):
+        spans.append(f'<span class="ch" id="{gid}c{k}">{e(ch)}</span>')
+        st_(f"#{gid}c{k}", t_, {"display": "inline"})
+        if sound and ch != " " and k % 2 == 0: sfx("tick", t_)
+        t_ += 1 / cps
+    return "".join(spans), t_
+
+
+# ------------------------------------------------------------------ visual groups
+groups = []
+for i, B in enumerate(beats):
+    if B.get("vis") or not groups:
+        groups.append({"id": f"g{len(groups)}", "vis": B.get("vis", {"kind": "blank"}), "beats": [B]})
+    else:
+        groups[-1]["beats"].append(B)
+
+
+def V_wall(G):
+    B0 = G["beats"][0]; gid = G["id"]
+    prompts = ["hazme un email", "resume este PDF", "ideas para Instagram", "traduce esto", "un post para LinkedIn",
+               "responde a este cliente", "escribe la carta", "dame 10 nombres", "corrige el texto", "plan de la semana",
+               "explícame esto", "un anuncio para la tienda"]
+    cards = []
+    for k, p in enumerate(prompts):
+        c, r = k % 3, k // 3
+        dark = (k * 7) % 5 == 0
+        x, y = 40 + c * 340, 330 + r * 300 + (60 if c == 1 else 0)
+        bg = INK if dark else "#fff"; fg = "#fff" if dark else INK
+        cards.append(f'<div class="mini" id="{gid}m{k}" style="left:{x}px;top:{y}px;background:{bg};color:{fg}">'
+                     f'<div class="mdots"><i></i><i></i><i></i></div>'
+                     f'<div class="mbub" style="background:{BLUE if not dark else "#2a2d36"}">{e(p)}</div>'
+                     f'<div class="mline" style="width:80%;background:{"#3a3d47" if dark else LINE}"></div>'
+                     f'<div class="mline" style="width:62%;background:{"#3a3d47" if dark else LINE}"></div>'
+                     f'<div class="mline" style="width:70%;background:{"#3a3d47" if dark else LINE}"></div></div>')
+    big = (f'<div class="bigcard" id="{gid}big">{ic("spark", 120, ORANGE)}<div class="bct">Prompt</div>'
+           f'<div class="bcq">?</div></div>')
+    stick = f'<div class="sticker" id="{gid}st" style="left:640px;top:318px;transform:rotate(6deg)">DÍA 1 / 30</div>'
+    j(f'tl.fromTo("#{gid} .wallw",{{scale:1.0,y:0}},{{scale:1.07,y:-30,duration:{B0["end"]:.2f},ease:"none",immediateRender:false}},0);')
+    for k in range(len(prompts)):
+        fr(f"#{gid}m{k}", 0, {"y": 0}, {"y": -12 if k % 2 else 12}, 2.0, "sine.inOut")
+    tp = key_t(B0, "prompt")
+    to(f"#{gid} .wallw", tp - 0.1, {"opacity": 0.28, "filter": "blur(3px)"}, 0.35)
+    pop(f"#{gid}big", tp - 0.08)
+    fr(f"#{gid}big .bcq", tp + 0.25, {"opacity": 0, "scale": 0.3, "rotation": -30}, {"opacity": 1, "scale": 1, "rotation": 8}, 0.5, "back.out(3)")
+    sfx("tock", tp + 0.25)
+    sfx("click", key_t(B0, "chatgpt"))
+    return f'<div class="wallw">{"".join(cards)}</div>{stick}{big}'
+
+
+def V_calendar(G):
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    mode = v.get("mode", "intro")
+    cells = []
+    for d in range(1, 31):
+        c, r = (d - 1) % 6, (d - 1) // 6
+        cells.append(f'<div class="cell" id="{gid}d{d}" style="left:{c * 142}px;top:{r * 132}px"><span>{d}</span></div>')
+    head = (f'<div class="calh"><span class="mono">IA DESDE CERO</span><b>30 días</b></div>')
+    out = (f'<div class="cal" id="{gid}cal">{head}<div class="cgrid">{"".join(cells)}</div></div>')
+    if mode == "intro":
+        tc = key_t(B0, "treinta") - 0.05
+        for d in range(1, 31):
+            fr(f"#{gid}d{d}", tc + d * 0.022, {"opacity": 0, "scale": 0.5}, {"opacity": 1, "scale": 1}, 0.35)
+            if d % 3 == 0: sfx("tick", tc + d * 0.022, 1.6)
+        pop(f"#{gid}cal .calh", B0["t0"], s=False)
+        tu = key_t(B0, "uno")
+        to(f"#{gid}d1", tu - 0.05, {"backgroundColor": BLUE, "color": "#fff", "scale": 1.12}, 0.35, "back.out(2)")
+        out += f'<div class="ring" id="{gid}ring" style="left:100px;top:104px"></div><div class="sticker" id="{gid}hoy" style="left:150px;top:70px;transform:rotate(-6deg);font-size:24px">HOY</div>'
+        pop(f"#{gid}hoy", tu + 0.1, s=False)
+        fr(f"#{gid}ring", tu, {"opacity": 0.9, "scale": 0.6}, {"opacity": 0, "scale": 2.2}, 0.7, "power2.out")
+        sfx("tock", tu)
+    else:   # next: día 1 hecho, día 2 mañana + seguir
+        st_(f"#{gid} .cell", 0, {"opacity": 1})
+        st_(f"#{gid}d1", 0, {"backgroundColor": BLUE, "color": "#fff"})
+        out = out.replace(f'id="{gid}d1" style="', f'id="{gid}d1" style="background:{BLUE};color:#fff;')
+        out += f'<div class="ck" id="{gid}ck" style="left:196px;top:84px">{ic("check", 40)}</div>'
+        pop(f"#{gid}ck", B0["t0"] + 0.15)
+        td = key_t(B0, "dos")
+        to(f"#{gid}d2", td - 0.05, {"backgroundColor": LAV, "borderColor": BLUE, "scale": 1.12, "color": BLUE}, 0.35, "back.out(2)")
+        sfx("tock", td)
+        out += (f'<div class="tip" id="{gid}tip"><span class="mono">MAÑANA · DÍA 2</span>'
+                f'<b>Por qué la IA se <em>inventa</em> cosas</b></div>')
+        pop(f"#{gid}tip", key_t(B0, "por") - 0.05)
+        out += f'<div class="follow" id="{gid}fol">Seguir <b>+</b></div>'
+        tf = key_t(B0, "sígueme", G["beats"][-1]["wt"][-4] if len(G["beats"][-1]["wt"]) > 4 else B0["t1"])
+        pop(f"#{gid}fol", tf - 0.1)
+        to(f"#{gid}fol", tf + 0.5, {"scale": 0.92}, 0.08, "power1.in")
+        to(f"#{gid}fol", tf + 0.58, {"scale": 1, "backgroundColor": INK}, 0.25, "back.out(2)")
+        j(f'tl.set("#{gid}fol",{{innerHTML:"Siguiendo ✓"}},{tf + 0.58:.3f});')
+        sfx("click", tf + 0.5)
+    return f'<div class="stage">{out}</div>'
+
+
+def V_window(G):
+    """chat window; beat 0 types a short prompt, later beats can add a reply (generic or good)."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    full = v.get("parts")   # list of [label, text] -> long prompt with coloured chips
+    t_type = key_t(B0, v.get("type_at", "")) if v.get("type_at") else B0["t0"] + 0.3
+    if full:
+        body = []; tcur = t_type; cols = [BLUE, "#8A5CF6", "#E8833A", GREEN]
+        for k, (lab, txt) in enumerate(full):
+            h_, tend = typed(f"{gid}p{k}", txt + " ", tcur, cps=v.get("cps", 34))
+            body.append(f'<span class="part" id="{gid}pt{k}" style="--c:{cols[k]}">{h_}<span class="chip" id="{gid}chip{k}" style="background:{cols[k]}">{e(lab)}</span></span>')
+            pop(f"#{gid}chip{k}", tend - 0.05)
+            to(f"#{gid}pt{k}", tend - 0.05, {"backgroundColor": cols[k] + "22"}, 0.3)
+            tcur = tend + 0.05
+        inp = "".join(body); tsend = tcur + 0.15
+        h_win = 820
+    else:
+        inp, tsend = typed(f"{gid}p", v.get("prompt", "Hazme un email"), t_type, cps=v.get("cps", 16))
+        tsend += 0.25; h_win = 760
+    reply = v.get("reply")        # "generic" | "good"
+    rh = ""
+    if G["beats"][1:] or reply:
+        Bn = G["beats"][1] if len(G["beats"]) > 1 else B0
+        tr = key_t(Bn, v.get("reply_at", "responde")) if len(G["beats"]) > 1 else tsend + 0.3
+        good = reply == "good"
+        lines = "".join(f'<div class="rl" id="{gid}r{k}" style="width:{w}%;{"background:" + LAV if good else ""}"></div>'
+                        for k, w in enumerate([92, 84, 96, 60] if good else [88, 70, 80]))
+        txt = (f'<div class="rtxt">{e(v.get("reply_text", ""))}</div>' if v.get("reply_text") else "")
+        rh = f'<div class="reply" id="{gid}rep">{ic("spark", 40, ORANGE)}<div style="flex:1">{txt}{lines}</div></div>'
+        pop(f"#{gid}rep", tr)
+        for k in range(4 if good else 3):
+            fr(f"#{gid}r{k}", tr + 0.15 + k * 0.08, {"scaleX": 0}, {"scaleX": 1}, 0.35, "power3.out")
+        if v.get("sticker"):
+            ts = key_t(Bn, v.get("sticker_at", v["sticker"].lower())) if len(G["beats"]) > 1 else tr + 0.6
+            col = GREEN if good else RED
+            rh += f'<div class="sticker big" id="{gid}stk" style="background:{col};left:560px;top:{820 if good else 760}px">{e(v["sticker"])}</div>'
+            fr(f"#{gid}stk", ts, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -7}, 0.32, "power4.in")
+            sfx("thud", ts + 0.25, 0.5); sfx("click", ts + 0.27)
+    send = f'<div class="sendb" id="{gid}send">{ic("send", 40)}</div>'
+    to(f"#{gid}send", tsend, {"scale": 0.85}, 0.08, "power1.in"); to(f"#{gid}send", tsend + 0.08, {"scale": 1}, 0.25, "back.out(3)")
+    sfx("click", tsend)
+    ph = "" if full else f'<div class="ph0" id="{gid}ph">{ic("spark", 110, ORANGE)}<b>¿En qué te ayudo hoy?</b></div>'
+    if rh and not full: to(f"#{gid}ph", B0["t0"] + 0.01 if False else (key_t(G["beats"][1], v.get("reply_at", "responde")) if len(G["beats"]) > 1 else tsend), {"opacity": 0, "scale": 0.9}, 0.25)
+    inner = (f'{ph}<div class="wbody">{rh}<div class="inp {"long" if full else ""}" id="{gid}inp"><div class="itxt">{inp}<span class="caret"></span></div>{send}</div></div>')
+    return f'<div class="stage">{win(inner, 940, h_win, y=0, tab=v.get("tab", "Chat"))}</div>'
+
+
+def V_intern(G):
+    gid = G["id"]; B0 = G["beats"][0]
+    tb = key_t(B0, "becario"); tc = key_t(B0, "contexto")
+    out = (f'<div class="av" id="{gid}a1" style="left:80px;top:180px">{ic("user", 120, BLUE)}<span>Tú</span></div>'
+           f'<div class="av" id="{gid}a2" style="left:700px;top:180px">{ic("user", 120, INK)}<span>Becario nuevo</span></div>'
+           f'<div class="note" id="{gid}n">“Hazme un email”</div>'
+           f'<div class="bubble" id="{gid}bub">{ic("q", 70, BLUE)}{ic("q", 54, BLUE)}{ic("q", 40, BLUE)}</div>'
+           f'<div class="ctxbox" id="{gid}ctx"><span class="mono">CONTEXTO</span>{ic("x", 30, "#fff", f"background:{RED};border-radius:50%;padding:6px;position:absolute;right:-18px;top:-18px")}</div>')
+    pop(f"#{gid}a1", B0["t0"]); pop(f"#{gid}a2", tb - 0.05)
+    fr(f"#{gid}n", B0["t0"] + 0.35, {"opacity": 0, "x": -40, "y": 0}, {"opacity": 1, "x": 0, "y": 0}, 0.4)
+    to(f"#{gid}n", tb + 0.2, {"x": 330, "y": 40, "rotation": 4}, 0.6, "power3.inOut"); sfx("swoosh", tb + 0.2)
+    pop(f"#{gid}ctx", tc - 0.05); pop(f"#{gid}bub", tc + 0.3)
+    j(f'tl.to("#{gid}bub .ic",{{y:-14,duration:.35,ease:"sine.inOut",yoyo:true,repeat:5,stagger:.12}},{tc + 0.6:.3f});')
+    return f'<div class="stage">{out}</div>'
+
+
+def V_bignum(G):
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    tn = key_t(B0, v.get("at", "cuatro"))
+    icons = v.get("icons", ["user", "target", "users", "chat"])
+    tiles = "".join(f'<div class="tile" id="{gid}t{k}" style="left:{85 + k * 230}px">{ic(n, 96, BLUE)}</div>' for k, n in enumerate(icons))
+    out = f'<div class="bign" id="{gid}n">{e(v.get("n", "4"))}</div>{tiles}'
+    fr(f"#{gid}n", tn - 0.08, {"opacity": 0, "scale": 0.4, "y": 60}, {"opacity": 1, "scale": 1, "y": 0}, 0.5, "back.out(2.2)")
+    sfx("pop", tn - 0.05, 1.4)
+    tp = key_t(B0, "piezas", tn + 0.4)
+    for k in range(len(icons)):
+        pop(f"#{gid}t{k}", tp + k * 0.09, s=(k % 2 == 0))
+    return f'<div class="stage">{out}</div>'
+
+
+def V_checklist(G):
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    items = v["items"]   # [[icon, label, key], ...]
+    rows = "".join(f'<div class="row" id="{gid}r{k}">{ic(n, 64, BLUE, "background:#fff;border-radius:18px;padding:14px")}'
+                   f'<b>{e(lab)}</b><span class="cc" id="{gid}c{k}">{ic("check", 34)}</span></div>' for k, (n, lab, _) in enumerate(items))
+    out = f'<div class="list" id="{gid}l"><div class="lh"><span class="mono">TU PROMPT</span><b>4 piezas</b></div>{rows}</div>'
+    pop(f"#{gid}l", B0["t0"], s=False)
+    for k, (_, _, key) in enumerate(items):
+        tk = key_t(B0, key)
+        to(f"#{gid}r{k}", tk - 0.05, {"backgroundColor": LAV, "borderColor": BLUE, "x": 0}, 0.3)
+        fr(f"#{gid}c{k}", tk + 0.05, {"scale": 0, "backgroundColor": GREEN}, {"scale": 1, "backgroundColor": GREEN}, 0.4, "back.out(3)")
+        sfx("tock", tk + 0.05)
+    return f'<div class="stage">{out}</div>'
+
+
+def V_compare(G):
+    gid = G["id"]; B0 = G["beats"][0]
+    td = key_t(B0, "diferencia")
+    left = (f'<div class="col" id="{gid}L"><span class="mono lab">SIN PIEZAS</span>'
+            f'<div class="pp">Hazme un email</div><div class="arrow">↓</div>'
+            f'<div class="rr">{"".join(f"<i style=width:{w}%></i>" for w in (90, 70, 80))}</div>'
+            f'<div class="sticker" id="{gid}s1" style="background:{RED};left:60px;top:560px;transform:rotate(-8deg)">GENÉRICO</div></div>')
+    right = (f'<div class="col" id="{gid}R" style="left:530px"><span class="mono lab" style="color:{BLUE}">CON 4 PIEZAS</span>'
+             f'<div class="pp long"><em style="background:{BLUE}"></em>Soy dentista… <em style="background:#8A5CF6"></em>recordar la cita <em style="background:#E8833A"></em>a un paciente mayor <em style="background:{GREEN}"></em>tono cercano</div>'
+             f'<div class="arrow" style="color:{BLUE}">↓</div>'
+             f'<div class="rr good"><b>Hola, Carmen:</b> le recordamos su cita de mañana a las 10:00. Si necesita cambiarla, llámenos. ¡Un saludo!</div>'
+             f'<div class="sticker" id="{gid}s2" style="background:{GREEN};left:250px;top:610px;transform:rotate(7deg)">ÚTIL</div></div>')
+    pop(f"#{gid}L", B0["t0"]); pop(f"#{gid}R", td)
+    for k, (s, tt_) in enumerate([("s1", td - 0.25), ("s2", td + 0.7)]):
+        fr(f"#{gid}{s}", tt_, {"opacity": 0, "scale": 2.2}, {"opacity": 1, "scale": 1}, 0.3, "power4.in")
+        sfx("thud", tt_ + 0.22, 0.45); sfx("click", tt_ + 0.25)
+    return f'<div class="stage">{left}{right}</div>'
+
+
+def V_punch(G):
+    gid = G["id"]; B0 = G["beats"][0]
+    lines = G["vis"]["lines"]   # list of strings with *keyword*
+    out = []; k = 0
+    for li, ln in enumerate(lines):
+        ws = []
+        for w in ln.split():
+            kw = w.startswith("*")
+            ws.append(f'<span class="pw{" kw" if kw else ""}" id="{gid}w{k}">{e(w.strip("*"))}</span>'); k += 1
+        out.append(f'<div class="pl">{" ".join(ws)}</div>')
+    for i_ in range(k):
+        tw = B0["wt"][i_] if i_ < len(B0["wt"]) else B0["t1"]
+        fr(f"#{gid}w{i_}", tw - 0.03, {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, 0.25, "power3.out")
+    sfx("thud", B0["t0"] - 0.05, 0.9)
+    return f'<div class="punchin">{"".join(out)}</div>'
+
+
+def V_cta(G):
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    kw = cfg["keyword"]
+    tk = key_t(B0, "comenta")
+    txt, tend = typed(f"{gid}k", kw, tk + 0.05, cps=11)
+    post = (f'<div class="post" id="{gid}post"><div class="ph">{ic("spark", 70, ORANGE)}<b>IA desde cero</b><span class="mono">DÍA 1 / 30</span></div>'
+            f'<div class="acts">{ic("heart", 46, RED)}{ic("chat", 46, INK)}</div></div>')
+    box = (f'<div class="cbox" id="{gid}box">{ic("user", 52, BLUE, "background:" + LAV + ";border-radius:50%;padding:8px")}'
+           f'<div class="ctxt">{txt}<span class="caret"></span></div><div class="sendb sm" id="{gid}sb">{ic("send", 30)}</div></div>')
+    pdf = (f'<div class="pdf" id="{gid}pdf">{ic("doc", 84, BLUE)}<div><span class="mono">PLANTILLA GRATIS</span>'
+           f'<b>{e(v.get("pdf", "Las 4 piezas de un buen prompt"))}</b></div>{ic("check", 34, "#fff", f"background:{GREEN};border-radius:50%;padding:6px;margin-left:auto")}</div>')
+    pop(f"#{gid}post", B0["t0"] - 0.1, s=False); pop(f"#{gid}box", B0["t0"] + 0.1)
+    to(f"#{gid}sb", tend + 0.1, {"scale": 0.85}, 0.08); to(f"#{gid}sb", tend + 0.18, {"scale": 1}, 0.25, "back.out(3)")
+    sfx("click", tend + 0.1)
+    tp = key_t(B0, "plantilla", tend + 0.5)
+    pop(f"#{gid}pdf", tp - 0.05)
+    return f'<div class="stage">{post}{box}{pdf}</div>'
+
+
+BUILD = {"wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
+         "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta}
+
+group_html = []
+for gi, G in enumerate(groups):
+    a, b = G["beats"][0]["t0"] - (0.0 if gi == 0 else 0.12), G["beats"][-1]["end"] - 0.05
+    G["a"], G["b"] = a, b
+    kind = G["vis"].get("kind", "blank")
+    inner = BUILD[kind](G) if kind in BUILD else ""
+    dark = kind == "punch"
+    group_html.append(f'<div class="grp{" dark" if dark else ""}" id="{G["id"]}">{inner}</div>')
+    if gi:   # whip in from the right with blur
+        if dark:
+            fr(f"#{G['id']}", a, {"opacity": 0}, {"opacity": 1}, 0.12, "none")
+        else:
+            fr(f"#{G['id']}", a, {"opacity": 0, "x": 220, "filter": "blur(18px)"}, {"opacity": 1, "x": 0, "filter": "blur(0px)"}, 0.34, "expo.out")
+            sfx("swoosh", a - 0.05)
+    else:
+        st_(f"#{G['id']}", 0, {"opacity": 1})
+    if gi + 1 < len(groups):
+        nxt_dark = groups[gi + 1]["vis"].get("kind") == "punch"
+        if dark or nxt_dark:
+            to(f"#{G['id']}", b + 0.02, {"opacity": 0}, 0.1, "none")
+        else:
+            to(f"#{G['id']}", b - 0.04, {"opacity": 0, "x": -220, "filter": "blur(18px)"}, 0.24, "power2.in")
+    if dark:   # chrome goes dark too
+        to("#chrome", a, {"color": "#ffffff"}, 0.1, "none"); to("#chrome", b, {"color": "#9a9aa3"}, 0.1, "none")
+        to("#bgdark", a, {"opacity": 1}, 0.1, "none"); to("#bgdark", b + 0.02, {"opacity": 0}, 0.12, "none")
+
+# ------------------------------------------------------------------ captions (top, word by word)
+caps = []; ci = 0
+for bi, B in enumerate(beats):
+    if B.get("nocap"):
+        continue
+    words, wt = B["words"], B["wt"]
+    chunks, cur = [], []
+    for k, w in enumerate(words):
+        cur.append(k)
+        if len(cur) >= 7 or (len(cur) >= 3 and re.search(r"[,.:;?!]$", w.strip("*")) and k < len(words) - 1):
+            chunks.append(cur); cur = []
+    if cur:
+        if chunks and len(cur) <= 2: chunks[-1] += cur
+        else: chunks.append(cur)
+    for c_i, ch in enumerate(chunks):
+        cid = f"cap{ci}"; ci += 1
+        t_in = wt[ch[0]] - 0.06
+        t_out = wt[chunks[c_i + 1][0]] - 0.08 if c_i + 1 < len(chunks) else B["end"] - 0.04
+        spans = []
+        for k in ch:
+            w = words[k]; kw = "*" in w
+            spans.append(f'<span class="cw{" kw" if kw else ""}" id="{cid}w{k}">{e(w.replace("*", ""))}</span>')
+            fr(f"#{cid}w{k}", wt[k] - 0.04, {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, 0.16, "power2.out")
+            if not kw:
+                st_(f"#{cid}w{k}", wt[k] - 0.04, {"color": INK, "fontWeight": 700})
+                nxt = wt[k + 1] - 0.04 if k + 1 < len(words) else t_out
+                st_(f"#{cid}w{k}", nxt, {"color": "#8E8F98", "fontWeight": 500})
+        caps.append(f'<div class="cap" id="{cid}">{" ".join(spans)}</div>')
+        st_(f"#{cid}", t_in, {"opacity": 1}); st_(f"#{cid}", t_out, {"opacity": 0})
+
+# ------------------------------------------------------------------ chapters + countdown
+chs = cfg.get("chapters", [])
+pills = []
+for k, name in enumerate(chs):
+    pills.append(f'<span class="pill" id="pill{k}"><b class="pn">{k + 1:02d}</b><b class="pt" id="pillt{k}">&nbsp;·&nbsp;{e(name)}</b></span>')
+prev_ch = None
+for B in beats:
+    c = B.get("ch", -1)
+    if c != prev_ch:
+        if prev_ch is not None and prev_ch >= 0:
+            to(f"#pill{prev_ch}", B["t0"] - 0.1, {"backgroundColor": "#E9EAEE", "color": "#A3A4AD"}, 0.25)
+            to(f"#pillt{prev_ch}", B["t0"] - 0.1, {"maxWidth": 0, "opacity": 0}, 0.3, "power2.inOut")
+        if c >= 0:
+            to("#pills", B["t0"] - 0.15, {"opacity": 1, "y": 0}, 0.3)
+            to(f"#pill{c}", B["t0"] - 0.1, {"backgroundColor": INK, "color": "#fff"}, 0.25)
+            to(f"#pillt{c}", B["t0"] - 0.1, {"maxWidth": 420, "opacity": 1}, 0.35, "power2.out")
+            sfx("click", B["t0"] - 0.1, 0.8)
+        else:
+            to("#pills", B["t0"] - 0.15, {"opacity": 0}, 0.2)
+        prev_ch = c
+
+sr = cfg.get("series", {})
+series_lbl = f'{sr.get("name", "IA desde cero").upper()} · DÍA {sr.get("day", 1)}/{sr.get("of", 30)}'
+j(f'const _cd={{v:0}}; const _el=document.getElementById("cd"); '
+  f'tl.to(_cd,{{v:{TOTAL},duration:{TOTAL},ease:"none",onUpdate:()=>{{const r=Math.max(0,Math.ceil({TOTAL}-_cd.v));_el.textContent="0:"+String(r).padStart(2,"0");}}}},0);')
+
+fxmix = mix_sfx()
+
+
+def wav(p, x):
+    with wave.open(p, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+os.makedirs(os.path.join(ROOT, "assets/audio"), exist_ok=True)
+wav(os.path.join(ROOT, "assets/audio/voice.wav"), voice * 0.95)
+wav(os.path.join(ROOT, "assets/audio/fx.wav"), fxmix)
+
+CSS = f'''
+@font-face{{font-family:"BRC Inter";src:url("assets/fonts/inter500.woff2") format("woff2");font-weight:500;}}
+@font-face{{font-family:"BRC Inter";src:url("assets/fonts/inter700.woff2") format("woff2");font-weight:700;}}
+@font-face{{font-family:"BRC Serif";src:url("assets/fonts/iserif-it.woff2") format("woff2");font-style:italic;}}
+@font-face{{font-family:"BRC Serif";src:url("assets/fonts/iserif-it-ext.woff2") format("woff2");font-style:italic;unicode-range:U+0100-02AF;}}
+@font-face{{font-family:"BRC Mono";src:url("assets/fonts/jbmono.woff2") format("woff2");}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#F7F7F5}}
+#root{{position:relative;width:{W}px;height:{H}px;overflow:hidden;font-family:"BRC Inter";color:{INK}}}
+#bg{{position:absolute;inset:0;background:
+  linear-gradient(180deg,#E9E9EC 0px,#F4F4F3 260px,rgba(247,247,245,0) 420px),
+  repeating-linear-gradient(0deg,rgba(20,20,40,.035) 0 2px,transparent 2px 72px),
+  repeating-linear-gradient(90deg,rgba(20,20,40,.035) 0 2px,transparent 2px 72px),#F7F7F5}}
+#bgdark{{position:absolute;inset:0;background:#141416;opacity:0;z-index:3}}
+#chrome{{position:absolute;left:0;top:0;width:100%;z-index:70;color:#9a9aa3}}
+.mono{{font-family:"BRC Mono";letter-spacing:.06em}}
+#lbl{{position:absolute;left:48px;top:84px;font-size:24px}}
+#cd{{position:absolute;right:48px;top:84px;font-size:26px;font-family:"BRC Mono"}}
+#pills{{position:absolute;left:0;right:0;top:146px;display:flex;justify-content:center;gap:12px;opacity:0;transform:translateY(-10px)}}
+.pill{{display:flex;align-items:center;height:48px;padding:0 18px;border-radius:24px;background:#E9EAEE;color:#A3A4AD;font-family:"BRC Mono";font-size:23px;letter-spacing:.08em;white-space:nowrap}}
+.pill b{{font-weight:400}}
+.pt{{display:inline-block;max-width:0;overflow:hidden;opacity:0;vertical-align:middle}}
+.cap{{position:absolute;left:70px;right:70px;top:222px;text-align:center;font-size:56px;line-height:1.12;font-weight:500;color:#8E8F98;opacity:0;z-index:71;letter-spacing:-.01em}}
+.cw{{display:inline-block;opacity:0}}
+.cw.kw{{font-family:"BRC Serif";font-style:italic;font-weight:400;font-size:66px;color:{BLUE};letter-spacing:0}}
+#foot{{position:absolute;left:0;right:0;top:1640px;text-align:center;font-size:22px;color:#B5B6BE;z-index:70}}
+.grp{{position:absolute;inset:0;opacity:0;z-index:10}}
+.grp.dark{{z-index:60}}
+.stage{{position:absolute;left:0;right:0;top:430px;height:900px}}
+.ic{{display:inline-flex;align-items:center;justify-content:center;flex:none}}
+.ic svg{{width:100%;height:100%}}
+.sticker{{position:absolute;padding:10px 22px;border-radius:14px;background:{BLUE};color:#fff;font-family:"BRC Mono";font-size:30px;letter-spacing:.1em;box-shadow:0 10px 24px rgba(30,40,90,.18);z-index:20}}
+.sticker.big{{font-size:44px;padding:14px 30px;border-radius:18px}}
+/* wall */
+.wallw{{position:absolute;inset:0;transform-origin:50% 40%}}
+.mini{{position:absolute;width:310px;height:250px;border-radius:24px;border:2px solid {LINE};padding:20px;box-shadow:0 14px 30px rgba(20,30,80,.07)}}
+.mdots{{display:flex;gap:7px;margin-bottom:22px}} .mdots i{{width:12px;height:12px;border-radius:50%;background:#d7d8de}}
+.mbub{{display:inline-block;color:#fff;font-size:24px;font-weight:700;padding:10px 16px;border-radius:16px 16px 4px 16px;margin-bottom:22px;max-width:270px}}
+.mline{{height:12px;border-radius:6px;margin-bottom:12px}}
+.bigcard{{position:absolute;left:190px;top:620px;width:700px;height:440px;border-radius:40px;background:{LAV};border:3px solid #fff;box-shadow:0 30px 70px rgba(30,50,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;z-index:5}}
+.bct{{font-size:110px;font-weight:700;letter-spacing:-.03em}}
+.bcq{{position:absolute;right:-30px;top:-46px;width:140px;height:140px;border-radius:50%;background:{BLUE};color:#fff;font-size:100px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:0}}
+/* calendar */
+.cal{{position:absolute;left:100px;top:0px;width:880px}}
+.calh{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px;padding:0 6px}}
+.calh span{{font-size:26px;color:#8E8F98}} .calh b{{font-size:64px;letter-spacing:-.02em}}
+.cgrid{{position:relative;height:660px}}
+.cell{{position:absolute;width:126px;height:116px;border-radius:22px;background:#fff;border:2px solid {LINE};display:flex;align-items:flex-start;justify-content:flex-start;padding:14px 16px;font-family:"BRC Mono";font-size:30px;color:#9a9aa3;opacity:0;box-shadow:0 8px 18px rgba(20,30,80,.05)}}
+.ring{{position:absolute;width:126px;height:126px;border-radius:30px;border:6px solid {BLUE};opacity:0}}
+.ck{{position:absolute;width:56px;height:56px;border-radius:50%;background:{GREEN};display:flex;align-items:center;justify-content:center;opacity:0;padding:8px;z-index:3}}
+.tip{{position:absolute;left:60px;top:790px;width:600px;padding:26px 34px;border-radius:28px;background:{INK};color:#fff;opacity:0;box-shadow:0 20px 44px rgba(0,0,0,.2)}}
+.tip span{{font-size:24px;color:#9fb3ff}} .tip b{{display:block;font-size:38px;margin-top:8px;letter-spacing:-.01em}}
+.tip em{{font-family:"BRC Serif";font-weight:400;color:#9fb3ff;font-size:54px}}
+.follow{{position:absolute;left:690px;top:812px;width:330px;height:100px;border-radius:50px;background:{BLUE};color:#fff;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:14px;opacity:0;box-shadow:0 16px 36px rgba(47,91,234,.35);z-index:4}}
+/* window */
+.win{{position:absolute;border-radius:34px;background:#fff;border:2px solid {LINE};box-shadow:0 30px 70px rgba(20,30,80,.12);overflow:hidden}}
+.wbar{{display:flex;align-items:center;gap:12px;height:86px;padding:0 30px;border-bottom:2px solid #F0F1F5}}
+.wbar i{{width:18px;height:18px;border-radius:50%}}
+.tabs{{margin-left:28px;background:#EEF0F6;border-radius:18px;padding:6px}} .tabs b{{display:inline-block;background:{BLUE};color:#fff;border-radius:14px;padding:6px 22px;font-size:28px}}
+.wbody{{position:absolute;left:0;right:0;top:86px;bottom:0;padding:34px;display:flex;flex-direction:column;justify-content:flex-end;gap:26px}}
+.inp{{position:relative;min-height:150px;border-radius:26px;border:3px solid {BLUE};background:#FBFCFF;padding:28px 120px 28px 30px;font-size:44px;font-weight:500;line-height:1.3}}
+.inp.long{{font-size:38px;line-height:2.05;padding-top:34px}}
+.ch{{display:none}}
+.caret{{display:inline-block;width:4px;height:46px;background:{BLUE};vertical-align:middle;margin-left:3px}}
+.sendb{{position:absolute;right:22px;bottom:22px;width:84px;height:84px;border-radius:50%;background:{BLUE};display:flex;align-items:center;justify-content:center;padding:18px}}
+.sendb.sm{{width:64px;height:64px;padding:14px;position:static}}
+.part{{position:relative;border-radius:10px;padding:2px 4px}}
+.chip{{position:absolute;left:4px;top:-30px;font-family:"BRC Mono";font-size:19px;color:#fff;padding:2px 10px;border-radius:8px;white-space:nowrap;opacity:0;line-height:1.3}}
+.reply{{display:flex;gap:22px;align-items:flex-start;background:#F6F7FA;border-radius:26px;padding:28px;opacity:0}}
+.rl{{height:22px;border-radius:11px;background:{LINE};margin-bottom:16px;transform-origin:0 50%}}
+.rtxt{{font-size:34px;line-height:1.35;margin-bottom:14px}}
+.ph0{{position:absolute;left:0;right:0;top:200px;display:flex;flex-direction:column;align-items:center;gap:24px}} .ph0 b{{font-size:46px;color:#A3A4AD;font-weight:500}}
+/* intern */
+.av{{position:absolute;width:300px;display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0}}
+.av .ic{{width:200px!important;height:200px!important;background:#fff;border:2px solid {LINE};border-radius:50%;padding:40px;box-shadow:0 14px 30px rgba(20,30,80,.08)}}
+.av span{{font-size:36px;font-weight:700}}
+.note{{position:absolute;left:150px;top:520px;padding:26px 30px;background:#FFF6C9;border-radius:10px;font-size:40px;font-weight:700;box-shadow:0 14px 30px rgba(20,30,80,.12);transform:rotate(-3deg);opacity:0}}
+.bubble{{position:absolute;left:720px;top:-20px;display:flex;gap:6px;align-items:flex-end;background:#fff;border:2px solid {LINE};border-radius:40px;padding:14px 26px;opacity:0;box-shadow:0 14px 30px rgba(20,30,80,.08)}}
+.ctxbox{{position:absolute;left:260px;top:720px;width:560px;height:130px;border:4px dashed #C4C7D2;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:36px;color:#A3A4AD;opacity:0}}
+/* bignum */
+.bign{{position:absolute;left:0;right:0;top:-40px;text-align:center;font-size:560px;font-weight:700;color:{BLUE};letter-spacing:-.05em;line-height:1;opacity:0}}
+.tile{{position:absolute;top:600px;width:190px;height:190px;border-radius:36px;background:{LAV};border:3px solid #fff;display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 18px 36px rgba(30,50,140,.14)}}
+/* checklist */
+.list{{position:absolute;left:110px;top:20px;width:860px;padding:34px;border-radius:36px;background:#fff;border:2px solid {LINE};box-shadow:0 30px 70px rgba(20,30,80,.10);opacity:0}}
+.lh{{display:flex;justify-content:space-between;align-items:baseline;margin:0 8px 26px}} .lh span{{font-size:24px;color:#8E8F98}} .lh b{{font-size:52px}}
+.row{{display:flex;align-items:center;gap:26px;padding:22px 26px;margin-bottom:18px;border-radius:26px;background:#F6F7FA;border:3px solid transparent}}
+.row b{{font-size:48px;letter-spacing:-.01em}}
+.cc{{margin-left:auto;width:60px;height:60px;border-radius:50%;background:#E3E5EC;display:flex;align-items:center;justify-content:center;padding:12px;transform:scale(0)}}
+/* compare */
+.col{{position:absolute;left:50px;top:0;width:480px}}
+.lab{{display:block;font-size:26px;color:#8E8F98;margin:0 0 18px 6px}}
+.pp{{background:#fff;border:3px solid {LINE};border-radius:24px;padding:24px;font-size:38px;font-weight:700;min-height:120px;box-shadow:0 14px 30px rgba(20,30,80,.07)}}
+.pp.long{{font-size:31px;line-height:1.45;border-color:{BLUE}}}
+.pp em{{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:middle}}
+.arrow{{font-size:60px;text-align:center;color:#C4C7D2;margin:6px 0}}
+.rr{{background:#F1F2F5;border-radius:24px;padding:26px;min-height:240px}} .rr i{{display:block;height:22px;border-radius:11px;background:#D9DBE3;margin-bottom:16px}}
+.rr.good{{background:{LAV};font-size:31px;line-height:1.45}}
+/* punch */
+.punchin{{position:absolute;left:70px;right:70px;top:640px;text-align:left;color:#fff}}
+.pl{{font-size:128px;font-weight:700;letter-spacing:-.04em;line-height:1.08}}
+.pw{{display:inline-block;opacity:0}} .pw.kw{{font-family:"BRC Serif";font-weight:400;color:#7F9BFF;font-size:140px}}
+/* cta */
+.post{{position:absolute;left:220px;top:0;width:640px;height:440px;border-radius:36px;background:{INK};color:#fff;padding:40px;opacity:0;box-shadow:0 30px 60px rgba(0,0,0,.2)}}
+.ph{{display:flex;flex-direction:column;gap:12px}} .ph b{{font-size:64px;letter-spacing:-.02em}} .ph span{{font-size:26px;color:#9fb3ff}}
+.acts{{position:absolute;left:40px;bottom:34px;display:flex;gap:24px}}
+.cbox{{position:absolute;left:110px;top:500px;width:860px;height:120px;border-radius:60px;background:#fff;border:3px solid {BLUE};display:flex;align-items:center;gap:22px;padding:0 24px;opacity:0;box-shadow:0 18px 40px rgba(47,91,234,.18)}}
+.ctxt{{flex:1;font-family:"BRC Serif";font-style:italic;font-size:62px;color:{BLUE}}}
+.pdf{{position:absolute;left:150px;top:680px;width:780px;display:flex;align-items:center;gap:24px;padding:26px 30px;border-radius:28px;background:#fff;border:2px solid {LINE};box-shadow:0 20px 44px rgba(20,30,80,.12);opacity:0}}
+.pdf span{{font-size:22px;color:{GREEN}}} .pdf b{{display:block;font-size:36px;margin-top:6px}}
+'''
+
+page = f'''<!doctype html>
+<html lang="es" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
+<script src="assets/js/gsap.min.js"></script>
+<style>{CSS}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
+<div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
+  <div id="bg"></div><div id="bgdark"></div>
+  {"".join(group_html)}
+  <div id="chrome"><span id="lbl" class="mono">{e(series_lbl)}</span><span id="cd">0:{int(TOTAL):02d}</span>
+    <div id="pills">{"".join(pills)}</div></div>
+  {"".join(caps)}
+  <div id="foot" class="mono">Hecho por {e(cfg.get("domain", "brcstudio.es"))}</div>
+</div>
+<audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
+<audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="1"></audio>
+</div>
+<script>
+const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(JS)}
+window.__timelines = window.__timelines || {{}};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script></body></html>'''
+open(os.path.join(ROOT, "index.html"), "w").write(page)
+json.dump({"total": TOTAL, "scenes": [{"start": B["t0"], "dur": round(B["end"] - B["t0"], 3), "hero_t": B["t0"]} for B in beats]},
+          open(os.path.join(ROOT, "timing.json"), "w"), indent=1)
+print("built (explainer)", TOTAL, "s", "voz:", "ElevenLabs" if USE_EL else "borrador sin voz")

@@ -85,7 +85,7 @@ jobs:
             [ -z "$f" ] && continue
             name=$(basename "$f" .json)
             echo "::group::$name"
-            if grep -q '"type": *"ugc"' "$f"; then python engine/ugc.py "$f"; elif grep -q '"type": *"film"' "$f"; then python engine/film.py "$f"; elif grep -q '"type": *"dub"' "$f"; then python engine/dub.py "$f"; elif grep -q '"type": *"ad"' "$f"; then python ads/meta/ad.py "$f"; else python engine/build.py "$f"; fi
+            if grep -q '"type": *"ugc"' "$f"; then python engine/ugc.py "$f"; elif grep -q '"type": *"explainer"' "$f"; then python engine/explainer.py "$f"; elif grep -q '"type": *"film"' "$f"; then python engine/film.py "$f"; elif grep -q '"type": *"dub"' "$f"; then python engine/dub.py "$f"; elif grep -q '"type": *"ad"' "$f"; then python ads/meta/ad.py "$f"; else python engine/build.py "$f"; fi
             python3 tools/hooklint.py "$f" engine/timing.json || true
             if grep -q '"type": *"film"' "$f"; then
               (cd engine && npx --yes hyperframes@0.9.10 render --format mov -o "../renders/$name.ov.mov")
