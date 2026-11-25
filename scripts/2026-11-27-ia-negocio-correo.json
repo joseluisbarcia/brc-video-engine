@@ -1,0 +1,169 @@
+{
+ "type": "ugc",
+ "rev": "podio-3",
+ "keyword": "CORREO",
+ "format": "plantilla-21nov · podio",
+ "serie": "IA para tu negocio (3): emails, post de la semana y llamadas",
+ "hook_formula": "7 · tier/podio de peor a mejor (variante 3 tareas de cada semana)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: tres tareas semanales concretas; C: qué IA gana en cada una y cuál uso yo; D: podio + el malo (y que el ganador cambia en cada tarea)"
+ },
+ "sources": [
+  "ChatGPT: instrucciones personalizadas (Personalización) que se aplican a todas las conversaciones, también en el plan gratis (help.openai.com)",
+  "Claude: proyectos disponibles para cuentas gratis (máx. 5), con documentos subidos e instrucciones por proyecto (support.claude.com 9517075)",
+  "NotebookLM admite archivos de audio como fuente y busca en la conversación transcrita (blog.google, notebooklm-audio-video-sources)",
+  "Gemini en Gmail ('Ayúdame a escribir') gratis solo en EE. UU. para cuentas personales: por eso no se recomienda aquí (support.google.com/mail/answer/16831098)",
+  "Puestos y veredictos: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Contestar emails, el post de la semana y apuntar llamadas: qué IA usar en cada una.",
+   "hero": "IA",
+   "top": "podium",
+   "data": {
+    "cat": "IA para tu negocio (3)",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo la que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 560
+  },
+  {
+   "who": "bueno",
+   "text": "Contestar emails. Copilot, la de Microsoft: correcto. Gemini, bien. ChatGPT: le dices una vez cómo hablas y lo recuerda.",
+   "hero": "ChatGPT:",
+   "top": "podium",
+   "data": {
+    "cat": "Contestar emails",
+    "items": [
+     [
+      "Copilot",
+      "correcto",
+      "Co"
+     ],
+     [
+      "Gemini",
+      "bien",
+      "Ge"
+     ],
+     [
+      "ChatGPT",
+      "recuerda tu tono",
+      "GPT"
+     ]
+    ],
+    "colors": [
+     "#0f6cbd",
+     "#4285F4",
+     "#10a37f"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Emails? Yo los dejo en leído.",
+   "hero": "leído.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "El post de la semana. ChatGPT, genérico. Gemini, bien. Claude: subes tus posts a un proyecto, gratis, y escribe como tú.",
+   "hero": "Claude:",
+   "top": "podium",
+   "data": {
+    "cat": "El post de la semana",
+    "items": [
+     [
+      "ChatGPT",
+      "genérico",
+      "GPT"
+     ],
+     [
+      "Gemini",
+      "bien",
+      "Ge"
+     ],
+     [
+      "Claude",
+      "escribe como tú",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#10a37f",
+     "#4285F4",
+     "#d97757"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Apuntar una llamada. Notas del móvil, a mano. Copilot, se lo dictas. NotebookLM, la de Google para estudiar documentos: subes el audio y busca lo que se dijo.",
+   "hero": "NotebookLM,",
+   "top": "podium",
+   "data": {
+    "cat": "Apuntar una llamada",
+    "items": [
+     [
+      "Notas del móvil",
+      "a mano",
+      "N"
+     ],
+     [
+      "Copilot",
+      "dictado",
+      "Co"
+     ],
+     [
+      "NotebookLM",
+      "busca en el audio",
+      "NB"
+     ]
+    ],
+    "colors": [
+     "#8a8f98",
+     "#0f6cbd",
+     "#1a73e8"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Yo las apunto en la mano. Y luego me la lavo.",
+   "hero": "lavo.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: ChatGPT, Claude y NotebookLM. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "CHATGPT · CLAUDE · NOTEBOOKLM",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta CORREO y te mando la chuleta. Venga, humano.",
+   "hero": "CORREO",
+   "top": "cta"
+  }
+ ]
+}
