@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(../../engine/assets/fonts/inter500.woff2);font-weight:500}@font-face{font-family:I;src:url(../../engine/assets/fonts/inter700.woff2);font-weight:700}
+@font-face{font-family:S;src:url(../../engine/assets/fonts/iserif-it.woff2);font-style:italic}@font-face{font-family:M;src:url(../../engine/assets/fonts/jbmono.woff2)}
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:I;color:#121214;background:#F7F7F5}
+.page{height:297mm;padding:30px 40px;overflow:hidden;position:relative;background:linear-gradient(#E9E9EC,#F7F7F5 140px),#F7F7F5;
+ background-image:linear-gradient(180deg,#E9E9EC 0,#F7F7F5 140px,rgba(247,247,245,0) 200px),repeating-linear-gradient(0deg,rgba(20,20,40,.04) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(20,20,40,.04) 0 1px,transparent 1px 28px)}
+.top{display:flex;justify-content:space-between;font-family:M;font-size:10px;color:#8E8F98;letter-spacing:.06em}
+.pills{display:flex;gap:6px;margin:14px 0 10px}.pill{font-family:M;font-size:10px;background:#121214;color:#fff;border-radius:20px;padding:4px 10px;letter-spacing:.06em}.pill.g{background:#E9EAEE;color:#A3A4AD}
+h1{font-size:34px;letter-spacing:-.02em;margin:4px 0 6px;line-height:1.05}h1 em,h2 em{font-family:S;font-weight:400;color:#2F5BEA}
+.sub{font-size:13px;color:#55565e;line-height:1.45;margin-bottom:14px}
+.card{background:#fff;border:1.5px solid #E4E6ED;border-radius:16px;padding:12px 16px 12px 22px;margin-bottom:10px;position:relative;box-shadow:0 8px 18px rgba(20,30,80,.06)}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:16px 0 0 16px;background:var(--c)}
+.lab{font-family:M;font-size:10px;color:var(--c);letter-spacing:.08em}.card b{display:block;font-size:15px;margin:3px 0}.ex{font-size:12px;color:#55565e}
+.tpl{background:#121214;color:#fff;border-radius:16px;padding:14px 18px;margin-top:12px}.tpl .lab{color:#9fb3ff}.tpl p{margin:6px 0 0;font-size:13.5px;line-height:1.6}.tpl i{color:#9fb3ff;font-style:normal}
+h2{font-size:22px;margin:6px 0 10px;letter-spacing:-.01em}
+.cmp{display:flex;gap:12px}.cmp>div{flex:1;border-radius:16px;padding:12px 14px;font-size:12.5px;line-height:1.45;border:1.5px solid #E4E6ED;background:#fff}
+.cmp .good{background:#DCE3FD;border-color:#2F5BEA}.st{display:inline-block;font-family:M;font-size:10px;color:#fff;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.ex2{background:#fff;border:1.5px solid #E4E6ED;border-radius:14px;padding:10px 14px;margin-bottom:9px;font-size:12px;line-height:1.5}.ex2 .lab{color:#2F5BEA}
+ol{margin:4px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6}
+.foot{position:absolute;left:40px;right:40px;bottom:22px;display:flex;justify-content:space-between;font-family:M;font-size:10px;color:#8E8F98}
+.kw{display:inline-block;font-family:M;font-size:11px;background:#2F5BEA;color:#fff;border-radius:8px;padding:4px 10px;letter-spacing:.06em}
+</style></head><body>
+<div class="page"><div class="top"><span>IA DESDE CERO · DÍA 1/30</span><span>brcstudio.es</span></div>
+<div class="pills"><span class="pill">01 · QUÉ ES</span><span class="pill g">02 · LA FÓRMULA</span><span class="pill g">03 · PRUÉBALO</span></div>
+<span class="kw">PALABRA CLAVE: PIEZAS</span>
+<h1>Las 4 piezas de un buen <em>prompt</em></h1>
+<div class="sub">Un prompt es lo que le escribes a la IA (ChatGPT, Claude, Gemini…). Si escribes poco, te responde algo genérico. Con estas 4 piezas te responde como si conociera tu negocio.</div>
+<div class="card" style="--c:#2F5BEA"><span class="lab">1 · QUIÉN ERES</span><b>Tu negocio y tu papel.</b><div class="ex">Ejemplo: «Soy dentista y llevo una clínica pequeña.»</div></div>
+<div class="card" style="--c:#8A5CF6"><span class="lab">2 · QUÉ QUIERES</span><b>La tarea concreta, empezando por un verbo.</b><div class="ex">Ejemplo: «Escribe un mensaje para recordar la cita de mañana.»</div></div>
+<div class="card" style="--c:#E8833A"><span class="lab">3 · PARA QUIÉN ES</span><b>Quién lo va a leer y qué sabe del tema.</b><div class="ex">Ejemplo: «Es para un paciente mayor que no usa mucho el móvil.»</div></div>
+<div class="card" style="--c:#22B573"><span class="lab">4 · EN QUÉ TONO</span><b>Cómo tiene que sonar y cuánto debe ocupar.</b><div class="ex">Ejemplo: «Cercano, de usted y en menos de 3 líneas.»</div></div>
+<div class="tpl"><span class="lab">PLANTILLA PARA COPIAR Y PEGAR</span>
+<p>Soy <i>[quién eres y a qué se dedica tu negocio]</i>.<br>Quiero que <i>[la tarea concreta]</i>.<br>Es para <i>[quién lo lee y qué sabe]</i>.<br>Tono: <i>[cercano / formal / divertido]</i>, <i>[largo máximo]</i>.</p></div>
+<h2 style="margin-top:16px">La diferencia, con el <em>mismo</em> encargo</h2>
+<div class="cmp"><div><span class="st" style="background:#E5484D">SIN PIEZAS</span><br>«Hazme un email.»<br><br>Te devuelve un texto que vale para cualquiera y tienes que reescribirlo entero.</div>
+<div class="good"><span class="st" style="background:#22B573">CON LAS 4 PIEZAS</span><br>«Hola, Carmen: le recordamos su cita de mañana a las 10:00. Si necesita cambiarla, llámenos. ¡Un saludo!»</div></div>
+<div class="foot"><span>Comenta PIEZAS en el vídeo · Sígueme para el día 2</span><span>1/2</span></div></div>
+<div class="page"><div class="top"><span>IA DESDE CERO · DÍA 1/30</span><span>brcstudio.es</span></div>
+<h2 style="margin-top:22px">3 ejemplos listos para <em>tu negocio</em></h2>
+<div class="ex2"><span class="lab">TIENDA DE ROPA</span><br>Soy dueña de una tienda de ropa de barrio. Quiero que escribas un post de Instagram anunciando las rebajas de enero. Es para clientas de 35 a 55 años que ya nos conocen. Tono: cercano y alegre, menos de 80 palabras y con 2 emojis.</div>
+<div class="ex2"><span class="lab">FONTANERO</span><br>Soy fontanero autónomo. Quiero que redactes la respuesta a un cliente que se queja del precio de una reparación. Es para un particular que no sabe de fontanería. Tono: educado y claro, sin tecnicismos, en 5 líneas como mucho.</div>
+<div class="ex2"><span class="lab">ACADEMIA</span><br>Llevo una academia de inglés. Quiero 5 ideas de vídeos cortos para TikTok. Son para padres de niños de 8 a 12 años. Tono: práctico y con humor, una línea por idea.</div>
+<h2 style="margin-top:16px">3 trucos <em>extra</em></h2>
+<ol><li>Si no te gusta, no empieces de cero: dile qué cambiar («más corto», «menos formal»).</li>
+<li>Pega un texto tuyo y pídele que imite cómo escribes.</li>
+<li>Guarda tu prompt bueno en una nota y reutilízalo: solo cambias la tarea.</li></ol>
+<div class="tpl" style="margin-top:18px"><span class="lab">MAÑANA · DÍA 2</span><p style="font-size:18px;font-weight:700">Por qué la IA se <span style="font-family:S;font-weight:400;color:#9fb3ff;font-size:21px">inventa</span> cosas (y cómo evitarlo)</p></div>
+<div class="foot"><span>Hecho por brcstudio.es · IA desde cero, 30 días</span><span>2/2</span></div></div>
+</body></html>
