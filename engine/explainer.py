@@ -219,6 +219,10 @@ def ic(name, size, color=INK, extra=""):
     return f'<span class="ic" style="width:{size}px;height:{size}px;color:{color};{extra}">{ICON[name]}</span>'
 
 
+def em(t):   # *palabra* -> <em>palabra</em>
+    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", e(t))
+
+
 def win(inner, w, h, x=None, y=None, cls="", tab="Chat", style=""):
     pos = f"left:{(W - w) / 2 if x is None else x}px;top:{y}px;" if y is not None else ""
     return (f'<div class="win {cls}" style="{pos}width:{w}px;height:{h}px;{style}">'
@@ -246,9 +250,14 @@ for i, B in enumerate(beats):
         groups[-1]["beats"].append(B)
 
 
+DAY = int(cfg.get("series", {}).get("day", 1)); OF = int(cfg.get("series", {}).get("of", 30))
+def cellxy(d):
+    return 100 + ((d - 1) % 6) * 142, 104 + ((d - 1) // 6) * 132
+
+
 def V_wall(G):
     B0 = G["beats"][0]; gid = G["id"]
-    prompts = ["hazme un email", "resume este PDF", "ideas para Instagram", "traduce esto", "un post para LinkedIn",
+    prompts = G["vis"].get("prompts") or ["hazme un email", "resume este PDF", "ideas para Instagram", "traduce esto", "un post para LinkedIn",
                "responde a este cliente", "escribe la carta", "dame 10 nombres", "corrige el texto", "plan de la semana",
                "explícame esto", "un anuncio para la tienda"]
     cards = []
@@ -263,13 +272,13 @@ def V_wall(G):
                      f'<div class="mline" style="width:80%;background:{"#3a3d47" if dark else LINE}"></div>'
                      f'<div class="mline" style="width:62%;background:{"#3a3d47" if dark else LINE}"></div>'
                      f'<div class="mline" style="width:70%;background:{"#3a3d47" if dark else LINE}"></div></div>')
-    big = (f'<div class="bigcard" id="{gid}big">{ic("spark", 120, ORANGE)}<div class="bct">Prompt</div>'
+    big = (f'<div class="bigcard" id="{gid}big">{ic("spark", 120, ORANGE)}<div class="bct">{e(G["vis"].get("big", "Prompt"))}</div>'
            f'<div class="bcq">?</div></div>')
-    stick = f'<div class="sticker" id="{gid}st" style="left:640px;top:318px;transform:rotate(6deg)">DÍA 1 / 30</div>'
+    stick = f'<div class="sticker" id="{gid}st" style="left:640px;top:318px;transform:rotate(6deg)">DÍA {DAY} / {OF}</div>'
     j(f'tl.fromTo("#{gid} .wallw",{{scale:1.0,y:0}},{{scale:1.07,y:-30,duration:{B0["end"]:.2f},ease:"none",immediateRender:false}},0);')
     for k in range(len(prompts)):
         fr(f"#{gid}m{k}", 0, {"y": 0}, {"y": -12 if k % 2 else 12}, 2.0, "sine.inOut")
-    tp = key_t(B0, "prompt")
+    tp = key_t(B0, G["vis"].get("big_at", "prompt"))
     to(f"#{gid} .wallw", tp - 0.1, {"opacity": 0.28, "filter": "blur(3px)"}, 0.35)
     pop(f"#{gid}big", tp - 0.08)
     fr(f"#{gid}big .bcq", tp + 0.25, {"opacity": 0, "scale": 0.3, "rotation": -30}, {"opacity": 1, "scale": 1, "rotation": 8}, 0.5, "back.out(3)")
@@ -293,23 +302,25 @@ def V_calendar(G):
             fr(f"#{gid}d{d}", tc + d * 0.022, {"opacity": 0, "scale": 0.5}, {"opacity": 1, "scale": 1}, 0.35)
             if d % 3 == 0: sfx("tick", tc + d * 0.022, 1.6)
         pop(f"#{gid}cal .calh", B0["t0"], s=False)
-        tu = key_t(B0, "uno")
-        to(f"#{gid}d1", tu - 0.05, {"backgroundColor": BLUE, "color": "#fff", "scale": 1.12}, 0.35, "back.out(2)")
-        out += f'<div class="ring" id="{gid}ring" style="left:100px;top:104px"></div><div class="sticker" id="{gid}hoy" style="left:150px;top:70px;transform:rotate(-6deg);font-size:24px;opacity:0">HOY</div>'
+        tu = key_t(B0, v.get("at", "uno"))
+        for d in range(1, DAY):
+            st_(f"#{gid}d{d}", tu - 0.05, {"backgroundColor": BLUE, "color": "#fff"})
+        to(f"#{gid}d{DAY}", tu - 0.05, {"backgroundColor": BLUE, "color": "#fff", "scale": 1.12}, 0.35, "back.out(2)")
+        out += f'<div class="ring" id="{gid}ring" style="left:{cellxy(DAY)[0]}px;top:{cellxy(DAY)[1]}px"></div><div class="sticker" id="{gid}hoy" style="left:{cellxy(DAY)[0] + 50}px;top:{cellxy(DAY)[1] - 34}px;transform:rotate(-6deg);font-size:24px;opacity:0">HOY</div>'
         pop(f"#{gid}hoy", tu + 0.1, s=False)
         fr(f"#{gid}ring", tu, {"opacity": 0.9, "scale": 0.6}, {"opacity": 0, "scale": 2.2}, 0.7, "power2.out")
         sfx("tock", tu)
     else:   # next: día 1 hecho, día 2 mañana + seguir
         st_(f"#{gid} .cell", 0, {"opacity": 1})
-        st_(f"#{gid}d1", 0, {"backgroundColor": BLUE, "color": "#fff"})
-        out = out.replace(f'id="{gid}d1" style="', f'id="{gid}d1" style="background:{BLUE};color:#fff;')
-        out += f'<div class="ck" id="{gid}ck" style="left:196px;top:84px">{ic("check", 40)}</div>'
+        for d in range(1, DAY + 1):
+            out = out.replace(f'id="{gid}d{d}" style="', f'id="{gid}d{d}" style="background:{BLUE};color:#fff;')
+        out += f'<div class="ck" id="{gid}ck" style="left:{cellxy(DAY)[0] + 96}px;top:{cellxy(DAY)[1] - 20}px">{ic("check", 40)}</div>'
         pop(f"#{gid}ck", B0["t0"] + 0.15)
-        td = key_t(B0, "dos")
-        to(f"#{gid}d2", td - 0.05, {"backgroundColor": LAV, "borderColor": BLUE, "scale": 1.12, "color": BLUE}, 0.35, "back.out(2)")
+        td = key_t(B0, v.get("at", "dos"))
+        to(f"#{gid}d{min(DAY + 1, OF)}", td - 0.05, {"backgroundColor": LAV, "borderColor": BLUE, "scale": 1.12, "color": BLUE}, 0.35, "back.out(2)")
         sfx("tock", td)
-        out += (f'<div class="tip" id="{gid}tip"><span class="mono">MAÑANA · DÍA 2</span>'
-                f'<b>Por qué la IA se <em>inventa</em> cosas</b></div>')
+        out += (f'<div class="tip" id="{gid}tip"><span class="mono">MAÑANA · DÍA {DAY + 1}</span>'
+                f'<b>{em(v.get("next", ""))}</b></div>')
         pop(f"#{gid}tip", key_t(B0, "por") - 0.05)
         out += f'<div class="follow" id="{gid}fol">Seguir <b>+</b></div>'
         tf = key_t(B0, "sígueme", G["beats"][-1]["wt"][-4] if len(G["beats"][-1]["wt"]) > 4 else B0["t1"])
@@ -453,7 +464,7 @@ def V_cta(G):
     kw = cfg["keyword"]
     tk = key_t(B0, "comenta")
     txt, tend = typed(f"{gid}k", kw, tk + 0.05, cps=11)
-    post = (f'<div class="post" id="{gid}post"><div class="ph">{ic("spark", 70, ORANGE)}<b>IA desde cero</b><span class="mono">DÍA 1 / 30</span></div>'
+    post = (f'<div class="post" id="{gid}post"><div class="ph">{ic("spark", 70, ORANGE)}<b>IA desde cero</b><span class="mono">DÍA {DAY} / {OF}</span></div>'
             f'<div class="acts">{ic("heart", 46, RED)}{ic("chat", 46, INK)}</div></div>')
     box = (f'<div class="cbox" id="{gid}box">{ic("user", 52, BLUE, "background:" + LAV + ";border-radius:50%;padding:8px")}'
            f'<div class="ctxt">{txt}<span class="caret"></span></div><div class="sendb sm" id="{gid}sb">{ic("send", 30)}</div></div>')

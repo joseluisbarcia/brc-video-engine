@@ -155,7 +155,8 @@
    "ch": -1,
    "vis": {
     "kind": "calendar",
-    "mode": "next"
+    "mode": "next",
+    "next": "Por qué la IA se *inventa* cosas"
    }
   }
  ]
