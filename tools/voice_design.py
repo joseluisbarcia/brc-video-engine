@@ -10,7 +10,7 @@ Uso: python3 tools/voice_design.py voices/<nombre>.json
 Salida: renders/voices/<nombre>-<design>-<n>.mp3 (+ -robot.mp3) y renders/voices/<nombre>.json con los ids.
 No clona a nadie: solo crea voces nuevas a partir de una descripción.
 """
-import base64, json, os, subprocess, sys, urllib.request, urllib.error
+import base64, json, os, subprocess, sys, urllib.request, urllib.error, urllib.parse
 
 KEY = os.environ.get("ELEVENLABS_API_KEY")
 API = "https://api.elevenlabs.io/v1"
@@ -65,6 +65,34 @@ def main(path):
             open(f"{out}/{name}-{nm}.mp3", "wb").write(urllib.request.urlopen(req, timeout=120).read())
             result["previews"].append({"file": f"{name}-{nm}.mp3", "text": txt})
             print("TTS", nm)
+    if cfg.get("library"):   # voces de la biblioteca compartida: busca, añade a la cuenta y lee el mismo texto
+        lb = cfg["library"]
+        q = urllib.parse.urlencode({k: v for k, v in lb.get("query", {}).items()})
+        req = urllib.request.Request(f"{API}/shared-voices?{q}", headers={"xi-api-key": KEY})
+        voices = json.loads(urllib.request.urlopen(req, timeout=60).read()).get("voices", [])
+        acc = [a.lower() for a in lb.get("accents", [])]
+        ok = [v for v in voices if not acc or any(a in (v.get("accent") or "").lower() for a in acc)]
+        ok.sort(key=lambda v: -(v.get("cloned_by_count") or 0))
+        print("CANDIDATAS", [(v["name"], v.get("accent"), v.get("gender"), v.get("use_case"), v.get("cloned_by_count")) for v in ok[:15]])
+        picks = []
+        for g, n in lb.get("pick", {"male": 1}).items():
+            picks += [v for v in ok if v.get("gender") == g][:n]
+        for v in picks:
+            try:
+                r = post(f"/voices/add/{v['public_owner_id']}/{v['voice_id']}", {"new_name": "BRC lib " + v["name"][:40]})
+                vid = r.get("voice_id", v["voice_id"])
+            except RuntimeError as e:
+                print("add falló (puede que ya esté):", e); vid = v["voice_id"]
+            safe = "".join(c for c in v["name"].lower() if c.isalnum())[:20]
+            f = f"{out}/{name}-lib-{safe}.mp3"
+            req = urllib.request.Request(f"{API}/text-to-speech/{vid}?output_format=mp3_44100_128",
+                data=json.dumps({"text": cfg["text"], "model_id": lb.get("model", "eleven_multilingual_v2"),
+                                 "voice_settings": lb.get("settings", {"stability": 0.4, "similarity_boost": 0.8, "style": 0.25})}).encode(),
+                headers={"xi-api-key": KEY, "Content-Type": "application/json"})
+            open(f, "wb").write(urllib.request.urlopen(req, timeout=120).read())
+            item = {"file": os.path.basename(f), "voice_id": vid, "name": v["name"], "accent": v.get("accent"),
+                    "gender": v.get("gender"), "age": v.get("age"), "use_case": v.get("use_case"), "description": (v.get("description") or "")[:160]}
+            result["previews"].append(item); print("LIB", item)
     for d in cfg.get("designs", []):
         r = design(d["description"], cfg["text"], d.get("seed"))
         for i, p in enumerate(r.get("previews", []), 1):

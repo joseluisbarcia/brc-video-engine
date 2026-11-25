@@ -1,0 +1,13 @@
+{
+ "text": "Todo el mundo usa ChatGPT, pero casi nadie sabe qué es un prompt. Mira, te lo explico en treinta segundos. Un prompt es lo que le escribes a la IA. Y aquí está la clave: cuanto más contexto le das, mejor te responde. No le pidas \"hazme un email\". Dile para quién es, qué quieres conseguir y en qué tono. ¿Y cómo lo usas hoy en tu negocio? Eso te lo cuento mañana, en el día dos.",
+ "designs": [
+  {"name": "el", "seed": 7, "description": "Hombre español de unos 32 años con acento castellano neutro de Madrid. Voz cálida y cercana, ritmo ágil y conversacional, como si le contara algo a un amigo en una nota de voz. Muy natural, con pequeñas pausas y entonación viva, nada de locutor ni de anuncio. Grabación limpia con buen micrófono."},
+  {"name": "ella", "seed": 7, "description": "Mujer española de unos 30 años con acento castellano neutro. Voz clara y cercana, ritmo ágil, tono curioso y con chispa, conversacional como en un vídeo de redes sociales. Muy natural, nada de locutora. Grabación limpia con buen micrófono."}
+ ],
+ "library": {
+  "query": {"language": "es", "page_size": 100, "sort": "cloned_by_count"},
+  "accents": ["castil", "peninsular", "spain", "españa", "madrid"],
+  "pick": {"male": 1, "female": 1},
+  "settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.25}
+ }
+}
