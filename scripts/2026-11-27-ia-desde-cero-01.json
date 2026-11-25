@@ -12,7 +12,7 @@
  ],
  "keyword": "PIEZAS",
  "domain": "brcstudio.es",
- "rev": 3,
+ "rev": 4,
  "beats": [
   {
    "text": "Todo el mundo usa *ChatGPT*, pero casi nadie sabe qué es un *prompt*.",
@@ -51,7 +51,8 @@
    "ch": 0,
    "vis": {
     "kind": "intern"
-   }
+   },
+   "gap": 0.5
   },
   {
    "text": "La solución es una fórmula de *cuatro* piezas.",
