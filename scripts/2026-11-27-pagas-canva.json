@@ -1,0 +1,123 @@
+{
+ "type": "ugc",
+ "rev": "canva-1",
+ "keyword": "CANVA",
+ "format": "plantilla-21nov · tier",
+ "serie": "¿Pagas X? Esto hace lo mismo (1): Canva Pro",
+ "hook_formula": "¿Pagas X? + 3 cosas que ya tienes + de peor a mejor (plantilla 21-nov)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 2,
+  "nota": "P: dejar de pagar por tres funciones; C: cuál es la mejor y cuál uso yo; D: el enemigo es la suscripción y tu propio móvil ya lo hace"
+ },
+ "sources": [
+  "Canva: quitar fondo, programar publicaciones y contenido premium son funciones de Canva Pro (canva.com/pricing; stylefactoryproductions.com/blog/canva-pro-vs-free, nov-2026)",
+  "Paint de Windows 11 tiene el botón Quitar fondo (blogs.windows.com, 2023)",
+  "iPhone con iOS 16 o posterior: mantener pulsado el sujeto de una foto lo separa del fondo (support.apple.com)",
+  "TikTok Studio en el ordenador permite programar vídeos (support.tiktok.com)",
+  "Meta Business Suite programa publicaciones de Instagram y Facebook sin coste (facebook.com/business)",
+  "Unsplash y Pexels: fotos de uso gratuito según su licencia; Pexels también tiene vídeos",
+  "Orden de peor a mejor en cada tramo: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Pagas Canva Pro? Tres cosas que tu móvil y tu ordenador ya hacen.",
+   "hero": "Canva",
+   "top": "tier",
+   "data": {
+    "cat": "¿Pagas Canva Pro?",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo lo que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Quitar el fondo a una foto. Canva Pro: pagando. Paint de Windows: tiene un botón, quitar fondo. Tu iPhone: mantén pulsada la foto y la sacas.",
+   "hero": "iPhone:",
+   "top": "tier",
+   "data": {
+    "cat": "Quitar el fondo",
+    "items": [
+     ["Canva Pro", "pagando", "C"],
+     ["Paint", "un botón", "P"],
+     ["Tu iPhone", "pulsar fijo", "iP"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Quitar el fondo? Yo quito a mi cuñado de las fotos.",
+   "hero": "cuñado",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Programar tus publicaciones. Canva Pro: de pago. TikTok Studio, en el ordenador: programa tus TikTok. Meta Business Suite, la app de Meta: Instagram y Facebook, gratis.",
+   "hero": "Meta",
+   "top": "tier",
+   "data": {
+    "cat": "Programar posts",
+    "items": [
+     ["Canva Pro", "de pago", "C"],
+     ["TikTok Studio", "solo TikTok", "TT"],
+     ["Meta Business", "IG y Facebook", "M"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Fotos para tus posts. Canva Pro: fotos premium. Unsplash, un banco de fotos: gratis. Pexels, otro banco: fotos y también vídeos.",
+   "hero": "Pexels,",
+   "top": "tier",
+   "data": {
+    "cat": "Fotos para posts",
+    "items": [
+     ["Canva Pro", "premium", "C"],
+     ["Unsplash", "fotos gratis", "U"],
+     ["Pexels", "fotos y vídeos", "Px"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Fotos gratis? Yo sigo usando la del perro con gafas.",
+   "hero": "gafas.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: el móvil para el fondo, Meta Business Suite para programar y Pexels para las fotos. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "MÓVIL · META · PEXELS",
+    "sub": "lo que uso yo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta CANVA y te mando la chuleta. Venga, humano.",
+   "hero": "CANVA",
+   "top": "cta"
+  }
+ ]
+}
