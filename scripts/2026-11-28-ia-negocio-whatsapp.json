@@ -1,0 +1,161 @@
+{
+ "type": "ugc",
+ "rev": "tier-whatsapp-1",
+ "keyword": "WHATSAPP",
+ "format": "plantilla-21nov · tier",
+ "serie": "IA para tu negocio (4): WhatsApp, preguntas frecuentes y encuesta",
+ "hook_formula": "7 · tier/podio de peor a mejor (variante 3 tareas de cada semana)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: tres tareas de atención al cliente concretas; C: qué gana en cada una y cuál uso yo; D: tier list + el malo, y en la primera gana una app que ni es IA"
+ },
+ "sources": [
+  "WhatsApp Business (app gratis): respuestas rápidas en Herramientas para la empresa, se insertan escribiendo / en el chat (faq.whatsapp.com, Business app: respuestas rápidas)",
+  "Google Forms: la pestaña Respuestas > Resumen muestra gráficos de las respuestas automáticamente (support.google.com/docs/answer/139706)",
+  "ChatGPT, Claude y Gemini (planes gratis) pueden redactar textos y agrupar preguntas a partir de mensajes pegados en el chat",
+  "Puestos y veredictos: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Contestar WhatsApp, las preguntas de tu web y una encuesta: qué IA usar en cada una.",
+   "hero": "IA",
+   "top": "tier",
+   "data": {
+    "cat": "IA para tu negocio (4)",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo la que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Responder por chat. Escribir a mano: lento. ChatGPT: copias y pegas. WhatsApp Business, gratis para negocios: guardas respuestas y salen con la barra.",
+   "hero": "WhatsApp",
+   "top": "tier",
+   "data": {
+    "cat": "Responder por chat",
+    "items": [
+     [
+      "Escribir a mano",
+      "lento",
+      "M"
+     ],
+     [
+      "ChatGPT",
+      "copiar y pegar",
+      "GPT"
+     ],
+     [
+      "WhatsApp Business",
+      "atajos con /",
+      "WA"
+     ]
+    ],
+    "colors": [
+     "#8a8f98",
+     "#10a37f",
+     "#25D366"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo contesto con audios de siete minutos.",
+   "hero": "siete",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Preguntas frecuentes de tu web. Inventártelas: a ojo. ChatGPT a pelo: genéricas. Claude: le pegas mensajes de clientes y saca las reales.",
+   "hero": "Claude:",
+   "top": "tier",
+   "data": {
+    "cat": "Preguntas de tu web",
+    "items": [
+     [
+      "Inventártelas",
+      "a ojo",
+      "?"
+     ],
+     [
+      "ChatGPT a pelo",
+      "genéricas",
+      "GPT"
+     ],
+     [
+      "Claude",
+      "las reales",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#8a8f98",
+     "#10a37f",
+     "#d97757"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Una encuesta. Papel en el mostrador: se pierde. Gemini te escribe las preguntas. Google Forms, los formularios de Google: mandas el enlace y te hace los gráficos.",
+   "hero": "Forms,",
+   "top": "tier",
+   "data": {
+    "cat": "Encuesta a clientes",
+    "items": [
+     [
+      "Papel",
+      "se pierde",
+      "P"
+     ],
+     [
+      "Gemini",
+      "redacta",
+      "Ge"
+     ],
+     [
+      "Google Forms",
+      "gráficos",
+      "GF"
+     ]
+    ],
+    "colors": [
+     "#8a8f98",
+     "#4285F4",
+     "#7248B9"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: WhatsApp Business, Claude y Forms. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "WHATSAPP BUSINESS · CLAUDE · FORMS",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta WHATSAPP y te mando la chuleta. Venga, humano.",
+   "hero": "WHATSAPP",
+   "top": "cta"
+  }
+ ]
+}
