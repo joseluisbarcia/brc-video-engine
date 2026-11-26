@@ -321,7 +321,7 @@ def V_calendar(G):
         sfx("tock", td)
         out += (f'<div class="tip" id="{gid}tip"><span class="mono">MAÑANA · DÍA {DAY + 1}</span>'
                 f'<b>{em(v.get("next", ""))}</b></div>')
-        pop(f"#{gid}tip", key_t(B0, "por") - 0.05)
+        pop(f"#{gid}tip", key_t(B0, v.get("tip_at", "por")) - 0.05)
         out += f'<div class="follow" id="{gid}fol">Seguir <b>+</b></div>'
         tf = key_t(B0, "sígueme", G["beats"][-1]["wt"][-4] if len(G["beats"][-1]["wt"]) > 4 else B0["t1"])
         pop(f"#{gid}fol", tf - 0.1)
@@ -366,7 +366,7 @@ def V_window(G):
         if v.get("sticker"):
             ts = key_t(Bn, v.get("sticker_at", v["sticker"].lower())) if len(G["beats"]) > 1 else tr + 0.6
             col = GREEN if good else RED
-            rh += f'<div class="sticker big" id="{gid}stk" style="background:{col};left:560px;top:{300 if good else 330}px;opacity:0">{e(v["sticker"])}</div>'
+            rh += f'<div class="sticker big" id="{gid}stk" style="background:{col};left:560px;top:{v.get("sticker_top", 300 if good else 330)}px;opacity:0">{e(v["sticker"])}</div>'
             fr(f"#{gid}stk", ts, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -7}, 0.32, "power4.in")
             sfx("thud", ts + 0.25, 0.5); sfx("click", ts + 0.27)
     send = f'<div class="sendb" id="{gid}send">{ic("send", 40)}</div>'
@@ -398,11 +398,12 @@ def V_bignum(G):
     v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
     tn = key_t(B0, v.get("at", "cuatro"))
     icons = v.get("icons", ["user", "target", "users", "chat"])
-    tiles = "".join(f'<div class="tile" id="{gid}t{k}" style="left:{85 + k * 230}px">{ic(n, 96, BLUE)}</div>' for k, n in enumerate(icons))
+    x0 = (W - (len(icons) * 230 - 40)) / 2
+    tiles = "".join(f'<div class="tile" id="{gid}t{k}" style="left:{x0 + k * 230:.0f}px">{ic(n, 96, BLUE)}</div>' for k, n in enumerate(icons))
     out = f'<div class="bign" id="{gid}n">{e(v.get("n", "4"))}</div>{tiles}'
     fr(f"#{gid}n", tn - 0.08, {"opacity": 0, "scale": 0.4, "y": 60}, {"opacity": 1, "scale": 1, "y": 0}, 0.5, "back.out(2.2)")
     sfx("pop", tn - 0.05, 1.4)
-    tp = key_t(B0, "piezas", tn + 0.4)
+    tp = key_t(B0, v.get("tiles_at", "piezas"), tn + 0.4)
     for k in range(len(icons)):
         pop(f"#{gid}t{k}", tp + k * 0.09, s=(k % 2 == 0))
     return f'<div class="stage">{out}</div>'
@@ -413,7 +414,7 @@ def V_checklist(G):
     items = v["items"]   # [[icon, label, key], ...]
     rows = "".join(f'<div class="row" id="{gid}r{k}">{ic(n, 64, BLUE, "background:#fff;border-radius:18px;padding:14px")}'
                    f'<b>{e(lab)}</b><span class="cc" id="{gid}c{k}">{ic("check", 34)}</span></div>' for k, (n, lab, _) in enumerate(items))
-    out = f'<div class="list" id="{gid}l"><div class="lh"><span class="mono">TU PROMPT</span><b>4 piezas</b></div>{rows}</div>'
+    out = f'<div class="list" id="{gid}l"><div class="lh"><span class="mono">{e(v.get("head", "TU PROMPT"))}</span><b>{e(v.get("title", "4 piezas"))}</b></div>{rows}</div>'
     pop(f"#{gid}l", B0["t0"], s=False)
     for k, (_, _, key) in enumerate(items):
         tk = key_t(B0, key)
@@ -468,17 +469,50 @@ def V_cta(G):
             f'<div class="acts">{ic("heart", 46, RED)}{ic("chat", 46, INK)}</div></div>')
     box = (f'<div class="cbox" id="{gid}box">{ic("user", 52, BLUE, "background:" + LAV + ";border-radius:50%;padding:8px")}'
            f'<div class="ctxt">{txt}<span class="caret"></span></div><div class="sendb sm" id="{gid}sb">{ic("send", 30)}</div></div>')
-    pdf = (f'<div class="pdf" id="{gid}pdf">{ic("doc", 84, BLUE)}<div><span class="mono">PLANTILLA GRATIS</span>'
+    pdf = (f'<div class="pdf" id="{gid}pdf">{ic("doc", 84, BLUE)}<div><span class="mono">{e(v.get("label", "PLANTILLA GRATIS"))}</span>'
            f'<b>{e(v.get("pdf", "Las 4 piezas de un buen prompt"))}</b></div>{ic("check", 34, "#fff", f"background:{GREEN};border-radius:50%;padding:6px;margin-left:auto")}</div>')
     pop(f"#{gid}post", B0["t0"] - 0.1, s=False); pop(f"#{gid}box", B0["t0"] + 0.1)
     to(f"#{gid}sb", tend + 0.1, {"scale": 0.85}, 0.08); to(f"#{gid}sb", tend + 0.18, {"scale": 1}, 0.25, "back.out(3)")
     sfx("click", tend + 0.1)
-    tp = key_t(B0, "plantilla", tend + 0.5)
+    tp = key_t(B0, v.get("at", "plantilla"), tend + 0.5)
     pop(f"#{gid}pdf", tp - 0.05)
     return f'<div class="stage">{post}{box}{pdf}</div>'
 
 
-BUILD = {"wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
+def V_exam(G):
+    """hoja de examen: el alumno escribe una respuesta inventada con seguridad (sello) y, en la beat siguiente,
+    dos casillas de puntuación: arriesgar (+1 si acierta) frente a «no lo sé» (0)."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    ta = key_t(B0, v.get("type_at", "respuesta"))
+    ans, tend = typed(f"{gid}a", v.get("a", "Sídney"), ta, cps=v.get("cps", 12))
+    lines = "".join(f'<div class="exl" style="top:{y}px"></div>' for y in (330, 420))
+    paper = (f'<div class="exam" id="{gid}p"><div class="exh"><span class="mono">{e(v.get("head", "EXAMEN"))}</span>'
+             f'<span class="exn">Nombre: <i>{e(v.get("name", "La IA"))}</i></span></div>'
+             f'<div class="exq">{e(v.get("q", "3. ¿Capital de Australia?"))}</div>'
+             f'<div class="exa">{ans}<span class="caret"></span></div>{lines}'
+             f'<div class="exg" id="{gid}g">?</div></div>')
+    pop(f"#{gid}p", B0["t0"] - 0.05, s=False)
+    fr(f"#{gid}p", B0["t0"] + 0.2, {"rotation": -1.5}, {"rotation": 1}, 2.4, "sine.inOut")
+    tj = key_t(B0, v.get("sticker_at", "juega"))
+    stk = f'<div class="sticker big" id="{gid}stk" style="background:{RED};left:520px;top:470px;opacity:0">{e(v.get("sticker", "SE LA JUEGA"))}</div>'
+    fr(f"#{gid}stk", tj, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -7}, 0.32, "power4.in")
+    sfx("thud", tj + 0.25, 0.5); sfx("click", tj + 0.27)
+    fr(f"#{gid}g", tj + 0.5, {"opacity": 0, "scale": 0.3, "rotation": -30}, {"opacity": 1, "scale": 1, "rotation": 10}, 0.45, "back.out(3)")
+    sfx("tock", tj + 0.5)
+    boxes = ""
+    if len(G["beats"]) > 1:
+        B1 = G["beats"][1]
+        L, R = v.get("left", ["Se la juega", "+1 si acierta"]), v.get("right", ["«No lo sé»", "0 puntos"])
+        boxes = (f'<div class="sbox" id="{gid}L" style="left:110px"><span class="mono">{e(L[0])}</span><b style="color:{GREEN}">{e(L[1])}</b></div>'
+                 f'<div class="sbox" id="{gid}R" style="left:560px"><span class="mono">{e(R[0])}</span><b style="color:#9a9aa3">{e(R[1])}</b></div>')
+        tl_ = key_t(B1, v.get("left_at", "acertar")); tr_ = key_t(B1, v.get("right_at", "no"))
+        pop(f"#{gid}L", tl_ - 0.1); pop(f"#{gid}R", tr_ - 0.1)
+        to(f"#{gid}L", tr_ + 0.45, {"scale": 1.06, "borderColor": GREEN}, 0.3, "back.out(2)")
+        to(f"#{gid}p", tl_ - 0.15, {"scale": 0.86, "y": -40}, 0.4, "power3.out")
+    return f'<div class="stage">{paper}{stk}{boxes}</div>'
+
+
+BUILD = {"exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
          "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta}
 
 group_html = []
@@ -670,6 +704,17 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#F7F7F5}}
 .arrow{{font-size:60px;text-align:center;color:#C4C7D2;margin:6px 0}}
 .rr{{background:#F1F2F5;border-radius:24px;padding:26px;min-height:240px}} .rr i{{display:block;height:22px;border-radius:11px;background:#D9DBE3;margin-bottom:16px}}
 .rr.good{{background:{LAV};font-size:31px;line-height:1.45}}
+/* exam */
+.exam{{position:absolute;left:110px;top:0;width:860px;height:540px;border-radius:20px;background:#fff;border:2px solid {LINE};box-shadow:0 30px 70px rgba(20,30,80,.12);padding:40px 48px;opacity:0;transform-origin:50% 0;
+  background-image:linear-gradient(90deg,transparent 86px,rgba(229,72,77,.35) 86px,rgba(229,72,77,.35) 89px,transparent 89px)}}
+.exh{{display:flex;justify-content:space-between;align-items:baseline;padding-left:70px}} .exh span.mono{{font-size:30px;color:#8E8F98}}
+.exn{{font-size:30px;color:#8E8F98}} .exn i{{font-family:"BRC Serif";color:{BLUE};font-size:38px}}
+.exq{{margin:56px 0 0 70px;font-size:50px;font-weight:700;letter-spacing:-.01em}}
+.exa{{position:absolute;left:150px;top:300px;font-family:"BRC Serif";font-style:italic;font-size:96px;color:{BLUE};line-height:1}}
+.exl{{position:absolute;left:140px;right:48px;height:3px;background:#E1E4EE}}
+.exg{{position:absolute;right:60px;top:270px;width:130px;height:130px;border-radius:50%;border:6px solid {RED};color:{RED};font-size:90px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:0}}
+.sbox{{position:absolute;top:610px;width:410px;height:190px;border-radius:30px;background:#fff;border:3px solid {LINE};display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 34px;opacity:0;box-shadow:0 18px 40px rgba(20,30,80,.10)}}
+.sbox span{{font-size:28px;color:#8E8F98}} .sbox b{{font-size:58px;letter-spacing:-.02em}}
 /* punch */
 .punchin{{position:absolute;left:70px;right:70px;top:640px;text-align:left;color:#fff}}
 .pl{{font-size:128px;font-weight:700;letter-spacing:-.04em;line-height:1.08}}
