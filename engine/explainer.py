@@ -512,7 +512,105 @@ def V_exam(G):
     return f'<div class="stage">{paper}{stk}{boxes}</div>'
 
 
-BUILD = {"exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
+TKCOL = ["#DCE3FD", "#FFE2C7", "#D3F4E4", "#F7D9F0", "#FFF1B8", "#DDEBFF", "#E8DEFF"]
+def V_tokens(G):
+    """texto que se parte en tokens de colores (como el Tokenizer), con piezas tipo Lego y contador.
+    data: toks [trozos con su espacio], head, tag, type_at, split_at, studs_at, pair (índices de una palabra en 2 piezas),
+    pair_at, pair_label, count_at, tool (true = ventana del Tokenizer con contador de tokens y caracteres)."""
+    v = G["vis"]; gid = G["id"]; Bs = G["beats"]; B0 = Bs[0]
+    def kt(k, d=None):
+        for B in Bs:
+            if any(re.sub(r"[^\wáéíóúñü]", "", w.lower()).startswith(k.lower()) for w in B["words"]):
+                return key_t(B, k)
+        return d if d is not None else B0["t0"]
+    toks = v["toks"]
+    t_type = kt(v["type_at"]) if v.get("type_at") else None
+    t_split = kt(v.get("split_at", "trozos"))
+    spans = []; tcur = t_type if t_type is not None else 0
+    for k, tk in enumerate(toks):
+        txt = tk.replace(" ", " ")
+        spans.append(f'<span class="tk" id="{gid}k{k}">{e(txt)}<i class="stud" style="left:18%"></i><i class="stud" style="right:18%"></i></span>')
+        if t_type is not None:
+            st_(f"#{gid}k{k}", tcur, {"display": "inline-block"}); tcur += max(0.05, len(tk) / 30)
+            if k % 2 == 0: sfx("tick", tcur)
+    for k in range(len(toks)):
+        tk_ = t_split + k * 0.07
+        to(f"#{gid}k{k}", tk_, {"backgroundColor": TKCOL[k % len(TKCOL)], "marginRight": 12, "marginBottom": 22, "paddingLeft": 10, "paddingRight": 10}, 0.32, "back.out(2)")
+        if k % 2 == 0: sfx("tock", tk_, 0.7)
+    if v.get("studs_at"):
+        ts = kt(v["studs_at"])
+        j(f'tl.fromTo("#{gid} .stud",{{opacity:0,y:8}},{{opacity:1,y:0,duration:.25,stagger:.03,ease:"back.out(3)",immediateRender:false}},{ts - 0.05:.3f});')
+        j(f'tl.to("#{gid} .tk",{{y:-10,duration:.18,yoyo:true,repeat:1,stagger:.05,ease:"sine.inOut"}},{ts + 0.1:.3f});')
+        sfx("pop", ts)
+    extra = ""
+    if v.get("pair"):
+        tp = kt(v.get("pair_at", "varias"))
+        for k in v["pair"]:
+            to(f"#{gid}k{k}", tp - 0.05, {"scale": 1.12, "boxShadow": f"0 0 0 5px {BLUE}"}, 0.3, "back.out(3)")
+        extra += f'<div class="sticker big" id="{gid}pr" style="background:{BLUE};left:500px;top:{v.get("pair_top", 560)}px;opacity:0">{e(v.get("pair_label", "1 PALABRA = 2 PIEZAS"))}</div>'
+        fr(f"#{gid}pr", tp + 0.15, {"opacity": 0, "scale": 2.2, "rotation": -16}, {"opacity": 1, "scale": 1, "rotation": -6}, 0.32, "power4.in")
+        sfx("thud", tp + 0.4, 0.5); sfx("click", tp + 0.42)
+    cnt = ""
+    if v.get("count_at"):
+        tc = kt(v["count_at"])
+        nch = len("".join(toks))
+        cnt = (f'<div class="tkc" id="{gid}cnt"><div><span class="mono">TOKENS</span><b id="{gid}cn">0</b></div>'
+               f'<div><span class="mono">CARACTERES</span><b>{nch}</b></div></div>')
+        pop(f"#{gid}cnt", tc - 0.1, s=False)
+        for k in range(len(toks)):
+            j(f'tl.set("#{gid}cn",{{innerHTML:"{k + 1}"}},{tc + k * 0.06:.3f});')
+        sfx("pop", tc)
+    tag = f'<span class="tktag mono">{e(v.get("tag", "EJEMPLO"))}</span>'
+    head = f'<div class="tkh"><span class="mono">{e(v.get("head", "LO QUE TÚ ESCRIBES"))}</span>{tag}</div>'
+    body = f'<div class="tkbox" id="{gid}box">{head}<div class="tkt{" typed" if t_type is not None else ""}">{"".join(spans)}</div>{cnt}</div>'
+    if v.get("tool"):
+        inner = f'<div class="wbody" style="justify-content:flex-start">{body}</div>'
+        out = win(inner, 940, v.get("h", 760), y=0, tab="Tokenizer")
+        fr(f"#{gid} .win", B0["t0"] - 0.1, {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, 0.4)
+    else:
+        out = body
+        pop(f"#{gid}box", B0["t0"] - 0.08, s=False)
+    return f'<div class="stage">{out}{extra}</div>'
+
+
+def V_meter(G):
+    """taxímetro de tokens: cada burbuja (pregunta, respuesta…) que entra suma tokens al contador.
+    data: title, bubbles [[quién, texto, n, palabra]], sticker, sticker_at, sticker_col, coin_at."""
+    v = G["vis"]; gid = G["id"]; Bs = G["beats"]; B0 = Bs[0]
+    def kt(k):
+        for B in Bs:
+            if any(re.sub(r"[^\wáéíóúñü]", "", w.lower()).startswith(k.lower()) for w in B["words"]):
+                return key_t(B, k)
+        return B0["t0"] + 0.4
+    meter = (f'<div class="meter" id="{gid}m"><div class="mtop"><span class="mono">{e(v.get("title", "TAXÍMETRO DE LA IA"))}</span>'
+             f'<i class="led" id="{gid}led"></i></div><div class="mdig"><b id="{gid}n">0</b><span class="mono">tokens</span></div>'
+             f'<div class="mbar"><i id="{gid}bar"></i></div></div>')
+    pop(f"#{gid}m", B0["t0"] - 0.08, s=False)
+    j(f'tl.to("#{gid}led",{{opacity:.25,duration:.3,yoyo:true,repeat:{int((G["b"] - G["a"]) / 0.6)},ease:"none"}},{B0["t0"]:.3f});')
+    bub = []; total = 0; tot_all = sum(b[2] for b in v["bubbles"])
+    j(f'const _m{gid}={{v:0}};')
+    for k, (who, txt, n, at) in enumerate(v["bubbles"]):
+        tb = kt(at); right = k % 2 == 1
+        bub.append(f'<div class="mb{" r" if right else ""}" id="{gid}b{k}" style="top:{380 + k * 160}px"><span class="mono">{e(who)}</span>{e(txt)}'
+                   f'<em class="plus" id="{gid}p{k}">+{n}</em></div>')
+        fr(f"#{gid}b{k}", tb - 0.1, {"opacity": 0, "x": 80 if right else -80}, {"opacity": 1, "x": 0}, 0.4, "back.out(1.6)")
+        fr(f"#{gid}p{k}", tb + 0.25, {"opacity": 0, "scale": 0.3}, {"opacity": 1, "scale": 1}, 0.35, "back.out(3)")
+        to(f"#{gid}p{k}", tb + 0.75, {"y": -260 - k * 160, "x": -40 if right else 40, "opacity": 0, "scale": 0.6}, 0.5, "power2.in")
+        total += n
+        j(f'tl.to(_m{gid},{{v:{total},duration:.6,ease:"power2.out",onUpdate:()=>{{document.getElementById("{gid}n").textContent=Math.round(_m{gid}.v)}}}},{tb + 1.15:.3f});')
+        fr(f"#{gid}bar", tb + 1.15, {"scaleX": (total - n) / tot_all}, {"scaleX": total / tot_all}, 0.6, "power2.out")
+        to(f"#{gid}m", tb + 1.15, {"scale": 1.04}, 0.1, "power1.out"); to(f"#{gid}m", tb + 1.25, {"scale": 1}, 0.3, "back.out(3)")
+        sfx("pop", tb + 0.25); sfx("tick", tb + 1.15, 1.4); sfx("tick", tb + 1.3, 1.4); sfx("tick", tb + 1.45, 1.4)
+    stk = ""
+    if v.get("sticker"):
+        ts = kt(v.get("sticker_at", "paga"))
+        stk = f'<div class="sticker big" id="{gid}stk" style="background:{v.get("sticker_col", RED)};left:{v.get("sticker_left", 470)}px;top:{v.get("sticker_top", 250)}px;opacity:0">{e(v["sticker"])}</div>'
+        fr(f"#{gid}stk", ts, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -7}, 0.32, "power4.in")
+        sfx("thud", ts + 0.25, 0.5); sfx("click", ts + 0.27)
+    return f'<div class="stage">{meter}{"".join(bub)}{stk}</div>'
+
+
+BUILD = {"tokens": V_tokens, "meter": V_meter, "exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
          "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta}
 
 group_html = []
@@ -715,6 +813,27 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#F7F7F5}}
 .exg{{position:absolute;right:60px;top:270px;width:130px;height:130px;border-radius:50%;border:6px solid {RED};color:{RED};font-size:90px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:0}}
 .sbox{{position:absolute;top:610px;width:410px;height:190px;border-radius:30px;background:#fff;border:3px solid {LINE};display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 34px;opacity:0;box-shadow:0 18px 40px rgba(20,30,80,.10)}}
 .sbox span{{font-size:28px;color:#8E8F98}} .sbox b{{font-size:58px;letter-spacing:-.02em}}
+/* tokens */
+.tkbox{{position:absolute;left:90px;top:0;width:900px;padding:34px 36px 40px;border-radius:36px;background:#fff;border:2px solid {LINE};box-shadow:0 30px 70px rgba(20,30,80,.10);opacity:0}}
+.wbody .tkbox{{position:relative;left:0;width:auto;border:none;box-shadow:none;padding:6px 4px;opacity:1}}
+.tkh{{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}} .tkh span{{font-size:24px;color:#8E8F98}}
+.tktag{{background:#F1F2F5;border-radius:10px;padding:6px 14px;font-size:20px!important}}
+.tkt{{font-size:66px;font-weight:700;letter-spacing:-.02em;line-height:1.15;display:flex;flex-wrap:wrap;align-items:flex-end;padding-top:14px}}
+.tk{{position:relative;display:inline-block;padding:6px 0;border-radius:14px;background:rgba(255,255,255,0);transform-origin:50% 100%}}
+.tkt.typed .tk{{display:none}}
+.stud{{position:absolute;top:-16px;width:34px;height:16px;border-radius:7px 7px 0 0;background:inherit;opacity:0;filter:brightness(.93)}}
+.tkc{{display:flex;gap:28px;margin-top:30px;opacity:0}}
+.tkc div{{flex:1;background:{LAV2};border-radius:24px;padding:20px 26px}} .tkc span{{display:block;font-size:22px;color:#8E8F98}} .tkc b{{font-size:72px;color:{BLUE};letter-spacing:-.02em}}
+/* meter */
+.meter{{position:absolute;left:150px;top:0;width:780px;height:330px;border-radius:40px;background:{INK};color:#fff;padding:30px 40px;opacity:0;box-shadow:0 30px 60px rgba(0,0,0,.22)}}
+.mtop{{display:flex;justify-content:space-between;align-items:center}} .mtop span{{font-size:24px;color:#9a9aa3}}
+.led{{width:22px;height:22px;border-radius:50%;background:{GREEN};box-shadow:0 0 18px {GREEN}}}
+.mdig{{display:flex;align-items:baseline;gap:20px;margin-top:6px}} .mdig b{{font-family:"BRC Mono";font-size:150px;color:#6CF2A8;letter-spacing:.02em;text-shadow:0 0 24px rgba(108,242,168,.45)}} .mdig span{{font-size:32px;color:#9a9aa3}}
+.mbar{{height:16px;border-radius:8px;background:#2a2c33;overflow:hidden}} .mbar i{{display:block;height:100%;background:#6CF2A8;transform-origin:0 50%;transform:scaleX(0)}}
+.mb{{position:absolute;left:110px;max-width:700px;padding:22px 30px;border-radius:30px 30px 30px 8px;background:#fff;border:2px solid {LINE};font-size:40px;font-weight:700;box-shadow:0 16px 34px rgba(20,30,80,.09);opacity:0}}
+.mb.r{{left:auto;right:110px;border-radius:30px 30px 8px 30px;background:{LAV};border-color:#fff}}
+.mb span{{display:block;font-size:20px;color:#8E8F98;margin-bottom:6px;font-weight:400}}
+.plus{{position:absolute;right:-26px;top:-30px;font-style:normal;font-family:"BRC Mono";font-size:30px;background:{GREEN};color:#fff;border-radius:14px;padding:6px 14px;opacity:0}}
 /* punch */
 .punchin{{position:absolute;left:70px;right:70px;top:640px;text-align:left;color:#fff}}
 .pl{{font-size:128px;font-weight:700;letter-spacing:-.04em;line-height:1.08}}
