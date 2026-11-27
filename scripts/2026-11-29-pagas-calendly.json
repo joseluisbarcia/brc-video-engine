@@ -1,0 +1,168 @@
+{
+ "type": "ugc",
+ "rev": "calendly-1",
+ "keyword": "CITAS",
+ "format": "plantilla-21nov · podio",
+ "serie": "¿Pagas X? Esto hace lo mismo (2): Calendly",
+ "hook_formula": "¿Pagas X? + dos que hacen lo mismo + de peor a mejor (plantilla 21-nov)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: dejar de pagar por la agenda de citas; C: cuáles son y cuál uso yo; D: el enemigo es la suscripción y una de las dos ya está en tu Gmail"
+ },
+ "sources": [
+  "Calendly gratis: un solo tipo de cita (enlace de reserva) y un calendario conectado; recordatorios automáticos limitados o ausentes en el plan gratis (cal.com/blog/is-calendly-free, ago-2026; consultado 27-nov-2026)",
+  "Google Calendar: con una cuenta personal de Google se puede crear una sola página de reservas; tener más de una agenda de citas es función premium (support.google.com/calendar/answer/16287038)",
+  "Cal.com gratis para 1 usuario: tipos de cita ilimitados, reservas ilimitadas y confirmaciones y recordatorios automáticos a los asistentes (cal.com/pricing, consultado 27-nov-2026); código abierto",
+  "Orden de peor a mejor en cada tramo: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Pagas Calendly para que te reserven citas? Hay dos que hacen lo mismo.",
+   "hero": "Calendly",
+   "top": "podium",
+   "data": {
+    "cat": "¿Pagas Calendly?",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo la que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 560
+  },
+  {
+   "who": "bueno",
+   "text": "Tu página de reservas. Calendly: gratis, pero un solo tipo de cita. Cal.com, un Calendly de código abierto: otra cuenta. Google Calendar: ya está en tu Gmail.",
+   "hero": "Google",
+   "top": "podium",
+   "data": {
+    "cat": "Tu página de reservas",
+    "items": [
+     [
+      "Calendly",
+      "1 tipo",
+      "Ca"
+     ],
+     [
+      "Cal.com",
+      "otra cuenta",
+      "C"
+     ],
+     [
+      "Google Calendar",
+      "ya en tu Gmail",
+      "G"
+     ]
+    ],
+    "colors": [
+     "#006BFF",
+     "#6b7280",
+     "#1a73e8"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Citas? Yo la única que tengo es con el sofá.",
+   "hero": "sofá.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Varios tipos de cita: corte, tinte y peinado. Calendly: pagando. Google Calendar: solo una página. Cal.com: todos los que quieras, gratis.",
+   "hero": "Cal.com:",
+   "top": "podium",
+   "data": {
+    "cat": "Varios tipos de cita",
+    "items": [
+     [
+      "Calendly",
+      "pagando",
+      "Ca"
+     ],
+     [
+      "Google Calendar",
+      "solo una",
+      "G"
+     ],
+     [
+      "Cal.com",
+      "ilimitados",
+      "C"
+     ]
+    ],
+    "colors": [
+     "#006BFF",
+     "#1a73e8",
+     "#6b7280"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Recordatorios para que el cliente no falte. Calendly: de pago. WhatsApp: a mano. Cal.com: le manda el aviso solo, sin pagar.",
+   "hero": "aviso",
+   "top": "podium",
+   "data": {
+    "cat": "Recordatorios",
+    "items": [
+     [
+      "Calendly",
+      "de pago",
+      "Ca"
+     ],
+     [
+      "WhatsApp",
+      "a mano",
+      "W"
+     ],
+     [
+      "Cal.com",
+      "automático",
+      "C"
+     ]
+    ],
+    "colors": [
+     "#006BFF",
+     "#25D366",
+     "#6b7280"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Recordatorios? A mí me los manda mi madre. Cada hora.",
+   "hero": "madre.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: Google Calendar si das un tipo de cita, y Cal.com si das varios. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "GOOGLE CALENDAR · CAL.COM",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta CITAS y te mando la chuleta. Venga, humano.",
+   "hero": "CITAS",
+   "top": "cta"
+  }
+ ]
+}
