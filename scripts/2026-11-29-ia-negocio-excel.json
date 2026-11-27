@@ -1,0 +1,161 @@
+{
+ "type": "ugc",
+ "rev": "tier-excel-1",
+ "keyword": "TABLA",
+ "format": "plantilla-21nov · tier",
+ "serie": "IA para tu negocio (5): fórmulas, clientes repetidos y gráficos en Excel",
+ "hook_formula": "7 · tier/podio de peor a mejor (variante 3 tareas de cada semana)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: tres tareas de Excel que todo negocio tiene; C: qué gana en cada una y cuál uso yo; D: tier list + el malo, y en los repetidos gana un botón del propio Excel, ni es IA"
+ },
+ "sources": [
+  "Excel: Datos > Quitar duplicados (support.microsoft.com/excel/find-and-remove-duplicates)",
+  "ChatGPT analiza Excel y CSV subidos y crea gráficos, también interactivos (help.openai.com/en/articles/8437071); en el plan gratis, con límites de uso (help.openai.com 9275245)",
+  "ChatGPT, Claude y Gemini (planes gratis) escriben y explican fórmulas de Excel a partir de una descripción",
+  "Puestos y veredictos: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Fórmulas, clientes repetidos y gráficos de Excel: qué IA usar en cada una.",
+   "hero": "IA",
+   "top": "tier",
+   "data": {
+    "cat": "IA para tu negocio (5)",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo la que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Una fórmula que no sabes escribir. Buscarla en foros: a ciegas. Gemini: bien. Claude: le dices qué quieres y te la explica.",
+   "hero": "Claude:",
+   "top": "tier",
+   "data": {
+    "cat": "Escribir una fórmula",
+    "items": [
+     [
+      "Buscarla en foros",
+      "a ciegas",
+      "?"
+     ],
+     [
+      "Gemini",
+      "bien",
+      "Ge"
+     ],
+     [
+      "Claude",
+      "te la explica",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#8a8f98",
+     "#4285F4",
+     "#d97757"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo mis cuentas las llevo en una servilleta.",
+   "hero": "servilleta.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Clientes repetidos en tu lista. Borrarlos a mano: horas. ChatGPT: con límites. Quitar duplicados, el botón de Excel: un clic.",
+   "hero": "Quitar",
+   "top": "tier",
+   "data": {
+    "cat": "Clientes repetidos",
+    "items": [
+     [
+      "Borrarlos a mano",
+      "horas",
+      "M"
+     ],
+     [
+      "ChatGPT",
+      "con límites",
+      "GPT"
+     ],
+     [
+      "Quitar duplicados",
+      "un clic",
+      "XL"
+     ]
+    ],
+    "colors": [
+     "#8a8f98",
+     "#10a37f",
+     "#1D6F42"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Ver cómo van tus ventas. Mirar números: a ojo. Gemini: bien. ChatGPT: subes el Excel y te hace el gráfico, gratis con límites.",
+   "hero": "gráfico,",
+   "top": "tier",
+   "data": {
+    "cat": "Gráfico de ventas",
+    "items": [
+     [
+      "Mirar números",
+      "a ojo",
+      "#"
+     ],
+     [
+      "Gemini",
+      "bien",
+      "Ge"
+     ],
+     [
+      "ChatGPT",
+      "gráfico solo",
+      "GPT"
+     ]
+    ],
+    "colors": [
+     "#8a8f98",
+     "#4285F4",
+     "#10a37f"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: Claude para fórmulas, el botón de Excel para repetidos y ChatGPT para gráficos. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "CLAUDE · QUITAR DUPLICADOS · CHATGPT",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta TABLA y te mando la chuleta. Venga, humano.",
+   "hero": "TABLA",
+   "top": "cta"
+  }
+ ]
+}
