@@ -1,3 +1,9 @@
+> **RENDER (28-nov): GitHub Actions ya no arranca (facturación de GitHub).** Renderiza en la sesión con
+> `tools/render_local.sh scripts/<guion>.json`: genera la voz real de ElevenLabs a través del proxy de Claude
+> (secreto de red "ElevenLabs" del entorno Default; el código manda `ELEVENLABS_API_KEY=proxy` y nunca ve la clave),
+> renderiza con HyperFrames, sube MP4 y JPG a brc-renders con git push e imprime `PUBLIC_MP4` / `PUBLIC_JPG`.
+> Hacer push de un guion ya NO renderiza nada. Si el script dice que ElevenLabs no responde, avisa a Jose y no programes.
+
 # brc-video-engine — instrucciones para Claude
 
 Motor de reels de BRC Studio (IG + TikTok, 1080×1920). Un reel = un `scripts/*.json`.

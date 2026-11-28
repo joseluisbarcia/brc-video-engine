@@ -20,7 +20,7 @@ ROBOT = ("highpass=f=170,equalizer=f=1600:t=q:w=1.2:g=5,"
 
 def post(path, body):
     req = urllib.request.Request(API + path, data=json.dumps(body).encode(),
-                                 headers={"xi-api-key": KEY, "Content-Type": "application/json"})
+                                 headers={**({} if KEY == "proxy" else {"xi-api-key": KEY}), "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=180) as r:
             return json.loads(r.read())
@@ -61,14 +61,14 @@ def main(path):
             req = urllib.request.Request(f"{API}/text-to-speech/{t['voice_id']}?output_format=mp3_44100_128",
                 data=json.dumps({"text": txt, "model_id": t.get("model", "eleven_multilingual_v2"),
                                  "voice_settings": t.get("settings", {"stability": 0.62, "similarity_boost": 0.8, "style": 0.12})}).encode(),
-                headers={"xi-api-key": KEY, "Content-Type": "application/json"})
+                headers={**({} if KEY == "proxy" else {"xi-api-key": KEY}), "Content-Type": "application/json"})
             open(f"{out}/{name}-{nm}.mp3", "wb").write(urllib.request.urlopen(req, timeout=120).read())
             result["previews"].append({"file": f"{name}-{nm}.mp3", "text": txt})
             print("TTS", nm)
     if cfg.get("library"):   # voces de la biblioteca compartida: busca, añade a la cuenta y lee el mismo texto
         lb = cfg["library"]
         q = urllib.parse.urlencode({k: v for k, v in lb.get("query", {}).items()})
-        req = urllib.request.Request(f"{API}/shared-voices?{q}", headers={"xi-api-key": KEY})
+        req = urllib.request.Request(f"{API}/shared-voices?{q}", headers={} if KEY == "proxy" else {"xi-api-key": KEY})
         try:
             voices = json.loads(urllib.request.urlopen(req, timeout=60).read()).get("voices", [])
         except urllib.error.HTTPError as e:
@@ -91,7 +91,7 @@ def main(path):
             req = urllib.request.Request(f"{API}/text-to-speech/{vid}?output_format=mp3_44100_128",
                 data=json.dumps({"text": cfg["text"], "model_id": lb.get("model", "eleven_multilingual_v2"),
                                  "voice_settings": lb.get("settings", {"stability": 0.4, "similarity_boost": 0.8, "style": 0.25})}).encode(),
-                headers={"xi-api-key": KEY, "Content-Type": "application/json"})
+                headers={**({} if KEY == "proxy" else {"xi-api-key": KEY}), "Content-Type": "application/json"})
             open(f, "wb").write(urllib.request.urlopen(req, timeout=120).read())
             item = {"file": os.path.basename(f), "voice_id": vid, "name": v["name"], "accent": v.get("accent"),
                     "gender": v.get("gender"), "age": v.get("age"), "use_case": v.get("use_case"), "description": (v.get("description") or "")[:160]}

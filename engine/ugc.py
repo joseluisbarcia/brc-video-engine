@@ -63,7 +63,7 @@ def tts(who, text, prev, nxt):
             if nxt: body["next_text"] = nxt
             req = urllib.request.Request(
                 f"https://api.elevenlabs.io/v1/text-to-speech/{VOICES[who]}/with-timestamps?output_format=pcm_24000",
-                data=json.dumps(body).encode(), headers={"xi-api-key": KEY, "Content-Type": "application/json"})
+                data=json.dumps(body).encode(), headers={**({} if KEY == "proxy" else {"xi-api-key": KEY}), "Content-Type": "application/json"})
             res = json.loads(urllib.request.urlopen(req, timeout=120).read())
             json.dump(res.get("alignment") or {}, open(out[:-4] + ".json", "w"))
             with wave.open(raw, "w") as w:

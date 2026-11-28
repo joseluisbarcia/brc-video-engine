@@ -54,7 +54,7 @@ def tts(text, out, prev="", nxt=""):
                 data=json.dumps({"text": text, "model_id": cfg.get("elevenlabs_model", "eleven_multilingual_v2"),
                                  "voice_settings": VOICE_SETTINGS,
                                  **({"previous_text": prev} if prev else {}), **({"next_text": nxt} if nxt else {})}).encode(),
-                headers={"xi-api-key": key, "Content-Type": "application/json"})
+                headers={**({} if key == "proxy" else {"xi-api-key": key}), "Content-Type": "application/json"})
             res = json.loads(urllib.request.urlopen(req, timeout=120).read())
             pcm = base64.b64decode(res["audio_base64"])
             json.dump(res.get("alignment") or {}, open(out[:-4] + ".json", "w"))

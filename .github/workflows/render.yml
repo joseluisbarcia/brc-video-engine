@@ -2,10 +2,9 @@ name: Render reels
 
 # Renders every scripts/*.json that changed in the push (or the one passed by hand)
 # and publishes the MP4s as a workflow artifact + assets of the "renders" release.
+# 28-nov: GitHub Actions no arranca (facturación). Se renderiza en la sesión de Claude con
+# tools/render_local.sh; el push ya no lanza este flujo (solo a mano).
 on:
-  push:
-    branches: [main]
-    paths: ["scripts/*.json"]
   workflow_dispatch:
     inputs:
       script:

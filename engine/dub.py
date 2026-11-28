@@ -32,7 +32,7 @@ def tts(text, out):
                 f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=pcm_24000",
                 data=json.dumps({"text": text, "model_id": cfg.get("elevenlabs_model", "eleven_multilingual_v2"),
                                  "voice_settings": {"stability": 0.30, "similarity_boost": 0.80, "style": 0.60, "use_speaker_boost": True, **cfg.get("voice_settings", {})}}).encode(),
-                headers={"xi-api-key": KEY, "Content-Type": "application/json"})
+                headers={**({} if KEY == "proxy" else {"xi-api-key": KEY}), "Content-Type": "application/json"})
             res = json.loads(urllib.request.urlopen(req, timeout=120).read())
             with wave.open(out, "w") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(base64.b64decode(res["audio_base64"]))
