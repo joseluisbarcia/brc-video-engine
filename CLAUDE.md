@@ -1,8 +1,6 @@
-> **RENDER (28-nov): GitHub Actions ya no arranca (facturación de GitHub).** Renderiza en la sesión con
-> `tools/render_local.sh scripts/<guion>.json`: genera la voz real de ElevenLabs a través del proxy de Claude
-> (secreto de red "ElevenLabs" del entorno Default; el código manda `ELEVENLABS_API_KEY=proxy` y nunca ve la clave),
-> renderiza con HyperFrames, sube MP4 y JPG a brc-renders con git push e imprime `PUBLIC_MP4` / `PUBLIC_JPG`.
-> Hacer push de un guion ya NO renderiza nada. Si el script dice que ElevenLabs no responde, avisa a Jose y no programes.
+> **RENDER (28-nov noche): el repo es público y GitHub Actions vuelve a renderizar al hacer push de un guion.**
+> Plan B si Actions vuelve a fallar: `tools/render_local.sh scripts/<guion>.json` (render en la sesión; necesita
+> que api.elevenlabs.io sea accesible desde la sesión, todavía sin resolver).
 
 # brc-video-engine — instrucciones para Claude
 
