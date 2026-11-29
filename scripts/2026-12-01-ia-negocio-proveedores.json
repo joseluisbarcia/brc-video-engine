@@ -1,0 +1,168 @@
+{
+ "type": "ugc",
+ "rev": "podio-proveedor-1",
+ "keyword": "PROVEEDOR",
+ "format": "plantilla-21nov · podio",
+ "serie": "IA para tu negocio (7): proveedores (encontrarlos, pedir presupuesto y comparar ofertas)",
+ "hook_formula": "7 · tier/podio de peor a mejor (variante 3 tareas con proveedores)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: tres tareas con proveedores que todo negocio hace; C: qué gana en cada una y cuál uso yo; D: podio + el malo, y gana un buscador que muchos no conocen (Perplexity)"
+ },
+ "sources": [
+  "ChatGPT gratis busca en internet (help.openai.com, ver DATOS 23-nov)",
+  "Perplexity: buscador con IA, respuestas con enlaces a las fuentes en el plan gratis (búsquedas estándar)",
+  "Claude gratis permite subir archivos PDF",
+  "Puestos y veredictos: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Buscas proveedores? Tres tareas para elegir el mejor y qué IA usar en cada una.",
+   "hero": "IA",
+   "top": "podium",
+   "data": {
+    "cat": "Proveedores, con IA",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo la que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 560
+  },
+  {
+   "who": "bueno",
+   "text": "Encontrar proveedores. Google a pelo: anuncios primero. ChatGPT: busca en internet. Y un buscador con IA que enlaza cada dato: Perplexity.",
+   "hero": "Perplexity.",
+   "top": "podium",
+   "data": {
+    "cat": "Encontrar proveedores",
+    "items": [
+     [
+      "Google",
+      "anuncios",
+      "G"
+     ],
+     [
+      "ChatGPT",
+      "busca",
+      "GPT"
+     ],
+     [
+      "Perplexity",
+      "con enlaces",
+      "Px"
+     ]
+    ],
+    "colors": [
+     "#4285F4",
+     "#10a37f",
+     "#20808d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo elijo al que tiene el logo más bonito.",
+   "hero": "bonito.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Pedir presupuesto a cinco. Copiar y pegar: eterno. Gemini: correcto. ChatGPT: le dices qué, cuánto y para cuándo, y te escribe el email con todo lo que te tienen que contestar.",
+   "hero": "ChatGPT:",
+   "top": "podium",
+   "data": {
+    "cat": "Pedir presupuesto",
+    "items": [
+     [
+      "Copiar",
+      "eterno",
+      "Cp"
+     ],
+     [
+      "Gemini",
+      "correcto",
+      "Ge"
+     ],
+     [
+      "ChatGPT",
+      "email completo",
+      "GPT"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#4285F4",
+     "#10a37f"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Comparar tres presupuestos. A ojo: se te escapa algo. Gemini: bien. Claude, gratis: subes los tres PDF y te hace una tabla con precio, plazo y lo que no incluye.",
+   "hero": "Claude,",
+   "top": "podium",
+   "data": {
+    "cat": "Comparar ofertas",
+    "items": [
+     [
+      "A ojo",
+      "se escapa",
+      "Ojo"
+     ],
+     [
+      "Gemini",
+      "bien",
+      "Ge"
+     ],
+     [
+      "Claude",
+      "tabla clara",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#4285F4",
+     "#d97757"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Yo me quedo con el más barato. Y a rezar.",
+   "hero": "rezar.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: Perplexity, ChatGPT y Claude. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "PERPLEXITY · CHATGPT · CLAUDE",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta PROVEEDOR y te mando la chuleta. Venga, humano.",
+   "hero": "PROVEEDOR",
+   "top": "cta"
+  }
+ ]
+}
