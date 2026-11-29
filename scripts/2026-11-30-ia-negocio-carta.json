@@ -1,0 +1,167 @@
+{
+ "type": "ugc",
+ "rev": "podio-carta-1",
+ "keyword": "CARTA",
+ "format": "plantilla-21nov · podio",
+ "serie": "IA para tu negocio (6): la carta de tu bar o restaurante (describir platos, subirla a Google y traducirla)",
+ "hook_formula": "7 · tier/podio de peor a mejor (variante 3 tareas de tu carta)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: tres tareas de la carta que todo bar tiene; C: qué gana en cada una y cuál uso yo; D: podio + el malo, y en Google gana una función de la propia ficha que crea la carta desde una foto"
+ },
+ "sources": [
+  "Editor de menú de Google Business Profile para empresas de comida y bebida; función experimental que crea el menú con IA desde una foto o PDF (sección, plato, descripción y precio): Editar menú > Fotos del menú > Generar un menú (support.google.com/business/answer/9455840)",
+  "ChatGPT, Claude, Gemini y DeepL (planes gratis) redactan y traducen textos",
+  "Puestos y veredictos: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Tienes bar o restaurante? Tres tareas de tu carta y qué IA usar en cada una.",
+   "hero": "IA",
+   "top": "podium",
+   "data": {
+    "cat": "La carta de tu bar, con IA",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo la que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 560
+  },
+  {
+   "who": "bueno",
+   "text": "Describir tus platos. Tú solo: todo «casero». Gemini: correcto. Claude: le pasas tres tuyas y copia tu estilo.",
+   "hero": "Claude:",
+   "top": "podium",
+   "data": {
+    "cat": "Describir los platos",
+    "items": [
+     [
+      "Tú solo",
+      "«casero»",
+      "Tú"
+     ],
+     [
+      "Gemini",
+      "correcto",
+      "Ge"
+     ],
+     [
+      "Claude",
+      "con tu estilo",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#4285F4",
+     "#d97757"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Mi plato estrella: tornillos a la plancha.",
+   "hero": "plancha.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Poner tu carta en Google Maps. Una foto: se lee mal. Un enlace al PDF: vale. El menú de Google, gratis: subes la foto y su IA te crea la carta con precios.",
+   "hero": "menú",
+   "top": "podium",
+   "data": {
+    "cat": "Tu carta en Google",
+    "items": [
+     [
+      "Foto",
+      "se lee mal",
+      "Fo"
+     ],
+     [
+      "Enlace al PDF",
+      "vale",
+      "PDF"
+     ],
+     [
+      "Menú de Google",
+      "IA con precios",
+      "G"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#ea4335",
+     "#34a853"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Traducir la carta para turistas. Google Traductor: literal. DeepL: bien. ChatGPT: la traduce y explica cada plato en una línea.",
+   "hero": "ChatGPT:",
+   "top": "podium",
+   "data": {
+    "cat": "Carta para turistas",
+    "items": [
+     [
+      "Traductor",
+      "literal",
+      "GT"
+     ],
+     [
+      "DeepL",
+      "bien",
+      "DL"
+     ],
+     [
+      "ChatGPT",
+      "explica el plato",
+      "GPT"
+     ]
+    ],
+    "colors": [
+     "#4285F4",
+     "#0f2b46",
+     "#10a37f"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Yo a los guiris les señalo la foto. Y listo.",
+   "hero": "guiris",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: Claude, el menú de Google y ChatGPT. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "CLAUDE · GOOGLE · CHATGPT",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta CARTA y te mando la chuleta. Venga, humano.",
+   "hero": "CARTA",
+   "top": "cta"
+  }
+ ]
+}
