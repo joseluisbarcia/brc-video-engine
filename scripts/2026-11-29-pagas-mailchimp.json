@@ -1,0 +1,120 @@
+{
+ "type": "ugc",
+ "rev": "mailchimp-1",
+ "keyword": "BOLETÍN",
+ "format": "plantilla-21nov · tier",
+ "serie": "¿Pagas X? Esto hace lo mismo (3): Mailchimp",
+ "hook_formula": "¿Pagas X? + dos que hacen lo mismo + de peor a mejor (plantilla 21-nov)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 2,
+  "nota": "P: mandar la newsletter sin pagar; C: cuál gana en cada tarea y cuál uso yo; D: el enemigo es la suscripción de Mailchimp"
+ },
+ "sources": [
+  "Mailchimp Free: límite de 250 contactos, flujos de automatización no incluidos (mailchimp.com/pricing/free, 29-nov-2026)",
+  "Brevo Free: hasta 100.000 contactos, 300 envíos al día, automatizaciones hasta 2.000 contactos, sin landing pages ni pop-ups (help.brevo.com/hc/en-us/articles/208580669)",
+  "MailerLite Free: 250 suscriptores, 2.500 emails al mes, 3 automatizaciones, 3 formularios y 1 landing page (mailerlite.com/pricing, 8-sep-2026)",
+  "Orden de peor a mejor en cada tramo: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Pagas Mailchimp para mandar emails a tus clientes? Hay dos que hacen lo mismo.",
+   "hero": "Mailchimp",
+   "top": "tier",
+   "data": {
+    "cat": "¿Pagas Mailchimp?",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo lo que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Mandar la newsletter a tus clientes. Mailchimp gratis: solo doscientos cincuenta contactos. MailerLite, otra de newsletters: dos mil quinientos emails al mes. Brevo, la francesa: hasta cien mil contactos.",
+   "hero": "Brevo,",
+   "top": "tier",
+   "data": {
+    "cat": "Mandar la newsletter",
+    "items": [
+     ["Mailchimp", "250 contactos", "Mc"],
+     ["MailerLite", "2.500 al mes", "ML"],
+     ["Brevo", "100.000 gratis", "B"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Newsletter? Yo mando cadenas de WhatsApp a mi tía.",
+   "hero": "tía.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Un formulario para que se apunten. Brevo gratis: sin página ni ventanas emergentes. Mailchimp: un formulario básico. MailerLite: tres formularios y una página, gratis.",
+   "hero": "MailerLite:",
+   "top": "tier",
+   "data": {
+    "cat": "Que se apunten",
+    "items": [
+     ["Brevo", "sin página", "B"],
+     ["Mailchimp", "básico", "Mc"],
+     ["MailerLite", "3 formularios", "ML"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "El email de bienvenida automático. Mailchimp gratis: no lo incluye. MailerLite: tres automatizaciones, pero hasta doscientos cincuenta. Brevo: automatiza hasta dos mil contactos.",
+   "hero": "Brevo:",
+   "top": "tier",
+   "data": {
+    "cat": "Email automático",
+    "items": [
+     ["Mailchimp", "no incluye", "Mc"],
+     ["MailerLite", "3 flujos", "ML"],
+     ["Brevo", "hasta 2.000", "B"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Bienvenida automática? Yo contesto en tres semanas, como Hacienda.",
+   "hero": "Hacienda.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: MailerLite si empiezas, y Brevo cuando pases de doscientos cincuenta clientes. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "MAILERLITE · BREVO",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta BOLETÍN y te mando la chuleta. Venga, humano.",
+   "hero": "BOLETÍN",
+   "top": "cta"
+  }
+ ]
+}
