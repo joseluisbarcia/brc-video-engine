@@ -1,6 +1,6 @@
 {
  "type": "ugc",
- "rev": "mailchimp-1",
+ "rev": "mailchimp-2",
  "keyword": "BOLETÍN",
  "format": "plantilla-21nov · tier",
  "serie": "¿Pagas X? Esto hace lo mismo (3): Mailchimp",
@@ -42,66 +42,114 @@
   },
   {
    "who": "bueno",
-   "text": "Mandar la newsletter a tus clientes. Mailchimp gratis: solo doscientos cincuenta contactos. MailerLite, otra de newsletters: dos mil quinientos emails al mes. Brevo, la francesa: hasta cien mil contactos.",
+   "text": "La newsletter a tus clientes. Mailchimp gratis: doscientos cincuenta contactos. MailerLite, otra de newsletters: dos mil quinientos emails al mes. Brevo, la francesa: cien mil contactos.",
    "hero": "Brevo,",
    "top": "tier",
    "data": {
     "cat": "Mandar la newsletter",
     "items": [
-     ["Mailchimp", "250 contactos", "Mc"],
-     ["MailerLite", "2.500 al mes", "ML"],
-     ["Brevo", "100.000 gratis", "B"]
+     [
+      "Mailchimp",
+      "250 contactos",
+      "Mc"
+     ],
+     [
+      "MailerLite",
+      "2.500 al mes",
+      "ML"
+     ],
+     [
+      "Brevo",
+      "100.000 gratis",
+      "B"
+     ]
     ],
-    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
    }
   },
   {
    "who": "malo",
    "enter": "bottom",
-   "text": "¿Newsletter? Yo mando cadenas de WhatsApp a mi tía.",
+   "text": "¿Newsletter? Yo mando cadenas a mi tía.",
    "hero": "tía.",
    "top": "keep"
   },
   {
    "who": "bueno",
-   "text": "Un formulario para que se apunten. Brevo gratis: sin página ni ventanas emergentes. Mailchimp: un formulario básico. MailerLite: tres formularios y una página, gratis.",
+   "text": "Que se apunten con un formulario. Brevo gratis: sin página ni ventanas. Mailchimp: un formulario básico. MailerLite: tres formularios y una página.",
    "hero": "MailerLite:",
    "top": "tier",
    "data": {
     "cat": "Que se apunten",
     "items": [
-     ["Brevo", "sin página", "B"],
-     ["Mailchimp", "básico", "Mc"],
-     ["MailerLite", "3 formularios", "ML"]
+     [
+      "Brevo",
+      "sin página",
+      "B"
+     ],
+     [
+      "Mailchimp",
+      "básico",
+      "Mc"
+     ],
+     [
+      "MailerLite",
+      "3 formularios",
+      "ML"
+     ]
     ],
-    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
    }
   },
   {
    "who": "bueno",
-   "text": "El email de bienvenida automático. Mailchimp gratis: no lo incluye. MailerLite: tres automatizaciones, pero hasta doscientos cincuenta. Brevo: automatiza hasta dos mil contactos.",
+   "text": "La bienvenida automática. Mailchimp gratis: no la incluye. MailerLite: tres automatizaciones. Brevo: hasta dos mil contactos.",
    "hero": "Brevo:",
    "top": "tier",
    "data": {
-    "cat": "Email automático",
+    "cat": "Bienvenida automática",
     "items": [
-     ["Mailchimp", "no incluye", "Mc"],
-     ["MailerLite", "3 flujos", "ML"],
-     ["Brevo", "hasta 2.000", "B"]
+     [
+      "Mailchimp",
+      "no incluye",
+      "Mc"
+     ],
+     [
+      "MailerLite",
+      "3 flujos",
+      "ML"
+     ],
+     [
+      "Brevo",
+      "hasta 2.000",
+      "B"
+     ]
     ],
-    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
    }
   },
   {
    "who": "malo",
    "enter": "right",
-   "text": "¿Bienvenida automática? Yo contesto en tres semanas, como Hacienda.",
+   "text": "¿Bienvenida automática? Yo contesto como Hacienda.",
    "hero": "Hacienda.",
    "top": "keep"
   },
   {
    "who": "bueno",
-   "text": "Mi combo: MailerLite si empiezas, y Brevo cuando pases de doscientos cincuenta clientes. Sígueme: cada semana, una tarea más de tu negocio.",
+   "text": "Mi combo: MailerLite para empezar y Brevo al pasar de doscientos cincuenta. Sígueme: cada semana, una tarea más de tu negocio.",
    "hero": "Sígueme:",
    "top": "question",
    "data": {
