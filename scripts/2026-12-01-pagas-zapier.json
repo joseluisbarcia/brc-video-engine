@@ -1,0 +1,168 @@
+{
+ "type": "ugc",
+ "rev": "zapier-1",
+ "keyword": "AUTOMATIZA",
+ "format": "plantilla-21nov · tier",
+ "serie": "¿Pagas X? Esto hace lo mismo (4): Zapier",
+ "hook_formula": "¿Pagas X? + dos que hacen lo mismo + de peor a mejor (plantilla 21-nov)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 2,
+  "nota": "P: automatizar tareas sin pagar Zapier; C: cuál gana en cada tarea y cuál uso yo; D: el enemigo es la suscripción de Zapier"
+ },
+ "sources": [
+  "Zapier Free: 100 tareas al mes, solo Zaps de dos pasos (un disparador y una acción), revisión cada 15 minutos (help.zapier.com/hc/en-us/articles/32337438839565, actualizado 21-ago-2026)",
+  "Make Free: 1.000 créditos al mes sin límite de tiempo (make.com/pricing y make.com/compare/make-vs-n8n, 29-nov-2026)",
+  "n8n Community Edition: gratis, autoalojada, requiere instalación (npm, Docker o servidor); sin límite de flujos ni pasos (docs.n8n.io/choose-how-to-use-n8n y n8n.io/vs/zapier)",
+  "Orden de peor a mejor en cada tramo: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Pagas Zapier para automatizar tareas de tu negocio? Hay dos que hacen lo mismo.",
+   "hero": "Zapier",
+   "top": "tier",
+   "data": {
+    "cat": "¿Pagas Zapier?",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo lo que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Que te avise de cada formulario nuevo. Zapier gratis: cien tareas al mes. n8n, otra de código abierto: gratis, pero hay que instalarla. Make, la de automatizar con bloques: mil créditos al mes, sin instalar nada.",
+   "hero": "Make,",
+   "top": "tier",
+   "data": {
+    "cat": "Avisos de formularios",
+    "items": [
+     [
+      "Zapier",
+      "100 al mes",
+      "Z"
+     ],
+     [
+      "n8n",
+      "instalarla",
+      "n8"
+     ],
+     [
+      "Make",
+      "1.000 al mes",
+      "Mk"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Automatizar? Yo tengo un becario y café.",
+   "hero": "café.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Varios pasos seguidos: guardar al cliente y mandarle las gracias. Zapier gratis: solo dos pasos. Make: cada paso gasta créditos. n8n: pasos sin límite.",
+   "hero": "n8n:",
+   "top": "tier",
+   "data": {
+    "cat": "Varios pasos",
+    "items": [
+     [
+      "Zapier",
+      "solo 2",
+      "Z"
+     ],
+     [
+      "Make",
+      "gasta créditos",
+      "Mk"
+     ],
+     [
+      "n8n",
+      "sin límite",
+      "n8"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Cuando tienes muchos clientes al día. Zapier: cien al mes se acaban en nada. Make: mil al mes. n8n instalada: sin cuota, solo pagas el servidor.",
+   "hero": "servidor.",
+   "top": "tier",
+   "data": {
+    "cat": "Mucho volumen",
+    "items": [
+     [
+      "Zapier",
+      "se acaban",
+      "Z"
+     ],
+     [
+      "Make",
+      "1.000 al mes",
+      "Mk"
+     ],
+     [
+      "n8n",
+      "sin cuota",
+      "n8"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Servidor? El mío es mi primo.",
+   "hero": "primo.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: Make para empezar sin instalar nada y n8n cuando pases de mil. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "MAKE · N8N",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta AUTOMATIZA y te mando la chuleta. Venga, humano.",
+   "hero": "AUTOMATIZA",
+   "top": "cta"
+  }
+ ]
+}
