@@ -1,0 +1,118 @@
+{
+ "type": "ugc",
+ "rev": "calle-1",
+ "keyword": "CALLE",
+ "format": "plantilla-21nov · tier",
+ "serie": "seo-local · Maps desde cero 3",
+ "hook_formula": "Creencia rota (no hay una sola posición) + de peor a mejor (plantilla 21-nov)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 2,
+  "nota": "P: saber dónde sales de verdad en Maps; C: cómo mirarlo y qué hago yo; D: contrario, buscarte desde tu local te engaña porque no hay una sola posición"
+ },
+ "sources": [
+  "support.google.com/business/answer/7091 (relevancia, distancia y prominencia; la distancia se mide desde la ubicación de la búsqueda o, si no se indica, desde lo que Google sabe de la ubicación de quien busca; el número de reseñas y la nota cuentan; no se puede pagar por mejor posición)",
+  "Orden de peor a mejor en cada tramo: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Tu puesto en Google Maps cambia en cada calle de tu barrio.",
+   "hero": "calle",
+   "top": "tier",
+   "data": {
+    "cat": "Tu puesto en Maps",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Cómo mirarlo, de peor a mejor. Y al final te digo lo que hago yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Desde dónde te buscas. Desde el local: engaña, Google mide la distancia desde donde estás. Desde casa: ya cambia. Desde varias calles de tus clientes: la de verdad.",
+   "hero": "varias",
+   "top": "tier",
+   "data": {
+    "cat": "Desde dónde te buscas",
+    "items": [
+     ["Local", "engaña", "L"],
+     ["Casa", "ya cambia", "C"],
+     ["Varias calles", "la de verdad", "3+"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Varias calles? Yo me busco desde el sofá y salgo primero.",
+   "hero": "sofá",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Qué buscas. Tu nombre: sales siempre, no cuenta. El oficio, fontanero: bien. Con el barrio: lo mejor, así busca quien aún no te conoce.",
+   "hero": "barrio:",
+   "top": "tier",
+   "data": {
+    "cat": "Qué buscas",
+    "items": [
+     ["Tu nombre", "no cuenta", "Aa"],
+     ["Fontanero", "bien", "F"],
+     ["Con el barrio", "lo mejor", "+B"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Qué haces después. Nada: te quedas igual. Apuntar quién sale delante: bien. Comparar sus reseñas y fotos con las tuyas: lo mejor. Google dice que las reseñas cuentan.",
+   "hero": "Comparar",
+   "top": "tier",
+   "data": {
+    "cat": "Qué haces después",
+    "items": [
+     ["Nada", "igual", "0"],
+     ["Apuntar", "quién gana", "Ap"],
+     ["Comparar", "sus reseñas", "="]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Comparar? Yo le copio las fotos al de enfrente.",
+   "hero": "enfrente.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: buscarme desde varias calles, con el barrio, y mirar quién me gana. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "CALLES · BARRIO · QUIÉN GANA",
+    "sub": "lo que hago yo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta CALLE y te mando la chuleta. Venga, humano.",
+   "hero": "CALLE",
+   "top": "cta"
+  }
+ ]
+}
