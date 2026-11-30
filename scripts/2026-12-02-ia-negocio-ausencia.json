@@ -1,0 +1,166 @@
+{
+ "type": "ugc",
+ "rev": "podio-ausencia-1",
+ "keyword": "AUSENCIA",
+ "format": "plantilla-21nov · podio",
+ "serie": "IA para tu negocio (8): cuando no puedes atender (fuera de horario, cliente nuevo y qué poner en los mensajes)",
+ "hook_formula": "7 · tier/podio de peor a mejor (variante 3 momentos sin poder atender)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: que tu negocio conteste aunque no cojas el móvil; C: qué gana en cada momento y qué uso yo; D: podio + el malo, y ganan dos funciones gratis que casi nadie activa"
+ },
+ "sources": [
+  "WhatsApp Business: mensaje de ausencia programable (siempre, horario personalizado o fuera del horario comercial) y mensaje de bienvenida (primer mensaje o tras 14 días sin conversación). Ayuda: faq.whatsapp.com 430926954269401 y 501866148528310 (no se pudieron releer el 30-nov; descrito en guías secundarias)",
+  "Puestos y veredictos: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿No puedes coger el móvil? Tres momentos en que tu negocio contesta solo, y qué usar.",
+   "hero": "solo,",
+   "top": "podium",
+   "data": {
+    "cat": "Contestar sin estar",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo lo que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 560
+  },
+  {
+   "who": "bueno",
+   "text": "Te escriben a las once de la noche. Dejarlo en visto: mal. Contestar mañana: tarde. Mensaje de ausencia, de WhatsApp Business: sale solo fuera de tu horario.",
+   "hero": "ausencia,",
+   "top": "podium",
+   "data": {
+    "cat": "Fuera de horario",
+    "items": [
+     [
+      "Visto",
+      "mal",
+      "Vi"
+     ],
+     [
+      "Mañana",
+      "tarde",
+      "Zz"
+     ],
+     [
+      "Ausencia",
+      "sale solo",
+      "WA"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#4285F4",
+     "#25D366"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo contesto a las tres de la mañana. Profesional y zombi.",
+   "hero": "zombi.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Un cliente nuevo te escribe por primera vez. Esperar a que lo veas: se va a otro. Copiar y pegar: si te acuerdas. Mensaje de bienvenida, gratis: saluda solo y pide lo que necesitas.",
+   "hero": "bienvenida,",
+   "top": "podium",
+   "data": {
+    "cat": "Cliente nuevo",
+    "items": [
+     [
+      "Esperar",
+      "se va",
+      "Es"
+     ],
+     [
+      "Copiar",
+      "si te acuerdas",
+      "Cp"
+     ],
+     [
+      "Bienvenida",
+      "saluda solo",
+      "WA"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#4285F4",
+     "#25D366"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "¿Y qué pones en esos mensajes? Tú solo: sale seco. Gemini: correcto. ChatGPT: le das tu horario, tus urgencias y tu tono, y te escribe los dos.",
+   "hero": "ChatGPT:",
+   "top": "podium",
+   "data": {
+    "cat": "Escribir los mensajes",
+    "items": [
+     [
+      "Tú solo",
+      "seco",
+      "Tú"
+     ],
+     [
+      "Gemini",
+      "correcto",
+      "Ge"
+     ],
+     [
+      "ChatGPT",
+      "con tu tono",
+      "GPT"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#4285F4",
+     "#10a37f"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Yo pongo: estoy ocupado, no insistas. Cercanía total.",
+   "hero": "total.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: ausencia, bienvenida y ChatGPT para escribirlos. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "AUSENCIA · BIENVENIDA · CHATGPT",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta AUSENCIA y te mando la chuleta. Venga, humano.",
+   "hero": "AUSENCIA",
+   "top": "cta"
+  }
+ ]
+}
