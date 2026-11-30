@@ -1,0 +1,98 @@
+{
+ "type": "explainer",
+ "format": "te-reviso-el-negocio",
+ "label": "TE REVISO EL NEGOCIO · DENTISTA",
+ "chapters": [
+  "FALLO 1",
+  "FALLO 2",
+  "FALLO 3"
+ ],
+ "keyword": "REVISA",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "rev": 1,
+ "note": "Caso real anonimizado (datos de Jose, 30-nov): top 3 de Maps en 1 de 9 puntos (su calle), competidor en 8; la web de la ficha no abría; no respondía reseñas; ninguna IA la recomendaba.",
+ "beats": [
+  {
+   "text": "Esta clínica dental sale en el *top tres* de Google Maps. Pero solo en *su calle*.",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "dentista cerca de mí",
+    "me_at": "clínica",
+    "sticker": "SOLO EN SU CALLE",
+    "sticker_at": "calle"
+   }
+  },
+  {
+   "text": "Medí *nueve* puntos a su alrededor. En *ocho*, el top tres es de su competidor.",
+   "ch": -1,
+   "vis": {
+    "kind": "grid9",
+    "at": "nueve",
+    "reveal_at": "ocho"
+   }
+  },
+  {
+   "text": "Fallo uno: la web de su ficha *no abre*.",
+   "ch": 0,
+   "vis": {
+    "kind": "weberr",
+    "at": "abre"
+   }
+  },
+  {
+   "text": "Fallo dos: no responde a sus *reseñas*. Ni a las buenas, ni a las malas.",
+   "ch": 1,
+   "vis": {
+    "kind": "reviews",
+    "at": "responde"
+   }
+  },
+  {
+   "text": "Fallo tres: pregunté a ChatGPT, a Gemini y a la IA de Google por un dentista en su zona. *Ninguna* la recomienda.",
+   "ch": 2,
+   "vis": {
+    "kind": "window",
+    "prompt": "¿Qué dentista me recomiendas cerca de aquí?",
+    "cps": 30,
+    "reply": "generic",
+    "reply_text": "Te recomiendo estas tres clínicas…",
+    "sticker": "NO APARECE",
+    "sticker_at": "ninguna"
+   }
+  },
+  {
+   "text": "No es mala clínica. Es *invisible*.",
+   "ch": 2,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "No es mala clínica.",
+     "Es *invisible.*"
+    ]
+   }
+  },
+  {
+   "text": "Comenta tu *sector* y tu ciudad, y reviso el tuyo.",
+   "ch": -1,
+   "gap": 0.25,
+   "vis": {
+    "kind": "cta",
+    "post_title": "Te reviso el negocio",
+    "post_sub": "GOOGLE · RESEÑAS · WEB · IA",
+    "pdf": "Te digo dónde fallas, con datos",
+    "typed": "Reformas, Getafe",
+    "cps": 16,
+    "label": "REVISIÓN GRATIS"
+   }
+  }
+ ]
+}

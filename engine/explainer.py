@@ -24,6 +24,7 @@ KEY = os.environ.get("ELEVENLABS_API_KEY")
 USE_EL = bool(KEY) and not os.environ.get("DRAFT_VOICE")
 VOICE = cfg.get("voice", "jO0J4JPBYECaqJV4pJud")      # robot bueno (locutor), decisión 21-nov
 SETTINGS = {"stability": 0.62, "similarity_boost": 0.80, "style": 0.12, "use_speaker_boost": True, "speed": 1.0}
+SETTINGS.update(cfg.get("voice_settings", {}))   # p. ej. Salva: stability 0.50, style 0.25 (sin acelerar)
 CACHE = os.path.join(ROOT, "assets/audio/cache"); os.makedirs(CACHE, exist_ok=True)
 e = html.escape
 BLUE, LAV, LAV2, INK, GREY, LINE, RED, GREEN, ORANGE = ("#2F5BEA", "#DCE3FD", "#EEF1FE", "#121214",
@@ -364,7 +365,7 @@ def V_window(G):
         for k in range(4 if good else 3):
             fr(f"#{gid}r{k}", tr + 0.15 + k * 0.08, {"scaleX": 0}, {"scaleX": 1}, 0.35, "power3.out")
         if v.get("sticker"):
-            ts = key_t(Bn, v.get("sticker_at", v["sticker"].lower())) if len(G["beats"]) > 1 else tr + 0.6
+            ts = key_t(Bn, v.get("sticker_at", v["sticker"].lower())) if (len(G["beats"]) > 1 or v.get("sticker_at")) else tr + 0.6
             col = GREEN if good else RED
             rh += f'<div class="sticker big" id="{gid}stk" style="background:{col};left:560px;top:{v.get("sticker_top", 300 if good else 330)}px;opacity:0">{e(v["sticker"])}</div>'
             fr(f"#{gid}stk", ts, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -7}, 0.32, "power4.in")
@@ -464,8 +465,8 @@ def V_cta(G):
     v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
     kw = cfg["keyword"]
     tk = key_t(B0, "comenta")
-    txt, tend = typed(f"{gid}k", kw, tk + 0.05, cps=11)
-    post = (f'<div class="post" id="{gid}post"><div class="ph">{ic("spark", 70, ORANGE)}<b>IA desde cero</b><span class="mono">DÍA {DAY} / {OF}</span></div>'
+    txt, tend = typed(f"{gid}k", v.get("typed", kw), tk + 0.05, cps=v.get("cps", 11))
+    post = (f'<div class="post" id="{gid}post"><div class="ph">{ic("spark", 70, ORANGE)}<b>{e(v.get("post_title", "IA desde cero"))}</b><span class="mono">{e(v.get("post_sub", f"DÍA {DAY} / {OF}"))}</span></div>'
             f'<div class="acts">{ic("heart", 46, RED)}{ic("chat", 46, INK)}</div></div>')
     box = (f'<div class="cbox" id="{gid}box">{ic("user", 52, BLUE, "background:" + LAV + ";border-radius:50%;padding:8px")}'
            f'<div class="ctxt">{txt}<span class="caret"></span></div><div class="sendb sm" id="{gid}sb">{ic("send", 30)}</div></div>')
@@ -610,7 +611,79 @@ def V_meter(G):
     return f'<div class="stage">{meter}{"".join(bub)}{stk}</div>'
 
 
-BUILD = {"tokens": V_tokens, "meter": V_meter, "exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
+
+# ------------------------------------------------------------------ "Te reviso el negocio" (1-dic): búsqueda, cuadrícula 3x3, web caída, reseñas
+def V_search(G):
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    rows = v.get("rows", [["Clínica dental ████", "4,7", 0], ["Dental ███ Centro", "4,6", 0], ["Esta clínica", "4,8", 1]])
+    pins = "".join(f'<i class="pin" id="{gid}pin{k}" style="left:{x}px;top:{y}px;background:{BLUE if hl else RED}"></i>'
+                   for k, (x, y, hl) in enumerate([(150, 90, 0), (330, 150, 0), (440, 70, 1), (90, 200, 0), (520, 210, 0)]))
+    res = "".join(f'<div class="srow{" me" if hl else ""}" id="{gid}r{k}"><span class="sn">{k + 1}</span><div><b>{e(n)}</b>'
+                  f'<span class="st">★★★★★ <em>{e(sc)}</em></span></div></div>' for k, (n, sc, hl) in enumerate(rows))
+    out = (f'<div class="phone" id="{gid}ph"><div class="sbar">{ic("q", 34, "#8E8F98")}<span>{e(v.get("query", "dentista cerca de mí"))}</span></div>'
+           f'<div class="map">{pins}</div>{res}</div>')
+    for k in range(len(rows)):
+        fr(f"#{gid}r{k}", 0.15 + k * 0.12, {"opacity": 0, "x": 40}, {"opacity": 1, "x": 0}, 0.35, "power3.out")
+    if v.get("sticker"):
+        ts = key_t(B0, v.get("sticker_at", "calle"))
+        out += f'<div class="sticker big" id="{gid}stk" style="background:{RED};left:560px;top:600px;opacity:0">{e(v["sticker"])}</div>'
+        fr(f"#{gid}stk", ts - 0.1, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -7}, 0.3, "power4.in")
+        sfx("thud", ts + 0.15, 0.5); sfx("click", ts + 0.17)
+    j(f'tl.to("#{gid} .me",{{boxShadow:"0 0 0 6px {BLUE}55",duration:.5,yoyo:true,repeat:5,ease:"sine.inOut"}},{key_t(B0, v.get("me_at", "clínica")):.3f});')
+    return f'<div class="stage">{out}</div>'
+
+
+def V_grid9(G):
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    cols = v.get("grids", [["ESTA CLÍNICA", [1, 0, 0, 0, 0, 0, 0, 0, 0]], ["SU COMPETIDOR", [1, 1, 1, 1, 0, 1, 1, 1, 1]]])
+    tn = key_t(B0, v.get("at", "nueve")); tr = key_t(B0, v.get("reveal_at", "ocho"))
+    out = []
+    for gi_, (lab, cells) in enumerate(cols):
+        x0 = 70 + gi_ * 490
+        cs = "".join(f'<div class="g9" id="{gid}g{gi_}c{k}" style="left:{(k % 3) * 136}px;top:{(k // 3) * 136}px"></div>' for k in range(9))
+        n = sum(cells)
+        out.append(f'<div class="g9w" style="left:{x0}px"><span class="mono g9l">{e(lab)}</span><div class="g9g">{cs}</div>'
+                   f'<div class="g9n" id="{gid}n{gi_}" style="color:{GREEN if n >= 5 else RED}">{n}/9</div></div>')
+        for k in range(9):
+            fr(f"#{gid}g{gi_}c{k}", tn + k * 0.04 + gi_ * 0.05, {"opacity": 0, "scale": 0.4}, {"opacity": 1, "scale": 1}, 0.3, "back.out(2)")
+            if k % 3 == 0: sfx("tick", tn + k * 0.04, 1.5)
+        for k, good in enumerate(cells):
+            to(f"#{gid}g{gi_}c{k}", tr + gi_ * 0.45 + k * 0.05, {"backgroundColor": GREEN if good else RED, "borderColor": "#ffffff"}, 0.25)
+        pop(f"#{gid}n{gi_}", tr + gi_ * 0.45 + 0.5)
+    out.append(f'<div class="g9cap mono">TOP 3 DE GOOGLE MAPS EN 9 PUNTOS A SU ALREDEDOR</div>')
+    return f'<div class="stage">{"".join(out)}</div>'
+
+
+def V_weberr(G):
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    tk = key_t(B0, v.get("at", "abre"))
+    inner = (f'<div class="url">{ic("q", 30, "#8E8F98")}<span>{e(v.get("url", "www.clinica-████.es"))}</span></div>'
+             f'<div class="spin" id="{gid}sp"></div>'
+             f'<div class="err" id="{gid}err">{ic("doc", 120, "#C4C7D2")}<b>No se puede acceder a este sitio web</b><span class="mono">ERR_CONNECTION_REFUSED</span></div>')
+    j(f'tl.to("#{gid}sp",{{rotation:720,duration:{max(0.4, tk - B0["t0"]):.2f},ease:"none"}},{B0["t0"]:.3f});')
+    st_(f"#{gid}sp", tk - 0.05, {"opacity": 0})
+    fr(f"#{gid}err", tk - 0.05, {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, 0.35, "power3.out")
+    out = win(inner, 900, 640, y=40, tab="Web")
+    out += f'<div class="sticker big" id="{gid}stk" style="background:{RED};left:600px;top:20px;opacity:0">{e(v.get("sticker", "WEB CAÍDA"))}</div>'
+    fr(f"#{gid}stk", tk + 0.35, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": 6}, 0.3, "power4.in")
+    sfx("thud", tk + 0.6, 0.5); sfx("click", tk + 0.62)
+    return f'<div class="stage">{out}</div>'
+
+
+def V_reviews(G):
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    tk = key_t(B0, v.get("at", "reseña"))
+    revs = v.get("reviews", [["5", "Muy buen trato, repetiré"], ["5", "Rápidos y amables"], ["2", "Me cambiaron la cita sin avisar"]])
+    cards = "".join(f'<div class="rv" id="{gid}v{k}"><div class="rvh">{ic("user", 54, BLUE, "background:" + LAV + ";border-radius:50%;padding:8px")}'
+                    f'<span class="rst">{"★" * int(n)}<i>{"★" * (5 - int(n))}</i></span></div><p>{e(t)}</p>'
+                    f'<span class="nr" id="{gid}nr{k}">SIN RESPUESTA</span></div>' for k, (n, t) in enumerate(revs))
+    for k in range(len(revs)):
+        fr(f"#{gid}v{k}", B0["t0"] + k * 0.12, {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, 0.35, "power3.out")
+        fr(f"#{gid}nr{k}", tk + k * 0.22, {"opacity": 0, "scale": 1.8}, {"opacity": 1, "scale": 1}, 0.25, "power4.in")
+        sfx("tock", tk + k * 0.22)
+    return f'<div class="stage"><div class="rvs">{cards}</div></div>'
+
+BUILD = {"search": V_search, "grid9": V_grid9, "weberr": V_weberr, "reviews": V_reviews, "tokens": V_tokens, "meter": V_meter, "exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
          "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta}
 
 group_html = []
@@ -691,7 +764,7 @@ for B in beats:
         prev_ch = c
 
 sr = cfg.get("series", {})
-series_lbl = f'{sr.get("name", "IA desde cero").upper()} · DÍA {sr.get("day", 1)}/{sr.get("of", 30)}'
+series_lbl = cfg.get("label") or f'{sr.get("name", "IA desde cero").upper()} · DÍA {sr.get("day", 1)}/{sr.get("of", 30)}'
 j(f'const _cd={{v:0}}; const _el=document.getElementById("cd"); '
   f'tl.to(_cd,{{v:{TOTAL},duration:{TOTAL},ease:"none",onUpdate:()=>{{const r=Math.max(0,Math.ceil({TOTAL}-_cd.v));_el.textContent="0:"+String(r).padStart(2,"0");}}}},0);')
 
@@ -777,6 +850,29 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#F7F7F5}}
 .rl{{height:22px;border-radius:11px;background:{LINE};margin-bottom:16px;transform-origin:0 50%}}
 .rtxt{{font-size:34px;line-height:1.35;margin-bottom:14px}}
 .ph0{{position:absolute;left:0;right:0;top:200px;display:flex;flex-direction:column;align-items:center;gap:24px}} .ph0 b{{font-size:46px;color:#A3A4AD;font-weight:500}}
+/* te reviso el negocio */
+.phone{{position:absolute;left:230px;top:0;width:620px;height:860px;border-radius:56px;background:#fff;border:10px solid #121214;box-shadow:0 30px 70px rgba(20,30,80,.18);overflow:hidden;padding:26px}}
+.sbar{{display:flex;align-items:center;gap:14px;height:76px;border-radius:38px;background:#F1F2F5;padding:0 24px;font-size:30px;font-weight:700}}
+.map{{position:relative;height:300px;margin:20px -26px;background:{LAV2};background-image:linear-gradient(30deg,transparent 46%,#fff 47%,#fff 53%,transparent 54%),linear-gradient(-60deg,transparent 46%,#fff 47%,#fff 53%,transparent 54%);background-size:220px 220px}}
+.pin{{position:absolute;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 6px 12px rgba(0,0,0,.2)}}
+.srow{{display:flex;gap:18px;align-items:center;padding:16px 18px;border-radius:22px;margin-bottom:10px;border:2px solid {LINE};opacity:0}}
+.srow b{{display:block;font-size:30px}} .st{{font-size:24px;color:#E8A33A}} .st em{{font-style:normal;color:#55565e;margin-left:6px}}
+.sn{{width:46px;height:46px;border-radius:50%;background:#EEF0F6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;flex:none}}
+.srow.me{{border-color:{BLUE};background:{LAV2}}} .srow.me .sn{{background:{BLUE};color:#fff}}
+.g9w{{position:absolute;top:30px;width:440px}} .g9l{{display:block;font-size:26px;color:#55565e;margin:0 0 18px 4px}}
+.g9g{{position:relative;height:400px}}
+.g9{{position:absolute;width:124px;height:124px;border-radius:24px;background:#fff;border:3px solid {LINE};opacity:0;box-shadow:0 8px 18px rgba(20,30,80,.06)}}
+.g9n{{font-size:96px;font-weight:700;letter-spacing:-.03em;margin-top:6px;opacity:0}}
+.g9cap{{position:absolute;left:0;right:0;top:700px;text-align:center;font-size:24px;color:#8E8F98}}
+.url{{display:flex;align-items:center;gap:12px;margin:26px 30px;height:64px;border-radius:32px;background:#F1F2F5;padding:0 22px;font-size:28px;color:#55565e}}
+.spin{{position:absolute;left:410px;top:300px;width:80px;height:80px;border-radius:50%;border:8px solid {LINE};border-top-color:{BLUE}}}
+.err{{position:absolute;left:0;right:0;top:220px;display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0}}
+.err b{{font-size:40px;text-align:center;max-width:700px}} .err span{{font-size:22px;color:#A3A4AD}}
+.rvs{{position:absolute;left:110px;top:10px;width:860px}}
+.rv{{position:relative;background:#fff;border:2px solid {LINE};border-radius:28px;padding:24px 28px;margin-bottom:22px;box-shadow:0 14px 30px rgba(20,30,80,.07);opacity:0}}
+.rvh{{display:flex;align-items:center;gap:18px}} .rst{{font-size:34px;color:#E8A33A}} .rst i{{font-style:normal;color:#D9DBE3}}
+.rv p{{font-size:36px;margin:14px 0 0;font-weight:500}}
+.nr{{position:absolute;right:24px;top:24px;font-family:"BRC Mono";font-size:22px;color:#fff;background:{RED};padding:8px 14px;border-radius:10px;opacity:0}}
 /* intern */
 .av{{position:absolute;width:300px;display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0}}
 .av .ic{{width:200px!important;height:200px!important;background:#fff;border:2px solid {LINE};border-radius:50%;padding:40px;box-shadow:0 14px 30px rgba(20,30,80,.08)}}
