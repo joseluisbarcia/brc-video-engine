@@ -1,0 +1,177 @@
+{
+ "type": "ugc",
+ "format": "chuleta",
+ "keyword": "NIVEL",
+ "hook_formula": "Chuleta: lo que hace todo el mundo, de peor a mejor + ¿en qué nivel estás?",
+ "pcd": "P2 C2 D1",
+ "sources": [
+  "ChatGPT gratis busca en internet y acepta PDF (ayuda de OpenAI, ya comprobado para DATOS, 23-nov)",
+  "Instrucciones personalizadas / Personalización: ChatGPT recuerda cómo eres en todas las conversaciones (comprobado para CORREO, 25-nov)",
+  "Pedir citas exactas y que compruebe cada frase: guía de Anthropic «Reduce hallucinations» (comprobado para MENTIRA e INVENTA)",
+  "Los niveles son opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Cómo usas ChatGPT, de peor a mejor. ¿En qué nivel estás tú?",
+   "hero": "nivel",
+   "top": "chuleta",
+   "data": {
+    "title": "¿En qué nivel estás?",
+    "levels": [
+     "NIVEL 1",
+     "NIVEL 2",
+     "NIVEL 3"
+    ],
+    "rows": [
+     {
+      "task": "Buscar",
+      "cells": [
+       [
+        "Preguntar a pelo",
+        "pelo"
+       ],
+       [
+        "Pedirle fuentes",
+        "fuentes"
+       ],
+       [
+        "Buscar + abrir enlaces",
+        "enlaces"
+       ]
+      ]
+     },
+     {
+      "task": "Escribir",
+      "cells": [
+       [
+        "«Hazme un email»",
+        "hazme"
+       ],
+       [
+        "Darle contexto",
+        "contexto"
+       ],
+       [
+        "Pegarle uno tuyo",
+        "tuyo"
+       ]
+      ]
+     },
+     {
+      "task": "Un PDF",
+      "cells": [
+       [
+        "Copiar trozos",
+        "trozos"
+       ],
+       [
+        "Subirlo entero",
+        "subirlo"
+       ],
+       [
+        "Pedir la cita exacta",
+        "cita"
+       ]
+      ]
+     },
+     {
+      "task": "Si falla",
+      "cells": [
+       [
+        "Te lo crees",
+        "crees"
+       ],
+       [
+        "Lo repites",
+        "repites"
+       ],
+       [
+        "Que se compruebe",
+        "compruebe"
+       ]
+      ]
+     },
+     {
+      "task": "Memoria",
+      "cells": [
+       [
+        "Repetir quién eres",
+        "repetir"
+       ],
+       [
+        "Guardarlo en notas",
+        "notas"
+       ],
+       [
+        "Personalización",
+        "personalización"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo estoy en el cero: le pido chistes.",
+   "hero": "chistes.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Para buscar: a pelo. Pedirle fuentes. O darle a Buscar y abrir los enlaces.",
+   "hero": "enlaces.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Para escribir: «hazme un email». Darle contexto. O pegarle uno tuyo para que copie tu tono.",
+   "hero": "tuyo",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Con un PDF: copiar trozos. Subirlo entero. O pedirle la cita exacta.",
+   "hero": "cita",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y si se equivoca? Porque a mí me pasa mucho.",
+   "hero": "equivoca?",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Si falla: te lo crees. Lo repites. O le pides que se compruebe.",
+   "hero": "compruebe",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Y la que casi nadie usa: repetir quién eres. Guardarlo en notas. O decírselo una vez en Personalización.",
+   "hero": "Personalización.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Haz captura y cuenta tus verdes.",
+   "hero": "verdes.",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Yo, cero. Sígueme y comenta NIVEL y te mando la chuleta. Venga, humano.",
+   "hero": "NIVEL",
+   "top": "cta"
+  }
+ ],
+ "cameos": true
+}

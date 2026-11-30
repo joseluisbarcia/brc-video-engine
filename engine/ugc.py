@@ -735,6 +735,43 @@ def top_scene(i, L):
                 j(f'tl.to("#{sid}b{k}",{{boxShadow:"0 0 0 12px {GOOD}66, 0 0 60px {GOOD}",duration:0.3,yoyo:true,repeat:3}},{at + 0.4:.3f});')
                 j(f'tl.fromTo("#{sid}n{k}",{{scale:1}},{{scale:1.08,duration:0.3,yoyo:true,repeat:3,ease:"sine.inOut"}},{at + 0.45:.3f});')
                 place(pluck(523), at + 0.4, 0.35)
+    elif kind == "chuleta":     # the whole cheat sheet on screen from frame 0; each cell fills as the voice says its key word
+        rows = d.get("rows", []); levs = d.get("levels", ["NIVEL 1", "NIVEL 2", "NIVEL 3"])
+        LC = [MAL, "#E8B23A", GOOD]
+        head = "".join(f'<div class="chl" style="color:{LC[k]}">{e(t_)}</div>' for k, t_ in enumerate(levs))
+        body = ""
+        for r, row in enumerate(rows):
+            cells = "".join(f'<div class="chc chc{k}" id="{sid}c{r}_{k}"><span class="chq">?</span><span class="cht" id="{sid}t{r}_{k}">{e(c[0])}</span></div>' for k, c in enumerate(row["cells"]))
+            body += f'<div class="chr" id="{sid}r{r}"><div class="chk" id="{sid}k{r}">{e(row["task"])}</div>{cells}</div>'
+        tops.append(f'<div id="{sid}" class="ts chu"><div class="chT">{e(d.get("title", ""))}</div><div class="chr chH"><div></div>{head}</div>{body}'
+                    f'<div class="shot chs" id="{sid}shot">{CAM}<span>HAZ CAPTURA</span></div><div class="flash" id="{sid}fl"></div></div>')
+        low = [w.strip("¿?¡!.,:;«»()").lower() for w in L.get("_tx", L["text"]).split()]
+        WT = L.get("_wt", L["wt"]); cur = 0; tlast = st + 1.0
+        for r, row in enumerate(rows):
+            for k, c in enumerate(row["cells"]):
+                key = (c[1] if len(c) > 1 else c[0].split()[0]).strip("¿?¡!.,:;«»()").lower()
+                hit = next((q for q in range(cur, len(low)) if low[q] == key), None)
+                if hit is None: at = tlast + 0.9
+                else: at = WT[hit] - 0.05; cur = hit + 1
+                tlast = at
+                if k == 0:
+                    j(f'tl.fromTo("#{sid}r{r}",{{backgroundColor:"#ffffff00"}},{{backgroundColor:"#ffffff14",duration:0.15}},{at - 0.35:.3f});')
+                    j(f'tl.fromTo("#{sid}k{r}",{{scale:1,color:"#ffffff"}},{{scale:1.12,color:"{ACC}",duration:0.15,yoyo:true,repeat:1}},{at - 0.35:.3f});')
+                    if r > 0: j(f'tl.to("#{sid}r{r - 1}",{{backgroundColor:"#ffffff00",duration:0.2}},{at - 0.35:.3f});')
+                j(f'tl.set("#{sid}c{r}_{k} .chq",{{opacity:0}},{at:.3f});')
+                j(f'tl.fromTo("#{sid}t{r}_{k}",{{scale:0,opacity:0,rotation:-8}},{{scale:1,opacity:1,rotation:0,duration:0.28,ease:"back.out(2.6)"}},{at:.3f});')
+                j(f'tl.to("#{sid}c{r}_{k}",{{backgroundColor:"{["#E5484D33", "#E8B23A33", GOOD][k]}",borderColor:"{LC[k]}",duration:0.2}},{at:.3f});')
+                place(pluck((262, 330, 392)[k]), at, 0.3)
+                if k == 2:
+                    j(f'tl.fromTo("#{sid}c{r}_{k}",{{boxShadow:"0 0 0 0px {GOOD}00"}},{{boxShadow:"0 0 0 8px {GOOD}66",scale:1.06,duration:0.2,yoyo:true,repeat:1}},{at + 0.1:.3f});')
+                    place(pluck(523), at + 0.15, 0.3)
+                if L["who"] == "bueno" or True: pose("G", ["señalar", "arriba", "dos_manos"][k], at - 0.1, 0.2)
+        if "captura" in low:
+            sh = WT[low.index("captura")]
+            j(f'tl.to("#{sid}r{len(rows) - 1}",{{backgroundColor:"#ffffff00",duration:0.2}},{sh - 0.3:.3f});')
+            j(f'tl.fromTo("#{sid}shot",{{scale:0,rotation:-14}},{{scale:0.72,rotation:-5,duration:0.35,ease:"back.out(3)"}},{sh - 0.15:.3f});')
+            j(f'tl.fromTo("#{sid}fl",{{opacity:0}},{{opacity:0.9,duration:0.05,yoyo:true,repeat:1}},{sh + 0.25:.3f});')
+            j(f'tl.to("#{sid}shot",{{scale:0.78,duration:0.25,yoyo:true,repeat:{max(1, int((en - sh) / 0.5))},ease:"sine.inOut"}},{sh + 0.3:.3f});')
     elif kind == "myth":        # statement card + MITO / VERDAD stamp
         ver = d.get("verdict", "MITO").upper(); vc = MAL if ver == "MITO" else GOOD
         tops.append(f'<div id="{sid}" class="ts my"><div class="myn">{e(d.get("n", ""))}</div><div class="myc" id="{sid}c">«{e(d.get("text", ""))}»</div>'
@@ -843,6 +880,15 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 .tcat{{font:400 120px/1 "BRC Display";color:#fff;text-align:center;text-transform:uppercase;border:6px dashed {ACC};border-radius:24px;padding:14px 40px;align-self:center}}
 .twin{{position:absolute;top:-30px;right:-20px;font:400 52px "BRC Display";color:#fff;background:{GOOD};border-radius:14px;padding:4px 16px;opacity:0;transform:rotate(-8deg)}} .tbx{{position:relative}}
 .dgw{{padding:0}} .dg{{position:absolute;left:26px;right:26px;top:26px;bottom:26px;border-radius:30px;overflow:hidden;background:#fff}} .dgi{{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}} .dgt{{position:absolute;left:46px;top:44px;font:400 34px "BRC Display";letter-spacing:.04em;color:#fff;background:#141518;padding:8px 26px;border-radius:16px}}
+.chu{{justify-content:flex-start;align-items:stretch;padding:26px 22px;gap:10px}}
+.chT{{font:400 76px/1 "BRC Display";color:#fff;text-align:center;text-transform:uppercase;margin-bottom:4px}}
+.chr{{display:grid;grid-template-columns:176px repeat(3,252px);gap:12px;align-items:stretch;height:116px;border-radius:20px;padding:0 6px}}
+.chH{{height:52px}} .chl{{font:400 44px/52px "BRC Display";text-align:center;letter-spacing:.02em}}
+.chk{{font:400 44px/1 "BRC Display";color:#fff;text-transform:uppercase;align-self:center;transform-origin:0 50%}}
+.chc{{position:relative;border-radius:18px;background:#24252b;border:3px solid #3a3b42;display:grid;place-items:center;text-align:center;padding:4px 10px}}
+.chq{{position:absolute;font:400 56px "BRC Display";color:#4a4b52}}
+.cht{{font:700 33px/1.06 "BRC Inter";color:#fff;opacity:0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}} .chc2 .cht{{color:#0d1f14}}
+.chs{{right:4px;top:-6px;bottom:auto;z-index:5;transform:scale(0)}}
 .my{{padding:40px 50px;gap:30px}} .myn{{font:400 54px "BRC Display";color:{ACC};letter-spacing:.06em}}
 .myc{{font:700 74px/1.12 "BRC Inter";color:#fff;text-align:center;width:960px}}
 .stx{{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:690px;z-index:60;font:400 120px/1 "BRC Display";letter-spacing:.03em;color:{MAL};border:12px solid {MAL};border-radius:26px;padding:6px 36px;background:#fff;box-shadow:0 10px 0 #14151833;opacity:0}}
