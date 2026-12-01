@@ -1,0 +1,167 @@
+{
+ "type": "ugc",
+ "rev": "podio-gastos-1",
+ "keyword": "GASTOS",
+ "format": "plantilla-21nov · podio",
+ "serie": "IA para tu negocio (9): facturas y gastos del mes (pasarlas a una tabla, ver en qué se va el dinero y que no se cuele nada)",
+ "hook_formula": "7 · tier/podio de peor a mejor (variante 3 pasos para cerrar el mes)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: cerrar las facturas del mes sin pasar la tarde tecleando; C: qué gana en cada paso y qué uso yo; D: podio + el malo, y una función de hoja de cálculo gratis gana a la IA en el paso 2"
+ },
+ "sources": [
+  "ChatGPT: subida de archivos (PDF e imágenes) también en el plan gratis, con límites: help.openai.com/articles/8555545 y 9275245 (verificado en DATOS)",
+  "Google Sheets: tablas dinámicas, gratis con cuenta de Google: support.google.com/docs/answer/1272900",
+  "Puestos y veredictos: opinión de BRC. No sustituye al gestor"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Las facturas del mes en una caja? Tres pasos para ordenar tus gastos con IA, y qué usar.",
+   "hero": "gastos",
+   "top": "podium",
+   "data": {
+    "cat": "Facturas del mes",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo lo que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 560
+  },
+  {
+   "who": "bueno",
+   "text": "Pasar las facturas a una tabla. Teclearlas una a una: horas. Gemini: bien. ChatGPT: subes los PDF y te saca fecha, proveedor, IVA y total.",
+   "hero": "ChatGPT:",
+   "top": "podium",
+   "data": {
+    "cat": "Facturas a una tabla",
+    "items": [
+     [
+      "Teclear",
+      "horas",
+      "Tc"
+     ],
+     [
+      "Gemini",
+      "bien",
+      "Ge"
+     ],
+     [
+      "ChatGPT",
+      "saca los datos",
+      "GPT"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#4285F4",
+     "#10a37f"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo las guardo en la guantera. Archivo con ruedas.",
+   "hero": "ruedas.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "¿En qué se te va el dinero? Sumar con la calculadora: fallas. Filtros: lento. Google Sheets, con una tabla dinámica, gratis: suma cada tipo de gasto solo.",
+   "hero": "Sheets,",
+   "top": "podium",
+   "data": {
+    "cat": "En qué se va",
+    "items": [
+     [
+      "Sumar",
+      "fallas",
+      "Su"
+     ],
+     [
+      "Filtros",
+      "lento",
+      "Fx"
+     ],
+     [
+      "Sheets",
+      "suma solo",
+      "GS"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#4285F4",
+     "#0F9D58"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "¿Se te cuela algo? Ojearlo por encima: ni lo ves. Copilot: correcto. Claude: le pegas la tabla y te marca cobros repetidos y suscripciones que ya no usas.",
+   "hero": "Claude:",
+   "top": "podium",
+   "data": {
+    "cat": "Que no se cuele",
+    "items": [
+     [
+      "Ojearlo",
+      "ni lo ves",
+      "Oj"
+     ],
+     [
+      "Copilot",
+      "correcto",
+      "Co"
+     ],
+     [
+      "Claude",
+      "marca dobles",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#4285F4",
+     "#D97757"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Mi suscripción favorita es la que no sé que pago.",
+   "hero": "pago.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: ChatGPT, Sheets y Claude. Y el resumen, a tu gestor. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "CHATGPT · SHEETS · CLAUDE",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta GASTOS y te mando la chuleta. Venga, humano.",
+   "hero": "GASTOS",
+   "top": "cta"
+  }
+ ]
+}
