@@ -1,156 +1,267 @@
 {
  "type": "explainer",
+ "format": "vsl-landing",
  "keyword": "FORMULARIO",
  "domain": "brcstudio.es",
  "voice": "hyKxCTlAqtnW188CgltM",
  "voice_settings": {
-  "stability": 0.5,
-  "style": 0.25,
-  "speed": 1.0
+  "stability": 0.38,
+  "style": 0.45,
+  "speed": 1.06
  },
- "rev": 2,
+ "tight": 0.16,
+ "tail": 0.5,
  "loop_end": false,
- "format": "vsl-landing",
+ "rev": 3,
  "label": "DIAGNÓSTICO PARA PROFESIONALES",
  "chapters": [
   "EL PROBLEMA",
-  "EL CASO",
+  "SUS FALLOS",
   "TU DIAGNÓSTICO"
  ],
- "note": "VSL de la landing /profesionales/ (freelancers de SEO y diseño web, agencias pequeñas). Gancho real: en una llamada en frío a una clínica le dijeron a Jose que era el cuarto que les ofrecía una web. Caso real anonimizado (datos de Jose, 30-nov): top 3 de Maps en 1 de 9 puntos, competidor en 8; la web de la ficha no abría; no respondía reseñas; ninguna IA la recomendaba. Sin nombres. No promete marca blanca.",
+ "note": "VSL landing profesionales, rev3. Gancho real: al llamar Jose a una clínica (1-dic) le dijeron que era la cuarta persona que llamaba para ofrecerles una web. Fallos reales anonimizados de brc_v2.informes (D2, D5, D8). La landing ofrece el primer diagnóstico gratis y el informe con la marca del profesional.",
  "beats": [
   {
-   "text": "Llamé a una clínica para ofrecerle una web. Me dijeron que era el *cuarto* que les llamaba para lo mismo.",
-   "ch": -1,
+   "text": "Nos lo dijo una clínica: eres el *cuarto* que llama para ofrecernos una web.",
+   "ch": 0,
    "vis": {
-    "kind": "search",
-    "query": "dentista cerca de mí",
-    "me_at": "clínica",
-    "hook": "Eras el *cuarto* que les llamaba."
+    "kind": "calls",
+    "hook": "«Eres el *cuarto* que llama»",
+    "hook_top": 620,
+    "at": "cuarto"
    }
   },
   {
-   "text": "Si vendes webs o SEO a negocios locales, todos llegáis igual: *te hago una web*.",
+   "text": "Todos dicen lo mismo. Tú, llega con sus *fallos*.",
    "ch": 0,
    "nocap": true,
-   "gap": 0.25,
    "vis": {
     "kind": "punch",
     "lines": [
-     "Todos llegáis igual:",
-     "«Te hago una *web».*"
+     "Todos dicen lo mismo.",
+     "Tú, llega con sus *fallos.*"
     ]
-   }
+   },
+   "gap": 0.06
   },
   {
-   "text": "La diferencia es llegar con *datos*. Esa misma clínica: su competidor sale primero en *ocho* de cada nueve calles. Ella, solo en la suya.",
+   "text": "Una ficha sin *dueño*.",
    "ch": 1,
    "vis": {
-    "kind": "grid9",
-    "at": "datos",
-    "reveal_at": "ocho"
-   }
+    "kind": "gbp",
+    "rows": [
+     [
+      "pin",
+      "Calle ████████, Madrid",
+      "addr"
+     ],
+     [
+      "clock",
+      "Horario: sin datos",
+      "hours"
+     ],
+     [
+      "shield",
+      "¿Eres el propietario de esta empresa?",
+      "claim",
+      true
+     ]
+    ],
+    "hl": "claim",
+    "at": "dueño",
+    "fx": [
+     {
+      "t": "SIN DUEÑO",
+      "at": "dueño",
+      "x": 560,
+      "y": 640,
+      "rot": -7
+     }
+    ]
+   },
+   "gap": 0.06
   },
   {
-   "text": "Y tres fallos que le puedes enseñar en la llamada. La web de su ficha *no abría*.",
+   "text": "Una web que *no abre*.",
    "ch": 1,
    "vis": {
     "kind": "weberr",
-    "at": "abría"
-   }
+    "at": "abre",
+    "msg": "Esta página ya no existe",
+    "code": "HTTP ERROR 410",
+    "sticker": "ERROR 410"
+   },
+   "gap": 0.06
   },
   {
-   "text": "No respondía a sus *reseñas*.",
+   "text": "Una reseña de una estrella, *cuatro años* sin respuesta.",
    "ch": 1,
    "vis": {
-    "kind": "reviews",
-    "at": "respondía"
-   }
-  },
-  {
-   "text": "Y *ninguna* IA la recomendaba.",
-   "ch": 1,
-   "vis": {
-    "kind": "window",
-    "prompt": "¿Qué dentista me recomiendas cerca de aquí?",
-    "cps": 30,
-    "reply": "generic",
-    "reply_text": "Te recomiendo estas tres clínicas…",
-    "sticker": "NO APARECE",
-    "sticker_at": "ninguna"
-   }
-  },
-  {
-   "text": "Ya no le vendes una web. Le enseñas *lo que está perdiendo*.",
-   "ch": 1,
-   "nocap": true,
-   "gap": 0.25,
-   "vis": {
-    "kind": "punch",
-    "lines": [
-     "Ya no le vendes una web.",
-     "Le enseñas *lo* *que* *está* *perdiendo.*"
+    "kind": "rev1",
+    "at": "cuatro",
+    "fx": [
+     {
+      "t": "4 AÑOS SIN RESPUESTA",
+      "at": "respuesta",
+      "x": 300,
+      "y": 790,
+      "rot": -5
+     }
     ]
-   }
+   },
+   "gap": 0.06
   },
   {
-   "text": "Te preparamos el diagnóstico del negocio que vas a llamar: *Maps* en nueve puntos, *web*, *reseñas* e *IA*.",
+   "text": "Cero reseñas frente a *cuatrocientas dieciséis*.",
+   "ch": 1,
+   "vis": {
+    "kind": "vs",
+    "left": {
+     "lab": "ESTE NEGOCIO",
+     "big": "0",
+     "sub": "reseñas",
+     "rows": [
+      [
+       "Fotos",
+       1,
+       62
+      ],
+      [
+       "Categorías",
+       1,
+       7
+      ]
+     ]
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "416",
+     "sub": "reseñas · 4,9 ★",
+     "good": true,
+     "rows": [
+      [
+       "Fotos",
+       62,
+       62
+      ],
+      [
+       "Categorías",
+       7,
+       7
+      ]
+     ]
+    },
+    "at": "frente",
+    "fx": [
+     {
+      "t": "0 vs 416",
+      "at": "cuatrocientas",
+      "x": 330,
+      "y": 440,
+      "rot": -6
+     }
+    ]
+   },
+   "gap": 0.06
+  },
+  {
+   "text": "Y *ninguna* inteligencia artificial lo recomienda.",
+   "ch": 1,
+   "vis": {
+    "kind": "ai4",
+    "at": "ninguna",
+    "step": 0.14,
+    "score": "0",
+    "of": "de 12 respuestas"
+   },
+   "gap": 0.06
+  },
+  {
+   "text": "Te preparamos el diagnóstico del negocio que vas a llamar:",
    "ch": 2,
    "vis": {
-    "kind": "checklist",
-    "head": "PARA PROFESIONALES",
-    "title": "El diagnóstico",
-    "items": [
+    "kind": "phone",
+    "x": 50,
+    "stops": [
      [
-      "target",
-      "Maps en 9 puntos",
+      0,
+      0
+     ],
+     [
+      3138,
       "maps"
      ],
      [
-      "doc",
-      "Web y ficha",
-      "web"
+      9512,
+      "inteligencia"
      ],
      [
-      "heart",
-      "Reseñas",
-      "reseñas"
-     ],
-     [
-      "spark",
-      "Visibilidad en IA",
-      "ia"
+      11475,
+      "marca"
      ]
+    ],
+    "fx": [
+     {
+      "chip": true,
+      "t": "Maps en 9 puntos",
+      "at": "maps",
+      "x": 620,
+      "y": 90,
+      "col": "red"
+     },
+     {
+      "chip": true,
+      "t": "Web y reseñas",
+      "at": "web",
+      "x": 620,
+      "y": 250,
+      "col": "orange"
+     },
+     {
+      "chip": true,
+      "t": "IA",
+      "sub": "¿lo recomienda?",
+      "at": "inteligencia",
+      "x": 620,
+      "y": 410,
+      "col": "blue"
+     },
+     {
+      "t": "CON TU MARCA",
+      "at": "marca",
+      "x": 600,
+      "y": 600,
+      "col": "green",
+      "rot": -7
+     }
     ]
-   }
+   },
+   "gap": 0.06
   },
   {
-   "text": "En menos de *veinticuatro* horas laborables lo tienes, listo para la llamada.",
+   "text": "Maps, web, reseñas e inteligencia artificial, con *tu marca*.",
+   "ch": 2,
+   "gap": 0.06
+  },
+  {
+   "text": "El primero es *gratis*. Pídelo en el formulario de aquí abajo.",
    "ch": 2,
    "vis": {
-    "kind": "bignum",
-    "n": "24h",
-    "at": "veinticuatro",
-    "tiles_at": "listo",
-    "icons": [
-     "doc",
-     "chat",
-     "check"
+    "kind": "endcard",
+    "kicker": "PARA PROFESIONALES",
+    "title": "Tu primer diagnóstico, *gratis*",
+    "button": "Pídelo en el formulario",
+    "at": "formulario",
+    "items": [
+     "Maps",
+     "Web",
+     "Reseñas",
+     "IA",
+     "Tu marca"
     ]
-   }
-  },
-  {
-   "text": "Pide uno gratis en el *formulario* de aquí abajo.",
-   "ch": -1,
-   "nocap": true,
-   "gap": 0.25,
-   "vis": {
-    "kind": "punch",
-    "lines": [
-     "Pide uno *gratis*",
-     "en el formulario de aquí abajo."
-    ]
-   }
+   },
+   "gap": 0.06
   }
- ]
+ ],
+ "drift": 0.035
 }

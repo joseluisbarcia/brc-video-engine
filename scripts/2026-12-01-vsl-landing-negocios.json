@@ -1,158 +1,298 @@
 {
  "type": "explainer",
+ "format": "vsl-landing",
  "keyword": "FORMULARIO",
  "domain": "brcstudio.es",
  "voice": "hyKxCTlAqtnW188CgltM",
  "voice_settings": {
-  "stability": 0.5,
-  "style": 0.25,
-  "speed": 1.0
+  "stability": 0.38,
+  "style": 0.45,
+  "speed": 1.06
  },
- "rev": 2,
+ "tight": 0.16,
+ "tail": 0.5,
  "loop_end": false,
- "format": "vsl-landing",
- "label": "DIAGNÓSTICO GRATIS · NEGOCIOS",
+ "rev": 3,
+ "label": "6 FALLOS REALES · BRC LOCAL",
  "chapters": [
-  "EL CASO",
-  "LOS FALLOS",
-  "TU DIAGNÓSTICO"
+  "FALLO 1",
+  "FALLO 2",
+  "FALLO 3",
+  "FALLO 4",
+  "FALLO 5",
+  "FALLO 6"
  ],
- "note": "VSL de la landing de negocios (brc-diagnostico-gratis.netlify.app). Caso real anonimizado (datos de Jose, 30-nov): top 3 de Maps en 1 de 9 puntos, competidor en 8; la web de la ficha no abría; no respondía reseñas; ninguna IA la recomendaba. Sin nombres. Plazo: menos de 24 h laborables.",
+ "note": "VSL landing negocios, rev3 (Jose 1-dic noche): recopilatorio corto de los peores fallos vistos en brc_v2.informes, anonimizados. Ficha sin reclamar (D1, D2, D4); web de la ficha con error 410 (D8); reseña de 1 estrella de hace 4 años sin responder (D5); ficha «dentro de un supermercado», 3 reseñas 3,7 (D6); 0 reseñas frente a 416, 1 foto frente a 62, 1 categoría frente a 7, IA 0 de 12 (D2). 229 problemas = cifra de la landing a 30-nov.",
  "beats": [
   {
-   "text": "Cuando alguien busca lo que haces en Google… ¿te encuentra a ti, o a tu *competencia*?",
+   "text": "Seis fallos que te quitan clientes en Google. Todos *reales*.",
    "ch": -1,
    "vis": {
-    "kind": "search",
-    "query": "dentista cerca de mí",
-    "me_at": "encuentra",
-    "hook": "¿Te encuentran a ti… o a tu *competencia*?"
-   }
-  },
-  {
-   "text": "Mira este caso real. Una clínica dental: su competidor sale entre los tres primeros en *ocho* de cada nueve calles. Ella, solo en la suya.",
-   "ch": 0,
-   "vis": {
-    "kind": "grid9",
-    "at": "mira",
-    "reveal_at": "ocho"
-   }
-  },
-  {
-   "text": "Y no es peor clínica. Encontramos *tres* fallos concretos.",
-   "ch": 1,
-   "vis": {
-    "kind": "bignum",
-    "n": "3",
-    "at": "tres",
-    "tiles_at": "fallos",
-    "icons": [
-     "doc",
-     "heart",
-     "spark"
+    "kind": "gbp",
+    "rows": [
+     [
+      "pin",
+      "Calle ████████, Madrid",
+      "addr"
+     ],
+     [
+      "clock",
+      "Horario: sin datos",
+      "hours"
+     ],
+     [
+      "shield",
+      "¿Eres el propietario de esta empresa?",
+      "claim",
+      true
+     ]
+    ],
+    "hook": "6 fallos que te *quitan clientes*",
+    "hook_top": 330,
+    "hl": "claim",
+    "at": "dueño",
+    "fx": [
+     {
+      "chip": true,
+      "t": "229 problemas",
+      "sub": "en negocios reales",
+      "at": 0.35,
+      "x": 470,
+      "y": -50,
+      "col": "red"
+     },
+     {
+      "t": "SIN DUEÑO",
+      "at": "reclamado",
+      "x": 560,
+      "y": 640,
+      "rot": -7
+     }
     ]
    }
   },
   {
-   "text": "Uno: la web de su ficha *no abría*.",
+   "text": "Uno: la ficha no tiene *dueño*. Nadie la ha reclamado.",
+   "ch": 0,
+   "gap": 0.06
+  },
+  {
+   "text": "Dos: el botón de la web lleva a una página que *no existe*.",
    "ch": 1,
    "vis": {
     "kind": "weberr",
-    "at": "abría"
-   }
-  },
-  {
-   "text": "Dos: no respondía a sus *reseñas*. Ni a las buenas, ni a las malas.",
-   "ch": 1,
-   "vis": {
-    "kind": "reviews",
-    "at": "respondía"
-   }
-  },
-  {
-   "text": "Y tres: preguntamos a ChatGPT, a Gemini y a la IA de Google. *Ninguna* la recomendaba.",
-   "ch": 1,
-   "vis": {
-    "kind": "window",
-    "prompt": "¿Qué dentista me recomiendas cerca de aquí?",
-    "cps": 30,
-    "reply": "generic",
-    "reply_text": "Te recomiendo estas tres clínicas…",
-    "sticker": "NO APARECE",
-    "sticker_at": "ninguna"
-   }
-  },
-  {
-   "text": "Cada cliente que no te encuentra… *llama a otro*.",
-   "ch": 1,
-   "nocap": true,
-   "gap": 0.25,
-   "vis": {
-    "kind": "punch",
-    "lines": [
-     "Cada cliente que no te encuentra…",
-     "*llama* *a* *otro.*"
+    "at": "existe",
+    "msg": "Esta página ya no existe",
+    "code": "HTTP ERROR 410",
+    "sticker": "ERROR 410",
+    "fx": [
+     {
+      "chip": true,
+      "t": "Botón «Sitio web»",
+      "sub": "de la ficha",
+      "at": 0.15,
+      "x": 90,
+      "y": 700,
+      "col": "gblue"
+     }
     ]
-   }
+   },
+   "gap": 0.06
   },
   {
-   "text": "Por eso revisamos tu negocio gratis: *Maps* calle a calle, tu *web*, tus *reseñas* y si la *IA* te recomienda.",
+   "text": "Tres: una reseña de una estrella. *Cuatro años* sin respuesta.",
    "ch": 2,
    "vis": {
-    "kind": "checklist",
-    "head": "DIAGNÓSTICO GRATIS",
-    "title": "Lo que revisamos",
-    "items": [
+    "kind": "rev1",
+    "at": "cuatro",
+    "fx": [
+     {
+      "t": "4 AÑOS SIN RESPUESTA",
+      "at": "respuesta",
+      "x": 300,
+      "y": 790,
+      "rot": -5
+     }
+    ]
+   },
+   "gap": 0.06
+  },
+  {
+   "text": "Cuatro: Google dice que el negocio está dentro de un *supermercado*.",
+   "ch": 3,
+   "vis": {
+    "kind": "gbp",
+    "rating": "3,7",
+    "n": 3,
+    "rows": [
      [
-      "target",
-      "Maps, calle a calle",
-      "maps"
+      "pin",
+      "Calle ████████, Madrid",
+      "addr"
      ],
      [
-      "doc",
-      "Tu web",
-      "web"
+      "store",
+      "Se encuentra en: *Supermercado ████*",
+      "loc"
      ],
      [
-      "heart",
-      "Tus reseñas",
-      "reseñas"
-     ],
-     [
-      "spark",
-      "Si la IA te recomienda",
-      "ia"
+      "phone",
+      "91 ███ ██ ██",
+      "tel"
      ]
+    ],
+    "hl": "loc",
+    "at": "supermercado",
+    "fx": [
+     {
+      "t": "¿EN UN SÚPER?",
+      "at": 0.0,
+      "x": 560,
+      "y": -30,
+      "rot": 6
+     }
     ]
-   }
+   },
+   "gap": 0.06
   },
   {
-   "text": "Lo recibes en menos de *veinticuatro* horas laborables, con datos y con lo primero que arreglaríamos.",
-   "ch": 2,
+   "text": "Cinco: cero reseñas. Su competidor, *cuatrocientas dieciséis*.",
+   "ch": 4,
    "vis": {
-    "kind": "bignum",
-    "n": "24h",
-    "at": "veinticuatro",
-    "tiles_at": "datos",
-    "icons": [
-     "doc",
-     "target",
-     "check"
+    "kind": "vs",
+    "left": {
+     "lab": "ESTE NEGOCIO",
+     "big": "0",
+     "sub": "reseñas",
+     "rows": [
+      [
+       "Fotos",
+       1,
+       62
+      ],
+      [
+       "Categorías",
+       1,
+       7
+      ]
+     ]
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "416",
+     "sub": "reseñas · 4,9 ★",
+     "good": true,
+     "rows": [
+      [
+       "Fotos",
+       62,
+       62
+      ],
+      [
+       "Categorías",
+       7,
+       7
+      ]
+     ]
+    },
+    "at": "competidor",
+    "fx": [
+     {
+      "t": "0 vs 416",
+      "at": "cuatrocientas",
+      "x": 330,
+      "y": 440,
+      "rot": -6
+     }
     ]
-   }
+   },
+   "gap": 0.06
   },
   {
-   "text": "Es gratis. Rellena el *formulario* de aquí abajo.",
+   "text": "Y seis: le preguntamos a la inteligencia artificial. *Ninguna* lo recomienda.",
+   "ch": 5,
+   "vis": {
+    "kind": "ai4",
+    "at": "ninguna",
+    "score": "0",
+    "of": "de 12 respuestas"
+   },
+   "gap": 0.06
+  },
+  {
+   "text": "¿Cuáles son los *tuyos*? Te lo decimos gratis:",
    "ch": -1,
-   "nocap": true,
-   "gap": 0.25,
    "vis": {
-    "kind": "punch",
-    "lines": [
-     "Es gratis.",
-     "Rellena el *formulario* de aquí abajo."
+    "kind": "phone",
+    "x": 50,
+    "stops": [
+     [
+      0,
+      0
+     ],
+     [
+      1012,
+      "fallos"
+     ],
+     [
+      10575,
+      "empezar"
+     ]
+    ],
+    "fx": [
+     {
+      "chip": true,
+      "t": "Tu nota",
+      "sub": "de 0 a 100",
+      "at": "nota",
+      "x": 620,
+      "y": 120,
+      "col": "red"
+     },
+     {
+      "chip": true,
+      "t": "Tus fallos",
+      "at": "fallos",
+      "x": 620,
+      "y": 290,
+      "col": "orange"
+     },
+     {
+      "chip": true,
+      "t": "Por dónde empezar",
+      "at": "empezar",
+      "x": 620,
+      "y": 460,
+      "col": "green"
+     },
+     {
+      "t": "GRATIS",
+      "at": "gratis",
+      "x": 700,
+      "y": 650,
+      "col": "green",
+      "rot": -8
+     }
     ]
-   }
+   },
+   "gap": 0.06
+  },
+  {
+   "text": "tu *nota*, tus *fallos* y por dónde *empezar*.",
+   "ch": -1,
+   "gap": 0.06
+  },
+  {
+   "text": "En menos de *veinticuatro* horas laborables. Rellena el formulario de aquí abajo.",
+   "ch": -1,
+   "vis": {
+    "kind": "endcard",
+    "kicker": "EN MENOS DE 24 H LABORABLES",
+    "title": "Tu diagnóstico, *gratis*",
+    "at": "formulario"
+   },
+   "gap": 0.06
   }
- ]
+ ],
+ "drift": 0.035
 }

@@ -44,8 +44,35 @@ def read_wav(p):
     return x
 
 
+SAY = cfg.get("say", {})   # palabra escrita -> cómo se le pasa a la voz (una sola palabra, sin espacios)
+def spoken(t):
+    for a_, b_ in SAY.items():
+        t = re.sub(r"(?<![\wáéíóúñ])" + re.escape(a_) + r"(?![\wáéíóúñ])", b_, t)
+    return t
+
+
+def tighten(x, al, maxp):
+    """recorta las pausas entre palabras a maxp s como mucho; devuelve audio e inicios de palabra nuevos."""
+    cs, ts, te = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+    ws = []; a = None; b = 0
+    for c, s_, e_ in zip(cs + [" "], ts + [0], te + [0]):
+        if not c.isspace():
+            if a is None: a = s_
+            b = e_
+        elif a is not None:
+            ws.append((a, b)); a = None
+    out = []; cur = 0; shift = 0.0; st = []
+    for i_, (a, b) in enumerate(ws):
+        st.append(a - shift)
+        if i_ + 1 < len(ws) and ws[i_ + 1][0] - b > maxp:
+            ca, cb = b + maxp * 0.45, ws[i_ + 1][0] - maxp * 0.55
+            out.append(x[cur:int(ca * SR)]); cur = int(cb * SR); shift += cb - ca
+    out.append(x[cur:])
+    return np.concatenate(out), st
+
+
 def tts(text, prev, nxt):
-    text = clean(text)
+    text = spoken(clean(text)); prev = spoken(prev); nxt = spoken(nxt)
     h = hashlib.sha1((text + VOICE + json.dumps(SETTINGS, sort_keys=True) + "x").encode()).hexdigest()[:12]
     out = f"{CACHE}/x{h}.wav"
     if USE_EL:
@@ -109,6 +136,9 @@ for i, B in enumerate(beats):
     if al and al.get("character_end_times_seconds"):
         x = gate(x, al)
     st = word_starts(B["text"], x, al)
+    if cfg.get("tight") and al and al.get("character_end_times_seconds") and len(st) == len(clean(B["text"]).split()):
+        x, st2 = tighten(x, al, float(cfg["tight"]))
+        if len(st2) == len(st): st = st2
     x, cut = trim(x) if USE_EL else (x, 0)
     if i: t += B.get("gap", 0.10)
     B["t0"] = round(t, 3)
@@ -662,7 +692,7 @@ def V_weberr(G):
     tk = key_t(B0, v.get("at", "abre"))
     inner = (f'<div class="url">{ic("q", 30, "#8E8F98")}<span>{e(v.get("url", "www.clinica-████.es"))}</span></div>'
              f'<div class="spin" id="{gid}sp"></div>'
-             f'<div class="err" id="{gid}err">{ic("doc", 120, "#C4C7D2")}<b>No se puede acceder a este sitio web</b><span class="mono">ERR_CONNECTION_REFUSED</span></div>')
+             f'<div class="err" id="{gid}err">{ic("doc", 120, "#C4C7D2")}<b>{e(v.get("msg", "No se puede acceder a este sitio web"))}</b><span class="mono">{e(v.get("code", "ERR_CONNECTION_REFUSED"))}</span></div>')
     j(f'tl.to("#{gid}sp",{{rotation:720,duration:{max(0.4, tk - B0["t0"]):.2f},ease:"none"}},{B0["t0"]:.3f});')
     st_(f"#{gid}sp", tk - 0.05, {"opacity": 0})
     fr(f"#{gid}err", tk - 0.05, {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, 0.35, "power3.out")
@@ -713,16 +743,220 @@ def V_vs(G):
         sfx("thud", ts + 0.15, 0.5); sfx("click", ts + 0.17)
     return f'<div class="stage">{"".join(out)}</div>'
 
+# ------------------------------------------------------------------ recopilatorio / VSL (1-dic noche): ficha realista, reseña, IA, llamadas, informe en el móvil, cierre
+ICON.update({
+    "phone": '<svg viewBox="0 0 48 48"><path d="M13 5h8l3 10-5 4c2 5 5 8 10 10l4-5 10 3v8c0 3-2 5-5 5C20 40 8 28 8 10c0-3 2-5 5-5z" fill="currentColor"/></svg>',
+    "globe": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c7 6 7 30 0 36M24 6c-7 6-7 30 0 36"/></svg>',
+    "pin": '<svg viewBox="0 0 48 48"><path d="M24 4c8 0 14 6 14 14 0 10-14 26-14 26S10 28 10 18c0-8 6-14 14-14z" fill="currentColor"/><circle cx="24" cy="18" r="5" fill="#fff"/></svg>',
+    "clock": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="24" cy="24" r="18"/><path d="M24 13v12l8 5"/></svg>',
+    "shield": '<svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="currentColor"/><path d="M16 24l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "store": '<svg viewBox="0 0 48 48"><path d="M6 18l4-12h28l4 12c0 4-3 6-6 6s-6-2-6-6c0 4-3 6-6 6s-6-2-6-6c0 4-3 6-6 6s-6-2-6-6z" fill="currentColor"/><path d="M10 26v16h28V26" fill="none" stroke="currentColor" stroke-width="4"/></svg>',
+    "nav": '<svg viewBox="0 0 48 48"><path d="M24 4l20 20-20 20L4 24z" fill="currentColor"/><path d="M17 28v-6h10v-4l6 6-6 6v-4h-6v2z" fill="#fff"/></svg>',
+    "bookmark": '<svg viewBox="0 0 48 48"><path d="M12 5h24v38L24 33 12 43z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>',
+    "down": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v30M11 26l13 13 13-13"/></svg>',
+})
+GBLUE = "#1A73E8"; COLS = {"red": RED, "green": GREEN, "blue": BLUE, "ink": INK, "orange": ORANGE, "gblue": GBLUE}
+
+
+def gkt(G, k, default=None):
+    """tiempo de la primera palabra que empieza por k en cualquier beat del grupo; número = segundos tras el inicio del grupo."""
+    if isinstance(k, (int, float)): return G["beats"][0]["t0"] + k
+    for B in G["beats"]:
+        t_ = key_t(B, k, -1)
+        if t_ >= 0: return t_
+    return G["beats"][0]["t0"] + 0.3 if default is None else default
+
+
+def slam(sel, at, rot=-6, thud=True):
+    fr(sel, at, {"opacity": 0, "scale": 2.2, "rotation": rot - 12}, {"opacity": 1, "scale": 1, "rotation": rot}, 0.28, "power4.in")
+    if thud: sfx("thud", at + 0.24, 0.5); sfx("click", at + 0.26)
+
+
+def fx_layer(G):
+    """extras sobre cualquier tarjeta: [{"t","at","x","y","col","rot","big","chip","sub"}] (x,y relativos al escenario)."""
+    out = []
+    for k, f in enumerate(G["vis"].get("fx", [])):
+        fid = f'{G["id"]}fx{k}'; at = gkt(G, f.get("at", 0.2)); col = COLS.get(f.get("col", "red"), f.get("col", RED))
+        if f.get("chip"):
+            out.append(f'<div class="chipx" id="{fid}" style="left:{f["x"]}px;top:{f["y"]}px"><i style="background:{col}"></i><b>{e(f["t"])}</b>'
+                       + (f'<span>{e(f["sub"])}</span>' if f.get("sub") else "") + '</div>')
+            fr(f"#{fid}", at, {"opacity": 0, "y": 24, "scale": 0.9}, {"opacity": 1, "y": 0, "scale": 1}, 0.32, "back.out(2.2)"); sfx("pop", at, 0.8)
+        else:
+            out.append(f'<div class="sticker{" big" if f.get("big", True) else ""}" id="{fid}" style="background:{col};left:{f["x"]}px;top:{f["y"]}px;opacity:0">{e(f["t"])}</div>')
+            slam(f"#{fid}", at, f.get("rot", -6))
+    return f'<div class="stage fxl">{"".join(out)}</div>' if out else ""
+
+
+def bars(ws, col="#D9DBE3", h=18):
+    return "".join(f'<i class="bar" style="width:{w}%;height:{h}px;background:{col}"></i>' for w in ws)
+
+
+def V_gbp(G):
+    """ficha de Google realista (anonimizada). rows [[icono, texto, clave, link?]]; hl = clave de la fila que se marca en `at`."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    rating = v.get("rating"); n = v.get("n", 0)
+    stars = (f'<b>{e(rating)}</b><span class="gst">★★★★★</span><span class="gn">({e(str(n))})</span>' if rating
+             else '<span class="gst off">★★★★★</span><span class="gn">Sin reseñas</span>')
+    acts = "".join(f'<div class="gact{" p" if k == 0 else ""}">{ic(i_, 40, "#fff" if k == 0 else GBLUE)}<span>{e(t_)}</span></div>'
+                   for k, (i_, t_) in enumerate([("nav", "Cómo llegar"), ("phone", "Llamar"), ("globe", "Sitio web"), ("bookmark", "Guardar")]))
+    rows = ""
+    for k, r in enumerate(v.get("rows", [])):
+        link = len(r) > 3 and r[3]
+        rows += (f'<div class="grow" id="{gid}r{r[2]}">{ic(r[0], 44, GBLUE if link else "#5F6368")}'
+                 f'<span style="color:{GBLUE if link else "#202124"}">{em(r[1])}</span></div>')
+    photos = '<div class="gph"><i style="flex:2;background:linear-gradient(135deg,#cfd6e4,#aab4c8)"></i><i style="background:linear-gradient(135deg,#dfe3ea,#c3cad8)"></i><i style="background:linear-gradient(135deg,#d5dae6,#b7bfd0)"></i></div>'
+    out = (f'<div class="gbp" id="{gid}card" style="top:{v.get("top", 0)}px">{photos}<div class="gbody"><div class="gname">{e(v.get("name", "Clínica dental ██████"))}</div>'
+           f'<div class="grate">{stars}</div><div class="gcat">{e(v.get("cat", "Clínica dental"))} · <em>{e(v.get("open", "Abierto"))}</em></div>'
+           f'<div class="gacts">{acts}</div>{rows}</div></div>')
+    if G is not groups[0]:
+        fr(f"#{gid}card", B0["t0"] - 0.05, {"y": 40, "scale": 0.96}, {"y": 0, "scale": 1}, 0.4, "back.out(1.6)")
+    if v.get("hl"):
+        th = gkt(G, v.get("at", 0.3)); sel = f'#{gid}r{v["hl"]}'
+        to(sel, th - 0.05, {"backgroundColor": "#FDECEC", "boxShadow": f"0 0 0 5px {RED}", "scale": 1.04}, 0.25, "back.out(2)")
+        j(f'tl.to("{sel}",{{boxShadow:"0 0 0 12px {RED}33",duration:.4,yoyo:true,repeat:5,ease:"sine.inOut"}},{th + 0.25:.3f});')
+        sfx("tock", th)
+    if v.get("hook"):
+        out += f'<div class="hookq" id="{gid}hq" style="top:{v.get("hook_top", 300)}px">{em(v["hook"])}</div>'
+        j(f'tl.fromTo("#{gid}hq",{{scale:1}},{{scale:1.05,duration:.45,yoyo:true,repeat:5,ease:"sine.inOut",immediateRender:false}},0.1);')
+        if len(G["beats"]) > 1: to(f"#{gid}hq", G["beats"][1]["t0"] - 0.12, {"opacity": 0, "scale": 0.8, "y": -40}, 0.2, "power2.in")
+    return f'<div class="stage">{out}</div>'
+
+
+def V_rev1(G):
+    """una reseña grande de Google con el hueco de la respuesta vacío."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    s = int(v.get("stars", 1)); ta = gkt(G, v.get("at", 0.4))
+    out = (f'<div class="rv1" id="{gid}c"><div class="rv1h">{ic("user", 84, "#fff", "background:#7B8CDE;border-radius:50%;padding:14px")}'
+           f'<div><b>██████ ████</b><span>{e(v.get("meta", "Local Guide · 12 reseñas"))}</span></div></div>'
+           f'<div class="rv1s"><span class="on">{"★" * s}</span><span class="off">{"★" * (5 - s)}</span><em id="{gid}ago">{e(v.get("ago", "Hace 4 años"))}</em></div>'
+           f'<div class="rv1t">{bars([96, 88, 92, 62], h=22)}</div>'
+           f'<div class="rv1r" id="{gid}rep"><span class="mono">RESPUESTA DEL PROPIETARIO</span><div class="rv1e"><i class="caret2" id="{gid}car"></i>{bars([0], "#fff")}</div></div></div>')
+    fr(f"#{gid}c", B0["t0"] - 0.05, {"y": 50, "scale": 0.95}, {"y": 0, "scale": 1}, 0.4, "back.out(1.6)")
+    j(f'tl.to("#{gid}car",{{opacity:0,duration:.3,yoyo:true,repeat:{int((G["b"] - G["a"]) / 0.3)},ease:"steps(1)"}},{B0["t0"]:.3f});')
+    for k in range(s, 5): pass
+    to(f"#{gid}ago", ta - 0.05, {"backgroundColor": RED, "color": "#fff", "scale": 1.15}, 0.25, "back.out(2.5)"); sfx("tock", ta)
+    to(f"#{gid}rep", ta + 0.3, {"borderColor": RED}, 0.2)
+    return f'<div class="stage">{out}</div>'
+
+
+def V_ai4(G):
+    """cuatro asistentes de IA; cada uno recibe su «NO LO NOMBRA» y al final el marcador."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    names = v.get("names", ["ChatGPT", "Gemini", "IA de Google", "Modo IA de Google"])
+    ta = gkt(G, v.get("at", 0.3)); step = v.get("step", 0.22)
+    rows = ""
+    for k, nm in enumerate(names):
+        rows += (f'<div class="ai4r" id="{gid}r{k}">{ic("spark", 56, [ORANGE, BLUE, GREEN, "#8A5CF6"][k % 4])}<div><b>{e(nm)}</b>'
+                 f'<span>Recomienda: {bars([34, 28, 22], "#C9CCD6", 14)}</span></div><em id="{gid}x{k}">{e(v.get("tag", "NO LO NOMBRA"))}</em></div>')
+        fr(f"#{gid}r{k}", B0["t0"] + k * 0.07, {"opacity": 0, "x": 60}, {"opacity": 1, "x": 0}, 0.3, "power3.out")
+        fr(f"#{gid}x{k}", ta + k * step, {"opacity": 0, "scale": 2}, {"opacity": 1, "scale": 1}, 0.22, "power4.in"); sfx("tock", ta + k * step + 0.18)
+    sc = f'<div class="ai4n" id="{gid}n"><b>{e(v.get("score", "0"))}</b><span>{e(v.get("of", "de 12 respuestas"))}</span></div>'
+    pop(f"#{gid}n", ta + len(names) * step + 0.1)
+    return f'<div class="stage"><div class="ai4">{rows}</div>{sc}</div>'
+
+
+def V_calls(G):
+    """registro de llamadas de un negocio: todos venden lo mismo. rows [[quién, qué dice]]; la última fila eres tú."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    rows_ = v.get("rows", [["Agencia web ████", "«Te hago una web»"], ["Diseño ████ Studio", "«Te hago una web»"], ["SEO ██████", "«Te posiciono en Google»"], ["Tú", "«Te hago una web»"]])
+    out = ""
+    for k, (who, what) in enumerate(rows_):
+        last = k == len(rows_) - 1
+        out += (f'<div class="callr{" me" if last else ""}" id="{gid}r{k}"{' style="opacity:1"' if G is groups[0] else ""}>{ic("phone", 54, "#fff", f"background:{RED if not last else INK};border-radius:50%;padding:13px")}'
+                f'<div><b>{e(who)}</b><span>{e(what)}</span></div><em class="mono">{k + 1}.º</em></div>')
+        t_ = (0.0 if G is groups[0] else B0["t0"]) + 0.08 + k * 0.16
+        if G is groups[0]: st_(f"#{gid}r{k}", 0, {"opacity": 1}); j(f'tl.fromTo("#{gid}r{k}",{{x:-26}},{{x:0,duration:.3,ease:"back.out(2)",immediateRender:false}},{t_:.3f});'); sfx("tick", t_, 1.6)
+        else: fr(f"#{gid}r{k}", t_, {"opacity": 0, "x": -70}, {"opacity": 1, "x": 0}, 0.3, "power3.out"); sfx("tick", t_, 1.6)
+    card = f'<div class="calls" id="{gid}c"><div class="callh"><b>Llamadas de hoy</b><span class="mono">RECEPCIÓN</span></div>{out}</div>'
+    tm = gkt(G, v.get("at", "cuarto"))
+    to(f"#{gid}r{len(rows_) - 1}", tm - 0.05, {"backgroundColor": "#FDECEC", "boxShadow": f"0 0 0 5px {RED}", "scale": 1.04}, 0.25, "back.out(2)"); sfx("tock", tm)
+    if v.get("hook"):
+        card += f'<div class="hookq" id="{gid}hq" style="top:{v.get("hook_top", 640)}px">{em(v["hook"])}</div>'
+        j(f'tl.fromTo("#{gid}hq",{{scale:1}},{{scale:1.05,duration:.45,yoyo:true,repeat:5,ease:"sine.inOut",immediateRender:false}},0.1);')
+        if len(G["beats"]) > 1: to(f"#{gid}hq", G["beats"][1]["t0"] - 0.12, {"opacity": 0, "scale": 0.8, "y": -40}, 0.2, "power2.in")
+    return f'<div class="stage">{card}</div>'
+
+
+def V_phone(G):
+    """móvil con el informe de ejemplo (imagen alta anonimizada) que se desplaza. stops = [[y_px_en_la_imagen, palabra|segundos], ...]"""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    w = v.get("w", 500); k_ = w / 488.0; stops = v.get("stops", [[0, 0]])
+    out = (f'<div class="ph2" id="{gid}ph" style="left:{v.get("x", (W - w - 28) // 2)}px;top:{v.get("top", -10)}px;width:{w + 28}px;height:{v.get("h", 900)}px">'
+           f'<div class="ph2s"><img id="{gid}im" src="assets/img/{e(v.get("img", "informe-tall.jpg"))}" style="width:{w}px;transform:translateY({-stops[0][0] * k_:.0f}px)"></div><i class="ph2n"></i></div>')
+    fr(f"#{gid}ph", B0["t0"] - 0.05, {"y": 120, "rotation": 4}, {"y": 0, "rotation": 0}, 0.5, "back.out(1.4)")
+    for y_, at in stops[1:]:
+        t_ = gkt(G, at)
+        to(f"#{gid}im", t_ - 0.1, {"y": -y_ * k_}, v.get("move", 0.55), "power3.inOut"); sfx("swoosh", t_ - 0.1, 0.6)
+    return f'<div class="stage">{out}</div>'
+
+
+def V_endcard(G):
+    """cierre de landing: titular, lo que incluye y flecha al formulario."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    items = v.get("items", ["Maps", "Web", "Reseñas", "IA"])
+    chips = "".join(f'<span id="{gid}i{k}">{ic("check", 30, "#fff", f"background:{GREEN};border-radius:50%;padding:5px")}{e(t_)}</span>' for k, t_ in enumerate(items))
+    out = (f'<div class="endc" id="{gid}c"><span class="mono">{e(v.get("kicker", "DIAGNÓSTICO GRATIS"))}</span><h2>{em(v.get("title", ""))}</h2>'
+           f'<div class="endi">{chips}</div><div class="endb" id="{gid}b">{e(v.get("button", "Rellena el formulario"))}{ic("down", 54, "#fff")}</div>'
+           f'<p>{e(v.get("note", "Sin tarjeta · Sin compromiso"))}</p></div>')
+    fr(f"#{gid}c", B0["t0"] - 0.05, {"y": 60, "scale": 0.94}, {"y": 0, "scale": 1}, 0.4, "back.out(1.6)"); sfx("thud", B0["t0"], 0.6)
+    for k in range(len(items)):
+        fr(f"#{gid}i{k}", B0["t0"] + 0.25 + k * 0.1, {"opacity": 0, "scale": 0.5}, {"opacity": 1, "scale": 1}, 0.3, "back.out(2.5)"); sfx("tick", B0["t0"] + 0.25 + k * 0.1, 1.5)
+    tb = gkt(G, v.get("at", "formulario"))
+    to(f"#{gid}b", tb - 0.05, {"scale": 1.08}, 0.2, "back.out(3)")
+    j(f'tl.to("#{gid}b .ic",{{y:14,duration:.32,yoyo:true,repeat:{max(2, int((G["b"] - tb) / 0.32))},ease:"sine.inOut"}},{tb:.3f});')
+    return f'<div class="stage">{out}</div>'
+
+
+EXTRA_CSS = f'''
+.fxl{{z-index:40;pointer-events:none}}
+.bar{{display:block;border-radius:9px;margin:10px 0}}
+.chipx{{position:absolute;display:flex;align-items:center;gap:14px;padding:16px 24px;border-radius:22px;background:#fff;border:2px solid {LINE};box-shadow:0 16px 34px rgba(20,30,80,.14);opacity:0;z-index:25;white-space:nowrap}}
+.chipx i{{width:18px;height:18px;border-radius:50%}} .chipx b{{font-size:38px;letter-spacing:-.02em}} .chipx span{{font-size:26px;color:#6b6c75}}
+.gbp{{position:absolute;left:110px;width:860px;border-radius:38px;background:#fff;border:2px solid {LINE};box-shadow:0 34px 80px rgba(20,30,80,.18);overflow:hidden}}
+.gph{{display:flex;gap:6px;height:210px}} .gph i{{flex:1;display:block}}
+.gbody{{padding:30px 36px 34px}} .gname{{font-size:58px;font-weight:700;letter-spacing:-.02em}}
+.grate{{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:38px;color:#5F6368}} .grate b{{color:#202124}}
+.gst{{color:#FBBC04;letter-spacing:2px}} .gst.off{{color:#DADCE0}} .gcat{{font-size:34px;color:#5F6368;margin-top:6px}} .gcat em{{font-style:normal;color:#188038}}
+.gacts{{display:flex;gap:16px;margin:28px 0 18px}} .gact{{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:26px;color:{GBLUE};font-weight:700}}
+.gact .ic{{width:92px!important;height:92px!important;padding:22px;border-radius:50%;border:2px solid #DADCE0}} .gact.p .ic{{background:{GBLUE};border-color:{GBLUE}}}
+.grow{{display:flex;align-items:center;gap:22px;padding:26px 16px;border-top:2px solid #F1F3F4;font-size:37px;border-radius:16px}} .grow em{{font-style:normal;font-weight:700}}
+.rv1{{position:absolute;left:100px;top:20px;width:880px;border-radius:38px;background:#fff;border:2px solid {LINE};box-shadow:0 34px 80px rgba(20,30,80,.18);padding:38px 40px}}
+.rv1h{{display:flex;align-items:center;gap:22px}} .rv1h b{{display:block;font-size:44px}} .rv1h span{{font-size:30px;color:#5F6368}}
+.rv1s{{display:flex;align-items:center;gap:6px;font-size:84px;margin:26px 0 14px}} .rv1s .on{{color:#FBBC04}} .rv1s .off{{color:#DADCE0}}
+.rv1s em{{font-style:normal;font-size:40px;font-weight:700;color:#5F6368;margin-left:22px;padding:8px 20px;border-radius:14px;display:inline-block}}
+.rv1r{{margin-top:26px;border:4px dashed #C9CCD6;border-radius:24px;padding:22px 26px}} .rv1r .mono{{font-size:22px;color:#8E8F98}}
+.rv1e{{height:170px;position:relative}} .caret2{{position:absolute;left:4px;top:22px;width:4px;height:50px;background:{INK};display:block}}
+.ai4{{position:absolute;left:90px;top:0;width:900px}} .ai4r{{display:flex;align-items:center;gap:22px;background:#fff;border:2px solid {LINE};border-radius:28px;padding:30px 28px;margin-bottom:20px;box-shadow:0 12px 28px rgba(20,30,80,.08);opacity:0}}
+.ai4r div{{flex:1}} .ai4r b{{font-size:40px;display:block}} .ai4r span{{display:flex;align-items:center;gap:10px;font-size:24px;color:#8E8F98}} .ai4r span .bar{{width:auto;flex:0 0 14%;margin:0}}
+.ai4r em{{font-style:normal;font-family:"BRC Mono";font-size:26px;letter-spacing:.06em;background:{RED};color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transform:rotate(-3deg)}}
+.ai4n{{position:absolute;left:0;right:0;top:700px;text-align:center;opacity:0}} .ai4n b{{font-size:210px;line-height:1;color:{RED};letter-spacing:-.04em}} .ai4n span{{font-size:44px;font-weight:700;margin-left:18px}}
+.calls{{position:absolute;left:110px;top:0;width:860px;border-radius:38px;background:#fff;border:2px solid {LINE};box-shadow:0 34px 80px rgba(20,30,80,.18);padding:30px 30px 14px}}
+.callh{{display:flex;justify-content:space-between;align-items:baseline;margin:0 8px 18px}} .callh b{{font-size:44px}} .callh span{{font-size:22px;color:#8E8F98}}
+.callr{{display:flex;align-items:center;gap:22px;padding:20px 18px;border-radius:22px;margin-bottom:14px;background:#F6F7FA;opacity:0}} .callr div{{flex:1}}
+.callr b{{display:block;font-size:36px}} .callr span{{font-size:28px;color:#6b6c75}} .callr em{{font-style:normal;font-size:34px;color:#8E8F98}} .callr.me em{{color:{RED};font-weight:700}}
+.ph2{{position:absolute;border-radius:64px;background:#121214;padding:14px;box-shadow:0 40px 90px rgba(20,30,80,.28)}}
+.ph2s{{width:100%;height:100%;border-radius:52px;overflow:hidden;background:#fff;position:relative}} .ph2s:before{{content:"9:41";position:absolute;left:0;right:0;top:0;height:62px;background:#F3F1EC;z-index:2;font-size:24px;font-weight:700;padding:20px 0 0 44px;border-bottom:1px solid #E2DFD8}} .ph2s img{{display:block}}
+.ph2n{{position:absolute;left:50%;top:26px;width:130px;height:30px;margin-left:-65px;border-radius:15px;background:#121214}}
+.endc{{position:absolute;left:80px;top:30px;width:920px;border-radius:44px;background:{INK};color:#fff;padding:70px 50px;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.3)}}
+.endc .mono{{font-size:26px;color:#9fb3ff}} .endc h2{{font-size:108px;line-height:1.02;letter-spacing:-.035em;margin:18px 0 26px}} .endc h2 em{{font-family:"BRC Serif";font-weight:400;color:#9fb3ff}}
+.endi{{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}} .endi span{{display:flex;align-items:center;gap:10px;background:#24262e;border-radius:40px;padding:12px 22px;font-size:30px;font-weight:700;opacity:0}}
+.endb{{display:inline-flex;align-items:center;gap:18px;margin-top:50px;background:{GREEN};border-radius:60px;padding:26px 44px;font-size:48px;font-weight:700}} .endc p{{margin-top:22px;font-size:28px;color:#9a9aa3}}
+'''
+
+
 BUILD = {"vs": V_vs, "search": V_search, "grid9": V_grid9, "weberr": V_weberr, "reviews": V_reviews, "tokens": V_tokens, "meter": V_meter, "exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
-         "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta}
+         "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta,
+         "gbp": V_gbp, "rev1": V_rev1, "ai4": V_ai4, "calls": V_calls, "phone": V_phone, "endcard": V_endcard}
 
 group_html = []
 for gi, G in enumerate(groups):
     a, b = G["beats"][0]["t0"] - (0.0 if gi == 0 else 0.12), G["beats"][-1]["end"] - 0.05
     G["a"], G["b"] = a, b
     kind = G["vis"].get("kind", "blank")
-    inner = BUILD[kind](G) if kind in BUILD else ""
+    inner = (BUILD[kind](G) if kind in BUILD else "") + (fx_layer(G) if G["vis"].get("fx") else "")
     dark = kind == "punch"
+    if cfg.get("drift") and not dark:
+        j(f'tl.fromTo("#{G["id"]} .stage",{{scale:1}},{{scale:{1 + float(cfg["drift"])},duration:{b - a:.2f},ease:"none",immediateRender:false}},{a:.3f});')
     group_html.append(f'<div class="grp{" dark" if dark else ""}" id="{G["id"]}"{' style="opacity:1"' if gi == 0 else ""}>{inner}</div>')   # grupo 0 visible ya en el fotograma 0
     if gi:   # whip in from the right with blur
         if dark:
@@ -981,6 +1215,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#F7F7F5}}
 .pdf span{{font-size:22px;color:{GREEN}}} .pdf b{{display:block;font-size:36px;margin-top:6px}}
 '''
 
+CSS += EXTRA_CSS
 page = f'''<!doctype html>
 <html lang="es" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
 <script src="assets/js/gsap.min.js"></script>
