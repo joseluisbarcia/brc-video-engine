@@ -192,7 +192,18 @@ def s_swoosh(dur=0.26):
 def s_thud():
     k, d = env_exp(int(0.35 * SR), 0.11)
     return np.sin(2 * np.pi * (48 + 70 * np.exp(-k * 28)) * k) * d * np.minimum(k / 0.002, 1)
-SND = {"click": (s_click, 0.22), "tick": (s_tick, 0.10), "pop": (s_pop, 0.30), "tock": (s_tock, 0.20),
+def s_ring():   # tono de móvil: arpegio de marimba, dos veces
+    out = np.zeros(int(1.15 * SR))
+    for r_ in range(2):
+        for k_, f_ in enumerate((784.0, 988.0, 1175.0, 988.0)):
+            m = int(0.22 * SR); k = np.arange(m) / SR; d = np.exp(-k / 0.07)
+            sig = (np.sin(2 * np.pi * f_ * k) + 0.25 * np.sin(2 * np.pi * f_ * 4 * k) * np.exp(-k / 0.01)) * d
+            a = int((r_ * 0.6 + k_ * 0.1) * SR); out[a:a + m] += sig[: len(out) - a]
+    return out
+def s_ding():
+    k, d = env_exp(int(0.6 * SR), 0.16)
+    return (np.sin(2 * np.pi * 1568 * k) + 0.5 * np.sin(2 * np.pi * 2349 * k) + 0.2 * np.sin(2 * np.pi * 3136 * k)) * d
+SND = {"ring": (s_ring, 0.30), "ding": (s_ding, 0.22), "click": (s_click, 0.22), "tick": (s_tick, 0.10), "pop": (s_pop, 0.30), "tock": (s_tock, 0.20),
        "swoosh": (s_swoosh, 0.10), "thud": (s_thud, 0.55)}
 
 
@@ -944,9 +955,121 @@ EXTRA_CSS = f'''
 '''
 
 
+def V_ring(G):
+    """dos móviles: el que recibe la llamada suena y vibra; el otro, apagado. who = "comp" | "me"."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    who = v.get("who", "comp"); tr = gkt(G, v.get("at", 0.25))
+    out = ""
+    for si, (side, lab) in enumerate([("me", v.get("me", "TU NEGOCIO")), ("comp", v.get("comp", "TU COMPETENCIA"))]):
+        on = side == who; x = 60 + si * 500
+        col = GREEN if on else "#8E8F98"
+        if on:
+            scr = (f'<div class="rgs on"><span class="rgt">{e(v.get("caller_top", "Llamada entrante"))}</span><div class="rga" id="{gid}a{si}">{ic("user", 120, "#fff")}<i id="{gid}w{si}"></i><i id="{gid}w{si}b"></i></div>'
+                   f'<b>{e(v.get("caller", "Cliente nuevo"))}</b><span>{e(v.get("caller_sub", "Te ha encontrado en Google Maps"))}</span>'
+                   f'<div class="rgb"><em style="background:{RED}">{ic("phone", 54, "#fff", "transform:rotate(135deg)")}</em><em id="{gid}acc" style="background:{GREEN}">{ic("phone", 54, "#fff")}</em></div></div>')
+        else:
+            scr = (f'<div class="rgs"><span class="rgclock">9:41</span><span class="rgdate">{e(v.get("date", "martes, 2 de diciembre"))}</span>'
+                   f'<div class="rgn" id="{gid}n{si}">{ic("phone", 40, "#fff")}<div><b>{e(v.get("idle", "0 llamadas"))}</b><span>hoy</span></div></div></div>')
+        out += (f'<div class="rgw" style="left:{x}px"><span class="mono rgl" style="color:{col}">{e(lab)}</span>'
+                f'<div class="rgp" id="{gid}p{si}">{scr}<i class="rgnotch"></i></div></div>')
+        fr(f"#{gid}p{si}", B0["t0"] - 0.05 + si * 0.08, {"y": 90, "opacity": 0}, {"y": 0, "opacity": 1}, 0.4, "back.out(1.5)")
+        if on:
+            reps = max(3, int((G["b"] - tr) / 0.12))
+            j(f'tl.fromTo("#{gid}p{si}",{{rotation:-2.2}},{{rotation:2.2,duration:.06,yoyo:true,repeat:{reps},ease:"none",immediateRender:false}},{tr:.3f});')
+            for wv in ("", "b"):
+                j(f'tl.fromTo("#{gid}w{si}{wv}",{{scale:1,opacity:.7}},{{scale:2.1,opacity:0,duration:.9,repeat:{max(1, int((G["b"] - tr) / 0.9))},ease:"power1.out",immediateRender:false}},{tr + (0.45 if wv else 0):.3f});')
+            sfx("ring", tr, 1.0)
+            if G["b"] - tr > 1.6: sfx("ring", tr + 1.2, 0.8)
+        else:
+            pop(f"#{gid}n{si}", tr + 0.2, s=False)
+    stk = ""
+    if v.get("sticker"):
+        ts = gkt(G, v.get("sticker_at", 0.8))
+        stk = f'<div class="sticker big" id="{gid}stk" style="background:{COLS.get(v.get("sticker_col", "red"))};left:{v.get("sx", 300)}px;top:{v.get("sy", 860)}px;opacity:0">{e(v["sticker"])}</div>'
+        slam(f"#{gid}stk", ts, v.get("rot", -6))
+    return f'<div class="stage">{out}{stk}</div>'
+
+
+def V_gauge(G):
+    """velocímetro de visibilidad. to = valor final (0-100) o None con sweep [desde, hasta] sin número."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    ta = gkt(G, v.get("at", 0.3))
+    R = 300; cx, cy = 450, 420
+    def arc(a0, a1, col, w=54):
+        import math
+        p0 = (cx + R * math.cos(math.radians(180 + a0 * 1.8)), cy + R * math.sin(math.radians(180 + a0 * 1.8)))
+        p1 = (cx + R * math.cos(math.radians(180 + a1 * 1.8)), cy + R * math.sin(math.radians(180 + a1 * 1.8)))
+        return f'<path d="M{p0[0]:.1f} {p0[1]:.1f} A{R} {R} 0 0 1 {p1[0]:.1f} {p1[1]:.1f}" stroke="{col}" stroke-width="{w}" fill="none"/>'
+    ticks = "".join(f'<line x1="{cx}" y1="{cy - R + 46}" x2="{cx}" y2="{cy - R + (78 if k % 2 == 0 else 64)}" stroke="#1C1D21" stroke-width="{5 if k % 2 == 0 else 3}" transform="rotate({-90 + k * 18} {cx} {cy})"/>' for k in range(11))
+    nums = "".join(f'<text x="{cx}" y="{cy - R + 118}" text-anchor="middle" font-family="BRC Inter" font-weight="700" font-size="30" fill="#55565e" transform="rotate({-90 + k * 36} {cx} {cy})">{k * 20}</text>' for k in range(6))
+    svg = (f'<svg viewBox="0 0 900 520" width="900" height="520">{arc(0, 39.5, RED)}{arc(40.5, 69.5, "#F2A33A")}{arc(70.5, 100, GREEN)}{ticks}{nums}'
+           f'<g id="{gid}nd" style="transform-origin:{cx}px {cy}px;transform:rotate(-90deg)"><path d="M{cx - 14} {cy} L{cx} {cy - R + 40} L{cx + 14} {cy} Z" fill="#1C1D21"/></g>'
+           f'<circle cx="{cx}" cy="{cy}" r="34" fill="#1C1D21"/><circle cx="{cx}" cy="{cy}" r="12" fill="#fff"/></svg>')
+    lab = e(v.get("label", "VISIBILIDAD EN GOOGLE"))
+    big = ""
+    if v.get("to") is not None:
+        to_ = float(v["to"]); col = RED if to_ < 40 else ("#F2A33A" if to_ < 70 else GREEN)
+        big = f'<div class="gzn"><b id="{gid}v" style="color:{col}">0</b><span>/100</span></div>'
+        fr(f"#{gid}nd", ta, {"rotation": -90}, {"rotation": -90 + to_ * 1.8}, 1.0, "elastic.out(1,0.45)")
+        j(f'const _g{gid}={{v:0}}; tl.to(_g{gid},{{v:{to_},duration:.8,ease:"power2.out",onUpdate:()=>{{document.getElementById("{gid}v").textContent=Math.round(_g{gid}.v)}}}},{ta:.3f});')
+        for k in range(4): sfx("tick", ta + k * 0.08, 1.5)
+        sfx("thud", ta + 0.6, 0.5)
+    else:
+        a0, a1 = v.get("sweep", [8, 92])
+        st_(f"#{gid}nd", 0, {"rotation": -90 + a0 * 1.8})
+        fr(f"#{gid}nd", ta, {"rotation": -90 + a0 * 1.8}, {"rotation": -90 + a1 * 1.8}, 1.3, "power2.inOut")
+        for k in range(8): sfx("tick", ta + k * 0.13, 1.3)
+        sfx("ding", ta + 1.2, 1.0)
+    out = (f'<div class="gz" id="{gid}c"><span class="mono gzl">{lab}</span>{svg}{big}'
+           + (f'<div class="gzs">{em(v["sub"])}</div>' if v.get("sub") else "") + '</div>')
+    fr(f"#{gid}c", B0["t0"] - 0.05, {"y": 60, "scale": 0.94}, {"y": 0, "scale": 1}, 0.4, "back.out(1.6)")
+    return f'<div class="stage">{out}</div>'
+
+
+def V_big(G):
+    """pantalla de texto gigante a color, palabra a palabra (como punch pero más grande y con fondo de color)."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    bg = COLS.get(v.get("bg", "red"), v.get("bg", RED)); out = []; k = 0
+    for ln in v["lines"]:
+        ws = []
+        for w in ln.split():
+            kw = w.startswith("*")
+            ws.append(f'<span class="bw{" kw" if kw else ""}" id="{gid}w{k}">{e(w.strip("*"))}</span>'); k += 1
+        out.append(f'<div class="bl">{" ".join(ws)}</div>')
+    for i_ in range(k):
+        tw = B0["wt"][i_] if i_ < len(B0["wt"]) else B0["t1"]
+        fr(f"#{gid}w{i_}", tw - 0.05, {"opacity": 0, "y": 60, "scale": 1.25}, {"opacity": 1, "y": 0, "scale": 1}, 0.22, "back.out(2.5)")
+        sfx("tick", tw - 0.03, 1.2)
+    fr(f"#{gid}bgc", B0["t0"] - 0.08, {"scale": 1.25, "rotation": -4}, {"scale": 1, "rotation": 0}, 0.3, "power3.out")
+    sfx("thud", B0["t0"] - 0.05, 0.9)
+    return f'<div class="bigbg" id="{gid}bgc" style="background:{bg}"></div><div class="bigin">{"".join(out)}</div>'
+
+
+EXTRA_CSS += f"""
+.rgw{{position:absolute;top:0;width:460px;text-align:center}} .rgl{{display:block;font-size:30px;font-weight:700;margin-bottom:18px}}
+.rgp{{position:relative;width:440px;height:820px;margin:0 auto;border-radius:66px;background:#121214;padding:14px;box-shadow:0 40px 90px rgba(20,30,80,.3)}}
+.rgnotch{{position:absolute;left:50%;top:28px;width:120px;height:32px;margin-left:-60px;border-radius:16px;background:#000;display:block}}
+.rgs{{width:100%;height:100%;border-radius:54px;overflow:hidden;background:linear-gradient(180deg,#3a3f4f,#1b1e27);color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:90px}}
+.rgs.on{{background:linear-gradient(180deg,#2c6e49,#123824)}}
+.rgt{{font-size:26px;opacity:.8}} .rga{{position:relative;margin:40px 0 26px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}}
+.rga i{{position:absolute;inset:0;border-radius:50%;border:4px solid #fff;opacity:0}}
+.rgs b{{font-size:44px;letter-spacing:-.02em}} .rgs.on span{{font-size:24px;opacity:.8;margin-top:8px;padding:0 30px;text-align:center}}
+.rgb{{margin-top:auto;margin-bottom:70px;display:flex;gap:120px}} .rgb em{{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center}}
+.rgclock{{font-size:120px;font-weight:700;letter-spacing:-.03em;line-height:1}} .rgdate{{font-size:26px;opacity:.75;margin-top:6px}}
+.rgn{{margin-top:70px;width:360px;display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.16);border-radius:28px;padding:22px;text-align:left;opacity:0}}
+.rgn .ic{{background:#8E8F98;border-radius:12px;padding:8px;width:58px!important;height:58px!important}} .rgn b{{display:block;font-size:32px}} .rgn span{{font-size:22px;opacity:.7}}
+.gz{{position:absolute;left:70px;top:20px;width:940px;border-radius:44px;background:#fff;border:2px solid {LINE};box-shadow:0 34px 80px rgba(20,30,80,.18);padding:34px 20px 30px;text-align:center}}
+.gzl{{font-size:28px;color:#55565e}} .gz svg{{display:block;margin:10px auto 0}}
+.gzn{{margin-top:-60px}} .gzn b{{font-size:150px;letter-spacing:-.04em;line-height:1}} .gzn span{{font-size:48px;color:#8E8F98;font-weight:700}}
+.gzs{{font-size:44px;font-weight:700;margin-top:8px;letter-spacing:-.02em}} .gzs em{{font-family:"BRC Serif";font-weight:400;color:{GREEN}}}
+.bigbg{{position:absolute;inset:-40px;z-index:0}} .bigin{{position:absolute;left:70px;right:60px;top:560px;color:#fff;z-index:1}}
+.bl{{font-size:150px;font-weight:700;letter-spacing:-.05em;line-height:1.0}} .bw{{display:inline-block;opacity:0}} .bw.kw{{font-family:"BRC Serif";font-weight:400;font-style:italic;color:#FFE27A;letter-spacing:-.02em}}
+"""
+
+
 BUILD = {"vs": V_vs, "search": V_search, "grid9": V_grid9, "weberr": V_weberr, "reviews": V_reviews, "tokens": V_tokens, "meter": V_meter, "exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
          "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta,
-         "gbp": V_gbp, "rev1": V_rev1, "ai4": V_ai4, "calls": V_calls, "phone": V_phone, "endcard": V_endcard}
+         "gbp": V_gbp, "rev1": V_rev1, "ai4": V_ai4, "calls": V_calls, "phone": V_phone, "endcard": V_endcard, "ring": V_ring, "gauge": V_gauge, "big": V_big}
 
 group_html = []
 for gi, G in enumerate(groups):
@@ -954,7 +1077,7 @@ for gi, G in enumerate(groups):
     G["a"], G["b"] = a, b
     kind = G["vis"].get("kind", "blank")
     inner = (BUILD[kind](G) if kind in BUILD else "") + (fx_layer(G) if G["vis"].get("fx") else "")
-    dark = kind == "punch"
+    dark = kind in ("punch", "big")
     if cfg.get("drift") and not dark:
         j(f'tl.fromTo("#{G["id"]} .stage",{{scale:1}},{{scale:{1 + float(cfg["drift"])},duration:{b - a:.2f},ease:"none",immediateRender:false}},{a:.3f});')
     group_html.append(f'<div class="grp{" dark" if dark else ""}" id="{G["id"]}"{' style="opacity:1"' if gi == 0 else ""}>{inner}</div>')   # grupo 0 visible ya en el fotograma 0
@@ -967,7 +1090,7 @@ for gi, G in enumerate(groups):
     else:
         st_(f"#{G['id']}", 0, {"opacity": 1})
     if gi + 1 < len(groups):
-        nxt_dark = groups[gi + 1]["vis"].get("kind") == "punch"
+        nxt_dark = groups[gi + 1]["vis"].get("kind") in ("punch", "big")
         if dark or nxt_dark:
             to(f"#{G['id']}", b + 0.02, {"opacity": 0}, 0.1, "none")
         else:

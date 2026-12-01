@@ -5,28 +5,108 @@
  "domain": "brcstudio.es",
  "voice": "hyKxCTlAqtnW188CgltM",
  "voice_settings": {
-  "stability": 0.38,
-  "style": 0.45,
-  "speed": 1.06
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "speed": 1.1
  },
- "tight": 0.16,
- "tail": 0.5,
+ "tight": 0.12,
+ "tail": 0.45,
+ "drift": 0.04,
  "loop_end": false,
- "rev": 3,
- "label": "6 FALLOS REALES · BRC LOCAL",
+ "rev": 4,
+ "label": "GOOGLE MAPS · CLIENTES",
  "chapters": [
-  "FALLO 1",
-  "FALLO 2",
-  "FALLO 3",
-  "FALLO 4",
-  "FALLO 5",
-  "FALLO 6"
+  "PIERDES",
+  "POR QUÉ",
+  "GANAS"
  ],
- "note": "VSL landing negocios, rev3 (Jose 1-dic noche): recopilatorio corto de los peores fallos vistos en brc_v2.informes, anonimizados. Ficha sin reclamar (D1, D2, D4); web de la ficha con error 410 (D8); reseña de 1 estrella de hace 4 años sin responder (D5); ficha «dentro de un supermercado», 3 reseñas 3,7 (D6); 0 reseñas frente a 416, 1 foto frente a 62, 1 categoría frente a 7, IA 0 de 12 (D2). 229 problemas = cifra de la landing a 30-nov.",
+ "note": "VSL landing negocios rev4 (Jose 1-dic 21:26): más corto, enfocado a perder clientes en Google Maps y ganarlos al arreglarlo; pantallas de texto grande intercaladas, móviles con llamada, velocímetro. Datos reales anonimizados de brc_v2.informes: ficha sin reclamar (D1, D2, D4), web de la ficha caída (D8), reseña de 1★ de hace 4 años sin responder (D5), 0 reseñas frente a 416 (D2), nota 3/100 (D1, D2). El velocímetro de «ganas» no lleva cifra: no se promete resultado.",
  "beats": [
   {
-   "text": "Seis fallos que te quitan clientes en Google. Todos *reales*.",
-   "ch": -1,
+   "text": "Cada día alguien busca lo tuyo en *Google Maps*…",
+   "ch": 0,
+   "vis": {
+    "kind": "search",
+    "query": "fontanero cerca de mí",
+    "rows": [
+     [
+      "Tu competencia",
+      "4,8",
+      0
+     ],
+     [
+      "Otro negocio",
+      "4,6",
+      0
+     ],
+     [
+      "Tu negocio",
+      "4,7",
+      1
+     ]
+    ],
+    "me_at": "busca",
+    "hook": "Te buscan en Maps… ¿y llaman a *otro*?",
+    "fx": [
+     {
+      "chip": true,
+      "t": "3.º",
+      "sub": "y bajando",
+      "at": "maps",
+      "x": 760,
+      "y": 760,
+      "col": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "y llama al *primero* que ve.",
+   "ch": 0,
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "red",
+    "lines": [
+     "Y llama",
+     "al *primero*",
+     "que ve."
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Si ese no eres tú, el cliente se va a tu *competencia*.",
+   "ch": 0,
+   "vis": {
+    "kind": "ring",
+    "who": "comp",
+    "at": 0.1,
+    "sticker": "CLIENTE PERDIDO",
+    "sticker_at": "competencia",
+    "sx": 250,
+    "sy": 880
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "¿Por qué no sales?",
+   "ch": 1,
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "¿Por qué",
+     "no *sales?*"
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Ficha sin *dueño*.",
+   "ch": 1,
    "vis": {
     "kind": "gbp",
     "rows": [
@@ -47,121 +127,58 @@
       true
      ]
     ],
-    "hook": "6 fallos que te *quitan clientes*",
-    "hook_top": 330,
     "hl": "claim",
     "at": "dueño",
     "fx": [
      {
-      "chip": true,
-      "t": "229 problemas",
-      "sub": "en negocios reales",
-      "at": 0.35,
-      "x": 470,
-      "y": -50,
-      "col": "red"
-     },
-     {
       "t": "SIN DUEÑO",
-      "at": "reclamado",
+      "at": "dueño",
       "x": 560,
       "y": 640,
       "rot": -7
      }
     ]
-   }
+   },
+   "gap": 0.05
   },
   {
-   "text": "Uno: la ficha no tiene *dueño*. Nadie la ha reclamado.",
-   "ch": 0,
-   "gap": 0.06
-  },
-  {
-   "text": "Dos: el botón de la web lleva a una página que *no existe*.",
+   "text": "Web que *no abre*.",
    "ch": 1,
    "vis": {
     "kind": "weberr",
-    "at": "existe",
+    "at": "abre",
     "msg": "Esta página ya no existe",
     "code": "HTTP ERROR 410",
-    "sticker": "ERROR 410",
-    "fx": [
-     {
-      "chip": true,
-      "t": "Botón «Sitio web»",
-      "sub": "de la ficha",
-      "at": 0.15,
-      "x": 90,
-      "y": 700,
-      "col": "gblue"
-     }
-    ]
+    "sticker": "ERROR 410"
    },
-   "gap": 0.06
+   "gap": 0.05
   },
   {
-   "text": "Tres: una reseña de una estrella. *Cuatro años* sin respuesta.",
-   "ch": 2,
+   "text": "Una estrella, *cuatro años* sin respuesta.",
+   "ch": 1,
    "vis": {
     "kind": "rev1",
     "at": "cuatro",
     "fx": [
      {
-      "t": "4 AÑOS SIN RESPUESTA",
+      "t": "SIN RESPUESTA",
       "at": "respuesta",
-      "x": 300,
+      "x": 360,
       "y": 790,
       "rot": -5
      }
     ]
    },
-   "gap": 0.06
+   "gap": 0.05
   },
   {
-   "text": "Cuatro: Google dice que el negocio está dentro de un *supermercado*.",
-   "ch": 3,
-   "vis": {
-    "kind": "gbp",
-    "rating": "3,7",
-    "n": 3,
-    "rows": [
-     [
-      "pin",
-      "Calle ████████, Madrid",
-      "addr"
-     ],
-     [
-      "store",
-      "Se encuentra en: *Supermercado ████*",
-      "loc"
-     ],
-     [
-      "phone",
-      "91 ███ ██ ██",
-      "tel"
-     ]
-    ],
-    "hl": "loc",
-    "at": "supermercado",
-    "fx": [
-     {
-      "t": "¿EN UN SÚPER?",
-      "at": 0.0,
-      "x": 560,
-      "y": -30,
-      "rot": 6
-     }
-    ]
-   },
-   "gap": 0.06
-  },
-  {
-   "text": "Cinco: cero reseñas. Su competidor, *cuatrocientas dieciséis*.",
-   "ch": 4,
+   "text": "Cero reseñas contra *cuatrocientas dieciséis*.",
+   "ch": 1,
    "vis": {
     "kind": "vs",
+    "at": "contra",
     "left": {
-     "lab": "ESTE NEGOCIO",
+     "lab": "TU NEGOCIO",
      "big": "0",
      "sub": "reseñas",
      "rows": [
@@ -178,7 +195,7 @@
      ]
     },
     "right": {
-     "lab": "SU COMPETIDOR",
+     "lab": "TU COMPETENCIA",
      "big": "416",
      "sub": "reseñas · 4,9 ★",
      "good": true,
@@ -195,7 +212,6 @@
       ]
      ]
     },
-    "at": "competidor",
     "fx": [
      {
       "t": "0 vs 416",
@@ -206,22 +222,64 @@
      }
     ]
    },
-   "gap": 0.06
+   "gap": 0.05
   },
   {
-   "text": "Y seis: le preguntamos a la inteligencia artificial. *Ninguna* lo recomienda.",
-   "ch": 5,
+   "text": "Nota de visibilidad: *tres* de cien.",
+   "ch": 1,
    "vis": {
-    "kind": "ai4",
-    "at": "ninguna",
-    "score": "0",
-    "of": "de 12 respuestas"
+    "kind": "gauge",
+    "to": 3,
+    "at": "tres",
+    "fx": [
+     {
+      "t": "INVISIBLE",
+      "at": "cien",
+      "x": 640,
+      "y": 150,
+      "rot": 8
+     }
+    ]
    },
-   "gap": 0.06
+   "gap": 0.05
   },
   {
-   "text": "¿Cuáles son los *tuyos*? Te lo decimos gratis:",
-   "ch": -1,
+   "text": "Arréglalo… y te *encuentran*.",
+   "ch": 2,
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "green",
+    "lines": [
+     "Arréglalo…",
+     "y te",
+     "*encuentran.*"
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Más visible en Maps, más *llamadas*.",
+   "ch": 2,
+   "vis": {
+    "kind": "ring",
+    "who": "me",
+    "me": "TU NEGOCIO",
+    "comp": "TU COMPETENCIA",
+    "idle": "Sin novedades",
+    "at": 0.05,
+    "sticker": "+ VISIBLE = + LLAMADAS",
+    "sticker_col": "green",
+    "sticker_at": "llamadas",
+    "sx": 160,
+    "sy": 880,
+    "rot": -4
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Te decimos tus fallos *gratis*, en menos de veinticuatro horas.",
+   "ch": 2,
    "vis": {
     "kind": "phone",
     "x": 50,
@@ -236,7 +294,7 @@
      ],
      [
       10575,
-      "empezar"
+      "veinticuatro"
      ]
     ],
     "fx": [
@@ -244,7 +302,7 @@
       "chip": true,
       "t": "Tu nota",
       "sub": "de 0 a 100",
-      "at": "nota",
+      "at": 0.1,
       "x": 620,
       "y": 120,
       "col": "red"
@@ -260,7 +318,7 @@
      {
       "chip": true,
       "t": "Por dónde empezar",
-      "at": "empezar",
+      "at": "veinticuatro",
       "x": 620,
       "y": 460,
       "col": "green"
@@ -275,15 +333,10 @@
      }
     ]
    },
-   "gap": 0.06
+   "gap": 0.05
   },
   {
-   "text": "tu *nota*, tus *fallos* y por dónde *empezar*.",
-   "ch": -1,
-   "gap": 0.06
-  },
-  {
-   "text": "En menos de *veinticuatro* horas laborables. Rellena el formulario de aquí abajo.",
+   "text": "Rellena el *formulario* de aquí abajo.",
    "ch": -1,
    "vis": {
     "kind": "endcard",
@@ -291,8 +344,7 @@
     "title": "Tu diagnóstico, *gratis*",
     "at": "formulario"
    },
-   "gap": 0.06
+   "gap": 0.05
   }
- ],
- "drift": 0.035
+ ]
 }
