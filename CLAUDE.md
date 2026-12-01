@@ -217,3 +217,11 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 
 ## Skills instaladas (19-nov)
 - `tools/install-skills.sh` clona y enlaza en `~/.claude/skills`: teardown, blender-skills, text-to-cad, archify, impeccable (y hace npm install donde hace falta). Revisadas: MIT/Apache-2.0, sin llamadas de red salvo localhost. Las tareas programadas que hagan un vídeo de skill lo ejecutan primero.
+
+## Estilo de referencia (Jose, 2-dic-2026)
+
+El VSL de negocios v4 (`scripts/2026-12-01-vsl-landing-negocios.json`, 26,6 s) es la referencia de elementos visuales, ritmo y voz para los vídeos del motor (el fondo puede cambiar):
+- Voz Salva: `voice_settings` stability 0.30, style 0.55, speed 1.1 (no subir más), `tight` 0.12.
+- Un cambio de tarjeta cada 2-3 s; pantallas de texto grande a color (`big`) intercaladas; tarjetas realistas (`gbp`, `rev1`, `ai4`, `ring`, `gauge`, `phone`, `calls`, `endcard`) con capa `fx` (sellos y chips) encima; `drift` 0.04.
+- Estructura: dolor → por qué (ráfaga de fallos reales) → solución → prueba (informe en el móvil) → CTA.
+- Pronunciación: palabras inglesas o marcas que la voz diga mal se corrigen con `"say": {"palabra": "comoSuena"}`.
