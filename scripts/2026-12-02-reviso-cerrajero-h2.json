@@ -1,0 +1,236 @@
+{
+ "type": "explainer",
+ "format": "te-reviso-el-negocio",
+ "label": "TE REVISO EL NEGOCIO · CERRAJERÍA",
+ "chapters": [
+  "FALLO 1",
+  "FALLO 2"
+ ],
+ "keyword": "REVISA",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "rev": 1,
+ "hook_id": "H2",
+ "note": "Caso real anonimizado: BRC Local v2, lead 407c0d63 / diag e22b966f (6-nov). Búsqueda del oficio + su barrio: top 3 de Maps en 0 de 9 puntos (último scan, job 3779f9b2); competidor con 167-168 reseñas en 8/9. Ficha: 155 reseñas, 4,4, 19 de 1 estrella; cerrada domingos y por la noche. Competidor: 24 h los 7 días, 1 reseña de 1 estrella de 168.",
+ "beats": [
+  {
+   "text": "¿Cuántos clientes pierdes cada mes porque en Google Maps no *apareces*?",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "cerrajero cerca de mí",
+    "me_at": "zzz",
+    "rows": [
+     [
+      "Cerrajeros ████",
+      "5,0",
+      0
+     ],
+     [
+      "Cerrajeros ████ 24h",
+      "4,9",
+      0
+     ],
+     [
+      "Cerrajería ████",
+      "5,0",
+      0
+     ]
+    ],
+    "hook": "¿Cuántos clientes *pierdes* en Maps?"
+   }
+  },
+  {
+   "text": "Mira esta cerrajería de Madrid: ciento cincuenta y cinco reseñas. Y en su barrio, entre los tres primeros: *cero* de nueve calles.",
+   "ch": -1,
+   "vis": {
+    "kind": "grid9",
+    "at": "barrio",
+    "reveal_at": "cero",
+    "grids": [
+     [
+      "ESTA CERRAJERÍA",
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      "SU COMPETIDOR",
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Su competidor, con casi las mismas reseñas: *ocho*.",
+   "ch": -1
+  },
+  {
+   "text": "Son *dos* fallos, y el segundo se arregla gratis.",
+   "ch": -1,
+   "vis": {
+    "kind": "bignum",
+    "n": "2",
+    "at": "dos",
+    "icons": [
+     "target",
+     "heart"
+    ]
+   }
+  },
+  {
+   "text": "Fallo uno: su ficha dice cerrado los *domingos* y por la noche. Su competidor, veinticuatro horas.",
+   "ch": 0,
+   "vis": {
+    "kind": "vs",
+    "at": "competidor",
+    "left": {
+     "lab": "ESTA CERRAJERÍA",
+     "big": "Cerrada",
+     "sub": "Domingos y por la noche",
+     "good": false
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "24 h",
+     "sub": "Abierto los 7 días",
+     "good": true
+    }
+   }
+  },
+  {
+   "text": "Si atiendes urgencias, ponlo en tu ficha.",
+   "ch": 0
+  },
+  {
+   "text": "Fallo dos: *diecinueve* reseñas de una estrella. Su competidor, una.",
+   "ch": 1,
+   "vis": {
+    "kind": "vs",
+    "at": "competidor",
+    "left": {
+     "lab": "ESTA CERRAJERÍA",
+     "big": "19",
+     "sub": "reseñas de 1 ★ (de 155)",
+     "good": false,
+     "hl": 4,
+     "rows": [
+      [
+       "5 ★",
+       121,
+       165
+      ],
+      [
+       "4 ★",
+       8,
+       165
+      ],
+      [
+       "3 ★",
+       6,
+       165
+      ],
+      [
+       "2 ★",
+       1,
+       165
+      ],
+      [
+       "1 ★",
+       19,
+       165
+      ]
+     ]
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "1",
+     "sub": "reseña de 1 ★ (de 168)",
+     "good": true,
+     "hl": 4,
+     "rows": [
+      [
+       "5 ★",
+       165,
+       165
+      ],
+      [
+       "4 ★",
+       2,
+       165
+      ],
+      [
+       "3 ★",
+       0,
+       165
+      ],
+      [
+       "2 ★",
+       0,
+       165
+      ],
+      [
+       "1 ★",
+       1,
+       165
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "text": "Gratis: pide reseña a cada cliente contento y contesta las malas.",
+   "ch": 1
+  },
+  {
+   "text": "No es mala cerrajería. Es *invisible*.",
+   "ch": 1,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "No es mala cerrajería.",
+     "Es *invisible.*"
+    ]
+   }
+  },
+  {
+   "text": "Comenta tu *sector* y tu ciudad, y reviso el tuyo gratis: Maps, web, reseñas e IA.",
+   "ch": -1,
+   "gap": 0.25,
+   "vis": {
+    "kind": "cta",
+    "post_title": "Te reviso el negocio",
+    "post_sub": "MAPS · WEB · RESEÑAS · IA",
+    "typed": "Cerrajero, Valencia",
+    "cps": 16,
+    "label": "REVISIÓN GRATIS",
+    "pdf": "Maps, web, reseñas e IA, con datos"
+   }
+  }
+ ]
+}

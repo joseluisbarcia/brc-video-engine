@@ -686,7 +686,34 @@ def V_reviews(G):
         sfx("tock", tk + k * 0.22)
     return f'<div class="stage"><div class="rvs">{cards}</div></div>'
 
-BUILD = {"search": V_search, "grid9": V_grid9, "weberr": V_weberr, "reviews": V_reviews, "tokens": V_tokens, "meter": V_meter, "exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
+
+def V_vs(G):
+    """Dos columnas: este negocio frente a su competidor. Cada lado: lab, big, sub, rows [[texto, n, max]] (barras), good (bool)."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    tl_ = key_t(B0, v.get("left_at", "")) if v.get("left_at") else B0["t0"] + 0.05
+    tr_ = key_t(B0, v.get("at", "competidor"))
+    out = []
+    for si, (side, t_) in enumerate([(v["left"], tl_), (v["right"], tr_)]):
+        col = GREEN if side.get("good") else RED
+        rows = ""
+        for k, (lab, n, mx) in enumerate(side.get("rows", [])):
+            w = max(2, round(100 * n / max(1, mx)))
+            rows += (f'<div class="vsr"><span class="mono">{e(lab)}</span><div class="vsb"><i id="{gid}b{si}{k}" style="width:{w}%;background:{col if k == side.get("hl", -1) else "#C9CCD6"}"></i></div>'
+                     f'<b>{e(str(n))}</b></div>')
+        out.append(f'<div class="vsc" id="{gid}c{si}" style="left:{60 + si * 490}px;border-color:{col}"><span class="mono vsl">{e(side["lab"])}</span>'
+                   f'<div class="vsbig" style="color:{col}">{e(side["big"])}</div><div class="vss">{e(side.get("sub", ""))}</div>{rows}</div>')
+        fr(f"#{gid}c{si}", t_ - 0.1, {"opacity": 0, "y": 50, "scale": 0.92}, {"opacity": 1, "y": 0, "scale": 1}, 0.4, "back.out(1.6)")
+        sfx("tock", t_)
+        for k in range(len(side.get("rows", []))):
+            fr(f"#{gid}b{si}{k}", t_ + 0.15 + k * 0.06, {"scaleX": 0}, {"scaleX": 1}, 0.35, "power3.out")
+    if v.get("sticker"):
+        ts = key_t(G["beats"][-1], v.get("sticker_at", "")) if v.get("sticker_at") else tr_ + 0.6
+        out.append(f'<div class="sticker big" id="{gid}stk" style="background:{RED};left:{v.get("sticker_left", 80)}px;top:{v.get("sticker_top", 600)}px;opacity:0">{e(v["sticker"])}</div>')
+        fr(f"#{gid}stk", ts - 0.1, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -6}, 0.3, "power4.in")
+        sfx("thud", ts + 0.15, 0.5); sfx("click", ts + 0.17)
+    return f'<div class="stage">{"".join(out)}</div>'
+
+BUILD = {"vs": V_vs, "search": V_search, "grid9": V_grid9, "weberr": V_weberr, "reviews": V_reviews, "tokens": V_tokens, "meter": V_meter, "exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
          "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta}
 
 group_html = []
@@ -696,7 +723,7 @@ for gi, G in enumerate(groups):
     kind = G["vis"].get("kind", "blank")
     inner = BUILD[kind](G) if kind in BUILD else ""
     dark = kind == "punch"
-    group_html.append(f'<div class="grp{" dark" if dark else ""}" id="{G["id"]}">{inner}</div>')
+    group_html.append(f'<div class="grp{" dark" if dark else ""}" id="{G["id"]}"{' style="opacity:1"' if gi == 0 else ""}>{inner}</div>')   # grupo 0 visible ya en el fotograma 0
     if gi:   # whip in from the right with blur
         if dark:
             fr(f"#{G['id']}", a, {"opacity": 0}, {"opacity": 1}, 0.12, "none")
@@ -878,6 +905,11 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#F7F7F5}}
 .nr{{position:absolute;right:24px;top:24px;font-family:"BRC Mono";font-size:22px;color:#fff;background:{RED};padding:8px 14px;border-radius:10px;opacity:0}}
 .hookq{{position:absolute;left:70px;right:70px;top:360px;padding:26px 30px;border-radius:26px;background:{INK};color:#fff;font-size:62px;font-weight:700;line-height:1.08;letter-spacing:-.02em;text-align:center;transform:rotate(-3deg);box-shadow:0 24px 50px rgba(0,0,0,.25);z-index:30}}
 .hookq em{{font-family:"BRC Serif";font-weight:400;color:#9fb3ff;font-size:70px}}
+.vsc{{position:absolute;top:20px;width:470px;min-height:300px;background:#fff;border:4px solid {LINE};border-radius:30px;padding:28px 28px;box-sizing:border-box;box-shadow:0 14px 30px rgba(20,30,80,.08);opacity:0}}
+.vsl{{display:block;font-size:24px;color:#55565e}} .vsbig{{font-size:84px;font-weight:700;letter-spacing:-.03em;line-height:1;margin:18px 0 10px}}
+.vss{{font-size:30px;font-weight:600;line-height:1.2;margin-bottom:18px}}
+.vsr{{display:flex;align-items:center;gap:12px;margin:10px 0}} .vsr span{{width:70px;font-size:24px;color:#55565e}} .vsr b{{width:64px;text-align:right;font-size:28px}}
+.vsb{{flex:1;height:22px;border-radius:11px;background:#F1F2F5;overflow:hidden}} .vsb i{{display:block;height:100%;border-radius:11px;transform-origin:left center}}
 /* intern */
 .av{{position:absolute;width:300px;display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0}}
 .av .ic{{width:200px!important;height:200px!important;background:#fff;border:2px solid {LINE};border-radius:50%;padding:40px;box-shadow:0 14px 30px rgba(20,30,80,.08)}}
