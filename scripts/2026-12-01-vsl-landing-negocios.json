@@ -1,0 +1,158 @@
+{
+ "type": "explainer",
+ "keyword": "FORMULARIO",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "rev": 1,
+ "loop_end": false,
+ "format": "vsl-landing",
+ "label": "DIAGNÓSTICO GRATIS · NEGOCIOS",
+ "chapters": [
+  "EL CASO",
+  "LOS FALLOS",
+  "TU DIAGNÓSTICO"
+ ],
+ "note": "VSL de la landing de negocios (brc-diagnostico-gratis.netlify.app). Caso real anonimizado (datos de Jose, 30-nov): top 3 de Maps en 1 de 9 puntos, competidor en 8; la web de la ficha no abría; no respondía reseñas; ninguna IA la recomendaba. Sin nombres. Plazo: menos de 24 h laborables.",
+ "beats": [
+  {
+   "text": "Cuando alguien busca lo que haces en Google… ¿te encuentra a ti, o a tu *competencia*?",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "dentista cerca de mí",
+    "me_at": "encuentra",
+    "hook": "¿Te encuentran a ti… o a tu *competencia*?"
+   }
+  },
+  {
+   "text": "Mira este caso real. Una clínica dental: su competidor sale entre los tres primeros en *ocho* de cada nueve calles. Ella, solo en la suya.",
+   "ch": 0,
+   "vis": {
+    "kind": "grid9",
+    "at": "mira",
+    "reveal_at": "ocho"
+   }
+  },
+  {
+   "text": "Y no es peor clínica. Encontramos *tres* fallos concretos.",
+   "ch": 1,
+   "vis": {
+    "kind": "bignum",
+    "n": "3",
+    "at": "tres",
+    "tiles_at": "fallos",
+    "icons": [
+     "doc",
+     "heart",
+     "spark"
+    ]
+   }
+  },
+  {
+   "text": "Uno: la web de su ficha *no abría*.",
+   "ch": 1,
+   "vis": {
+    "kind": "weberr",
+    "at": "abría"
+   }
+  },
+  {
+   "text": "Dos: no respondía a sus *reseñas*. Ni a las buenas, ni a las malas.",
+   "ch": 1,
+   "vis": {
+    "kind": "reviews",
+    "at": "respondía"
+   }
+  },
+  {
+   "text": "Y tres: preguntamos a ChatGPT, a Gemini y a la IA de Google. *Ninguna* la recomendaba.",
+   "ch": 1,
+   "vis": {
+    "kind": "window",
+    "prompt": "¿Qué dentista me recomiendas cerca de aquí?",
+    "cps": 30,
+    "reply": "generic",
+    "reply_text": "Te recomiendo estas tres clínicas…",
+    "sticker": "NO APARECE",
+    "sticker_at": "ninguna"
+   }
+  },
+  {
+   "text": "Cada cliente que no te encuentra… *llama a otro*.",
+   "ch": 1,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "Cada cliente que no te encuentra…",
+     "*llama* *a* *otro.*"
+    ]
+   }
+  },
+  {
+   "text": "Por eso revisamos tu negocio gratis: *Maps* calle a calle, tu *web*, tus *reseñas* y si la *IA* te recomienda.",
+   "ch": 2,
+   "vis": {
+    "kind": "checklist",
+    "head": "DIAGNÓSTICO GRATIS",
+    "title": "Lo que revisamos",
+    "items": [
+     [
+      "target",
+      "Maps, calle a calle",
+      "maps"
+     ],
+     [
+      "doc",
+      "Tu web",
+      "web"
+     ],
+     [
+      "heart",
+      "Tus reseñas",
+      "reseñas"
+     ],
+     [
+      "spark",
+      "Si la IA te recomienda",
+      "ia"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Lo recibes en menos de *veinticuatro* horas laborables, con datos y con lo primero que arreglaríamos.",
+   "ch": 2,
+   "vis": {
+    "kind": "bignum",
+    "n": "<24 h",
+    "at": "veinticuatro",
+    "tiles_at": "datos",
+    "icons": [
+     "doc",
+     "target",
+     "check"
+    ]
+   }
+  },
+  {
+   "text": "Es gratis. Rellena el *formulario* de aquí abajo.",
+   "ch": -1,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "Es gratis.",
+     "Rellena el *formulario* de aquí abajo."
+    ]
+   }
+  }
+ ]
+}

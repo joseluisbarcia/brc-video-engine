@@ -1,0 +1,156 @@
+{
+ "type": "explainer",
+ "keyword": "FORMULARIO",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "rev": 1,
+ "loop_end": false,
+ "format": "vsl-landing",
+ "label": "DIAGNÓSTICO PARA PROFESIONALES",
+ "chapters": [
+  "EL PROBLEMA",
+  "EL CASO",
+  "TU DIAGNÓSTICO"
+ ],
+ "note": "VSL de la landing /profesionales/ (freelancers de SEO y diseño web, agencias pequeñas). Gancho real: en una llamada en frío a una clínica le dijeron a Jose que era el cuarto que les ofrecía una web. Caso real anonimizado (datos de Jose, 30-nov): top 3 de Maps en 1 de 9 puntos, competidor en 8; la web de la ficha no abría; no respondía reseñas; ninguna IA la recomendaba. Sin nombres. No promete marca blanca.",
+ "beats": [
+  {
+   "text": "Llamé a una clínica para ofrecerle una web. Me dijeron que era el *cuarto* que les llamaba para lo mismo.",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "dentista cerca de mí",
+    "me_at": "clínica",
+    "hook": "Eras el *cuarto* que les llamaba."
+   }
+  },
+  {
+   "text": "Si vendes webs o SEO a negocios locales, todos llegáis igual: *te hago una web*.",
+   "ch": 0,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "Todos llegáis igual:",
+     "«Te hago una *web*»."
+    ]
+   }
+  },
+  {
+   "text": "La diferencia es llegar con *datos*. Esa misma clínica: su competidor sale primero en *ocho* de cada nueve calles. Ella, solo en la suya.",
+   "ch": 1,
+   "vis": {
+    "kind": "grid9",
+    "at": "datos",
+    "reveal_at": "ocho"
+   }
+  },
+  {
+   "text": "Y tres fallos que le puedes enseñar en la llamada. La web de su ficha *no abría*.",
+   "ch": 1,
+   "vis": {
+    "kind": "weberr",
+    "at": "abría"
+   }
+  },
+  {
+   "text": "No respondía a sus *reseñas*.",
+   "ch": 1,
+   "vis": {
+    "kind": "reviews",
+    "at": "respondía"
+   }
+  },
+  {
+   "text": "Y *ninguna* IA la recomendaba.",
+   "ch": 1,
+   "vis": {
+    "kind": "window",
+    "prompt": "¿Qué dentista me recomiendas cerca de aquí?",
+    "cps": 30,
+    "reply": "generic",
+    "reply_text": "Te recomiendo estas tres clínicas…",
+    "sticker": "NO APARECE",
+    "sticker_at": "ninguna"
+   }
+  },
+  {
+   "text": "Ya no le vendes una web. Le enseñas *lo que está perdiendo*.",
+   "ch": 1,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "Ya no le vendes una web.",
+     "Le enseñas *lo* *que* *está* *perdiendo.*"
+    ]
+   }
+  },
+  {
+   "text": "Te preparamos el diagnóstico del negocio que vas a llamar: *Maps* en nueve puntos, *web*, *reseñas* e *IA*.",
+   "ch": 2,
+   "vis": {
+    "kind": "checklist",
+    "head": "PARA PROFESIONALES",
+    "title": "El diagnóstico",
+    "items": [
+     [
+      "target",
+      "Maps en 9 puntos",
+      "maps"
+     ],
+     [
+      "doc",
+      "Web y ficha",
+      "web"
+     ],
+     [
+      "heart",
+      "Reseñas",
+      "reseñas"
+     ],
+     [
+      "spark",
+      "Visibilidad en IA",
+      "ia"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "En menos de *veinticuatro* horas laborables lo tienes, listo para la llamada.",
+   "ch": 2,
+   "vis": {
+    "kind": "bignum",
+    "n": "<24 h",
+    "at": "veinticuatro",
+    "tiles_at": "listo",
+    "icons": [
+     "doc",
+     "chat",
+     "check"
+    ]
+   }
+  },
+  {
+   "text": "Pide uno gratis en el *formulario* de aquí abajo.",
+   "ch": -1,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "Pide uno *gratis*",
+     "en el formulario de aquí abajo."
+    ]
+   }
+  }
+ ]
+}
