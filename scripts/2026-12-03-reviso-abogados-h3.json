@@ -80,7 +80,7 @@
    }
   },
   {
-   "text": "Pero en nueve calles a su alrededor, top tres en *una*. Su competidor, en seis.",
+   "text": "A su alrededor, top tres en *una* de nueve calles. Su competidor, en seis.",
    "ch": -1
   },
   {
@@ -118,7 +118,7 @@
    }
   },
   {
-   "text": "Dos, cinco minutos: en su ficha es solo *abogado*. Su competidor añade siete categorías.",
+   "text": "Dos: en su ficha es solo *abogado*. Su competidor, siete categorías más.",
    "ch": 1,
    "vis": {
     "kind": "vs",
@@ -138,7 +138,7 @@
    }
   },
   {
-   "text": "Y el tercero: pregunté a ChatGPT por abogados de su barrio. *Ninguna* respuesta lo nombra.",
+   "text": "Y el tercero: pregunté a ChatGPT por abogados de su barrio. *Ninguna* vez lo nombra.",
    "ch": 2,
    "vis": {
     "kind": "window",
