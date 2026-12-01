@@ -14,7 +14,7 @@
   "style": 0.25,
   "speed": 1.0
  },
- "rev": 1,
+ "rev": 2,
  "hook_id": "H2",
  "note": "Caso real anonimizado: BRC Local v2, lead 407c0d63 / diag e22b966f (6-nov). Búsqueda del oficio + su barrio: top 3 de Maps en 0 de 9 puntos (último scan, job 3779f9b2); competidor con 167-168 reseñas en 8/9. Ficha: 155 reseñas, 4,4, 19 de 1 estrella; cerrada domingos y por la noche. Competidor: 24 h los 7 días, 1 reseña de 1 estrella de 168.",
  "beats": [
@@ -46,11 +46,11 @@
    }
   },
   {
-   "text": "Mira esta cerrajería de Madrid: ciento cincuenta y cinco reseñas. Y en su barrio, entre los tres primeros: *cero* de nueve calles.",
+   "text": "Una cerrajería de Madrid, ciento cincuenta y cinco reseñas. En su barrio, top tres en *cero* de nueve calles.",
    "ch": -1,
    "vis": {
     "kind": "grid9",
-    "at": "barrio",
+    "at": "cerrajería",
     "reveal_at": "cero",
     "grids": [
      [
@@ -85,11 +85,11 @@
    }
   },
   {
-   "text": "Su competidor, con casi las mismas reseñas: *ocho*.",
+   "text": "Su competidor, con casi las mismas: *ocho*.",
    "ch": -1
   },
   {
-   "text": "Son *dos* fallos, y el segundo se arregla gratis.",
+   "text": "*Dos* fallos. Y el segundo, gratis.",
    "ch": -1,
    "vis": {
     "kind": "bignum",
@@ -102,7 +102,7 @@
    }
   },
   {
-   "text": "Fallo uno: su ficha dice cerrado los *domingos* y por la noche. Su competidor, veinticuatro horas.",
+   "text": "Fallo uno: su ficha pone cerrado *domingos* y noches. Su competidor, veinticuatro horas.",
    "ch": 0,
    "vis": {
     "kind": "vs",
@@ -110,7 +110,7 @@
     "left": {
      "lab": "ESTA CERRAJERÍA",
      "big": "Cerrada",
-     "sub": "Domingos y por la noche",
+     "sub": "Domingos y noches",
      "good": false
     },
     "right": {
@@ -122,7 +122,7 @@
    }
   },
   {
-   "text": "Si atiendes urgencias, ponlo en tu ficha.",
+   "text": "¿Haces urgencias? Ponlo en la ficha.",
    "ch": 0
   },
   {
@@ -202,7 +202,7 @@
    }
   },
   {
-   "text": "Gratis: pide reseña a cada cliente contento y contesta las malas.",
+   "text": "Gratis: pide reseñas y contesta las malas.",
    "ch": 1
   },
   {
