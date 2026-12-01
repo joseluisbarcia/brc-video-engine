@@ -1,0 +1,169 @@
+{
+ "type": "ugc",
+ "rev": "notion-1",
+ "keyword": "APUNTA",
+ "format": "plantilla-21nov · tier",
+ "serie": "¿Pagas X? Esto hace lo mismo (5): Notion",
+ "hook_formula": "¿Pagas X? + otras que hacen lo mismo + de peor a mejor (plantilla 21-nov)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 2,
+  "nota": "P: organizar el negocio sin pagar Notion; C: cuál gana en cada tarea y cuál uso yo; D: el enemigo es la suscripción por persona de Notion"
+ },
+ "sources": [
+  "Notion Free: bloques limitados en espacios gratis, archivos de hasta 5 MB, historial de 7 días; Plus 10 $ por persona y mes (notion.com/pricing, 1-dic-2026)",
+  "Microsoft To Do: compartir una lista con enlace de invitación y asignar cada tarea a un miembro (support.microsoft.com/todo/share-a-task-list y assign-tasks-in-shared-lists)",
+  "Google Keep: notas y listas compartidas que todos editan; recordatorios con fecha, hora y repetición que salen en Google Calendar y Tasks (support.google.com/keep/answer/6101196 y 3187168)",
+  "Google Drive: 15 GB gratis compartidos con Gmail y Google Fotos (ayuda de Google One / Drive)",
+  "Orden de peor a mejor en cada tramo: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Pagas Notion para organizar tu negocio? Hay otras que hacen lo mismo.",
+   "hero": "Notion",
+   "top": "tier",
+   "data": {
+    "cat": "¿Pagas Notion?",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo lo que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Repartir tareas. Notion gratis: con equipo, bloques limitados. Keep, las notas de Google: todos editan, pero sin asignar. To Do, la de Microsoft: cada tarea con su persona.",
+   "hero": "persona.",
+   "top": "tier",
+   "data": {
+    "cat": "Repartir tareas",
+    "items": [
+     [
+      "Notion",
+      "con límite",
+      "N"
+     ],
+     [
+      "Keep",
+      "sin asignar",
+      "Kp"
+     ],
+     [
+      "To Do",
+      "asigna tareas",
+      "TD"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Repartir tareas? Aquí el que reparte soy yo.",
+   "hero": "yo.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Que no se te olvide pagar al gestor. Un pósit: se cae. La alarma del móvil: suena, pero sin la nota. Keep: nota con fecha y hora, y sale en tu calendario.",
+   "hero": "calendario.",
+   "top": "tier",
+   "data": {
+    "cat": "Avisos",
+    "items": [
+     [
+      "Pósit",
+      "se cae",
+      "Po"
+     ],
+     [
+      "Alarma",
+      "sin la nota",
+      "Al"
+     ],
+     [
+      "Keep",
+      "fecha y hora",
+      "Kp"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Fotos de albaranes y facturas. Notion gratis: cinco megas por archivo. Keep: la foto dentro de la nota. Drive, el disco de Google: quince gigas gratis.",
+   "hero": "gratis.",
+   "top": "tier",
+   "data": {
+    "cat": "Fotos y facturas",
+    "items": [
+     [
+      "Notion",
+      "5 MB",
+      "N"
+     ],
+     [
+      "Keep",
+      "foto en nota",
+      "Kp"
+     ],
+     [
+      "Drive",
+      "15 GB gratis",
+      "Dr"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Pagar al gestor? Yo le pago en likes.",
+   "hero": "likes.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: To Do para el equipo, Keep para avisos y Drive para archivos. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "TO DO · KEEP · DRIVE",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta APUNTA y te mando la chuleta. Venga, humano.",
+   "hero": "APUNTA",
+   "top": "cta"
+  }
+ ]
+}
