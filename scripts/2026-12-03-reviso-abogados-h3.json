@@ -1,0 +1,181 @@
+{
+ "type": "explainer",
+ "format": "te-reviso-el-negocio",
+ "label": "TE REVISO EL NEGOCIO · ABOGADOS",
+ "chapters": [
+  "FALLO 1",
+  "FALLO 2",
+  "FALLO 3"
+ ],
+ "keyword": "REVISA",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "hook_id": "H3",
+ "note": "Caso real anonimizado: BRC Local v2, informe v2-score44-abog (básico, 30-nov). Búsqueda «abogados»: 1.º en su calle; top 3 en 1 de 9 puntos (a 1 km, 8.º-20.º y uno fuera del top 20). Competidor a 600 m: top 3 en 6 de 9, 120 reseñas, 4,9, 7 categorías extra. Despacho: 2 reseñas (5,0), última oct-2022, 1 categoría «Abogado». ChatGPT: 0 de 3.",
+ "beats": [
+  {
+   "text": "¿Sabes si tu negocio sale en Google cuando te buscan a un *kilómetro*?",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "abogados cerca de mí",
+    "me_at": "negocio",
+    "rows": [
+     [
+      "Abogados ████",
+      "4,9",
+      0
+     ],
+     [
+      "Este despacho",
+      "5,0",
+      1
+     ]
+    ],
+    "hook": "¿Sales a *un kilómetro*?"
+   }
+  },
+  {
+   "text": "Un despacho de abogados de Madrid: en su calle, el *primero* en Maps.",
+   "ch": -1,
+   "vis": {
+    "kind": "grid9",
+    "at": "despacho",
+    "reveal_at": "primero",
+    "grids": [
+     [
+      "ESTE DESPACHO",
+      [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      "SU COMPETIDOR",
+      [
+       0,
+       0,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Pero en nueve calles a su alrededor, top tres en *una*. Su competidor, en seis.",
+   "ch": -1
+  },
+  {
+   "text": "*Tres* fallos que se arreglan. Y el tercero casi nadie lo mira.",
+   "ch": -1,
+   "vis": {
+    "kind": "bignum",
+    "n": "3",
+    "at": "tres",
+    "icons": [
+     "heart",
+     "target",
+     "spark"
+    ]
+   }
+  },
+  {
+   "text": "Uno: solo *dos* reseñas, la última de dos mil veintidós. Su competidor, ciento veinte.",
+   "ch": 0,
+   "vis": {
+    "kind": "vs",
+    "at": "competidor",
+    "left": {
+     "lab": "ESTE DESPACHO",
+     "big": "2",
+     "sub": "reseñas · la última, de 2022",
+     "good": false
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "120",
+     "sub": "reseñas · nota 4,9",
+     "good": true
+    }
+   }
+  },
+  {
+   "text": "Dos, cinco minutos: en su ficha es solo *abogado*. Su competidor añade siete categorías.",
+   "ch": 1,
+   "vis": {
+    "kind": "vs",
+    "at": "competidor",
+    "left": {
+     "lab": "ESTE DESPACHO",
+     "big": "1",
+     "sub": "categoría: «Abogado»",
+     "good": false
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "+7",
+     "sub": "laboralista, familia, civil…",
+     "good": true
+    }
+   }
+  },
+  {
+   "text": "Y el tercero: pregunté a ChatGPT por abogados de su barrio. *Ninguna* respuesta lo nombra.",
+   "ch": 2,
+   "vis": {
+    "kind": "window",
+    "prompt": "¿Qué abogado me recomiendas en mi barrio?",
+    "cps": 30,
+    "reply": "generic",
+    "reply_text": "Te recomiendo estos despachos…",
+    "sticker": "NO APARECE",
+    "sticker_at": "ninguna"
+   }
+  },
+  {
+   "text": "No es mal despacho. Es *invisible*.",
+   "ch": 2,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "No es mal despacho.",
+     "Es *invisible.*"
+    ]
+   }
+  },
+  {
+   "text": "Comenta tu *sector* y tu ciudad, y reviso el tuyo gratis: Maps, web, reseñas e IA.",
+   "ch": -1,
+   "gap": 0.25,
+   "vis": {
+    "kind": "cta",
+    "post_title": "Te reviso el negocio",
+    "post_sub": "MAPS · WEB · RESEÑAS · IA",
+    "typed": "Fisioterapia, Sevilla",
+    "cps": 16,
+    "label": "REVISIÓN GRATIS",
+    "pdf": "Maps, web, reseñas e IA, con datos"
+   }
+  }
+ ]
+}
