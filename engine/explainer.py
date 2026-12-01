@@ -629,6 +629,9 @@ def V_search(G):
         out += f'<div class="sticker big" id="{gid}stk" style="background:{RED};left:560px;top:600px;opacity:0">{e(v["sticker"])}</div>'
         fr(f"#{gid}stk", ts - 0.1, {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -7}, 0.3, "power4.in")
         sfx("thud", ts + 0.15, 0.5); sfx("click", ts + 0.17)
+    if v.get("hook"):   # pregunta-gancho grande, visible ya en el fotograma 0
+        out += f'<div class="hookq" id="{gid}hq">{em(v["hook"])}</div>'
+        j(f'tl.fromTo("#{gid}hq",{{scale:1}},{{scale:1.04,duration:.6,yoyo:true,repeat:3,ease:"sine.inOut",immediateRender:false}},0.2);')
     j(f'tl.to("#{gid} .me",{{boxShadow:"0 0 0 6px {BLUE}55",duration:.5,yoyo:true,repeat:5,ease:"sine.inOut"}},{key_t(B0, v.get("me_at", "clínica")):.3f});')
     return f'<div class="stage">{out}</div>'
 
@@ -873,6 +876,8 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#F7F7F5}}
 .rvh{{display:flex;align-items:center;gap:18px}} .rst{{font-size:34px;color:#E8A33A}} .rst i{{font-style:normal;color:#D9DBE3}}
 .rv p{{font-size:36px;margin:14px 0 0;font-weight:500}}
 .nr{{position:absolute;right:24px;top:24px;font-family:"BRC Mono";font-size:22px;color:#fff;background:{RED};padding:8px 14px;border-radius:10px;opacity:0}}
+.hookq{{position:absolute;left:70px;right:70px;top:360px;padding:26px 30px;border-radius:26px;background:{INK};color:#fff;font-size:62px;font-weight:700;line-height:1.08;letter-spacing:-.02em;text-align:center;transform:rotate(-3deg);box-shadow:0 24px 50px rgba(0,0,0,.25);z-index:30}}
+.hookq em{{font-family:"BRC Serif";font-weight:400;color:#9fb3ff;font-size:70px}}
 /* intern */
 .av{{position:absolute;width:300px;display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0}}
 .av .ic{{width:200px!important;height:200px!important;background:#fff;border:2px solid {LINE};border-radius:50%;padding:40px;box-shadow:0 14px 30px rgba(20,30,80,.08)}}
