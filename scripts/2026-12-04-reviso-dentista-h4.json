@@ -41,7 +41,7 @@
    }
   },
   {
-   "text": "Mira esta clínica dental de Madrid: sus últimas *veinte* reseñas, de cinco estrellas.",
+   "text": "Mira esta clínica de Madrid: sus últimas *veinte* reseñas, de cinco estrellas.",
    "ch": -1,
    "vis": {
     "kind": "gbp",
@@ -148,7 +148,7 @@
    }
   },
   {
-   "text": "El dos es *gratis*: de esas veinte reseñas, no responde ni una.",
+   "text": "El dos es *gratis*: no responde ni una.",
    "ch": 1,
    "vis": {
     "kind": "reviews",
@@ -204,7 +204,7 @@
    }
   },
   {
-   "text": "Su *competidor* pone dentista… y seis categorías más.",
+   "text": "Su *competidor* pone dentista, y seis categorías más.",
    "ch": 2,
    "vis": {
     "kind": "vs",
