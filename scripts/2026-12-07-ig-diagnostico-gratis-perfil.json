@@ -1,0 +1,352 @@
+{
+ "type": "explainer",
+ "format": "ig-reel",
+ "keyword": "PERFIL",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "speed": 1.1
+ },
+ "tight": 0.12,
+ "tail": 0.45,
+ "drift": 0.04,
+ "loop_end": false,
+ "rev": 1,
+ "label": "GOOGLE MAPS · CLIENTES",
+ "chapters": [
+  "PIERDES",
+  "POR QUÉ",
+  "GANAS"
+ ],
+ "note": "VSL landing negocios rev4 (Jose 1-dic 21:26): más corto, enfocado a perder clientes en Google Maps y ganarlos al arreglarlo; pantallas de texto grande intercaladas, móviles con llamada, velocímetro. Datos reales anonimizados de brc_v2.informes: ficha sin reclamar (D1, D2, D4), web de la ficha caída (D8), reseña de 1★ de hace 4 años sin responder (D5), 0 reseñas frente a 416 (D2), nota 3/100 (D1, D2). El velocímetro de «ganas» no lleva cifra: no se promete resultado. | Versión IG (Jose, 2-dic): mismo vídeo que la landing de negocios, con el cierre cambiado a «enlace de mi perfil». Programado en IG el lunes 7-dic a las 21:00.",
+ "beats": [
+  {
+   "text": "Cada día alguien busca lo tuyo en *Google Maps*…",
+   "ch": 0,
+   "vis": {
+    "kind": "search",
+    "query": "fontanero cerca de mí",
+    "rows": [
+     [
+      "Tu competencia",
+      "4,8",
+      0
+     ],
+     [
+      "Otro negocio",
+      "4,6",
+      0
+     ],
+     [
+      "Tu negocio",
+      "4,7",
+      1
+     ]
+    ],
+    "me_at": "busca",
+    "hook": "Te buscan en Maps… ¿y llaman a *otro*?",
+    "fx": [
+     {
+      "chip": true,
+      "t": "3.º",
+      "sub": "y bajando",
+      "at": "maps",
+      "x": 760,
+      "y": 760,
+      "col": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "y llama al *primero* que ve.",
+   "ch": 0,
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "red",
+    "lines": [
+     "Y llama",
+     "al *primero*",
+     "que ve."
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Si ese no eres tú, el cliente se va a tu *competencia*.",
+   "ch": 0,
+   "vis": {
+    "kind": "ring",
+    "who": "comp",
+    "at": 0.1,
+    "sticker": "CLIENTE PERDIDO",
+    "sticker_at": "competencia",
+    "sx": 250,
+    "sy": 880
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "¿Por qué no sales?",
+   "ch": 1,
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "¿Por qué",
+     "no *sales?*"
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Ficha sin *dueño*.",
+   "ch": 1,
+   "vis": {
+    "kind": "gbp",
+    "rows": [
+     [
+      "pin",
+      "Calle ████████, Madrid",
+      "addr"
+     ],
+     [
+      "clock",
+      "Horario: sin datos",
+      "hours"
+     ],
+     [
+      "shield",
+      "¿Eres el propietario de esta empresa?",
+      "claim",
+      true
+     ]
+    ],
+    "hl": "claim",
+    "at": "dueño",
+    "fx": [
+     {
+      "t": "SIN DUEÑO",
+      "at": "dueño",
+      "x": 560,
+      "y": 640,
+      "rot": -7
+     }
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Web que *no abre*.",
+   "ch": 1,
+   "vis": {
+    "kind": "weberr",
+    "at": "abre",
+    "msg": "Esta página ya no existe",
+    "code": "HTTP ERROR 410",
+    "sticker": "ERROR 410"
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Una estrella, *cuatro años* sin respuesta.",
+   "ch": 1,
+   "vis": {
+    "kind": "rev1",
+    "at": "cuatro",
+    "fx": [
+     {
+      "t": "SIN RESPUESTA",
+      "at": "respuesta",
+      "x": 360,
+      "y": 790,
+      "rot": -5
+     }
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Cero reseñas contra *cuatrocientas dieciséis*.",
+   "ch": 1,
+   "vis": {
+    "kind": "vs",
+    "at": "contra",
+    "left": {
+     "lab": "TU NEGOCIO",
+     "big": "0",
+     "sub": "reseñas",
+     "rows": [
+      [
+       "Fotos",
+       1,
+       62
+      ],
+      [
+       "Categorías",
+       1,
+       7
+      ]
+     ]
+    },
+    "right": {
+     "lab": "TU COMPETENCIA",
+     "big": "416",
+     "sub": "reseñas · 4,9 ★",
+     "good": true,
+     "rows": [
+      [
+       "Fotos",
+       62,
+       62
+      ],
+      [
+       "Categorías",
+       7,
+       7
+      ]
+     ]
+    },
+    "fx": [
+     {
+      "t": "0 vs 416",
+      "at": "cuatrocientas",
+      "x": 330,
+      "y": 440,
+      "rot": -6
+     }
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Nota de visibilidad: *tres* de cien.",
+   "ch": 1,
+   "vis": {
+    "kind": "gauge",
+    "to": 3,
+    "at": "tres",
+    "fx": [
+     {
+      "t": "INVISIBLE",
+      "at": "cien",
+      "x": 640,
+      "y": 150,
+      "rot": 8
+     }
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Arréglalo… y te *encuentran*.",
+   "ch": 2,
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "green",
+    "lines": [
+     "Arréglalo…",
+     "y te",
+     "*encuentran.*"
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Más visible en Maps, más *llamadas*.",
+   "ch": 2,
+   "vis": {
+    "kind": "ring",
+    "who": "me",
+    "me": "TU NEGOCIO",
+    "comp": "TU COMPETENCIA",
+    "idle": "Sin novedades",
+    "at": 0.05,
+    "sticker": "+ VISIBLE = + LLAMADAS",
+    "sticker_col": "green",
+    "sticker_at": "llamadas",
+    "sx": 160,
+    "sy": 880,
+    "rot": -4
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Te decimos tus fallos *gratis*, en menos de veinticuatro horas.",
+   "ch": 2,
+   "vis": {
+    "kind": "phone",
+    "x": 50,
+    "stops": [
+     [
+      0,
+      0
+     ],
+     [
+      1012,
+      "fallos"
+     ],
+     [
+      10575,
+      "veinticuatro"
+     ]
+    ],
+    "fx": [
+     {
+      "chip": true,
+      "t": "Tu nota",
+      "sub": "de 0 a 100",
+      "at": 0.1,
+      "x": 620,
+      "y": 120,
+      "col": "red"
+     },
+     {
+      "chip": true,
+      "t": "Tus fallos",
+      "at": "fallos",
+      "x": 620,
+      "y": 290,
+      "col": "orange"
+     },
+     {
+      "chip": true,
+      "t": "Por dónde empezar",
+      "at": "veinticuatro",
+      "x": 620,
+      "y": 460,
+      "col": "green"
+     },
+     {
+      "t": "GRATIS",
+      "at": "gratis",
+      "x": 700,
+      "y": 650,
+      "col": "green",
+      "rot": -8
+     }
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Pídelo en el *enlace* de mi perfil.",
+   "ch": -1,
+   "vis": {
+    "kind": "endcard",
+    "kicker": "EN MENOS DE 24 H LABORABLES",
+    "title": "Tu diagnóstico, *gratis*",
+    "button": "Enlace en mi perfil",
+    "arrow": "up",
+    "at": "enlace"
+   },
+   "gap": 0.05
+  }
+ ]
+}

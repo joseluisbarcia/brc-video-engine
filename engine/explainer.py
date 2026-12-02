@@ -765,6 +765,7 @@ ICON.update({
     "nav": '<svg viewBox="0 0 48 48"><path d="M24 4l20 20-20 20L4 24z" fill="currentColor"/><path d="M17 28v-6h10v-4l6 6-6 6v-4h-6v2z" fill="#fff"/></svg>',
     "bookmark": '<svg viewBox="0 0 48 48"><path d="M12 5h24v38L24 33 12 43z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>',
     "down": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v30M11 26l13 13 13-13"/></svg>',
+    "up": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40V10M11 22l13-13 13 13"/></svg>',
 })
 GBLUE = "#1A73E8"; COLS = {"red": RED, "green": GREEN, "blue": BLUE, "ink": INK, "orange": ORANGE, "gblue": GBLUE}
 
@@ -907,14 +908,14 @@ def V_endcard(G):
     items = v.get("items", ["Maps", "Web", "Reseñas", "IA"])
     chips = "".join(f'<span id="{gid}i{k}">{ic("check", 30, "#fff", f"background:{GREEN};border-radius:50%;padding:5px")}{e(t_)}</span>' for k, t_ in enumerate(items))
     out = (f'<div class="endc" id="{gid}c"><span class="mono">{e(v.get("kicker", "DIAGNÓSTICO GRATIS"))}</span><h2>{em(v.get("title", ""))}</h2>'
-           f'<div class="endi">{chips}</div><div class="endb" id="{gid}b">{e(v.get("button", "Rellena el formulario"))}{ic("down", 54, "#fff")}</div>'
+           f'<div class="endi">{chips}</div><div class="endb" id="{gid}b">{e(v.get("button", "Rellena el formulario"))}{ic(v.get("arrow", "down"), 54, "#fff")}</div>'
            f'<p>{e(v.get("note", "Sin tarjeta · Sin compromiso"))}</p></div>')
     fr(f"#{gid}c", B0["t0"] - 0.05, {"y": 60, "scale": 0.94}, {"y": 0, "scale": 1}, 0.4, "back.out(1.6)"); sfx("thud", B0["t0"], 0.6)
     for k in range(len(items)):
         fr(f"#{gid}i{k}", B0["t0"] + 0.25 + k * 0.1, {"opacity": 0, "scale": 0.5}, {"opacity": 1, "scale": 1}, 0.3, "back.out(2.5)"); sfx("tick", B0["t0"] + 0.25 + k * 0.1, 1.5)
     tb = gkt(G, v.get("at", "formulario"))
     to(f"#{gid}b", tb - 0.05, {"scale": 1.08}, 0.2, "back.out(3)")
-    j(f'tl.to("#{gid}b .ic",{{y:14,duration:.32,yoyo:true,repeat:{max(2, int((G["b"] - tb) / 0.32))},ease:"sine.inOut"}},{tb:.3f});')
+    j(f'tl.to("#{gid}b .ic",{{y:{-14 if v.get("arrow") == "up" else 14},duration:.32,yoyo:true,repeat:{max(2, int((G["b"] - tb) / 0.32))},ease:"sine.inOut"}},{tb:.3f});')
     return f'<div class="stage">{out}</div>'
 
 

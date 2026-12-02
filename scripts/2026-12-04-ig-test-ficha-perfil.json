@@ -1,0 +1,259 @@
+{
+ "type": "explainer",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "speed": 1.1
+ },
+ "tight": 0.12,
+ "tail": 0.45,
+ "drift": 0.04,
+ "loop_end": false,
+ "format": "ig-reel",
+ "keyword": "PERFIL",
+ "rev": 1,
+ "label": "TEST GRATIS · TU FICHA DE GOOGLE",
+ "chapters": [
+  "EL TEST",
+  "CÓMO LO HICE",
+  "TU TURNO"
+ ],
+ "say": {
+  "Claude": "Clod"
+ },
+ "note": "Reel IG (Jose, 2-dic): el «Test de tu ficha de Google» (brc-diagnostico-gratis.netlify.app/test/, 7 preguntas sí/no, nota 0-100 y 3 arreglos) en el enlace del perfil, y cómo se hizo con Claude. Pantallas del test: captura real rellenada (respuestas de ejemplo, nota 32). Programado en IG el viernes 4-dic a las 21:00.",
+ "beats": [
+  {
+   "text": "¿Tu ficha de Google te trae clientes… o te los *quita*?",
+   "ch": 0,
+   "vis": {
+    "kind": "gbp",
+    "rows": [
+     [
+      "pin",
+      "Calle ████████, Madrid",
+      "addr"
+     ],
+     [
+      "clock",
+      "Horario: sin datos",
+      "hours"
+     ],
+     [
+      "shield",
+      "¿Eres el propietario de esta empresa?",
+      "claim",
+      true
+     ]
+    ],
+    "hook": "¿Tu ficha te trae clientes… o te los *quita*?",
+    "hook_top": 330,
+    "hl": "claim",
+    "at": "quita"
+   }
+  },
+  {
+   "text": "Compruébalo en *un minuto*.",
+   "ch": 0,
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "Compruébalo",
+     "en *un* *minuto.*"
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Siete preguntas de sí o no. Y al momento, tu *nota*…",
+   "ch": 0,
+   "vis": {
+    "kind": "phone",
+    "img": "test-tall.jpg",
+    "x": 50,
+    "stops": [
+     [
+      0,
+      0
+     ],
+     [
+      520,
+      "siete"
+     ],
+     [
+      200,
+      "nota"
+     ],
+     [
+      1790,
+      "arreglos"
+     ]
+    ],
+    "fx": [
+     {
+      "chip": true,
+      "t": "7 preguntas",
+      "sub": "sí o no",
+      "at": "siete",
+      "x": 620,
+      "y": 120,
+      "col": "blue"
+     },
+     {
+      "chip": true,
+      "t": "Tu nota",
+      "sub": "de 0 a 100",
+      "at": "nota",
+      "x": 620,
+      "y": 290,
+      "col": "red"
+     },
+     {
+      "chip": true,
+      "t": "3 arreglos",
+      "sub": "por orden",
+      "at": "arreglos",
+      "x": 620,
+      "y": 460,
+      "col": "green"
+     },
+     {
+      "t": "GRATIS",
+      "at": "arreglos",
+      "x": 700,
+      "y": 650,
+      "col": "green",
+      "rot": -8
+     }
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "y los tres *arreglos* que más te ayudan.",
+   "ch": 0,
+   "gap": 0.05
+  },
+  {
+   "text": "Lo tienes en el *enlace* de mi perfil.",
+   "ch": 0,
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "green",
+    "lines": [
+     "Lo tienes en",
+     "el *enlace*",
+     "de mi perfil."
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "¿Y cómo lo hice? Se lo pedí a *Claude*.",
+   "ch": 1,
+   "vis": {
+    "kind": "window",
+    "prompt": "Hazme un test de 7 preguntas para negocios locales: nota de 0 a 100 y 3 consejos",
+    "cps": 34,
+    "reply": "generic",
+    "reply_text": "Aquí tienes tu test, listo para publicar…",
+    "fx": [
+     {
+      "t": "CON CLAUDE",
+      "at": "claude",
+      "x": 600,
+      "y": -40,
+      "col": "orange",
+      "rot": 6
+     }
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Le dije qué preguntar y qué consejo dar con cada respuesta.",
+   "ch": 1,
+   "vis": {
+    "kind": "checklist",
+    "head": "LO QUE LE PEDÍ",
+    "title": "Las instrucciones",
+    "items": [
+     [
+      "doc",
+      "7 preguntas de sí o no",
+      "preguntar"
+     ],
+     [
+      "target",
+      "Una nota de 0 a 100",
+      "nota"
+     ],
+     [
+      "spark",
+      "Un consejo por fallo",
+      "consejo"
+     ],
+     [
+      "check",
+      "Botón a mi web",
+      "respuesta"
+     ]
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Y lo publiqué en mi web, *sin programar*.",
+   "ch": 1,
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "red",
+    "lines": [
+     "Publicado",
+     "*sin programar.*"
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Tú puedes hacer uno así para tu negocio. Pero primero, haz el mío:",
+   "ch": 2,
+   "vis": {
+    "kind": "gauge",
+    "sweep": [
+     10,
+     90
+    ],
+    "at": "negocio",
+    "label": "TU FICHA DE GOOGLE",
+    "sub": "¿Cuánto *te ayuda*?"
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "enlace en mi *perfil*.",
+   "ch": -1,
+   "vis": {
+    "kind": "endcard",
+    "kicker": "TEST GRATIS · 1 MINUTO",
+    "title": "Tu ficha, *de 0 a 100*",
+    "button": "Enlace en mi perfil",
+    "arrow": "up",
+    "at": "perfil",
+    "items": [
+     "7 preguntas",
+     "Tu nota",
+     "3 arreglos"
+    ]
+   },
+   "gap": 0.05
+  }
+ ]
+}
