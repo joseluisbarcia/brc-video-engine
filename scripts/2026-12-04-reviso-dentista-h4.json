@@ -1,0 +1,254 @@
+{
+ "type": "explainer",
+ "format": "te-reviso-el-negocio",
+ "label": "TE REVISO EL NEGOCIO · DENTISTA",
+ "chapters": [
+  "FALLO 1",
+  "FALLO 2",
+  "FALLO 3"
+ ],
+ "keyword": "REVISA",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "hook_id": "H4",
+ "note": "Caso real anonimizado: BRC Local v2, informe v2-score55-dent (básico, 30-nov). Búsqueda «dentista»: 1.º en su calle; top 3 en 3 de 9 puntos, fuera del top 20 en 2. Competidor: top 3 en 5 de 9, 1.532 reseñas, 4,7, categoría principal «Dentista» + 6 extra. Clínica: 89 reseñas, 4,5; las 20 más recientes de 5 estrellas y 0 respondidas; principal «Clínica dental» + 1 extra.",
+ "beats": [
+  {
+   "text": "¿Tienes buenas reseñas y aun así no te llama *nadie* nuevo?",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "dentista cerca de mí",
+    "me_at": "reseñas",
+    "rows": [
+     [
+      "Clínica dental ████",
+      "4,7",
+      0
+     ],
+     [
+      "Esta clínica",
+      "4,5",
+      1
+     ]
+    ],
+    "hook": "Buenas reseñas… ¿y *nadie* nuevo?"
+   }
+  },
+  {
+   "text": "Mira esta clínica dental de Madrid: sus últimas *veinte* reseñas, de cinco estrellas.",
+   "ch": -1,
+   "vis": {
+    "kind": "gbp",
+    "name": "Clínica dental ██████",
+    "rating": "4,5",
+    "n": 89,
+    "cat": "Clínica dental",
+    "open": "Abierto",
+    "rows": [
+     [
+      "pin",
+      "Madrid ██████",
+      "dir"
+     ],
+     [
+      "phone",
+      "████ ███ ███",
+      "tel"
+     ]
+    ],
+    "fx": [
+     {
+      "t": "20 DE 20 ★★★★★",
+      "at": "veinte",
+      "x": 380,
+      "y": 30,
+      "col": "green",
+      "rot": -5
+     }
+    ]
+   }
+  },
+  {
+   "text": "Pero en Maps, top tres en solo *tres* de nueve calles. Su competidor, en cinco.",
+   "ch": -1,
+   "vis": {
+    "kind": "grid9",
+    "at": "pero",
+    "reveal_at": "solo",
+    "grids": [
+     [
+      "ESTA CLÍNICA",
+      [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0
+      ]
+     ],
+     [
+      "SU COMPETIDOR",
+      [
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "text": "*Tres* fallos que se arreglan. Y el tercero casi nadie lo mira.",
+   "ch": -1,
+   "vis": {
+    "kind": "bignum",
+    "n": "3",
+    "at": "tres",
+    "icons": [
+     "heart",
+     "chat",
+     "target"
+    ]
+   }
+  },
+  {
+   "text": "Uno: ochenta y nueve reseñas. Su *competidor*, más de mil quinientas.",
+   "ch": 0,
+   "vis": {
+    "kind": "vs",
+    "at": "competidor",
+    "left": {
+     "lab": "ESTA CLÍNICA",
+     "big": "89",
+     "sub": "reseñas · nota 4,5",
+     "good": false
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "1.532",
+     "sub": "reseñas · nota 4,7",
+     "good": true
+    }
+   }
+  },
+  {
+   "text": "El dos es *gratis*: de esas veinte reseñas, no responde ni una.",
+   "ch": 1,
+   "vis": {
+    "kind": "reviews",
+    "at": "responde",
+    "reviews": [
+     [
+      "5",
+      "Mucha paciencia con quien tiene miedo"
+     ],
+     [
+      "5",
+      "Urgencias el mismo día, también niños"
+     ],
+     [
+      "5",
+      "Explican bien cada tratamiento"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Y el tercero: su ficha dice *clínica dental*, y la gente busca dentista.",
+   "ch": 2,
+   "vis": {
+    "kind": "gbp",
+    "name": "Clínica dental ██████",
+    "rating": "4,5",
+    "n": 89,
+    "cat": "Clínica dental",
+    "open": "Abierto",
+    "rows": [
+     [
+      "pin",
+      "Madrid ██████",
+      "dir"
+     ],
+     [
+      "phone",
+      "████ ███ ███",
+      "tel"
+     ]
+    ],
+    "fx": [
+     {
+      "t": "«CLÍNICA DENTAL»",
+      "at": "clínica",
+      "x": 330,
+      "y": 50,
+      "col": "red",
+      "rot": -4
+     }
+    ]
+   }
+  },
+  {
+   "text": "Su *competidor* pone dentista… y seis categorías más.",
+   "ch": 2,
+   "vis": {
+    "kind": "vs",
+    "at": "competidor",
+    "left": {
+     "lab": "ESTA CLÍNICA",
+     "big": "+1",
+     "sub": "«Clínica dental» y una categoría más",
+     "good": false
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "+6",
+     "sub": "«Dentista» + ortodoncista, endodoncista…",
+     "good": true
+    }
+   }
+  },
+  {
+   "text": "No es mala clínica. Es *invisible*.",
+   "ch": 2,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "No es mala clínica.",
+     "Es *invisible.*"
+    ]
+   }
+  },
+  {
+   "text": "Comenta tu *sector* y tu ciudad, y reviso el tuyo gratis: Maps, web, reseñas e IA.",
+   "ch": -1,
+   "gap": 0.25,
+   "vis": {
+    "kind": "cta",
+    "post_title": "Te reviso el negocio",
+    "post_sub": "MAPS · WEB · RESEÑAS · IA",
+    "typed": "Peluquería, Valencia",
+    "cps": 16,
+    "label": "REVISIÓN GRATIS",
+    "pdf": "Maps, web, reseñas e IA, con datos"
+   }
+  }
+ ]
+}
