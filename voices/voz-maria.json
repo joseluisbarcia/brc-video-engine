@@ -1,0 +1,13 @@
+{
+ "text": "Oye, una pregunta rápida. Si ahora mismo alguien busca tu negocio en Google Maps... ¿sales tú, o sale tu competencia? Yo te hago un diagnóstico gratis de tu ficha: tu ranking, tus reseñas, todo. Y lo tienes en menos de veinticuatro horas laborables. El enlace está en mi perfil.",
+ "designs": [
+  {"name": "maria-cercana", "seed": 29, "description": "Mujer española de 29 años de Madrid, acento castellano peninsular neutro. Voz cálida, luminosa y cercana, con una sonrisa en la voz. Habla de forma espontánea y natural, como en una nota de voz a una amiga: pequeñas pausas, respiraciones suaves, entonación viva y ritmo ágil pero relajado. Nada de locutora ni de anuncio. Pronuncia las palabras en inglés como una española que sabe inglés. Grabación limpia con micrófono de móvil bueno."},
+  {"name": "maria-chispa", "seed": 41, "description": "Mujer joven de España, unos 28 años, acento castellano de Madrid. Voz clara, desenfadada y con chispa, simpática y segura, tono de creadora de contenido que habla a cámara por la calle. Muy natural y espontánea, con micro pausas y énfasis reales, ritmo conversacional. Nunca suena leída ni comercial. Palabras inglesas con pronunciación de española que sabe inglés. Grabación limpia."}
+ ],
+ "library": {
+  "query": {"language": "es", "gender": "female", "page_size": 100, "sort": "cloned_by_count"},
+  "accents": ["castil", "peninsular", "spain", "españa", "madrid"],
+  "pick": {"female": 4},
+  "settings": {"stability": 0.35, "similarity_boost": 0.8, "style": 0.45}
+ }
+}

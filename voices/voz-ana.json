@@ -1,0 +1,7 @@
+{
+ "text": "A ver, te cuento una cosa. La mayoría de negocios de barrio pierde clientes en Google Maps y ni se entera. Fotos viejas, reseñas sin contestar, horarios mal... y el cliente se va al de al lado. Yo te reviso tu ficha gratis y te digo qué falla. En menos de veinticuatro horas laborables. Tienes el enlace en mi perfil.",
+ "designs": [
+  {"name": "ana-serena", "seed": 31, "description": "Mujer española de 30 años, acento castellano peninsular neutro. Voz algo más grave, cálida, serena y segura, con un punto elegante y profesional pero muy cercana. Habla de forma espontánea y natural, como contándoselo a alguien cara a cara: pausas reales, respiraciones suaves, ritmo pausado pero ágil. Nada de locutora ni de anuncio. Palabras en inglés con pronunciación de española que sabe inglés. Grabación limpia."},
+  {"name": "ana-directa", "seed": 53, "description": "Mujer de España de unos 31 años, acento de Madrid. Voz media-grave, firme, directa y simpática, con aplomo de alguien que sabe de lo que habla. Conversacional y espontánea, con énfasis naturales y pequeñas pausas, sin sonar leída. Nunca comercial. Palabras inglesas pronunciadas como una española que sabe inglés. Grabación limpia con buen micrófono."}
+ ]
+}
