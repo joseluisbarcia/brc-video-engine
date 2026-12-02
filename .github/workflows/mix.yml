@@ -1,0 +1,43 @@
+name: Mix ambience
+
+# Mezcla ambiente suave por debajo de la voz (tools/mix_ambience.py) y publica en brc-renders/v/mix/.
+on:
+  push:
+    branches: [main]
+    paths: ["mixes/*.json"]
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "mixes/<nombre>.json"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  mix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Mix
+        run: |
+          if [ -n "${{ inputs.file }}" ]; then files="${{ inputs.file }}"; else
+            files=$(git diff --name-only HEAD~1 HEAD -- 'mixes/*.json'); fi
+          for f in $files; do [ -f "$f" ] && python3 tools/mix_ambience.py "$f"; done
+      - name: Publish to brc-renders
+        env:
+          RENDERS_TOKEN: ${{ secrets.RENDERS_TOKEN }}
+        run: |
+          ls renders/mix/* >/dev/null 2>&1 || exit 0
+          git clone -q --depth 1 "https://x-access-token:${RENDERS_TOKEN}@github.com/joseluisbarcia/brc-renders.git" pub
+          mkdir -p pub/v/mix && cp renders/mix/* pub/v/mix/
+          cd pub
+          git config user.name "brc-render-bot"; git config user.email "actions@users.noreply.github.com"
+          git add v; git diff --cached --quiet && exit 0
+          git commit -qm "mix ${GITHUB_SHA::7}"; git push -q origin HEAD:main
+          sha=$(git rev-parse HEAD)
+          for m in v/mix/*; do echo "PUBLIC https://raw.githubusercontent.com/joseluisbarcia/brc-renders/$sha/$m"; done | tee -a "$GITHUB_STEP_SUMMARY"
