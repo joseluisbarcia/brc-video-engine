@@ -1,0 +1,26 @@
+{
+ "text": "Oye, una pregunta rápida. Si ahora mismo alguien busca tu negocio en Google Maps... ¿sales tú, o sale tu competencia? Yo te hago un diagnóstico gratis de tu ficha: tu ranking, tus reseñas, todo. Y lo tienes en menos de veinticuatro horas laborables. El enlace está en mi perfil.",
+ "library": {
+  "query": {
+   "language": "es",
+   "gender": "female",
+   "page_size": 100,
+   "sort": "cloned_by_count"
+  },
+  "accents": [
+   "castil",
+   "peninsular",
+   "spain",
+   "españa",
+   "madrid"
+  ],
+  "pick": {
+   "female": 6
+  },
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.45
+  }
+ }
+}
