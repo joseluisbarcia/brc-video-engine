@@ -1,0 +1,8 @@
+{"tts": {"voice_id": "SDVJaMLoJa7wc3s2sn7d", "model": "eleven_multilingual_v2",
+ "settings": {"stability": 0.8, "similarity_boost": 0.8, "style": 0.0},
+ "texts": {
+  "p1": "Oye, una pregunta rápida. Si alguien busca tu negocio en Google Maps, ¿sales tú, o tu competencia?",
+  "p1b": "Una pregunta rápida. Si alguien busca tu negocio en Google Maps... ¿sales tú? ¿O sale tu competencia?",
+  "p3-ig": "El enlace lo tienes en mi perfil. Pruébalo.",
+  "p3-igb": "Tienes el enlace en mi perfil. Pruébalo, es gratis."
+ }}}
