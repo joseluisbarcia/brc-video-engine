@@ -1,0 +1,7 @@
+{"tts": {"voice_id": "SDVJaMLoJa7wc3s2sn7d", "model": "eleven_multilingual_v2",
+ "settings": {"stability": 0.55, "similarity_boost": 0.8, "style": 0.18},
+ "texts": {
+  "p1": "Oye, una pregunta rápida. Si alguien busca tu negocio en Google Maps, ¿sales tú, o tu competencia?",
+  "p2": "Yo te hago un diagnóstico gratis de tu ficha. Y lo tienes en menos de veinticuatro horas laborables.",
+  "p2b": "Mira, te hago un diagnóstico gratis de tu ficha. En menos de veinticuatro horas laborables lo tienes."
+ }}}
