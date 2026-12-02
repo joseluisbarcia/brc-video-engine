@@ -1,0 +1,8 @@
+{"tts": {"voice_id": "SDVJaMLoJa7wc3s2sn7d", "model": "eleven_multilingual_v2",
+ "settings": {"stability": 0.32, "similarity_boost": 0.8, "style": 0.5},
+ "texts": {
+  "p1": "Oye, una pregunta rápida. Si alguien busca tu negocio en Google Maps... ¿sales tú, o tu competencia?",
+  "p2": "Yo te hago un diagnóstico gratis de tu ficha. En menos de veinticuatro horas laborables.",
+  "p3-meta": "Toca el botón de aquí abajo y pídelo. Es gratis.",
+  "p3-ig": "El enlace lo tienes en mi perfil. Pruébalo."
+ }}}
