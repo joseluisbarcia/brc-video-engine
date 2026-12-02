@@ -1102,6 +1102,7 @@ for gi, G in enumerate(groups):
 
 # ------------------------------------------------------------------ captions (top, word by word)
 caps = []; ci = 0
+CAPS = int(cfg.get("cap_size", 74)); CAPW = int(cfg.get("cap_words", 5))
 for bi, B in enumerate(beats):
     if B.get("nocap"):
         continue
@@ -1109,7 +1110,7 @@ for bi, B in enumerate(beats):
     chunks, cur = [], []
     for k, w in enumerate(words):
         cur.append(k)
-        if len(cur) >= 7 or (len(cur) >= 3 and re.search(r"[,.:;?!]$", w.strip("*")) and k < len(words) - 1):
+        if len(cur) >= CAPW or (len(cur) >= 3 and re.search(r"[,.:;?!]$", w.strip("*")) and k < len(words) - 1):
             chunks.append(cur); cur = []
     if cur:
         if chunks and len(cur) <= 2: chunks[-1] += cur
@@ -1188,9 +1189,9 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#F7F7F5}}
 .pill{{display:flex;align-items:center;height:48px;padding:0 18px;border-radius:24px;background:#E9EAEE;color:#A3A4AD;font-family:"BRC Mono";font-size:23px;letter-spacing:.08em;white-space:nowrap}}
 .pill b{{font-weight:400}}
 .pt{{display:inline-block;max-width:0;overflow:hidden;opacity:0;vertical-align:middle}}
-.cap{{position:absolute;left:70px;right:70px;top:222px;text-align:center;font-size:56px;line-height:1.12;font-weight:500;color:#8E8F98;opacity:0;z-index:71;letter-spacing:-.01em}}
+.cap{{position:absolute;left:52px;right:52px;top:222px;text-align:center;font-size:{CAPS}px;line-height:1.1;font-weight:500;color:#8E8F98;opacity:0;z-index:71;letter-spacing:-.01em}}
 .cw{{display:inline-block;opacity:0}}
-.cw.kw{{font-family:"BRC Serif";font-style:italic;font-weight:400;font-size:66px;color:{BLUE};letter-spacing:0}}
+.cw.kw{{font-family:"BRC Serif";font-style:italic;font-weight:400;font-size:{round(CAPS*1.18)}px;color:{BLUE};letter-spacing:0}}
 #foot{{position:absolute;left:0;right:0;top:1640px;text-align:center;font-size:22px;color:#B5B6BE;z-index:70}}
 .grp{{position:absolute;inset:0;opacity:0;z-index:10}}
 .grp.dark{{z-index:60}}

@@ -224,4 +224,5 @@ El VSL de negocios v4 (`scripts/2026-12-01-vsl-landing-negocios.json`, 26,6 s) e
 - Voz Salva: `voice_settings` stability 0.30, style 0.55, speed 1.1 (no subir más), `tight` 0.12.
 - Un cambio de tarjeta cada 2-3 s; pantallas de texto grande a color (`big`) intercaladas; tarjetas realistas (`gbp`, `rev1`, `ai4`, `ring`, `gauge`, `phone`, `calls`, `endcard`) con capa `fx` (sellos y chips) encima; `drift` 0.04.
 - Estructura: dolor → por qué (ráfaga de fallos reales) → solución → prueba (informe en el móvil) → CTA.
+- Subtítulos grandes (Jose, 2-dic): 74 px por defecto (antes 56) y como mucho 5 palabras por bloque; se ajustan con `"cap_size"` y `"cap_words"`. Vale para los vídeos del motor y los de la campaña de Meta.
 - Pronunciación: palabras inglesas o marcas que la voz diga mal se corrigen con `"say": {"palabra": "comoSuena"}`.
