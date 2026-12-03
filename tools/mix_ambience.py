@@ -18,7 +18,10 @@ cfg = json.load(open(sys.argv[1]))
 os.makedirs("renders/mix", exist_ok=True); os.makedirs("tmpmix", exist_ok=True)
 for c in cfg["clips"]:
     v, s, o = f"tmpmix/{c['name']}.mp4", f"tmpmix/{c['name']}-sfx.mp3", f"renders/mix/{c['name']}.mp4"
-    get(c["video"], v); get(c["sfx"], s)
+    get(c["video"], v)
+    if not c.get("sfx"):  # sin ambiente: solo copia (p. ej. para revisar un borrador)
+        subprocess.run(["cp", v, o], check=True); print("COPY", o); continue
+    get(c["sfx"], s)
     d = min(dur(v), c.get("max_dur", 999))
     st, db = c.get("sfx_start", 3.0), c.get("sfx_db", -24)
     fo = max(d - 0.35, 0)

@@ -1,0 +1,15 @@
+{
+ "clips": [
+  {
+   "name": "maria-p2-v3",
+   "video": "https://d8j0ntlcm91z4.cloudfront.net/user_3LpHfwDdi8A79wyipbIu2bt3CIp/hf_20261203_183941_273ee88a-9397-4118-9e3a-2f6aaa50f37f.mp4",
+   "sfx": "https://pdn.epidemicsound.com/audiofiles/lqmp3/01KHNJQ2GKCRES2GA62Z1C3BXF.mp3?exp=1796409743&key_id=K344YJTI5162TY&signature=wn-lmNAQnfeePk9m1NGWjaMDXqwGMaFgbP0a-ar8gofTEZjkbt6tLTCk9GzFl4fypqa33zivbLc2OMXEB0XOBjyYf8eTOr2uwbULmV4lElF1lixWi-IEgo1dWHOy5-DxkBbAVtYU-PejFkKdgMQfJTYAJzzfktv4ZRjNzyNWQ_g2lKpUxh159QDH2Ol9f566VsNEZgRUgJt6ord7Rar-_MwAUNYfhGQM4gbGPKHIWq9775Wx8C08jJUgvgmVm6oELcXUP0LIMwSDqNnzBd-uEU4XAS4bZcfFWmkoeAhRoME81T2FqqdqsRG1KuzbmiMa7vcMd4oVA-x3xS-yETiWJQ",
+   "sfx_db": -14,
+   "sfx_start": 30
+  },
+  {
+   "name": "maria-p3-sonrisa-borrador",
+   "video": "https://d8j0ntlcm91z4.cloudfront.net/user_3LpHfwDdi8A79wyipbIu2bt3CIp/hf_20261203_183943_6f9351c9-79a3-478e-a1ab-1646094eb6a9.mp4"
+  }
+ ]
+}
