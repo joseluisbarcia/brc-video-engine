@@ -14,14 +14,14 @@
  "tail": 0.45,
  "drift": 0.04,
  "loop_end": false,
- "rev": 1,
+ "rev": 2,
  "label": "GOOGLE MAPS · CLIENTES",
  "chapters": [
   "PIERDES",
   "POR QUÉ",
   "GANAS"
  ],
- "note": "VSL landing negocios rev4 (Jose 1-dic 21:26): más corto, enfocado a perder clientes en Google Maps y ganarlos al arreglarlo; pantallas de texto grande intercaladas, móviles con llamada, velocímetro. Datos reales anonimizados de brc_v2.informes: ficha sin reclamar (D1, D2, D4), web de la ficha caída (D8), reseña de 1★ de hace 4 años sin responder (D5), 0 reseñas frente a 416 (D2), nota 3/100 (D1, D2). El velocímetro de «ganas» no lleva cifra: no se promete resultado. | Versión IG (Jose, 2-dic): mismo vídeo que la landing de negocios, con el cierre cambiado a «enlace de mi perfil». Programado en IG el lunes 7-dic a las 21:00.",
+ "note": "VSL landing negocios rev4 (Jose 1-dic 21:26): más corto, enfocado a perder clientes en Google Maps y ganarlos al arreglarlo; pantallas de texto grande intercaladas, móviles con llamada, velocímetro. Datos reales anonimizados de brc_v2.informes: ficha sin reclamar (D1, D2, D4), web de la ficha caída (D8), reseña de 1★ de hace 4 años sin responder (D5), 0 reseñas frente a 416 (D2), nota 3/100 (D1, D2). El velocímetro de «ganas» no lleva cifra: no se promete resultado. | Versión IG (Jose, 2-dic): mismo vídeo que la landing de negocios, con el cierre cambiado a «enlace de mi perfil». Programado en IG el lunes 7-dic a las 21:00. Rev (3-dic): re-render con subtítulos grandes (74 px).",
  "beats": [
   {
    "text": "Cada día alguien busca lo tuyo en *Google Maps*…",

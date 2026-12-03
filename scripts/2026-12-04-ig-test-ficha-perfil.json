@@ -14,7 +14,7 @@
  "loop_end": false,
  "format": "ig-reel",
  "keyword": "PERFIL",
- "rev": 1,
+ "rev": 2,
  "label": "TEST GRATIS · TU FICHA DE GOOGLE",
  "chapters": [
   "EL TEST",
@@ -24,7 +24,7 @@
  "say": {
   "Claude": "Clod"
  },
- "note": "Reel IG (Jose, 2-dic): el «Test de tu ficha de Google» (brc-diagnostico-gratis.netlify.app/test/, 7 preguntas sí/no, nota 0-100 y 3 arreglos) en el enlace del perfil, y cómo se hizo con Claude. Pantallas del test: captura real rellenada (respuestas de ejemplo, nota 32). Programado en IG el viernes 4-dic a las 21:00.",
+ "note": "Reel IG (Jose, 2-dic): el «Test de tu ficha de Google» (brc-diagnostico-gratis.netlify.app/test/, 7 preguntas sí/no, nota 0-100 y 3 arreglos) en el enlace del perfil, y cómo se hizo con Claude. Pantallas del test: captura real rellenada (respuestas de ejemplo, nota 32). Programado en IG el viernes 4-dic a las 21:00. Rev (3-dic): re-render con subtítulos grandes (74 px).",
  "beats": [
   {
    "text": "¿Tu ficha de Google te trae clientes… o te los *quita*?",
