@@ -19,7 +19,7 @@ def dur(p):
 cfg = json.load(open(sys.argv[1]))
 os.makedirs("renders/mix", exist_ok=True); os.makedirs("tmpmix", exist_ok=True)
 for c in cfg["clips"]:
-    v, s, o = f"tmpmix/{c['name']}.mp4", f"tmpmix/{c['name']}-sfx.mp3", f"renders/mix/{c['name']}.mp4"
+    v, s, o = f"tmpmix/{c['name']}.mp4", f"tmpmix/{c['name']}-sfx.mp3", f"renders/mix/{c['name']}" + ("" if "." in c["name"] else ".mp4")
     get(c["video"], v)
     if not c.get("sfx"):  # sin ambiente: solo copia (p. ej. para revisar un borrador)
         subprocess.run(["cp", v, o], check=True); print("COPY", o); continue
