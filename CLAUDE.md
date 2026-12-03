@@ -226,3 +226,16 @@ El VSL de negocios v4 (`scripts/2026-12-01-vsl-landing-negocios.json`, 26,6 s) e
 - Estructura: dolor → por qué (ráfaga de fallos reales) → solución → prueba (informe en el móvil) → CTA.
 - Subtítulos grandes (Jose, 2-dic): 74 px por defecto (antes 56) y como mucho 5 palabras por bloque; se ajustan con `"cap_size"` y `"cap_words"`. Vale para los vídeos del motor y los de la campaña de Meta.
 - Pronunciación: palabras inglesas o marcas que la voz diga mal se corrigen con `"say": {"palabra": "comoSuena"}`.
+
+## Anuncios con presentadora de IA (María, 3-dic-2026)
+
+Primer anuncio aprobado por Jose: `brc-renders/v/anuncios/anuncio-meta-maria-v2.mp4` (29 s). Estructura: clip de María (gancho) → tarjetas con su voz → clip de María (oferta) → tarjetas → clip de María (CTA del botón de Meta, acaba sonriendo).
+
+- **Personaje:** Soul ID de Higgsfield «María» (`43369baa-d5d6-417e-b22f-052563397776`), rubia miel, mismo tono de pelo siempre. Ana (morena) pendiente. Detalle completo y créditos en el doc del proyecto `claude/BRC_Higgsfield_prompts.md`.
+- **Clips:** foto de inicio en Soul 2 → Seedance 2.5 (borrador 480p 15 créditos → final 1080p 80) → lipsync Sync Lipsync 3 (18). El lipsync queda mucho mejor si el vídeo base tiene la **boca cerrada** (escucha, asiente, sonríe): si el modelo la anima hablando, el lipsync pelea con esos movimientos y queda mal.
+- **Voz de María:** ElevenLabs Lydia `SDVJaMLoJa7wc3s2sn7d`, `eleven_multilingual_v2`, stability 0.8, similarity 0.8, style 0 (más expresiva suena «cantarina»). Mismos ajustes en todas las frases; medir el tono (Hz) si una toma suena distinta. Ana: Eva Dorado `RgXx32WYOGrd7gFNifSf`.
+- **Tarjetas:** guiones normales del motor con `"voice"` de María, `"bed": false` (sin música) y `"tail"` corto (`scripts/2026-12-03-meta-maria-tarjetas-*.json`).
+- **Sonido de calle:** `tools/mix_ambience.py` + workflow «Mix ambience» (`mixes/*.json`): ambiente de Epidemic Sound (buscar y descargar con el conector de Higgsfield; una descarga por vídeo) a -9…-14 dB, voz -3 dB con `voice_fx` de móvil en la calle (highpass 140, lowpass 7200, compresor, eco corto). Jose: la voz no puede sonar a estudio si está en la calle.
+- **Color:** Seedance a veces satura de más; corregir con `"vf": "eq=saturation=0.96:contrast=0.98:brightness=0.01:gamma=1.02"` y comparar con los otros clips (no pasarse: Jose se quejó de las dos cosas).
+- **Montaje final:** `tools/build_ad_presentadora.py` (ffmpeg, local): normaliza a 1080×1920 30 fps, subtítulos ASS grandes en los clips de María (Inter Bold 94 px blanca, clave en Instrument Serif amarilla, a la altura del pecho para no tapar la cara), volumen igualado por tramo (-15 LUFS) y concatena.
+- La etiqueta de IA no va dentro del vídeo: se marca al publicar.
