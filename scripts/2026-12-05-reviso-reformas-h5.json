@@ -41,7 +41,7 @@
    }
   },
   {
-   "text": "Mira esta empresa de reformas del norte de Madrid: *ciento cuarenta y tres* fotos.",
+   "text": "Esta empresa de reformas del norte de Madrid: *ciento cuarenta y tres* fotos.",
    "ch": -1,
    "vis": {
     "kind": "gbp",
@@ -138,7 +138,7 @@
    "ch": -1
   },
   {
-   "text": "*Tres* fallos que se arreglan. Y el tercero, ni su competidor.",
+   "text": "*Tres* fallos. Y el tercero, ni su competidor.",
    "ch": -1,
    "vis": {
     "kind": "bignum",
@@ -152,7 +152,7 @@
    }
   },
   {
-   "text": "Uno: nota de *dos*. Su competidor, cinco, con sesenta y dos reseñas.",
+   "text": "Uno: nota de *dos*. Su competidor, un cinco.",
    "ch": 0,
    "vis": {
     "kind": "vs",
@@ -194,7 +194,7 @@
    }
   },
   {
-   "text": "Y el tres: ninguna IA la recomienda. *Cero* de nueve respuestas.",
+   "text": "Tres: ninguna IA la nombra. *Cero* de nueve.",
    "ch": 2,
    "vis": {
     "kind": "ai4",
