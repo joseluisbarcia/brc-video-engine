@@ -3,6 +3,7 @@
 Uso: python3 tools/mix_ambience.py mixes/<nombre>.json
   {"clips": [{"name": "maria-p1", "video": "https://...mp4", "sfx": "https://...mp3",
               "sfx_db": -24, "sfx_start": 3.0, "max_dur": 6.0}]}
+Opcional por clip: "vf" (filtro de color de ffmpeg, p. ej. "eq=saturation=0.9") → recodifica el vídeo.
 Salida: renders/mix/<name>.mp4 (vídeo intacto, audio = voz + ambiente con fundidos).
 """
 import json, os, subprocess, sys, urllib.request
@@ -28,6 +29,7 @@ for c in cfg["clips"]:
     fc = (f"[1:a]atrim=start={st}:duration={d},asetpts=PTS-STARTPTS,volume={db}dB,afade=t=in:d=0.25,afade=t=out:st={fo}:d=0.35[amb];"
           f"[0:a]apad,atrim=duration={d}[voz];[voz][amb]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", v, "-i", s, "-filter_complex", fc,
-                    "-map", "0:v", "-map", "[a]", "-t", f"{d:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-map", "0:v", "-map", "[a]", "-t", f"{d:.3f}",
+                    *(["-vf", c["vf"], "-c:v", "libx264", "-crf", "15", "-preset", "slow", "-pix_fmt", "yuv420p"] if c.get("vf") else ["-c:v", "copy"]), "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", o], check=True)
     print("MIX", o, round(d, 2))

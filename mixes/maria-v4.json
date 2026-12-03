@@ -1,0 +1,12 @@
+{
+ "clips": [
+  {
+   "name": "maria-p3-meta-v4",
+   "video": "https://d8j0ntlcm91z4.cloudfront.net/user_3LpHfwDdi8A79wyipbIu2bt3CIp/hf_20261203_192951_b477e33e-adef-4862-879b-30e5d7e47d64.mp4",
+   "sfx": "https://pdn.epidemicsound.com/audiofiles/lqmp3/01KJSQQJNF1W2VF6WF65X6381Z.mp3?exp=1796412718&key_id=K344YJTI5162TY&signature=qpYi_GLElAfx9kPGNCiAdzYwjiGvyy0hnV9PIajTTr-cjrp98fsuxEiBjpMznijPddG462rn0MLdqMEVlIRP7ZGM3dULcXYq8vEKANp7UHokE3koNZu4Vu1PKivlUM3yEbF6Rgf0unyleoRjfOpbUTibgFfs2sl74bt547wxbgKei0ZPSXT1ZrqZyCcaK1GKUmoFqok5PW-a4ytD_xdluNuQIno2Dq7gNzTPIXqpClTpnWRtW5Qoj-2pE1l3EOYTnWk3P8pGFhDk8tDZJLBbHxFTE6KFECDtzgBNpV6knbRkWVInIMpW9YG1-Rm2paryiqd-C0M-slS0Sd1QktL04w",
+   "sfx_db": -17,
+   "sfx_start": 10,
+   "vf": "eq=saturation=0.9:contrast=0.94:brightness=0.02:gamma=1.05"
+  }
+ ]
+}
