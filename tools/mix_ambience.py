@@ -3,7 +3,8 @@
 Uso: python3 tools/mix_ambience.py mixes/<nombre>.json
   {"clips": [{"name": "maria-p1", "video": "https://...mp4", "sfx": "https://...mp3",
               "sfx_db": -24, "sfx_start": 3.0, "max_dur": 6.0}]}
-Opcional por clip: "vf" (filtro de color de ffmpeg, p. ej. "eq=saturation=0.9") → recodifica el vídeo.
+Opcional por clip: "voice_fx" (filtro de audio para la voz, p. ej. sonido de móvil en la calle), "voice_db",
+"vf" (filtro de color de ffmpeg, p. ej. "eq=saturation=0.9") → recodifica el vídeo.
 Salida: renders/mix/<name>.mp4 (vídeo intacto, audio = voz + ambiente con fundidos).
 """
 import json, os, subprocess, sys, urllib.request
@@ -27,7 +28,7 @@ for c in cfg["clips"]:
     st, db = c.get("sfx_start", 3.0), c.get("sfx_db", -24)
     fo = max(d - 0.35, 0)
     fc = (f"[1:a]atrim=start={st}:duration={d},asetpts=PTS-STARTPTS,volume={db}dB,afade=t=in:d=0.25,afade=t=out:st={fo}:d=0.35[amb];"
-          f"[0:a]apad,atrim=duration={d}[voz];[voz][amb]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
+          f"[0:a]{c.get('voice_fx', 'anull')},volume={c.get('voice_db', 0)}dB,apad,atrim=duration={d}[voz];[voz][amb]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
     vmap = "0:v"
     if c.get("vf"):
         fc += f";[0:v]{c['vf']}[v]"; vmap = "[v]"
