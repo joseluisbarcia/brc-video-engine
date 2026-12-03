@@ -1,0 +1,244 @@
+{
+ "type": "explainer",
+ "format": "te-reviso-el-negocio",
+ "label": "TE REVISO EL NEGOCIO · REFORMAS",
+ "chapters": [
+  "FALLO 1",
+  "FALLO 2",
+  "FALLO 3"
+ ],
+ "keyword": "REVISA",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "hook_id": "H5",
+ "note": "Caso real anonimizado: BRC Local v2, informe v2-score34-reform (básico, 2-dic). Búsqueda «reformas»: fuera del top 20 en los 9 puntos (top 3 en 0 de 9). Competidor (sede en otro municipio): top 3 en 6 de 9, 62 reseñas, 5,0, 43 fotos, IA 0 de 9. Empresa: 143 fotos, 4 reseñas, nota 2,0 (3 de 1 estrella), 0 de 4 respondidas, la negativa más reciente de junio; IA 0 de 9 (ChatGPT, Resumen con IA de Google, Modo IA de Google).",
+ "beats": [
+  {
+   "text": "¿Y si tu competencia no es mejor que tú… y solo sale *antes* en Google?",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "reformas cerca de mí",
+    "me_at": "sale",
+    "rows": [
+     [
+      "Reformas ████",
+      "5,0",
+      0
+     ],
+     [
+      "Esta empresa",
+      "2,0",
+      1
+     ]
+    ],
+    "hook": "¿Mejor… o solo sale *antes*?"
+   }
+  },
+  {
+   "text": "Mira esta empresa de reformas del norte de Madrid: *ciento cuarenta y tres* fotos.",
+   "ch": -1,
+   "vis": {
+    "kind": "gbp",
+    "name": "Reformas ██████",
+    "rating": "2,0",
+    "n": 4,
+    "cat": "Reformas de baños y cocinas",
+    "open": "Abierto",
+    "rows": [
+     [
+      "pin",
+      "Norte de Madrid ██████",
+      "dir"
+     ],
+     [
+      "phone",
+      "████ ███ ███",
+      "tel"
+     ]
+    ],
+    "fx": [
+     {
+      "t": "143 FOTOS",
+      "at": "ciento",
+      "x": 400,
+      "y": 30,
+      "col": "green",
+      "rot": -5
+     }
+    ]
+   }
+  },
+  {
+   "text": "Su competidor, *cuarenta y tres*.",
+   "ch": -1,
+   "vis": {
+    "kind": "vs",
+    "at": "cuarenta",
+    "left": {
+     "lab": "ESTA EMPRESA",
+     "big": "143",
+     "sub": "fotos en su ficha",
+     "good": true
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "43",
+     "sub": "fotos en su ficha",
+     "good": false
+    }
+   }
+  },
+  {
+   "text": "Pero en Maps, top tres en *cero* de nueve calles. Su competidor, en seis.",
+   "ch": -1,
+   "vis": {
+    "kind": "grid9",
+    "at": "pero",
+    "reveal_at": "cero",
+    "grids": [
+     [
+      "ESTA EMPRESA",
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      "SU COMPETIDOR",
+      [
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Y su competidor es de *otro* pueblo.",
+   "ch": -1
+  },
+  {
+   "text": "*Tres* fallos que se arreglan. Y el tercero, ni su competidor.",
+   "ch": -1,
+   "vis": {
+    "kind": "bignum",
+    "n": "3",
+    "at": "tres",
+    "icons": [
+     "heart",
+     "chat",
+     "spark"
+    ]
+   }
+  },
+  {
+   "text": "Uno: nota de *dos*. Su competidor, cinco, con sesenta y dos reseñas.",
+   "ch": 0,
+   "vis": {
+    "kind": "vs",
+    "at": "dos",
+    "left": {
+     "lab": "ESTA EMPRESA",
+     "big": "2,0",
+     "sub": "4 reseñas · 3 de 1 estrella",
+     "good": false
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "5,0",
+     "sub": "62 reseñas",
+     "good": true
+    }
+   }
+  },
+  {
+   "text": "El dos es *gratis*: no responde ni las negativas.",
+   "ch": 1,
+   "vis": {
+    "kind": "reviews",
+    "at": "responde",
+    "reviews": [
+     [
+      "1",
+      "Trabajos sin terminar y plazos incumplidos"
+     ],
+     [
+      "1",
+      "Falta de seguimiento y de comunicación"
+     ],
+     [
+      "1",
+      "Quedaron trabajos pendientes"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Y el tres: ninguna IA la recomienda. *Cero* de nueve respuestas.",
+   "ch": 2,
+   "vis": {
+    "kind": "ai4",
+    "at": "cero",
+    "names": [
+     "ChatGPT",
+     "Resumen con IA de Google",
+     "Modo IA de Google"
+    ],
+    "tag": "NO LA NOMBRA",
+    "score": "0",
+    "of": "de 9 respuestas"
+   }
+  },
+  {
+   "text": "Ni a su competidor: ahí hay *hueco*.",
+   "ch": 2
+  },
+  {
+   "text": "Fotos le sobran. Le faltan *reseñas*.",
+   "ch": 2,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "Fotos le sobran.",
+     "Le faltan *reseñas.*"
+    ]
+   }
+  },
+  {
+   "text": "Comenta tu *sector* y tu ciudad, y reviso el tuyo gratis: Maps, web, reseñas e IA.",
+   "ch": -1,
+   "gap": 0.25,
+   "vis": {
+    "kind": "cta",
+    "post_title": "Te reviso el negocio",
+    "post_sub": "MAPS · WEB · RESEÑAS · IA",
+    "typed": "Fontanería, Bilbao",
+    "cps": 16,
+    "label": "REVISIÓN GRATIS",
+    "pdf": "Maps, web, reseñas e IA, con datos"
+   }
+  }
+ ]
+}
