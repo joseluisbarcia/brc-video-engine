@@ -1,0 +1,26 @@
+{
+ "clips": [
+  {
+   "name": "maria-p1-v2",
+   "video": "https://d8j0ntlcm91z4.cloudfront.net/user_3LpHfwDdi8A79wyipbIu2bt3CIp/hf_20261203_094447_e6706875-95fc-48c6-bc95-d63b82cc483b.mp4",
+   "sfx": "https://pdn.epidemicsound.com/audiofiles/lqmp3/01KHNJQ2GKCRES2GA62Z1C3BXF.mp3?exp=1796377492&key_id=K344YJTI5162TY&signature=FBzhwKlKK9ABcu7UuVBbyhFw40c87vcbeyXCU4mWNtvyr5DhU9PyLCQZBwDts2Vo9eOSAexzq-9Uk_XFK-hZ4siM13YpKlO7MoLj5kwo2HowiprjZQq73a7JW1QKJidSgDYDZ-AlZ1_0xH2ILhfwAsgSQmoVxFK8i8UPF-H8ozb3bf0EuVFY5ih5x2HSspV_iRQ5hJ5c7m3LLkmKBf7llUyM1XV6uVE01K8Pv0Gk5E7HTjgl0Rygj_eAQ_mwGfwmnp2HPB1jbfcy3jVKKKZIu3SED92WozwCJkHv3HHZVo_mFDRx3m_3w1p6PlhuUT1AA0fc4BH1pWi-KuSt41eMtQ",
+   "sfx_db": -14,
+   "sfx_start": 6
+  },
+  {
+   "name": "maria-p2-v2",
+   "video": "https://d8j0ntlcm91z4.cloudfront.net/user_3LpHfwDdi8A79wyipbIu2bt3CIp/hf_20261202_201131_c4cc8e47-116b-426a-93b8-77163ba54edd.mp4",
+   "sfx": "https://pdn.epidemicsound.com/audiofiles/lqmp3/01KHNJQ2GKCRES2GA62Z1C3BXF.mp3?exp=1796377493&key_id=K344YJTI5162TY&signature=eccGFh0QNjgoulvKHplK4xjtz0KZWAk3Q54NCZwJcGexY124wYXZ2lUrO5ravlUaLrmd63TgrEnkCTui1X2CnXiO2hUE-l7gg-u_8hMATqA0HAFweHYeTTHaWvJMri3Yz62-G4wmPiXM4Rok4KDq-uyKJtMNakQ_d1H8_-N1MmqmIsHr34pe2cO2pYtLwO4PB9-ypYQuw6qCuE39SJvD91wRXHxwA0kZnhB-FHZSJ13VkJbC25z3eLSb6t6BfbxWM4ReYR5XU0w2e_uwSEt9Q5SxzLTuBNVam4Wcfn6efJMKBuS-r6NmXif5vt7NISUKO29LlmAUOM96AuzNttF6MA",
+   "sfx_db": -14,
+   "sfx_start": 30
+  },
+  {
+   "name": "maria-p3-meta-v2",
+   "video": "https://d8j0ntlcm91z4.cloudfront.net/user_3LpHfwDdi8A79wyipbIu2bt3CIp/hf_20261202_201132_2d6c19f3-630a-43d1-bcf2-0695c539d5d7.mp4",
+   "sfx": "https://pdn.epidemicsound.com/audiofiles/lqmp3/01KJSQQJNF1W2VF6WF65X6381Z.mp3?exp=1796377494&key_id=K344YJTI5162TY&signature=eP1Mtpti-2wIJSIyleo4audK42IOEcJfK_o3I514c6GnyUYPpanPM1qNz1LNEsaT7dRnilNpuGXpfX6Y7Tpua6jZwomr8L3ySvGAtd37ZU0D1defOJJviJeYfXwvWNSsxSo9RyDvOHAj-fO3_SwXBSGxPIQiss4FEBgd5Cp2WvXZMji3rWSMCKfvRE6D4KpUQsYbM0AW5lrE5oVpb4nXCtGQ4yDqgAnEWAZfxZrAc0gz8MOjl7uxpFUq09yoCG85Kvfr0Ws41GQAefvypOb12i3ohkZGzIw7l0Ng5emheIehGbUQafYf-2S-QhfsDxN7PdKsnmSoQHgu4ZnvpLfemQ",
+   "sfx_db": -17,
+   "sfx_start": 10,
+   "max_dur": 2.72
+  }
+ ]
+}
