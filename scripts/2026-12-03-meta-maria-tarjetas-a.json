@@ -1,0 +1,137 @@
+{
+ "type": "explainer",
+ "format": "meta-ad-segment",
+ "domain": "brcstudio.es",
+ "voice": "SDVJaMLoJa7wc3s2sn7d",
+ "voice_settings": {
+  "stability": 0.8,
+  "similarity_boost": 0.8,
+  "style": 0.0,
+  "speed": 1.0
+ },
+ "tight": 0.12,
+ "tail": 0.25,
+ "drift": 0.04,
+ "loop_end": false,
+ "bed": false,
+ "label": "GOOGLE MAPS · CLIENTES",
+ "chapters": [],
+ "rev": 1,
+ "note": "Anuncio Meta María (3-dic): tramo de tarjetas A, entre el clip P1 y P2. Voz de María (Lydia). Datos anonimizados como en negocios v4.",
+ "beats": [
+  {
+   "text": "Si no sales *arriba*, llaman al primero que ven.",
+   "vis": {
+    "kind": "search",
+    "query": "fontanero cerca de mí",
+    "rows": [
+     [
+      "Tu competencia",
+      "4,8",
+      0
+     ],
+     [
+      "Otro negocio",
+      "4,6",
+      0
+     ],
+     [
+      "Tu negocio",
+      "4,7",
+      1
+     ]
+    ],
+    "me_at": "arriba",
+    "hook": "Te buscan en Maps… ¿y llaman a *otro*?",
+    "fx": [
+     {
+      "chip": true,
+      "t": "3.º",
+      "sub": "y bajando",
+      "at": "primero",
+      "x": 760,
+      "y": 760,
+      "col": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Y ese cliente se va a tu *competencia*.",
+   "vis": {
+    "kind": "ring",
+    "who": "comp",
+    "at": 0.1,
+    "sticker": "CLIENTE PERDIDO",
+    "sticker_at": "competencia",
+    "sx": 250,
+    "sy": 880
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Ficha sin *dueño*.",
+   "vis": {
+    "kind": "gbp",
+    "rows": [
+     [
+      "pin",
+      "Calle ████████, Madrid",
+      "addr"
+     ],
+     [
+      "clock",
+      "Horario: sin datos",
+      "hours"
+     ],
+     [
+      "shield",
+      "¿Eres el propietario de esta empresa?",
+      "claim",
+      true
+     ]
+    ],
+    "hl": "claim",
+    "at": "dueño",
+    "fx": [
+     {
+      "t": "SIN DUEÑO",
+      "at": "dueño",
+      "x": 560,
+      "y": 640,
+      "rot": -7
+     }
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Web que *no abre*.",
+   "vis": {
+    "kind": "weberr",
+    "at": "abre",
+    "msg": "Esta página ya no existe",
+    "code": "HTTP ERROR 410",
+    "sticker": "ERROR 410"
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Reseñas sin *respuesta*.",
+   "vis": {
+    "kind": "rev1",
+    "at": "respuesta",
+    "fx": [
+     {
+      "t": "SIN RESPUESTA",
+      "at": "respuesta",
+      "x": 360,
+      "y": 790,
+      "rot": -5
+     }
+    ]
+   },
+   "gap": 0.05
+  }
+ ]
+}

@@ -227,7 +227,7 @@ def mix_sfx():
         a = int(bi * bar * SR); m = min(max(0, N - a), int(bar * SR)); k = np.arange(m) / SR
         if m: bed[a: a + m] += np.sin(2 * np.pi * ch[0] / 4 * k) * 0.5 * np.minimum(k / 0.05, 1) * np.exp(-k / 1.4)
     fade = np.minimum(tt / 0.6, 1) * np.clip((TOTAL - tt) / 1.0, 0, 1)
-    return fx + bed * fade * 0.028
+    return fx + bed * fade * 0.028 * (1 if cfg.get("bed", True) else 0)
 
 
 # ------------------------------------------------------------------ html helpers

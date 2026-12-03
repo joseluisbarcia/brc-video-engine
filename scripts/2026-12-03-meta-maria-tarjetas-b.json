@@ -1,0 +1,89 @@
+{
+ "type": "explainer",
+ "format": "meta-ad-segment",
+ "domain": "brcstudio.es",
+ "voice": "SDVJaMLoJa7wc3s2sn7d",
+ "voice_settings": {
+  "stability": 0.8,
+  "similarity_boost": 0.8,
+  "style": 0.0,
+  "speed": 1.0
+ },
+ "tight": 0.12,
+ "tail": 0.25,
+ "drift": 0.04,
+ "loop_end": false,
+ "bed": false,
+ "label": "GOOGLE MAPS · CLIENTES",
+ "chapters": [],
+ "rev": 1,
+ "note": "Anuncio Meta María (3-dic): tramo de tarjetas B, entre el clip P2 y P3.",
+ "beats": [
+  {
+   "text": "Te digo tu nota, tus *fallos*, y por dónde empezar.",
+   "vis": {
+    "kind": "phone",
+    "x": 50,
+    "stops": [
+     [
+      0,
+      0
+     ],
+     [
+      1012,
+      "fallos"
+     ],
+     [
+      10575,
+      "empezar"
+     ]
+    ],
+    "fx": [
+     {
+      "chip": true,
+      "t": "Tu nota",
+      "sub": "de 0 a 100",
+      "at": 0.1,
+      "x": 620,
+      "y": 120,
+      "col": "red"
+     },
+     {
+      "chip": true,
+      "t": "Tus fallos",
+      "at": "fallos",
+      "x": 620,
+      "y": 290,
+      "col": "orange"
+     },
+     {
+      "chip": true,
+      "t": "Por dónde empezar",
+      "at": "empezar",
+      "x": 620,
+      "y": 460,
+      "col": "green"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Más visible en Maps, más *llamadas*.",
+   "vis": {
+    "kind": "ring",
+    "who": "me",
+    "me": "TU NEGOCIO",
+    "comp": "TU COMPETENCIA",
+    "idle": "Sin novedades",
+    "at": 0.05,
+    "sticker": "+ VISIBLE = + LLAMADAS",
+    "sticker_col": "green",
+    "sticker_at": "llamadas",
+    "sx": 160,
+    "sy": 880,
+    "rot": -4
+   },
+   "gap": 0.05
+  }
+ ]
+}
