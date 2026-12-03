@@ -9,8 +9,8 @@ Salida: renders/mix/<name>.mp4 (vídeo intacto, audio = voz + ambiente con fundi
 import json, os, subprocess, sys, urllib.request
 
 def get(url, path):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    open(path, "wb").write(urllib.request.urlopen(req, timeout=180).read())
+    print("GET", url.split("?")[0][-60:], flush=True)
+    subprocess.run(["curl", "-fsSL", "--retry", "3", "--max-time", "120", "-A", "Mozilla/5.0", "-o", path, url], check=True)
 
 def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).decode())
@@ -28,8 +28,12 @@ for c in cfg["clips"]:
     fo = max(d - 0.35, 0)
     fc = (f"[1:a]atrim=start={st}:duration={d},asetpts=PTS-STARTPTS,volume={db}dB,afade=t=in:d=0.25,afade=t=out:st={fo}:d=0.35[amb];"
           f"[0:a]apad,atrim=duration={d}[voz];[voz][amb]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
+    vmap = "0:v"
+    if c.get("vf"):
+        fc += f";[0:v]{c['vf']}[v]"; vmap = "[v]"
+    print("FFMPEG", c["name"], flush=True)
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", v, "-i", s, "-filter_complex", fc,
-                    "-map", "0:v", "-map", "[a]", "-t", f"{d:.3f}",
-                    *(["-vf", c["vf"], "-c:v", "libx264", "-crf", "15", "-preset", "slow", "-pix_fmt", "yuv420p"] if c.get("vf") else ["-c:v", "copy"]), "-c:a", "aac", "-b:a", "192k",
+                    "-map", vmap, "-map", "[a]", "-t", f"{d:.3f}",
+                    *(["-c:v", "libx264", "-crf", "15", "-preset", "medium", "-pix_fmt", "yuv420p"] if c.get("vf") else ["-c:v", "copy"]), "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", o], check=True)
     print("MIX", o, round(d, 2))
