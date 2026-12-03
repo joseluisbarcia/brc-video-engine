@@ -1,0 +1,14 @@
+{
+ "clips": [
+  {
+   "name": "maria-p3-meta-v6",
+   "video": "https://d8j0ntlcm91z4.cloudfront.net/user_3LpHfwDdi8A79wyipbIu2bt3CIp/hf_20261203_205748_cabf0cce-0f39-43fa-8b74-5e5e19fb9f61.mp4",
+   "sfx": "https://pdn.epidemicsound.com/audiofiles/lqmp3/01KHNJQ2GKCRES2GA62Z1C3BXF.mp3?exp=1796417872&key_id=K344YJTI5162TY&signature=oSVF9PO9gL5UcgSkYarDBBQtMNmdJx0SB9bZzs2HsxV_QGxBArDoB2PIKn6xdUDvAb_HbkqUDmXs7ZaVg4EmxPy-8pYc9wYXMRmO6R2T72njAGHxmBEulTRkfzRJx9rS_bIAYJAKv68VvQ7kFQ7R_BeMGwrgmVOs0rA9PY3AISfTfhebV4jZmZpXwmDjkcXAJkH-z8Y4nrJQr5rQiMpIQz9UpF0QqL34-g01Fft7taZvU_JjrvhDnY8UawQTHcLUTpvwUOUEttBjBV-Zzv7IUjDz48qtknM-arlRiYEue_2vaFpNpFsYTyCdZ8HwFHRiQZHPpZwzlbihcfieTWJrLQ",
+   "sfx_db": -9,
+   "sfx_start": 45,
+   "voice_fx": "highpass=f=140,lowpass=f=7200,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.85:0.5:22|41:0.10|0.06",
+   "voice_db": -3,
+   "vf": "eq=saturation=0.96:contrast=0.98:brightness=0.01:gamma=1.02"
+  }
+ ]
+}
