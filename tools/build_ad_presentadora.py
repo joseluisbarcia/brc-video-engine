@@ -101,8 +101,10 @@ for k in ["p1", "a", "p2", "b", "p3"]:
     if k in CHUNKS:
         make_ass(k, f"w/{k}.ass"); vf += f",subtitles=w/{k}.ass:fontsdir=fonts"
     o = f"w/n-{k}.mp4"
-    run("ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"w/{k}.mp4", "-vf", vf, "-af", "aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=9",
-        "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", o)
+    run("ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"w/{k}.mp4", "-vf", vf, "-af", "aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=9,apad",
+        "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", o)
+    # audio y vídeo del tramo con la misma duración: si el audio sobra, al concatenar se va retrasando
+    # y el último plano de María queda desincronizado (4-dic, Jose: «el lipsync del último plano está totalmente desincronizado»)
     norm.append(o)
 open("w/list.txt", "w").write("".join(f"file '{os.path.basename(n)}'\n" for n in norm))
 run("ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "w/list.txt",
