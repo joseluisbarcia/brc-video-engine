@@ -4,9 +4,9 @@ import subprocess, re, os, json
 
 R = "https://raw.githubusercontent.com/joseluisbarcia/brc-renders"
 SRC = {
-    "p1": f"{R}/286bcffbc20e12d532b39d989641bf4361842ce4/v/mix/maria-p1-v2.mp4",
+    "p1": f"{R}/be54a4864e2b196ebb65298ca1687e5f0a3d5722/v/mix/maria-p1-v3.mp4",
     "a": f"{R}/b8b9f50/v/2026-12-03-meta-maria-tarjetas-a.mp4",
-    "p2": f"{R}/fcd005f80b92ad2f60bfc667a84dc48eabfc853a/v/mix/maria-p2-v3.mp4",
+    "p2": f"{R}/be54a4864e2b196ebb65298ca1687e5f0a3d5722/v/mix/maria-p2-v4.mp4",
     "b": f"{R}/b8b9f50/v/2026-12-03-meta-maria-tarjetas-b.mp4",
     "p3": f"{R}/9fac524f885597d94dbfc987c0fa534405285f33/v/mix/maria-p3-meta-v6.mp4",
 }
@@ -107,5 +107,5 @@ for k in ["p1", "a", "p2", "b", "p3"]:
 open("w/list.txt", "w").write("".join(f"file '{os.path.basename(n)}'\n" for n in norm))
 run("ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "w/list.txt",
     "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-pix_fmt", "yuv420p",
-    "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "anuncio-meta-maria-v2.mp4")
-print("OK", subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "anuncio-meta-maria-v2.mp4"]).decode().strip())
+    "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "anuncio-meta-maria-v3.mp4")
+print("OK", subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "anuncio-meta-maria-v3.mp4"]).decode().strip())
