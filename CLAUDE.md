@@ -240,3 +240,13 @@ Primer anuncio aprobado por Jose: `brc-renders/v/anuncios/anuncio-meta-maria-v2.
 - **Color:** Seedance a veces satura de más; corregir con `"vf": "eq=saturation=0.96:contrast=0.98:brightness=0.01:gamma=1.02"` y comparar con los otros clips (no pasarse: Jose se quejó de las dos cosas).
 - **Montaje final:** `tools/build_ad_presentadora.py` (ffmpeg, local): normaliza a 1080×1920 30 fps, subtítulos ASS grandes en los clips de María (Inter Bold 94 px blanca, clave en Instrument Serif amarilla, a la altura del pecho para no tapar la cara), volumen igualado por tramo (-15 LUFS) y concatena.
 - La etiqueta de IA no va dentro del vídeo: se marca al publicar.
+
+## Anuncios de Meta listos (4-dic-2026)
+
+En `brc-renders/v/anuncios/`, todos de 28–31 s, con las mismas tarjetas A/B y la voz de María:
+- `anuncio-meta-maria-v3.mp4`: María presentadora (v2 + voz de calle en P1 y P2). `tools/build_ad_presentadora.py`.
+- `anuncio-meta-maria-gancho2-v1.mp4`: igual, con gancho «¿Te has buscado alguna vez en Google Maps? Tus clientes sí.» (terraza en plano medio). `tools/build_ad_maria_gancho2.py`.
+- `anuncio-meta-broll-v1.mp4`: sin presentadora, b-roll de Higgsfield + voz en off. `tools/build_ad_broll.py`.
+- `anuncio-meta-fotos-v1.mp4`: fotos de ChatGPT con zoom lento + voz en off, gancho «Si tu teléfono suena poco…». `tools/build_ad_fotos.py`; fotos en `brc-renders/assets/fotos-meta/` (prompts en el doc del proyecto `claude/BRC_Prompts_imagenes_ChatGPT.md`).
+- Reescalado gratis de borradores 480p: ffmpeg `hqdn3d=1.5:1.5:3:3,scale=1080:1920:flags=lanczos,unsharp=5:5:0.8` (pareja, dentista y bar en `v/mix/broll-*-up.mp4`). Topaz en Higgsfield se quedó más de 1 h en cola y devolvió los créditos.
+- Lipsync de 4 s = 14,4 créditos (el precio va por la duración del vídeo de entrada: recortarlo antes). Higgsfield importa los MP4 de brc-renders por jsDelivr (`cdn.jsdelivr.net/gh/joseluisbarcia/brc-renders@<sha>/...`); raw.githubusercontent da error de tipo.
