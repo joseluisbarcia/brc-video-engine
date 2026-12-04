@@ -546,6 +546,7 @@ def _sfx(kind):
         return bp * np.sin(np.pi * k) ** 2 * 0.5 * 0.45
     if kind == "pop":
         q = q_(0.12); return np.sin(2 * np.pi * (900 - 500 * q / 0.12) * q) * np.exp(-q / 0.03) * 0.22
+    if kind == "tick" and cfg.get("sfx_soft", True): return np.zeros(1)   # sin clics agudos (norma 4-dic)
     if kind == "tick":
         q = q_(0.03); return np.sin(2 * np.pi * 2400 * q) * np.exp(-q / 0.006) * 0.08
     return np.zeros(1)
