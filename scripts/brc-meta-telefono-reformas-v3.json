@@ -1,1 +1,1 @@
-{"type": "ad", "ad": "telefono", "sector": "reformas", "loop_end": false}
+{"type": "ad", "ad": "telefono", "sector": "reformas", "loop_end": false, "elevenlabs_voice_id": "hyKxCTlAqtnW188CgltM", "sfx": "punch", "v": 2, "tails": {"hook": 0.1, "phones": 0.1, "search": 0.08, "grid": 0.15, "analysis": 0.3, "cta": 0.35}, "note": "4-dic noche: voz Salva fija, sonidos graves de transición (punch + filtro sin agudos), colas cortas sin huecos, cierre «diagnóstico… en menos de 24 h laborables»."}
