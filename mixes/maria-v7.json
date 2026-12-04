@@ -1,0 +1,22 @@
+{
+ "clips": [
+  {
+   "name": "maria-p1-v3",
+   "video": "https://d8j0ntlcm91z4.cloudfront.net/user_3LpHfwDdi8A79wyipbIu2bt3CIp/hf_20261203_094447_e6706875-95fc-48c6-bc95-d63b82cc483b.mp4",
+   "sfx": "https://pdn.epidemicsound.com/audiofiles/lqmp3/01KHNJQ2GKCRES2GA62Z1C3BXF.mp3?exp=1796417872&key_id=K344YJTI5162TY&signature=oSVF9PO9gL5UcgSkYarDBBQtMNmdJx0SB9bZzs2HsxV_QGxBArDoB2PIKn6xdUDvAb_HbkqUDmXs7ZaVg4EmxPy-8pYc9wYXMRmO6R2T72njAGHxmBEulTRkfzRJx9rS_bIAYJAKv68VvQ7kFQ7R_BeMGwrgmVOs0rA9PY3AISfTfhebV4jZmZpXwmDjkcXAJkH-z8Y4nrJQr5rQiMpIQz9UpF0QqL34-g01Fft7taZvU_JjrvhDnY8UawQTHcLUTpvwUOUEttBjBV-Zzv7IUjDz48qtknM-arlRiYEue_2vaFpNpFsYTyCdZ8HwFHRiQZHPpZwzlbihcfieTWJrLQ",
+   "sfx_db": -10,
+   "sfx_start": 6,
+   "voice_fx": "highpass=f=140,lowpass=f=7200,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.85:0.5:22|41:0.10|0.06",
+   "voice_db": -3
+  },
+  {
+   "name": "maria-p2-v4",
+   "video": "https://d8j0ntlcm91z4.cloudfront.net/user_3LpHfwDdi8A79wyipbIu2bt3CIp/hf_20261203_183941_273ee88a-9397-4118-9e3a-2f6aaa50f37f.mp4",
+   "sfx": "https://pdn.epidemicsound.com/audiofiles/lqmp3/01KHNJQ2GKCRES2GA62Z1C3BXF.mp3?exp=1796417872&key_id=K344YJTI5162TY&signature=oSVF9PO9gL5UcgSkYarDBBQtMNmdJx0SB9bZzs2HsxV_QGxBArDoB2PIKn6xdUDvAb_HbkqUDmXs7ZaVg4EmxPy-8pYc9wYXMRmO6R2T72njAGHxmBEulTRkfzRJx9rS_bIAYJAKv68VvQ7kFQ7R_BeMGwrgmVOs0rA9PY3AISfTfhebV4jZmZpXwmDjkcXAJkH-z8Y4nrJQr5rQiMpIQz9UpF0QqL34-g01Fft7taZvU_JjrvhDnY8UawQTHcLUTpvwUOUEttBjBV-Zzv7IUjDz48qtknM-arlRiYEue_2vaFpNpFsYTyCdZ8HwFHRiQZHPpZwzlbihcfieTWJrLQ",
+   "sfx_db": -10,
+   "sfx_start": 30,
+   "voice_fx": "highpass=f=140,lowpass=f=7200,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.85:0.5:22|41:0.10|0.06",
+   "voice_db": -3
+  }
+ ]
+}
