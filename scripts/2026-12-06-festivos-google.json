@@ -1,0 +1,169 @@
+{
+ "type": "ugc",
+ "rev": "festivos-1",
+ "keyword": "FESTIVOS",
+ "format": "plantilla-21nov · tier",
+ "serie": "Maps desde cero (4): tu negocio en el puente y en Navidad (horario de fiestas, si cierras una semana y tu oferta), intercalado del 6-dic",
+ "hook_formula": "7 · tier de peor a mejor (variante: pregunta de temporada, puente de diciembre)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: que no te llamen con la persiana bajada y que tu oferta la vea quien te busca; C: qué gana en cada tramo y qué hago yo; D: Google no sabe que cierras si no se lo dices"
+ },
+ "sources": [
+  "Horario especial: Editar perfil > Horario > Horario especial; para festivos, eventos o cierres de hasta 6 días seguidos; Google sugiere los festivos oficiales y recomienda confirmarlos aunque coincidan con el horario normal; se muestra en Google solo esos días (support.google.com/business/answer/6303076, 4-dic-2026)",
+  "7 días o más seguidos o tiempo indefinido: marcar Cerrado temporalmente (support.google.com/business/answer/6303076)",
+  "En algunos festivos Google puede avisar de que el horario podría ser distinto si no hay horario especial (support.google.com/business/answer/6333474; no se comprobó la lista de España)",
+  "Publicación de oferta en el Perfil de Empresa: título y fechas obligatorios; descripción, foto, código de cupón, enlace y condiciones opcionales; las publicaciones salen en Google (Búsqueda) y en Maps (support.google.com/business/answer/7342169)",
+  "Orden de peor a mejor en cada tramo: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Abres en el puente? Si no se lo dices, Google no lo sabe.",
+   "hero": "Google",
+   "top": "tier",
+   "data": {
+    "cat": "¿Abres en el puente?",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Tres cosas, de peor a mejor. Y al final te digo lo que hago yo.",
+   "hero": "peor",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Horario de fiestas. No tocar nada: te llaman con la persiana bajada. Un cartel: solo lo ve quien ya ha ido. El horario especial de tu ficha de Google: sale justo esos días.",
+   "hero": "especial",
+   "top": "tier",
+   "data": {
+    "cat": "Horario de fiestas",
+    "items": [
+     [
+      "No tocar nada",
+      "sin avisar",
+      "0"
+     ],
+     [
+      "Cartel",
+      "en la puerta",
+      "Ca"
+     ],
+     [
+      "Ficha de Google",
+      "horario especial",
+      "G"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo en el puente cierro el móvil. Y el negocio.",
+   "hero": "móvil.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "¿Cierras una semana? No decir nada: lo peor. Día a día: Google lo deja hasta seis seguidos. Siete o más: cerrado temporalmente.",
+   "hero": "temporalmente,",
+   "top": "tier",
+   "data": {
+    "cat": "Si cierras una semana",
+    "items": [
+     [
+      "No decir nada",
+      "peor",
+      "?"
+     ],
+     [
+      "Día a día",
+      "hasta 6",
+      "6"
+     ],
+     [
+      "Cerrado temporal",
+      "7 o más",
+      "7+"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Tu oferta de Navidad. En Instagram: la ven tus seguidores. En WhatsApp: tus contactos. Una oferta en tu ficha de Google: la ve quien te busca en Maps.",
+   "hero": "ficha",
+   "top": "tier",
+   "data": {
+    "cat": "Tu oferta de Navidad",
+    "items": [
+     [
+      "Instagram",
+      "tus seguidores",
+      "IG"
+     ],
+     [
+      "WhatsApp",
+      "tus contactos",
+      "WA"
+     ],
+     [
+      "Ficha de Google",
+      "quien te busca",
+      "G"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Una oferta? Mi oferta es abrir.",
+   "hero": "abrir.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Lo que hago yo: horario especial, cerrado temporalmente solo si son siete días, y la oferta en la ficha. Sígueme: cada semana, una cosa más de tu ficha.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "HORARIO · CIERRE · OFERTA",
+    "sub": "lo que hago yo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta FESTIVOS y te mando la chuleta. Venga, humano.",
+   "hero": "FESTIVOS",
+   "top": "cta"
+  }
+ ],
+ "cameos": true
+}
