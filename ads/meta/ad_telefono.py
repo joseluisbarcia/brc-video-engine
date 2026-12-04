@@ -13,7 +13,7 @@ AD_SCENES = [
  {"id": "search", "tts": f"Quien busca {Q[0]} cerca llama a uno de los tres primeros.", "vs": WARM},
  {"id": "grid", "tts": "Zona a zona: tu competencia arriba, tú abajo.", "vs": {"stability": 0.22, "style": 0.8}},
  {"id": "analysis", "tts": "Te decimos gratis dónde sales, quién te adelanta y qué hacer.", "vs": WARM},
- {"id": "cta", "tts": "¡Pídelo aquí! Son dos minutos.", "vs": HOT},
+ {"id": "cta", "tts": "¡Pídelo aquí! Lo tienes en menos de veinticuatro horas.", "vs": HOT},
 ]
 exec(_src[_i("# ------------------------------------------------------------------ guion"):_i("# ================================================================== ESCENAS 0–2")])
 
@@ -235,7 +235,7 @@ pl = "pil"
 PIL = [("Visibilidad", 6, 30), ("Ficha de Google", 12, 25), ("Reseñas", 5, 25), ("Web", 8, 20)]
 cells_ = "".join(f'''<div class="pc"><div class="pt"><span>{nm}</span><b id="{pl}n{k}">0/{mx}</b></div><div class="pbar"><i id="{pl}b{k}" style="width:0%;background:{RED if a / mx < .3 else AMBER}"></i></div></div>''' for k, (nm, a, mx) in enumerate(PIL))
 add(f'''<div id="{pl}" class="abs card" style="left:90px;top:910px;width:900px;padding:22px 30px 18px">
- <div class="ahead" style="margin-bottom:6px"><b>Análisis · Tu negocio</b>{EJ}<span id="{pl}lv" class="lvl">Débil</span></div>
+ <div class="ahead" style="margin-bottom:6px"><b>Diagnóstico · Tu negocio</b>{EJ}<span id="{pl}lv" class="lvl">Débil</span></div>
  <div class="pgrid">{cells_}</div></div>''')
 pop(f"#{pl}", tDo + 0.1, 0.3, y=80, sc=.9)
 for k, (nm, a, mx) in enumerate(PIL):

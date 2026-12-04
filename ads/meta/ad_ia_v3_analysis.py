@@ -33,7 +33,7 @@ pl = "pil"
 PIL = [("Visibilidad", 6, 27, 30), ("Ficha de Google", 12, 23, 25), ("Reseñas", 5, 22, 25), ("Web", 8, 18, 20)]
 cells_ = "".join(f'''<div class="pc"><div class="pt"><span>{nm}</span><b id="{pl}n{k}">0/{mx}</b></div><div class="pbar"><i id="{pl}b{k}" style="width:0%;background:{RED if a / mx < .3 else AMBER}"></i></div></div>''' for k, (nm, a, b, mx) in enumerate(PIL))
 add(f'''<div id="{pl}" class="abs card" style="left:90px;top:910px;width:900px;padding:22px 30px 18px">
- <div class="ahead" style="margin-bottom:6px"><b>Análisis · Tu negocio</b>{EJ}<span id="{pl}lv" class="lvl">Débil</span></div>
+ <div class="ahead" style="margin-bottom:6px"><b>Diagnóstico · Tu negocio</b>{EJ}<span id="{pl}lv" class="lvl">Débil</span></div>
  <div class="pgrid">{cells_}</div></div>''')
 pop(f"#{pl}", tDo + 0.15, 0.4, y=80, sc=.9)
 for k, (nm, a, b, mx) in enumerate(PIL):

@@ -18,7 +18,7 @@ AD_SCENES = [
  {"id": "miss", "tts": "¿Y tu negocio? ¡Ni aparece!", "vs": HOT},
  {"id": "ai", "tts": "Y cada vez más gente pregunta así.", "vs": WARM},
  {"id": "analysis", "tts": "Te decimos gratis dónde sales, quién te adelanta y qué hacer." if V4 else "Te lo decimos gratis: dónde sales, quién te adelanta, y qué hacer para que la IA te recomiende.", "vs": WARM},
- {"id": "cta", "tts": "¡Pídelo aquí! Son dos minutos.", "vs": HOT},
+ {"id": "cta", "tts": "¡Pídelo aquí! Lo tienes en menos de veinticuatro horas.", "vs": HOT},
 ]
 exec(_src[_i("# ------------------------------------------------------------------ guion"):_i("# ================================================================== ESCENAS 0–2")])
 SPARK = lambda sz=34, col=GREEN: f'<svg width="{sz}" height="{sz}" viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z" fill="{col}"/><path d="M19 15l.9 2.4 2.4.9-2.4.9L19 21.6l-.9-2.4-2.4-.9 2.4-.9z" fill="{col}"/></svg>'

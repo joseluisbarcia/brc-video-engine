@@ -33,8 +33,8 @@ SCENES = globals().get("AD_SCENES") or [
  {"id": "search", "tts": f"Quien busca {Q[0]} cerca llama a los tres primeros.", "vs": {"stability": 0.25, "style": 0.75}},
  {"id": "seven", "tts": "¿Y tú? ¡Séptimo!", "vs": HOT},
  {"id": "gauge", "tts": "Su visibilidad: ¡ochenta y siete! La tuya: veintitrés." if cfg.get("metric") == "visibilidad" else "Su BRC Score: ¡ochenta y siete! El tuyo: veintitrés.", "vs": {"stability": 0.22, "style": 0.8}},
- {"id": "analysis", "tts": "Te hacemos un análisis gratis: dónde sales, quién te adelanta y qué mejorar.", "vs": {"stability": 0.25, "style": 0.75}},
- {"id": "cta", "tts": "¡Pídelo aquí! Son dos minutos.", "vs": HOT},
+ {"id": "analysis", "tts": "Te hacemos un diagnóstico gratis: dónde sales, quién te adelanta y qué mejorar.", "vs": {"stability": 0.25, "style": 0.75}},
+ {"id": "cta", "tts": "¡Pídelo aquí! Lo tienes en menos de veinticuatro horas.", "vs": HOT},
 ]
 if not globals().get("AD_SCENES"): AD_TAIL = {"analysis": 0.5, "cta": 1.05, "gauge": 0.25}
 
@@ -438,7 +438,7 @@ chips = ["Dónde sales", "Quién te adelanta", "Qué mejorar"]
 chtml = "".join(f'<span id="{an}k{k}" class="chip"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{c}</span>' for k, c in enumerate(chips))
 R0 = 2 * math.pi * 70
 add(f'''<div id="{an}" class="abs card" style="left:90px;top:500px;width:900px;padding:34px 40px">
- <div class="ahead"><b>Análisis gratis · Tu negocio</b>{EJ}</div>
+ <div class="ahead"><b>Diagnóstico gratis · Tu negocio</b>{EJ}</div>
  <div class="arow1"><svg width="190" height="190" viewBox="0 0 190 190"><circle cx="95" cy="95" r="70" stroke="#ECEAE5" stroke-width="18" fill="none"/>
    <circle id="{an}ring" cx="95" cy="95" r="70" stroke="{RED}" stroke-width="18" fill="none" stroke-linecap="round" transform="rotate(-90 95 95)" stroke-dasharray="{R0:.1f}" stroke-dashoffset="{R0:.1f}"/>
    <text id="{an}n" x="95" y="108" text-anchor="middle" font-family="Inter" font-weight="700" font-size="54" fill="{INK}">0</text></svg>
@@ -461,7 +461,7 @@ for k, wi in enumerate(kw):
     at = wt("analysis", wi) - 0.15
     js(f'tl.fromTo("#{an}k{k}",{{opacity:0,scale:.3,rotation:-10}},{{opacity:1,scale:1,rotation:0,duration:0.32,ease:"back.out(3)"}},{at:.3f});')
     kick(at + 0.1, 1.035)
-cap(s5["start"], wt("analysis", 5) - 0.02, "Te hacemos un análisis <g>gratis</g>", 88, 300, WS("analysis", 0, 4))
+cap(s5["start"], wt("analysis", 5) - 0.02, "Te hacemos un diagnóstico <g>gratis</g>", 88, 300, WS("analysis", 0, 4))
 cap(wt("analysis", 5), wt("analysis", 10) - 0.02, "dónde sales, quién te adelanta", 74, 300, WS("analysis", 5, 9))
 cap(wt("analysis", 10), s5["end"], "y qué <g>mejorar</g>", 104, 300, WS("analysis", 10, 12))
 ob = uid("obj"); add(f'<div id="{ob}" class="objt" style="left:0;top:1170px;width:1080px">Objetivo: entrar en el top 3</div>')
@@ -472,8 +472,8 @@ for sel in (an, ob): hide(f"#{sel}", s5["end"] - 0.2)
 # ================================================================== ESCENA 6: cierre
 s6 = S["cta"]; e = "end"
 add(f'''<div id="{e}" class="abs" style="left:0;top:{SAFE_T + 30}px;width:1080px;height:900px">
- <div id="{e}a" class="ecta">Análisis <span id="{e}g" class="grc">GRATIS</span><br/>de tu negocio</div>
- <div id="{e}b" class="esub"><span class="clock"></span>en 2 minutos</div>
+ <div id="{e}a" class="ecta">Diagnóstico <span id="{e}g" class="grc">GRATIS</span><br/>de tu negocio</div>
+ <div id="{e}b" class="esub"><span class="clock"></span>en menos de 24 h laborables</div>
  <div id="{e}r" class="ego ring2"></div><div id="{e}c" class="ego">Pídelo aquí <img id="{e}h" class="hand" src="assets/img/hand.svg" alt=""/></div>
  <div id="{e}d" class="ebrand"><b>BRC Studio</b><span>brcstudio.es</span></div>
 </div>''')
@@ -534,7 +534,7 @@ def _sfx(kind):
     if kind == "crash":
         q = q_(1.1); no = _rg.standard_normal(len(q)); hi = no - np.convolve(no, np.ones(8) / 8, mode="same")
         boom = np.sin(2 * np.pi * (48 + 70 * np.exp(-q * 25)) * q) * np.exp(-q / 0.18)
-        return (hi * np.exp(-q / 0.35) * 0.55 + boom * 0.8) * np.minimum(q / 0.001, 1) * 0.32
+        return (hi * np.exp(-q / 0.35) * (0.2 if cfg.get("sfx_soft", True) else 0.55) + boom * 0.8) * np.minimum(q / 0.001, 1) * 0.32
     if kind == "boom":
         q = q_(0.35); return np.sin(2 * np.pi * (52 + 90 * np.exp(-q * 30)) * q) * np.exp(-q / 0.12) * 0.5
     if kind == "riser":
@@ -561,6 +561,8 @@ for at, kind in _keep:
     if at < 0 or at > TOTAL: continue
     s_ = _sfx(kind); a = int(at * SRA)
     fx[a:a + len(s_)] += s_[:max(0, nA - a)]
+if cfg.get("sfx_soft", True):   # norma de Jose (4-dic): sin agudos que saturen → paso bajo suave a ~4,5 kHz
+    _X = np.fft.rfft(fx); _f = np.fft.rfftfreq(len(fx), 1 / SRA); _X *= np.clip(1 - (_f - 4500) / 2500, 0, 1) ** 2; fx = np.fft.irfft(_X, len(fx))
 write(os.path.join(ENG, "assets/audio/fx.wav"), fx, SRA)
 
 # ------------------------------------------------------------------ HTML
@@ -636,8 +638,8 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{BG}}}
 .pum{{position:absolute;z-index:22;opacity:0;font:400 96px/1 "Cal Sans";color:#fff;background:{AMBER};padding:18px 30px 10px;border-radius:30px;box-shadow:0 16px 40px rgba(240,160,32,.45)}}
 .spd{{position:absolute;z-index:8;height:12px;border-radius:6px;background:#CFC6B5;opacity:0;transform-origin:0 50%}}
 .grc{{display:inline-block;color:#fff;background:{GREEN};padding:10px 28px 0;border-radius:26px;box-shadow:0 18px 40px rgba(24,160,88,.45),0 7px 0 #0F7A40}}
-.ecta{{position:absolute;left:0;top:40px;width:1080px;text-align:center;font:400 124px/1.0 "Cal Sans";opacity:0}}
-.esub{{position:absolute;left:0;top:320px;width:1080px;text-align:center;font:700 60px "Inter";color:{MUTED};opacity:0}}
+.ecta{{position:absolute;left:0;top:40px;width:1080px;text-align:center;font:400 92px/1.05 "Cal Sans";opacity:0}}
+.esub{{position:absolute;left:0;top:320px;width:1080px;text-align:center;font:700 52px "Inter";color:{MUTED};opacity:0}}
 .ego{{position:absolute;left:290px;top:470px;width:500px;text-align:center;font:700 70px "Inter";color:#fff;background:{GREEN};border-radius:999px;padding:24px 0;box-shadow:0 22px 50px rgba(24,160,88,.4);opacity:0}}
 .ring2{{background:transparent;border:6px solid {GREEN};box-shadow:none;height:136px}}
 .toast{{position:absolute;z-index:14;opacity:0;width:480px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:28px;background:rgba(250,250,250,.94);box-shadow:0 18px 40px rgba(0,0,0,.18);backdrop-filter:blur(8px)}}
