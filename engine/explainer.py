@@ -207,10 +207,27 @@ SND = {"ring": (s_ring, 0.30), "ding": (s_ding, 0.22), "click": (s_click, 0.22),
        "swoosh": (s_swoosh, 0.10), "thud": (s_thud, 0.55)}
 
 
+# Norma de Jose (4-dic): «no saturamos con tantos sonidos agudos». Por defecto los sonidos agudos van más bajos,
+# el «ding» es más grave y todo el fx pasa por un filtro paso bajo suave (~4,5 kHz). "sfx_soft": false lo desactiva.
+SOFT = cfg.get("sfx_soft", True)
+SOFT_GAIN = {"click": 0.35, "tick": 0.35, "ding": 0.45, "tock": 0.5, "ring": 0.6, "pop": 0.7, "swoosh": 0.8, "thud": 1.0}
+def s_ding_soft():
+    k, d = env_exp(int(0.5 * SR), 0.12)
+    return (np.sin(2 * np.pi * 784 * k) + 0.3 * np.sin(2 * np.pi * 1176 * k)) * d * np.minimum(k / 0.004, 1)
+if SOFT: SND["ding"] = (s_ding_soft, 0.22)
+
+
+def _lowpass(x, fc=4500.0, width=2500.0):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    X *= np.clip(1 - (f - fc) / width, 0, 1) ** 2   # rampa suave por encima de fc
+    return np.fft.irfft(X, len(x))
+
+
 def mix_sfx():
     for kind, at, g in EV:
         f, base = SND[kind]; sig = f(); a = int(max(0, at) * SR); b = min(N, a + len(sig))
-        if b > a: fx[a:b] += sig[: b - a] * base * g
+        if b > a: fx[a:b] += sig[: b - a] * base * g * (SOFT_GAIN.get(kind, 1.0) if SOFT else 1.0)
+    if SOFT: fx[:] = _lowpass(fx)
     # music bed: soft electric-piano chords + sub, 96 bpm, very low under the voice
     beat = 60 / 96; bar = beat * 4
     chords = [(220.0, 261.6, 329.6, 392.0), (174.6, 220.0, 261.6, 329.6), (130.8, 196.0, 261.6, 329.6), (196.0, 246.9, 293.7, 392.0)]

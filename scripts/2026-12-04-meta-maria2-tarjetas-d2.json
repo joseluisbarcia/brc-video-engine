@@ -1,0 +1,157 @@
+{
+ "type": "explainer",
+ "domain": "brcstudio.es",
+ "voice": "SDVJaMLoJa7wc3s2sn7d",
+ "voice_settings": {
+  "stability": 0.8,
+  "similarity_boost": 0.8,
+  "style": 0.0,
+  "speed": 1.0
+ },
+ "tight": 0.12,
+ "tail": 0.25,
+ "drift": 0.04,
+ "loop_end": false,
+ "bed": false,
+ "format": "meta-ad-segment",
+ "theme": "neon",
+ "label": "GOOGLE MAPS · CLIENTES",
+ "chapters": [],
+ "rev": 1,
+ "note": "Anuncio 2 de María v3 (4-dic): la oferta y el CTA pasan a voz en off sobre tarjetas, porque el lipsync de P2 y P3 no convence a Jose. Sonidos suaves.",
+ "beats": [
+  {
+   "text": "Yo te hago un diagnóstico *gratis* de tu ficha.",
+   "vis": {
+    "kind": "phone",
+    "x": 50,
+    "stops": [
+     [
+      0,
+      0
+     ],
+     [
+      1012,
+      "ficha"
+     ]
+    ],
+    "fx": [
+     {
+      "chip": true,
+      "t": "Tu nota",
+      "sub": "de 0 a 100",
+      "at": 0.1,
+      "x": 620,
+      "y": 120,
+      "col": "red"
+     },
+     {
+      "chip": true,
+      "t": "Tus fallos",
+      "at": "ficha",
+      "x": 620,
+      "y": 290,
+      "col": "orange"
+     },
+     {
+      "t": "GRATIS",
+      "at": "gratis",
+      "x": 680,
+      "y": 600,
+      "col": "green",
+      "rot": -8
+     }
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "En menos de veinticuatro horas *laborables*.",
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "En menos de",
+     "*24* horas",
+     "laborables."
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Te digo qué falla, y por dónde *empezar*.",
+   "vis": {
+    "kind": "audit",
+    "mode": "fix",
+    "at": "falla",
+    "step": 0.22,
+    "score": true,
+    "title": "TU DIAGNÓSTICO GRATIS"
+   }
+  },
+  {
+   "text": "Más visible. Más *clientes*.",
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "green",
+    "lines": [
+     "Más *visible.*",
+     "Más *clientes.*"
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Para que salgas *arriba* cuando te buscan.",
+   "vis": {
+    "kind": "rank",
+    "start": 5,
+    "end": 1,
+    "at": "arriba",
+    "query": "fontanero cerca de mí · Google Maps",
+    "tag": "ARRIBA"
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Y tu teléfono *suene*.",
+   "vis": {
+    "kind": "notif",
+    "items": [
+     [
+      "phone",
+      "Llamada entrante",
+      "Cliente nuevo · desde Google Maps",
+      0.0
+     ],
+     [
+      "chat",
+      "Mensaje nuevo",
+      "¿Tenéis hueco esta semana?",
+      "teléfono"
+     ],
+     [
+      "pin",
+      "Google Maps",
+      "Alguien ha pedido cómo llegar",
+      "suene"
+     ]
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Toca el botón de aquí abajo y *pídelo*. Es gratis.",
+   "vis": {
+    "kind": "endcard",
+    "kicker": "EN MENOS DE 24 H LABORABLES",
+    "title": "Tu diagnóstico, *gratis*",
+    "button": "Pídelo aquí abajo",
+    "at": "botón"
+   },
+   "gap": 0.05
+  }
+ ]
+}

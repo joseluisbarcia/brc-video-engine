@@ -184,3 +184,9 @@ NEON_CSS += f"""
 .nsr b{{display:block;font-size:40px}} .nsr span{{font-size:26px;color:#E8A33A;letter-spacing:3px}}
 .nsr.ghost{{border:3px dashed {NR};background:rgba(255,77,94,.06)}} .nsr.ghost span{{color:{NR};letter-spacing:0}} .nsr.ghost b{{color:#9aa0ad}}
 """
+
+NEON_CSS += f"""
+.endc{{background:{NCARD};border:2px solid {NG};box-shadow:0 0 0 2px {NG},0 0 48px rgba(61,242,139,.35),0 30px 80px rgba(0,0,0,.6)}}
+.endc .mono{{color:{NG}}} .endc h2 em{{color:{NG}}} .endi span{{background:#1F232C}}
+.chipx{{background:{NCARD};border-color:{NLINE};color:#fff;box-shadow:0 16px 34px rgba(0,0,0,.5)}} .chipx span{{color:#9aa0ad}}
+"""
