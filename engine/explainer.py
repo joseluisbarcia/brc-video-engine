@@ -1068,9 +1068,12 @@ EXTRA_CSS += f"""
 """
 
 
+NEON = cfg.get("theme") == "neon"   # tema oscuro con brillos (anuncio 2 de María, 4-dic); sin "theme" no cambia nada
+exec(open(os.path.join(ROOT, "neon_cards.py"), encoding="utf-8").read())
 BUILD = {"vs": V_vs, "search": V_search, "grid9": V_grid9, "weberr": V_weberr, "reviews": V_reviews, "tokens": V_tokens, "meter": V_meter, "exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
          "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta,
-         "gbp": V_gbp, "rev1": V_rev1, "ai4": V_ai4, "calls": V_calls, "phone": V_phone, "endcard": V_endcard, "ring": V_ring, "gauge": V_gauge, "big": V_big}
+         "gbp": V_gbp, "rev1": V_rev1, "ai4": V_ai4, "calls": V_calls, "phone": V_phone, "endcard": V_endcard, "ring": V_ring, "gauge": V_gauge, "big": V_big,
+         "rank": V_rank, "audit": V_audit, "growth": V_growth, "notif": V_notif}
 
 group_html = []
 for gi, G in enumerate(groups):
@@ -1085,6 +1088,9 @@ for gi, G in enumerate(groups):
     if gi:   # whip in from the right with blur
         if dark:
             fr(f"#{G['id']}", a, {"opacity": 0}, {"opacity": 1}, 0.12, "none")
+        elif NEON:   # zoom a través: la tarjeta llega desde lejos y desenfocada
+            fr(f"#{G['id']}", a, {"opacity": 0, "scale": 0.8, "filter": "blur(14px)"}, {"opacity": 1, "scale": 1, "filter": "blur(0px)"}, 0.32, "expo.out")
+            sfx("swoosh", a - 0.05)
         else:
             fr(f"#{G['id']}", a, {"opacity": 0, "x": 220, "filter": "blur(18px)"}, {"opacity": 1, "x": 0, "filter": "blur(0px)"}, 0.34, "expo.out")
             sfx("swoosh", a - 0.05)
@@ -1094,6 +1100,8 @@ for gi, G in enumerate(groups):
         nxt_dark = groups[gi + 1]["vis"].get("kind") in ("punch", "big")
         if dark or nxt_dark:
             to(f"#{G['id']}", b + 0.02, {"opacity": 0}, 0.1, "none")
+        elif NEON:
+            to(f"#{G['id']}", b - 0.04, {"opacity": 0, "scale": 1.18, "filter": "blur(14px)"}, 0.24, "power2.in")
         else:
             to(f"#{G['id']}", b - 0.04, {"opacity": 0, "x": -220, "filter": "blur(18px)"}, 0.24, "power2.in")
     if dark:   # chrome goes dark too
@@ -1125,9 +1133,9 @@ for bi, B in enumerate(beats):
             spans.append(f'<span class="cw{" kw" if kw else ""}" id="{cid}w{k}">{e(w.replace("*", ""))}</span>')
             fr(f"#{cid}w{k}", wt[k] - 0.04, {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, 0.16, "power2.out")
             if not kw:
-                st_(f"#{cid}w{k}", wt[k] - 0.04, {"color": INK, "fontWeight": 700})
+                st_(f"#{cid}w{k}", wt[k] - 0.04, {"color": "#FFFFFF" if NEON else INK, "fontWeight": 700})
                 nxt = wt[k + 1] - 0.04 if k + 1 < len(words) else t_out
-                st_(f"#{cid}w{k}", nxt, {"color": "#8E8F98", "fontWeight": 500})
+                st_(f"#{cid}w{k}", nxt, {"color": "#5d6170" if NEON else "#8E8F98", "fontWeight": 500})
         caps.append(f'<div class="cap" id="{cid}">{" ".join(spans)}</div>')
         st_(f"#{cid}", t_in, {"opacity": 1}); st_(f"#{cid}", t_out, {"opacity": 0})
 
@@ -1341,6 +1349,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#F7F7F5}}
 '''
 
 CSS += EXTRA_CSS
+if NEON: CSS += NEON_CSS
 page = f'''<!doctype html>
 <html lang="es" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
 <script src="assets/js/gsap.min.js"></script>

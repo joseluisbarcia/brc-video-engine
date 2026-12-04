@@ -1,0 +1,102 @@
+{
+ "type": "explainer",
+ "domain": "brcstudio.es",
+ "voice": "SDVJaMLoJa7wc3s2sn7d",
+ "voice_settings": {
+  "stability": 0.8,
+  "similarity_boost": 0.8,
+  "style": 0.0,
+  "speed": 1.0
+ },
+ "tight": 0.12,
+ "tail": 0.25,
+ "drift": 0.04,
+ "loop_end": false,
+ "bed": false,
+ "format": "meta-ad-segment",
+ "theme": "neon",
+ "label": "GOOGLE MAPS · CLIENTES",
+ "chapters": [],
+ "rev": 1,
+ "note": "Anuncio Meta María gancho 2 (4-dic): tramo C (dolor) entre el gancho y P2. Tema neón (ref. Drive Referencias visuales -6921031848306704087). Datos ilustrativos, sin cifras.",
+ "beats": [
+  {
+   "text": "Te buscan, y apareces el *quinto*.",
+   "vis": {
+    "kind": "rank",
+    "start": 2,
+    "end": 5,
+    "at": "quinto",
+    "query": "fontanero cerca de mí · Google Maps",
+    "tag": "5.º Y BAJANDO"
+   }
+  },
+  {
+   "text": "Y el cliente llama a *otro*.",
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "red",
+    "lines": [
+     "Y el cliente",
+     "llama a *otro.*"
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "Ficha a medias, fotos viejas, reseñas sin *responder*.",
+   "vis": {
+    "kind": "audit",
+    "mode": "fail",
+    "score": true,
+    "items": [
+     [
+      "Ficha",
+      "store",
+      "ficha"
+     ],
+     [
+      "Fotos",
+      "spark",
+      "fotos"
+     ],
+     [
+      "Reseñas",
+      "chat",
+      "reseñas"
+     ],
+     [
+      "Web",
+      "globe",
+      "responder"
+     ],
+     [
+      "Horario",
+      "clock",
+      "responder"
+     ],
+     [
+      "Teléfono",
+      "phone",
+      "responder"
+     ]
+    ]
+   },
+   "gap": 0.05
+  },
+  {
+   "text": "¿Y si fuera al *revés*?",
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "¿Y si fuera",
+     "al *revés?*"
+    ]
+   },
+   "gap": 0.05
+  }
+ ]
+}
