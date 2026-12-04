@@ -244,8 +244,8 @@ Primer anuncio aprobado por Jose: `brc-renders/v/anuncios/anuncio-meta-maria-v2.
 ## Anuncios de Meta listos (4-dic-2026)
 
 En `brc-renders/v/anuncios/`, todos de 28–31 s, con las mismas tarjetas A/B y la voz de María:
-- `anuncio-meta-maria-v3.mp4`: María presentadora (v2 + voz de calle en P1 y P2). `tools/build_ad_presentadora.py`.
-- `anuncio-meta-maria-gancho2-v1.mp4`: igual, con gancho «¿Te has buscado alguna vez en Google Maps? Tus clientes sí.» (terraza en plano medio). `tools/build_ad_maria_gancho2.py`.
+- Anuncio 1 de María: el bueno es `anuncio-meta-maria-v2.mp4` (`tools/build_ad_presentadora.py`). La v3 (voz de calle en P1 y P2) quedó con demasiado ambiente: Jose la descartó.
+- Anuncio 2 de María: `anuncio-meta-maria2-v1.mp4` (`tools/build_ad_maria2.py`): gancho «¿Te has buscado alguna vez en Google Maps? Tus clientes sí.» con ambiente a -16 dB (a -9 no se oía a María), P2/P3 de la v2 y tarjetas C/D con `"theme": "neon"` (lienzo negro con brillos, transición de zoom, tarjetas `rank`, `audit`, `growth`, `notif` en `engine/neon_cards.py`; referencia Drive Referencias visuales -6921031848306704087). Jose quiere que cada anuncio tenga lienzo y animaciones propios, no las mismas tarjetas.
 - `anuncio-meta-broll-v1.mp4`: sin presentadora, b-roll de Higgsfield + voz en off. `tools/build_ad_broll.py`.
 - `anuncio-meta-fotos-v1.mp4`: fotos de ChatGPT con zoom lento + voz en off, gancho «Si tu teléfono suena poco…». `tools/build_ad_fotos.py`; fotos en `brc-renders/assets/fotos-meta/` (prompts en el doc del proyecto `claude/BRC_Prompts_imagenes_ChatGPT.md`).
 - Reescalado gratis de borradores 480p: ffmpeg `hqdn3d=1.5:1.5:3:3,scale=1080:1920:flags=lanczos,unsharp=5:5:0.8` (pareja, dentista y bar en `v/mix/broll-*-up.mp4`). Topaz en Higgsfield se quedó más de 1 h en cola y devolvió los créditos.
