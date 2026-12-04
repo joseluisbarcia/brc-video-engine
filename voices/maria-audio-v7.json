@@ -1,0 +1,8 @@
+{"tts": {"voice_id": "SDVJaMLoJa7wc3s2sn7d", "model": "eleven_multilingual_v2",
+ "settings": {"stability": 0.8, "similarity_boost": 0.8, "style": 0.0},
+ "texts": {
+  "fotos-1a": "Si tu teléfono suena poco, no es mala suerte.",
+  "fotos-1b": "Si tu teléfono suena poco... no es mala suerte.",
+  "fotos-2a": "Ahora mismo hay alguien buscando lo que tú haces en Google Maps.",
+  "fotos-2b": "Ahora mismo, alguien está buscando lo que tú haces en Google Maps."
+ }}}
