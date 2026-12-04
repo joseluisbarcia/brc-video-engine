@@ -1073,7 +1073,7 @@ exec(open(os.path.join(ROOT, "neon_cards.py"), encoding="utf-8").read())
 BUILD = {"vs": V_vs, "search": V_search, "grid9": V_grid9, "weberr": V_weberr, "reviews": V_reviews, "tokens": V_tokens, "meter": V_meter, "exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
          "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta,
          "gbp": V_gbp, "rev1": V_rev1, "ai4": V_ai4, "calls": V_calls, "phone": V_phone, "endcard": V_endcard, "ring": V_ring, "gauge": V_gauge, "big": V_big,
-         "rank": V_rank, "audit": V_audit, "growth": V_growth, "notif": V_notif}
+         "rank": V_rank, "audit": V_audit, "growth": V_growth, "notif": V_notif, "searchtype": V_searchtype}
 
 group_html = []
 for gi, G in enumerate(groups):
@@ -1110,6 +1110,7 @@ for gi, G in enumerate(groups):
 
 # ------------------------------------------------------------------ captions (top, word by word)
 caps = []; ci = 0
+TYPECAP = cfg.get("cap_style") == "type_bottom"
 CAPS = int(cfg.get("cap_size", 74)); CAPW = int(cfg.get("cap_words", 5))
 for bi, B in enumerate(beats):
     if B.get("nocap"):
@@ -1130,6 +1131,14 @@ for bi, B in enumerate(beats):
         spans = []
         for k in ch:
             w = words[k]; kw = "*" in w
+            if TYPECAP:   # subtítulo abajo, letra a letra (anuncio b-roll v2, 4-dic): cada letra aparece repartida en lo que dura la palabra
+                txt_ = w.replace("*", ""); nxt_ = wt[k + 1] if k + 1 < len(words) else wt[k] + 0.35
+                step_ = min(0.045, max(0.012, (nxt_ - wt[k] - 0.04) / max(1, len(txt_))))
+                spans.append(f'<span class="cw tw{" kw" if kw else ""}" id="{cid}w{k}">' + "".join(f'<i id="{cid}w{k}c{q}">{e(c_)}</i>' for q, c_ in enumerate(txt_)) + '</span>')
+                st_(f"#{cid}w{k}", wt[k] - 0.05, {"opacity": 1})
+                for q in range(len(txt_)):
+                    fr(f"#{cid}w{k}c{q}", wt[k] - 0.04 + q * step_, {"opacity": 0, "y": 18, "scale": 1.3}, {"opacity": 1, "y": 0, "scale": 1}, 0.12, "back.out(2)")
+                continue
             spans.append(f'<span class="cw{" kw" if kw else ""}" id="{cid}w{k}">{e(w.replace("*", ""))}</span>')
             fr(f"#{cid}w{k}", wt[k] - 0.04, {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, 0.16, "power2.out")
             if not kw:
@@ -1350,6 +1359,9 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#F7F7F5}}
 
 CSS += EXTRA_CSS
 if NEON: CSS += NEON_CSS
+if cfg.get("cap_style") == "type_bottom":
+    CSS += f""".cap{{top:auto;bottom:400px;font-size:{CAPS}px;font-weight:700;color:#fff;line-height:1.08;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 26px rgba(0,0,0,.6)}}
+.cw.tw i{{display:inline-block;font-style:normal;opacity:0}} .cw.kw{{color:#FFE27A;text-shadow:0 0 24px rgba(255,226,122,.35)}} .cw.kw i{{font-style:italic}}"""
 page = f'''<!doctype html>
 <html lang="es" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
 <script src="assets/js/gsap.min.js"></script>

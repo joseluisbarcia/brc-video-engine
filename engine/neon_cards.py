@@ -148,3 +148,39 @@ html,body{{background:#07080B}}
 .nn{{position:absolute;left:90px;width:900px;display:flex;align-items:center;gap:24px;padding:26px 28px;border-radius:34px;background:rgba(30,33,42,.92);border:2px solid {NLINE};color:#fff;opacity:0}}
 .nn div{{flex:1}} .nn b{{display:block;font-size:36px}} .nn span{{font-size:30px;color:#b9bdc8}} .nn em{{font-style:normal;font-size:22px;color:#7b8090;align-self:flex-start}}
 """
+
+
+def V_searchtype(G):
+    """barra de búsqueda que escribe letra a letra y resultados que caen; "Tu negocio" no aparece (sello en `at`)."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    q = v.get("query", "electricista cerca de mí"); t0 = B0["t0"] + 0.1; cps = v.get("cps", 22)
+    letters = "".join(f'<i id="{gid}q{k}">{e(c)}</i>' for k, c in enumerate(q))
+    for k in range(len(q)):
+        st_(f"#{gid}q{k}", t0 + k / cps, {"opacity": 1})
+        if k % 3 == 0: sfx("tick", t0 + k / cps, 0.9)
+    tq = t0 + len(q) / cps
+    rows = v.get("rows", ["████ Electricidad", "Instalaciones ███", "Electro ██████"])
+    out = [f'<div class="nsb" id="{gid}b">{ic("pin", 46, NG)}<span>{letters}</span><b class="nsc" id="{gid}cur"></b></div>']
+    for k, r in enumerate(rows):
+        out.append(f'<div class="nsr" id="{gid}r{k}" style="top:{190 + k * 150}px"><em class="mono">{k + 1}</em><div><b>{e(r)}</b><span>★★★★★</span></div></div>')
+        fr(f"#{gid}r{k}", tq + 0.1 + k * 0.12, {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, 0.3, "back.out(1.8)"); sfx("pop", tq + 0.1 + k * 0.12, 0.6)
+    ta = gkt(G, v.get("at", "apareces"))
+    out.append(f'<div class="nsr ghost" id="{gid}me" style="top:{190 + len(rows) * 150}px"><em class="mono">?</em><div><b>Tu negocio</b><span>no aparece</span></div></div>')
+    fr(f"#{gid}me", ta - 0.25, {"opacity": 0}, {"opacity": 1}, 0.25)
+    j(f'tl.fromTo("#{gid}me",{{x:-10}},{{x:10,duration:.06,yoyo:true,repeat:5,ease:"none",immediateRender:false}},{ta:.3f});')
+    if v.get("stamp"):
+        out.append(f'<div class="sticker big" id="{gid}st" style="background:{NR};left:{v.get("sx", 330)}px;top:{v.get("sy", 650)}px;opacity:0">{e(v["stamp"])}</div>')
+        slam(f"#{gid}st", ta + 0.05, -6)
+    j(f'tl.fromTo("#{gid}cur",{{opacity:1}},{{opacity:0,duration:.25,yoyo:true,repeat:{max(2, int((G["b"] - B0["t0"]) / 0.25))},ease:"steps(1)",immediateRender:false}},{B0["t0"]:.3f});')
+    fr(f"#{gid}b", B0["t0"] - 0.05, {"opacity": 0, "scale": 0.9}, {"opacity": 1, "scale": 1}, 0.3, "back.out(2)")
+    return f'<div class="stage">{"".join(out)}</div>'
+
+
+NEON_CSS += f"""
+.nsb{{position:absolute;left:90px;top:40px;width:900px;height:110px;border-radius:55px;background:{NCARD};border:2px solid {NG};box-shadow:0 0 34px rgba(61,242,139,.35);display:flex;align-items:center;gap:20px;padding:0 34px;color:#fff;font-size:44px;font-weight:700}}
+.nsb span i{{font-style:normal;opacity:0}} .nsc{{display:block;width:4px;height:52px;background:{NG}}}
+.nsr{{position:absolute;left:90px;width:900px;height:128px;border-radius:30px;background:{NCARD};border:2px solid {NLINE};display:flex;align-items:center;gap:26px;padding:0 30px;color:#fff;opacity:0}}
+.nsr em{{font-style:normal;width:70px;height:70px;border-radius:20px;background:#1F232C;display:flex;align-items:center;justify-content:center;font-size:34px;color:#cfd3dc;flex:none}}
+.nsr b{{display:block;font-size:40px}} .nsr span{{font-size:26px;color:#E8A33A;letter-spacing:3px}}
+.nsr.ghost{{border:3px dashed {NR};background:rgba(255,77,94,.06)}} .nsr.ghost span{{color:{NR};letter-spacing:0}} .nsr.ghost b{{color:#9aa0ad}}
+"""
