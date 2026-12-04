@@ -1,0 +1,7 @@
+{"tts": {"voice_id": "SDVJaMLoJa7wc3s2sn7d", "model": "eleven_multilingual_v2",
+ "settings": {"stability": 0.8, "similarity_boost": 0.8, "style": 0.0},
+ "texts": {
+  "gancho2-1": "¿Te has buscado alguna vez en Google Maps? Tus clientes sí.",
+  "gancho2-2": "¿Te has buscado alguna vez en Google Maps? Tus clientes, sí.",
+  "gancho2-3": "Oye, ¿te has buscado alguna vez en Google Maps? Tus clientes sí."
+ }}}
