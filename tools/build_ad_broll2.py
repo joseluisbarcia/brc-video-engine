@@ -10,7 +10,7 @@ exec(_src)  # R, VOZ, CHUNKS, word_times, ass_time, run…
 
 OUT = "anuncio-meta-broll-v2.mp4"
 M = f"{R}/2881806576606df8382fba2aeceed15c54d8f320/v/mix"
-RS = os.environ.get("RSHA", "e162171c34fd2343c22a8d96254e49aedbed6bb3")
+RS = os.environ.get("RSHA", "ed70f3f54fc04f4877e67283b80b41fdefb0cbe3")
 TRAMOS = {"e": f"{R}/{RS}/v/2026-12-04-meta-broll2-tarjetas-e.mp4", "f": f"{R}/{RS}/v/2026-12-04-meta-broll2-tarjetas-f.mp4"}
 BROLL = {
     "p1": ("assets/maria/audio/maria-p1-v4.mp3", [("broll-clienta-1080", 2.5), ("broll-fontanero-1080", 0)]),
