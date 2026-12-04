@@ -519,7 +519,7 @@ for k in range(int(TOTAL / bt)):  # pulso grave muy suave, sin platillos
     fx[a:a + m] += (np.sin(2 * np.pi * (50 + 50 * np.exp(-q * 30)) * q) * np.exp(-q / 0.1) * 0.12)[:max(0, nA - a)]
 if PUNCH:  # cada transición cae en un golpe: swish + bong; crash y riser en el cierre
     for s_c in SCENES[1:]:
-        accent(s_c["start"] - 0.2, "swish"); accent(s_c["start"], "crash" if s_c["id"] == "cta" else "bong")
+        accent(s_c["start"] - 0.22, "whoosh" if cfg.get("sfx_soft", True) else "swish"); accent(s_c["start"], "crash" if s_c["id"] == "cta" else "bong")
         if s_c["id"] == "cta": accent(s_c["start"] - 0.6, "riser")
 _rg = np.random.default_rng(3)
 def _sfx(kind):
@@ -544,13 +544,17 @@ def _sfx(kind):
         q = q_(0.24); k = np.linspace(0, 1, len(q)); no = _rg.standard_normal(len(q))
         bp = np.convolve(no, np.ones(4) / 4, mode="same") - np.convolve(no, np.ones(24) / 24, mode="same")
         return bp * np.sin(np.pi * k) ** 2 * 0.5 * 0.45
+    if kind == "whoosh":   # barrido grave (no agudo) para las transiciones: ruido filtrado 200–2500 Hz con subida y caída
+        q = q_(0.38); k = np.linspace(0, 1, len(q)); no = _rg.standard_normal(len(q))
+        bp = np.convolve(no, np.ones(10) / 10, mode="same") - np.convolve(no, np.ones(120) / 120, mode="same")
+        return bp * np.sin(np.pi * k ** 0.7) ** 2 * 0.9
     if kind == "pop":
         q = q_(0.12); return np.sin(2 * np.pi * (900 - 500 * q / 0.12) * q) * np.exp(-q / 0.03) * 0.22
     if kind == "tick" and cfg.get("sfx_soft", True): return np.zeros(1)   # sin clics agudos (norma 4-dic)
     if kind == "tick":
         q = q_(0.03); return np.sin(2 * np.pi * 2400 * q) * np.exp(-q / 0.006) * 0.08
     return np.zeros(1)
-_rank = {"crash": 5, "thud": 4, "boom": 4, "bong": 3, "riser": 0, "swish": 0, "soft": 2, "pop": 1, "tick": 0}
+_rank = {"whoosh": 0, "crash": 5, "thud": 4, "boom": 4, "bong": 3, "riser": 0, "swish": 0, "soft": 2, "pop": 1, "tick": 0}
 _keep = []
 for at, kind in sorted(ACC):  # sin amontonar: en 0,12 s solo el golpe más fuerte (riser/swish/tick siempre)
     if _rank[kind] and any(abs(at - a2) < 0.12 and _rank[k2] for a2, k2 in _keep):
