@@ -244,6 +244,8 @@ Primer anuncio aprobado por Jose: `brc-renders/v/anuncios/anuncio-meta-maria-v2.
 ## Sonidos sin agudos (norma de Jose, 4-dic-2026)
 «No saturamos con tantos sonidos agudos»: vale para TODOS los vídeos. En el explainer está por defecto (`SOFT`): tick, click, ding, tock y timbre más bajos, «ding» más grave y paso bajo suave (~4,5 kHz) sobre todos los efectos; `"sfx_soft": false` lo quita. En otras plantillas, aplicar el mismo criterio antes de usarlas.
 
+**Transiciones (Jose, 5-dic):** el barrido grave potente («whoosh») va SOLO en la primera transición (gancho → escena 2), para que entre con fuerza; en el resto, transiciones suaves. En `ads/meta/ad.py` es lo que hace por defecto (`"whoosh": "first"`; `"all"` para todas). Llevarlo al explainer y al resto de plantillas cuando se toquen. Y que la primera transición sea rápida: si la voz del gancho trae cola muda, cola negativa (`"tails": {"hook": -0.5}`).
+
 ## Anuncios de Meta listos (4-dic-2026)
 
 En `brc-renders/v/anuncios/`, todos de 28–31 s, con las mismas tarjetas A/B y la voz de María:

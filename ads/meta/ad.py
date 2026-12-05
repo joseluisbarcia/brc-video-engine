@@ -519,7 +519,12 @@ for k in range(int(TOTAL / bt)):  # pulso grave muy suave, sin platillos
     fx[a:a + m] += (np.sin(2 * np.pi * (50 + 50 * np.exp(-q * 30)) * q) * np.exp(-q / 0.1) * 0.12)[:max(0, nA - a)]
 if PUNCH:  # cada transición cae en un golpe: swish + bong; crash y riser en el cierre
     for s_c in SCENES[1:]:
-        accent(s_c["start"] - 0.22, "whoosh" if cfg.get("sfx_soft", True) else "swish"); accent(s_c["start"], "crash" if s_c["id"] == "cta" else "bong")
+        # Jose (5-dic): el barrido potente solo en la PRIMERA transición (gancho → escena 2); en el resto, suave.
+        _first = s_c is SCENES[1]
+        _wf = cfg.get("whoosh", "first")
+        if cfg.get("sfx_soft", True) and (_wf == "all" or (_wf == "first" and _first)): accent(s_c["start"] - 0.22, "whoosh")
+        else: accent(s_c["start"] - 0.2, "swish")
+        accent(s_c["start"], "crash" if s_c["id"] == "cta" else "bong")
         if s_c["id"] == "cta": accent(s_c["start"] - 0.6, "riser")
 _rg = np.random.default_rng(3)
 def _sfx(kind):
