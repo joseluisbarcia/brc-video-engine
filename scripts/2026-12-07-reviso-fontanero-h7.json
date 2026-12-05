@@ -1,0 +1,242 @@
+{
+ "type": "explainer",
+ "format": "te-reviso-el-negocio",
+ "label": "TE REVISO EL NEGOCIO · FONTANERÍA",
+ "chapters": [
+  "FALLO 1",
+  "FALLO 2",
+  "FALLO 3",
+  "FALLO 4"
+ ],
+ "keyword": "REVISA",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "hook_id": "H7",
+ "note": "Caso real anonimizado: BRC Local v2, informe v2-score45-fonta (básico, 2-dic). Búsqueda «fontanero» en 9 puntos: top 3 solo en su calle (2.º), en el resto del 5.º al 18.º. Competidor: top 3 en 2 de 9, 50 reseñas, 4,8, 16 fotos, 24 horas, ~56 visitas web/mes. Fontanero: 14 reseñas, 3,9, 0 de 14 respondidas (también la negativa de septiembre), 1 foto, cierra a las 19:00 y el fin de semana, web ~1 visita/mes desde Google. IA 0 de 9 (ChatGPT, Resumen con IA de Google, Modo IA de Google).",
+ "beats": [
+  {
+   "text": "¿Tu negocio existe… o solo existe para los que ya te *conocen*?",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "fontanero cerca de mí",
+    "me_at": "solo",
+    "rows": [
+     [
+      "Fontanería ████",
+      "4,8",
+      0
+     ],
+     [
+      "Este fontanero",
+      "3,9",
+      1
+     ]
+    ],
+    "hook": "¿Existes para quien no te *conoce*?"
+   }
+  },
+  {
+   "text": "En Maps, este fontanero de Madrid sale *arriba*…",
+   "ch": -1,
+   "vis": {
+    "kind": "gbp",
+    "name": "Fontanería ██████",
+    "cat": "Fontanero",
+    "open": "Abierto",
+    "rating": "3,9",
+    "n": 14,
+    "rows": [
+     [
+      "pin",
+      "Barrio de Salamanca, Madrid",
+      "dir"
+     ],
+     [
+      "phone",
+      "███ ██ ██ ██",
+      "tel"
+     ]
+    ],
+    "fx": [
+     {
+      "t": "TOP 3",
+      "at": "arriba",
+      "x": 700,
+      "y": 30,
+      "col": "green",
+      "rot": -6
+     }
+    ]
+   }
+  },
+  {
+   "text": "…pero solo en su calle. En las otras *ocho*, ya no.",
+   "ch": -1,
+   "vis": {
+    "kind": "grid9",
+    "at": "pero",
+    "reveal_at": "ocho",
+    "grids": [
+     [
+      "ESTE FONTANERO",
+      [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "cap": "VERDE = TOP 3 · ROJO = DEL 5.º AL 18.º"
+   }
+  },
+  {
+   "text": "Su web: una *visita* al mes. Su competidor, cincuenta y seis.",
+   "ch": -1,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "*~1* visita",
+     "al mes.",
+     "Él: ~56."
+    ]
+   }
+  },
+  {
+   "text": "¿Por qué? *Cuatro* fallos, y el último casi nadie lo mira.",
+   "ch": -1,
+   "vis": {
+    "kind": "bignum",
+    "n": "4",
+    "at": "Cuatro",
+    "tiles_at": "último",
+    "icons": [
+     "chat",
+     "store",
+     "clock",
+     "spark"
+    ]
+   }
+  },
+  {
+   "text": "Uno, *gratis*: cero de catorce reseñas respondidas.",
+   "ch": 0,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "red",
+    "lines": [
+     "*0* de *14*",
+     "reseñas",
+     "respondidas."
+    ]
+   }
+  },
+  {
+   "text": "Dos: *una* foto. Su competidor, dieciséis.",
+   "ch": 1,
+   "vis": {
+    "kind": "vs",
+    "at": "competidor",
+    "left_at": "una",
+    "left": {
+     "lab": "ESTE FONTANERO",
+     "big": "1",
+     "sub": "foto en su ficha",
+     "good": false
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "16",
+     "sub": "fotos",
+     "good": true
+    }
+   }
+  },
+  {
+   "text": "Tres: cierra a las *siete* y los findes. El otro, veinticuatro horas.",
+   "ch": 2,
+   "vis": {
+    "kind": "gbp",
+    "name": "Fontanería ██████",
+    "cat": "Fontanero",
+    "open": "Abierto hasta las 19:00",
+    "rating": "3,9",
+    "n": 14,
+    "rows": [
+     [
+      "pin",
+      "Barrio de Salamanca, Madrid",
+      "dir"
+     ],
+     [
+      "clock",
+      "*Sábado y domingo: cerrado*",
+      "hora",
+      true
+     ]
+    ],
+    "hl": "hora",
+    "at": "siete"
+   }
+  },
+  {
+   "text": "Cuatro: ¿alguna IA lo recomienda? *Cero* de nueve respuestas.",
+   "ch": 3,
+   "vis": {
+    "kind": "ai4",
+    "at": "Cero",
+    "names": [
+     "ChatGPT",
+     "Resumen con IA de Google",
+     "Modo IA de Google"
+    ],
+    "tag": "NO LO NOMBRA",
+    "score": "0",
+    "of": "de 9 respuestas"
+   }
+  },
+  {
+   "text": "No es mal fontanero. Es *invisible*.",
+   "ch": 3,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "No es mal fontanero.",
+     "Es *invisible.*"
+    ]
+   }
+  },
+  {
+   "text": "Comenta tu *sector* y tu ciudad, y reviso el tuyo gratis: Maps, web, reseñas e IA.",
+   "ch": -1,
+   "gap": 0.25,
+   "vis": {
+    "kind": "cta",
+    "post_title": "Te reviso el negocio",
+    "post_sub": "MAPS · WEB · RESEÑAS · IA",
+    "typed": "Electricista, Valencia",
+    "cps": 16,
+    "label": "REVISIÓN GRATIS",
+    "pdf": "Maps, web, reseñas e IA, con datos"
+   }
+  }
+ ]
+}
