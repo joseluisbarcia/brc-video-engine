@@ -42,7 +42,7 @@
    }
   },
   {
-   "text": "Preguntamos por un cerrajero en su zona: nombra a su *competidor*.",
+   "text": "Pides un cerrajero en su zona: nombra a su *competidor*.",
    "ch": -1,
    "vis": {
     "kind": "window",
@@ -111,11 +111,11 @@
    }
   },
   {
-   "text": "Uno: nota de tres coma cinco. Su *competidor*, cuatro coma ocho.",
+   "text": "Uno: nota, tres coma cinco. Él, *cuatro* coma ocho.",
    "ch": 0,
    "vis": {
     "kind": "vs",
-    "at": "competidor",
+    "at": "cuatro",
     "left_at": "nota",
     "left": {
      "lab": "ESTA CERRAJERÍA",
@@ -188,7 +188,7 @@
    }
   },
   {
-   "text": "La IA de *Google* ya la nombra a veces. ChatGPT, nunca.",
+   "text": "La IA de *Google* sí la nombra. ChatGPT, nunca.",
    "ch": 3,
    "nocap": true,
    "gap": 0.05,
