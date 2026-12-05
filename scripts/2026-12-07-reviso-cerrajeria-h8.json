@@ -1,0 +1,233 @@
+{
+ "type": "explainer",
+ "format": "te-reviso-el-negocio",
+ "label": "TE REVISO EL NEGOCIO · CERRAJERÍA",
+ "chapters": [
+  "FALLO 1",
+  "FALLO 2",
+  "FALLO 3",
+  "FALLO 4"
+ ],
+ "keyword": "REVISA",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "hook_id": "H8",
+ "note": "Caso real anonimizado: BRC Local v2, informe v2-score65-cerra (básico, 2-dic). Búsqueda «cerrajero» en 9 puntos: top 3 en 6 de 9; competidor en 5 de 9. ChatGPT 0 de 3 (en sus respuestas nombra al competidor); Resumen con IA de Google 2 de 3 y Modo IA de Google 1 de 3 (3 de 9 en total). Nota 3,5 (7 de 22 reseñas de 1 estrella) frente a 4,8; 3 fotos frente a 19; cierra a las 15:30 y no abre el sábado (competidor hasta las 19:00 y el sábado por la mañana); 7 de las 20 últimas reseñas respondidas, la queja más reciente sin respuesta. En el vídeo, solo «sur de Madrid».",
+ "beats": [
+  {
+   "text": "¿Le has preguntado a ChatGPT por un negocio como el tuyo? Spoiler: no te *recomienda*.",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "cerrajero cerca de mí",
+    "me_at": "negocio",
+    "rows": [
+     [
+      "Cerrajería ████",
+      "4,8",
+      0
+     ],
+     [
+      "Esta cerrajería",
+      "3,5",
+      1
+     ]
+    ],
+    "hook": "¿ChatGPT te recomienda? Spoiler: *no*"
+   }
+  },
+  {
+   "text": "Preguntamos por un cerrajero en su zona: nombra a su *competidor*.",
+   "ch": -1,
+   "vis": {
+    "kind": "window",
+    "prompt": "¿Qué cerrajero me recomiendas en mi zona?",
+    "cps": 30,
+    "reply": "generic",
+    "reply_text": "Te recomiendo estas cerrajerías…",
+    "sticker": "NO SALE",
+    "sticker_at": "competidor"
+   }
+  },
+  {
+   "text": "Y en Maps le *gana*: seis de nueve calles contra cinco.",
+   "ch": -1,
+   "vis": {
+    "kind": "grid9",
+    "at": "Maps",
+    "reveal_at": "seis",
+    "grids": [
+     [
+      "ESTA CERRAJERÍA",
+      [
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0
+      ]
+     ],
+     [
+      "SU COMPETIDOR",
+      [
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1
+      ]
+     ]
+    ],
+    "cap": "VERDE = TOP 3 DE MAPS · ROJO = FUERA DEL TOP 3"
+   }
+  },
+  {
+   "text": "¿Qué le falta? *Cuatro* cosas, y la última es gratis.",
+   "ch": -1,
+   "vis": {
+    "kind": "bignum",
+    "n": "4",
+    "at": "Cuatro",
+    "tiles_at": "última",
+    "icons": [
+     "heart",
+     "store",
+     "clock",
+     "chat"
+    ]
+   }
+  },
+  {
+   "text": "Uno: nota de tres coma cinco. Su *competidor*, cuatro coma ocho.",
+   "ch": 0,
+   "vis": {
+    "kind": "vs",
+    "at": "competidor",
+    "left_at": "nota",
+    "left": {
+     "lab": "ESTA CERRAJERÍA",
+     "big": "3,5",
+     "sub": "7 de 22 reseñas, de 1★",
+     "good": false
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "4,8",
+     "sub": "de nota",
+     "good": true
+    }
+   }
+  },
+  {
+   "text": "Dos: *tres* fotos. El otro, diecinueve.",
+   "ch": 1,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "*3* fotos.",
+     "Él: *19.*"
+    ]
+   }
+  },
+  {
+   "text": "Tres: cierra a las tres y *media*. Sábados, cerrado.",
+   "ch": 2,
+   "vis": {
+    "kind": "gbp",
+    "name": "Cerrajería ██████",
+    "cat": "Cerrajero",
+    "open": "Abierto hasta las 15:30",
+    "rating": "3,5",
+    "n": 22,
+    "rows": [
+     [
+      "pin",
+      "Sur de Madrid",
+      "dir"
+     ],
+     [
+      "clock",
+      "*Sábado: cerrado*",
+      "hora",
+      true
+     ]
+    ],
+    "hl": "hora",
+    "at": "media"
+   }
+  },
+  {
+   "text": "Cuatro, *gratis*: responde siete de veinte reseñas.",
+   "ch": 3,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "red",
+    "lines": [
+     "*7* de *20*",
+     "reseñas",
+     "respondidas."
+    ]
+   }
+  },
+  {
+   "text": "La IA de *Google* ya la nombra a veces. ChatGPT, nunca.",
+   "ch": 3,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "green",
+    "lines": [
+     "IA de Google:",
+     "*3* veces.",
+     "ChatGPT: *0.*"
+    ]
+   }
+  },
+  {
+   "text": "Gana en Maps. En ChatGPT, *no existe*.",
+   "ch": 3,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "Gana en Maps.",
+     "En ChatGPT, *no existe.*"
+    ]
+   }
+  },
+  {
+   "text": "Comenta tu *sector* y tu ciudad, y reviso el tuyo gratis: Maps, web, reseñas e IA.",
+   "ch": -1,
+   "gap": 0.25,
+   "vis": {
+    "kind": "cta",
+    "post_title": "Te reviso el negocio",
+    "post_sub": "MAPS · WEB · RESEÑAS · IA",
+    "typed": "Cerrajero, Sevilla",
+    "cps": 16,
+    "label": "REVISIÓN GRATIS",
+    "pdf": "Maps, web, reseñas e IA, con datos"
+   }
+  }
+ ]
+}
