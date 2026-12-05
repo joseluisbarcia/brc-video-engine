@@ -700,7 +700,7 @@ def V_grid9(G):
     tn = key_t(B0, v.get("at", "nueve")); tr = key_t(B0, v.get("reveal_at", "ocho"))
     out = []
     for gi_, (lab, cells) in enumerate(cols):
-        x0 = 70 + gi_ * 490
+        x0 = 70 + gi_ * 490 if len(cols) > 1 else 340   # una sola cuadrícula: centrada (5-dic)
         cs = "".join(f'<div class="g9" id="{gid}g{gi_}c{k}" style="left:{(k % 3) * 136}px;top:{(k // 3) * 136}px"></div>' for k in range(9))
         n = sum(cells)
         out.append(f'<div class="g9w" style="left:{x0}px"><span class="mono g9l">{e(lab)}</span><div class="g9g">{cs}</div>'
@@ -711,7 +711,7 @@ def V_grid9(G):
         for k, good in enumerate(cells):
             to(f"#{gid}g{gi_}c{k}", tr + gi_ * 0.45 + k * 0.05, {"backgroundColor": GREEN if good else RED, "borderColor": "#ffffff"}, 0.25)
         pop(f"#{gid}n{gi_}", tr + gi_ * 0.45 + 0.5)
-    out.append(f'<div class="g9cap mono">TOP 3 DE GOOGLE MAPS EN 9 PUNTOS A SU ALREDEDOR</div>')
+    out.append(f'<div class="g9cap mono">{e(v.get("cap", "TOP 3 DE GOOGLE MAPS EN 9 PUNTOS A SU ALREDEDOR"))}</div>')
     return f'<div class="stage">{"".join(out)}</div>'
 
 
