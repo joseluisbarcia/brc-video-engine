@@ -1,0 +1,228 @@
+{
+ "type": "explainer",
+ "format": "te-reviso-el-negocio",
+ "label": "TE REVISO EL NEGOCIO · INTERIORISMO",
+ "chapters": [
+  "FALLO 1",
+  "FALLO 2",
+  "FALLO 3",
+  "FALLO 4"
+ ],
+ "keyword": "REVISA",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "hook_id": "H1",
+ "note": "Caso real anonimizado: BRC Local v2, informe v2-score58-inter (básico, 5-dic). Búsqueda «interiorismo» en 9 puntos (2×2 km): top 3 solo en su puerta (1.º); fuera del top 20 en 3 puntos a 1 km y 14.º-16.º en otros 4. Ficha reclamada, 264 fotos, 20 de 20 reseñas respondidas, web que abre. Fallos: 0 reseñas en 90 días (la última, marzo de 2025); 47 reseñas y 4,5 frente a 86 y 4,9 del competidor; «interiorismo madrid» ≈ 880 búsquedas/mes y no sale en la 1.ª página; ChatGPT y Gemini (1 pregunta cada uno) nombran a otros estudios, 0 de 2. En el vídeo, solo «centro de Madrid».",
+ "beats": [
+  {
+   "text": "¿Y si tus clientes te están buscando en Google… y acaban llamando a tu *competencia*?",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "interiorismo madrid",
+    "me_at": "llamando",
+    "rows": [
+     [
+      "Estudio ████",
+      "4,9",
+      0
+     ],
+     [
+      "Este estudio",
+      "4,5",
+      1
+     ]
+    ],
+    "hook": "¿Te buscan… y llaman a *otro*?"
+   }
+  },
+  {
+   "text": "Este estudio del centro de Madrid lo hace *bien*.",
+   "ch": -1,
+   "vis": {
+    "kind": "gbp",
+    "name": "Interiorismo ██████",
+    "cat": "Interiorismo",
+    "open": "Abierto",
+    "rating": "4,5",
+    "n": 47,
+    "rows": [
+     [
+      "pin",
+      "Centro, Madrid",
+      "dir"
+     ],
+     [
+      "phone",
+      "███ ██ ██ ██",
+      "tel"
+     ]
+    ],
+    "fx": [
+     {
+      "t": "264 FOTOS",
+      "at": "bien",
+      "x": 420,
+      "y": 30,
+      "col": "green",
+      "rot": -5
+     }
+    ]
+   }
+  },
+  {
+   "text": "Responde *todas* sus reseñas.",
+   "ch": -1,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "green",
+    "lines": [
+     "*20 de 20*",
+     "reseñas",
+     "respondidas."
+    ]
+   }
+  },
+  {
+   "text": "Pero en Maps, top tres en *una* de nueve calles: la suya.",
+   "ch": -1,
+   "vis": {
+    "kind": "grid9",
+    "at": "Pero",
+    "reveal_at": "una",
+    "grids": [
+     [
+      "ESTE ESTUDIO",
+      [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "cap": "VERDE = TOP 3 · ROJO = FUERA DEL TOP 3"
+   }
+  },
+  {
+   "text": "Son *cuatro* fallos, y el último nadie lo mira.",
+   "ch": -1,
+   "vis": {
+    "kind": "bignum",
+    "n": "4",
+    "at": "cuatro",
+    "tiles_at": "último",
+    "icons": [
+     "heart",
+     "users",
+     "globe",
+     "spark"
+    ]
+   }
+  },
+  {
+   "text": "Uno, gratis: ninguna reseña *nueva* desde marzo de dos mil veinticinco.",
+   "ch": 0,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "red",
+    "lines": [
+     "*0* reseñas",
+     "nuevas desde",
+     "*marzo de 2025.*"
+    ]
+   }
+  },
+  {
+   "text": "Dos: cuarenta y siete reseñas. El otro, *ochenta y seis*.",
+   "ch": 1,
+   "vis": {
+    "kind": "vs",
+    "at": "ochenta",
+    "left": {
+     "lab": "ESTE ESTUDIO",
+     "big": "47",
+     "sub": "reseñas · 4,5 ★",
+     "good": false
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "86",
+     "sub": "reseñas · 4,9 ★",
+     "good": true
+    }
+   }
+  },
+  {
+   "text": "Tres: «interiorismo Madrid», *ochocientas ochenta* búsquedas al mes. No sale.",
+   "ch": 2,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "*880* búsquedas",
+     "al mes.",
+     "Página 1: *no sale.*"
+    ]
+   }
+  },
+  {
+   "text": "Cuatro: ChatGPT y Gemini nombran a *otros*.",
+   "ch": 3,
+   "vis": {
+    "kind": "ai4",
+    "at": "otros",
+    "names": [
+     "ChatGPT",
+     "Gemini"
+    ],
+    "tag": "NO LO NOMBRA",
+    "score": "0",
+    "of": "de 2 respuestas"
+   }
+  },
+  {
+   "text": "Lo hace bien. Pero el cliente *no lo ve*.",
+   "ch": 3,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "Lo hace bien.",
+     "El cliente *no lo ve.*"
+    ]
+   }
+  },
+  {
+   "text": "Comenta tu *sector* y tu ciudad, y reviso el tuyo gratis: Maps, web, reseñas e IA.",
+   "ch": -1,
+   "gap": 0.25,
+   "vis": {
+    "kind": "cta",
+    "post_title": "Te reviso el negocio",
+    "post_sub": "MAPS · WEB · RESEÑAS · IA",
+    "typed": "Academia, Valencia",
+    "cps": 16,
+    "label": "REVISIÓN GRATIS",
+    "pdf": "Maps, web, reseñas e IA, con datos"
+   }
+  }
+ ]
+}
