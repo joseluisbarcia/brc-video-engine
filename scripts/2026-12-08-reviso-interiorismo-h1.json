@@ -91,7 +91,7 @@
    }
   },
   {
-   "text": "Pero en Maps, top tres en *una* de nueve calles: la suya.",
+   "text": "Pero en Maps, top tres en *una* de nueve calles.",
    "ch": -1,
    "vis": {
     "kind": "grid9",
@@ -133,7 +133,7 @@
    }
   },
   {
-   "text": "Uno, gratis: ninguna reseña *nueva* desde marzo de dos mil veinticinco.",
+   "text": "Uno, gratis: sin reseñas *nuevas* desde marzo de dos mil veinticinco.",
    "ch": 0,
    "nocap": true,
    "gap": 0.05,
@@ -198,7 +198,7 @@
    }
   },
   {
-   "text": "Lo hace bien. Pero el cliente *no lo ve*.",
+   "text": "Lo hace bien. Pero no lo *ven*.",
    "ch": 3,
    "nocap": true,
    "gap": 0.25,
@@ -206,7 +206,7 @@
     "kind": "punch",
     "lines": [
      "Lo hace bien.",
-     "El cliente *no lo ve.*"
+     "Pero no lo *ven.*"
     ]
    }
   },
