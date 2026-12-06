@@ -56,17 +56,18 @@ def info(d):
 
 
 def transcribe(video, d):
-    wav = os.path.join(d, "a.wav")
-    sh(["ffmpeg", "-y", "-v", "error", "-i", video, "-ac", "1", "-ar", "16000", wav])
+    # Audio a 16 kHz en memoria (evita PyAV, que da errores de versión con faster-whisper)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-ac", "1", "-ar", "16000",
+                          "-f", "f32le", "-"], capture_output=True).stdout
+    audio = np.frombuffer(raw, dtype=np.float32)
     from faster_whisper import WhisperModel
     model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
-    segs, inf = model.transcribe(wav, word_timestamps=True, vad_filter=True)
+    segs, inf = model.transcribe(audio, word_timestamps=True, vad_filter=True)
     words, lines = [], []
     for s in segs:
         lines.append({"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip()})
         for w in (s.words or []):
             words.append({"t": round(w.start, 2), "end": round(w.end, 2), "w": w.word.strip()})
-    os.remove(wav)
     json.dump({"language": inf.language, "lines": lines, "words": words},
               open(os.path.join(d, "transcript.json"), "w"), ensure_ascii=False, indent=1)
     open(os.path.join(d, "transcript.txt"), "w").write(
