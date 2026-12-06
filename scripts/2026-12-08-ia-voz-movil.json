@@ -1,0 +1,170 @@
+{
+ "type": "ugc",
+ "rev": "podio-habla-1",
+ "keyword": "HABLA",
+ "format": "plantilla-21nov · podio",
+ "serie": "Recursos gratis con robots: háblale a la IA desde el móvil (manos ocupadas, cámara y agenda mientras conduces)",
+ "hook_formula": "7 · tier/podio de peor a mejor (pregunta al espectador: ¿le hablas o le escribes?)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: usar la IA sin escribir, con las manos ocupadas o en el coche; C: cuál gana en cada caso y qué uso yo; D: podio + el malo, y Copilot y ChatGPT piden pagar para la cámara"
+ },
+ "sources": [
+  "ChatGPT voz: plan Free con acceso limitado (ventana de 24 h); vídeo y compartir pantalla solo para suscriptores: help.openai.com/en/articles/20001274 (6-dic-2026)",
+  "Gemini Live con cámara y pantalla gratis para todos en Android e iOS desde el 20-may-2025: blog.google/products/gemini/gemini-app-updates-io-2025 y support.google.com/gemini/answer/15274899",
+  "Copilot Vision (cámara) con cuenta personal requiere Microsoft 365 Personal, Family o Premium: support.microsoft.com (Using Copilot Vision with Microsoft Copilot, 6-dic-2026)",
+  "Claude: modo de voz en todos los planes (también Free), en el móvil; en Free se conecta una herramienta (p. ej. Google Calendar); otros idiomas en beta: support.claude.com/es/articles/11101966",
+  "Usar el móvil conduciendo está multado en España (Reglamento General de Circulación, art. 18.2)",
+  "Puestos y veredictos: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Le hablas a la IA o le escribes? Tres cosas que hace desde el móvil.",
+   "hero": "hablas",
+   "top": "podium",
+   "data": {
+    "cat": "Háblale a la IA",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "De peor a mejor. Y al final te digo lo que uso yo.",
+   "hero": "yo.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 560
+  },
+  {
+   "who": "bueno",
+   "text": "Con las manos ocupadas. Escribir: un peligro. ChatGPT: voz gratis, con límite. Gemini Live: gratis, sin tocar nada.",
+   "hero": "Gemini",
+   "top": "podium",
+   "data": {
+    "cat": "Manos ocupadas",
+    "items": [
+     [
+      "Escribir",
+      "un peligro",
+      "Es"
+     ],
+     [
+      "ChatGPT",
+      "con límite",
+      "GPT"
+     ],
+     [
+      "Gemini Live",
+      "gratis",
+      "Ge"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#10a37f",
+     "#4285F4"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo con las manos ocupadas hablo con el microondas.",
+   "hero": "microondas.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Enseñarle una avería con la cámara. Copilot: pagando. ChatGPT: solo suscriptores. Gemini Live: gratis.",
+   "hero": "cámara.",
+   "top": "podium",
+   "data": {
+    "cat": "Con la cámara",
+    "items": [
+     [
+      "Copilot",
+      "de pago",
+      "Co"
+     ],
+     [
+      "ChatGPT",
+      "suscriptores",
+      "GPT"
+     ],
+     [
+      "Gemini Live",
+      "cámara gratis",
+      "Ge"
+     ]
+    ],
+    "colors": [
+     "#0f6cbd",
+     "#10a37f",
+     "#4285F4"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Tu agenda al volante. Mirar el móvil: multa. Nota de voz: para luego. Claude: voz gratis, conectado a tu calendario.",
+   "hero": "Claude:",
+   "top": "podium",
+   "data": {
+    "cat": "Agenda al volante",
+    "items": [
+     [
+      "El móvil",
+      "multa",
+      "Mv"
+     ],
+     [
+      "Nota de voz",
+      "para luego",
+      "Nv"
+     ],
+     [
+      "Claude",
+      "tu calendario",
+      "Cl"
+     ]
+    ],
+    "colors": [
+     "#6b7280",
+     "#6b7280",
+     "#D97757"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Hablar con el calendario? El mío solo me dice lunes.",
+   "hero": "lunes.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mi combo: Gemini Live y Claude. Sígueme: cada semana, una tarea más de tu negocio.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "GEMINI · CLAUDE",
+    "sub": "mi combo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta HABLA y te mando la chuleta. Venga, humano.",
+   "hero": "HABLA",
+   "top": "cta"
+  }
+ ]
+}
