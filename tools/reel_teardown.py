@@ -79,11 +79,11 @@ def transcribe(video, d):
 
 
 def frames(video, d):
-    sh(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf", "fps=2,scale=270:-2,tile=6x4",
-        os.path.join(d, "sheet_%02d.jpg")])
-    sh(["ffmpeg", "-y", "-v", "error", "-i", video, "-frames:v", "1", os.path.join(d, "frame0.jpg")])
+    sh(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf", "fps=2,scale=200:-2,tile=6x4",
+        "-q:v", "5", os.path.join(d, "sheet_%02d.jpg")])
+    sh(["ffmpeg", "-y", "-v", "error", "-i", video, "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", os.path.join(d, "frame0.jpg")])
     sh(["ffmpeg", "-y", "-v", "error", "-t", "3", "-i", video, "-vf", "fps=10,scale=240:-2,tile=10x3",
-        "-frames:v", "1", os.path.join(d, "hook3s.jpg")])
+        "-frames:v", "1", "-q:v", "5", os.path.join(d, "hook3s.jpg")])
     r = sh(["tesseract", os.path.join(d, "frame0.jpg"), "-", "-l", "spa+eng"])
     return r.stdout.strip()[:400]
 
