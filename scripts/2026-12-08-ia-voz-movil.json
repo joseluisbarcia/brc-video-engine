@@ -1,6 +1,6 @@
 {
  "type": "ugc",
- "rev": "podio-habla-1",
+ "rev": "podio-habla-2",
  "keyword": "HABLA",
  "format": "plantilla-21nov · podio",
  "serie": "Recursos gratis con robots: háblale a la IA desde el móvil (manos ocupadas, cámara y agenda mientras conduces)",
@@ -26,7 +26,7 @@
  "lines": [
   {
    "who": "bueno",
-   "text": "¿Le hablas a la IA o le escribes? Tres cosas que hace desde el móvil.",
+   "text": "¿Le hablas a la IA o le escribes? Tres cosas desde el móvil.",
    "hero": "hablas",
    "top": "podium",
    "data": {
@@ -113,7 +113,7 @@
   },
   {
    "who": "bueno",
-   "text": "Tu agenda al volante. Mirar el móvil: multa. Nota de voz: para luego. Claude: voz gratis, conectado a tu calendario.",
+   "text": "Tu agenda al volante. Mirar el móvil: multa. Nota de voz: para luego. Claude: voz gratis y tu calendario.",
    "hero": "Claude:",
    "top": "podium",
    "data": {
@@ -151,7 +151,7 @@
   },
   {
    "who": "bueno",
-   "text": "Mi combo: Gemini Live y Claude. Sígueme: cada semana, una tarea más de tu negocio.",
+   "text": "Mi combo: Gemini Live y Claude. Sígueme: cada semana, una tarea más.",
    "hero": "Sígueme:",
    "top": "question",
    "data": {
