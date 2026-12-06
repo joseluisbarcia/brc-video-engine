@@ -1,0 +1,45 @@
+name: Radar de reels
+
+# Desmontaje automático de reels de referencia (decisión de Jose, 6-dic-2026).
+# La tarea semanal sube radar/queue/<fecha>.json con los reels que destacan entre
+# los competidores de Metricool; aquí se descargan sin sesión (yt-dlp), se
+# transcriben y se sacan fotogramas, cortes y tramos quietos. El vídeo no se
+# guarda: solo el desmontaje, como artifact de 14 días.
+on:
+  push:
+    paths: ["radar/queue/*.json"]
+  workflow_dispatch:
+    inputs:
+      queue:
+        description: "radar/queue/<fecha>.json"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  teardown:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg tesseract-ocr tesseract-ocr-spa
+          pip install -q yt-dlp faster-whisper numpy
+      - name: Desmontar
+        id: run
+        run: |
+          if [ -n "${{ inputs.queue }}" ]; then q="${{ inputs.queue }}"; else
+            q=$(git diff --name-only HEAD~1 HEAD -- 'radar/queue/*.json' | tail -1); fi
+          echo "queue=$q" >> "$GITHUB_OUTPUT"
+          echo "name=radar-$(basename "$q" .json)" >> "$GITHUB_OUTPUT"
+          python3 tools/reel_teardown.py "$q" radar/out | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.run.outputs.name }}
+          path: radar/out
+          retention-days: 14
