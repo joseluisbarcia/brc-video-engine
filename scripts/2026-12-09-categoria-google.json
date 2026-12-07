@@ -1,0 +1,161 @@
+{
+ "type": "ugc",
+ "rev": "categoria-1",
+ "keyword": "CATEGORÍA",
+ "format": "plantilla-21nov · tier",
+ "serie": "Maps desde cero (5): la categoría de tu ficha de Google (la principal, las extra y cómo elegirla), intercalado del 9-dic",
+ "hook_formula": "7 · tier de peor a mejor (variante: pregunta sobre algo que el cliente ve y no se fija)",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: una palabra de tu ficha que cuenta para salir en Maps; C: qué pone debajo de tu nombre y qué hago yo; D: lo que TIENES no es tu categoría"
+ },
+ "sources": [
+  "Las categorías que eliges afectan a tu posicionamiento local en Google; elige una categoría principal que describa tu negocio, lo más específica posible (ejemplo de Google: 'Nail salon' mejor que 'Salon'); si no existe la específica, una general; no puedes crear tu propia categoría; se cambia en Editar perfil > Categoría de la empresa (support.google.com/business/answer/7249669, consultado 7-dic-2026)",
+  "Usa las menos categorías posibles para describir tu negocio principal; categorías que digan lo que el negocio ES, no lo que TIENE (ejemplo de Google: un motel con piscina es 'Motel', no 'Swimming Pool'); no uses categorías solo como palabras clave ni para describir atributos; Google añade solo las categorías más amplias (support.google.com/business/answer/3038177, consultado 7-dic-2026)",
+  "Categorías adicionales para lo que también es el negocio (ejemplo de Google: supermercado con panadería y charcutería añade 'Bakery' y 'Deli') (support.google.com/business/answer/7249669)",
+  "La categoría principal se ve debajo del nombre en Google Maps: observación; orden de peor a mejor en cada tramo: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Qué pone debajo de tu nombre en Google Maps? Esa palabra cuenta para salir.",
+   "hero": "Maps?",
+   "top": "tier",
+   "data": {
+    "cat": "¿Qué pone bajo tu nombre?",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Es tu categoría. Tres cosas, de peor a mejor. Y al final te digo lo que hago yo.",
+   "hero": "categoría.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "La principal. Lo que tienes, como piscina: mal. Algo general, como salón: flojo. Lo que eres, y concreto, como salón de uñas.",
+   "hero": "concreto,",
+   "top": "tier",
+   "data": {
+    "cat": "Tu categoría principal",
+    "items": [
+     [
+      "Tienes",
+      "«piscina»",
+      "✗"
+     ],
+     [
+      "General",
+      "«salón»",
+      "S"
+     ],
+     [
+      "Eres",
+      "concreta",
+      "✓"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Yo pondría «el mejor del barrio». Y listo.",
+   "hero": "barrio».",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "No se puede: no te inventas categorías. Las extra: veinte, como palabras clave, Google pide que no. Ninguna: te quedas corto. Pocas y verdad: un súper con panadería añade panadería.",
+   "hero": "Pocas",
+   "top": "tier",
+   "data": {
+    "cat": "Categorías extra",
+    "items": [
+     [
+      "Veinte extra",
+      "palabras clave",
+      "20"
+     ],
+     [
+      "Ninguna",
+      "corto",
+      "0"
+     ],
+     [
+      "Pocas y verdad",
+      "«panadería»",
+      "3"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "¿Cómo la eliges? La primera que sale: a ciegas. La que suena mejor: a ojo. Mejor, mira qué pone debajo del que te gana.",
+   "hero": "gana",
+   "top": "tier",
+   "data": {
+    "cat": "Cómo la eliges",
+    "items": [
+     [
+      "Primera",
+      "a ciegas",
+      "1"
+     ],
+     [
+      "Suena",
+      "a ojo",
+      "?"
+     ],
+     [
+      "Gana",
+      "en Maps",
+      "G"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Lo que hago yo: lo que soy, concreto; pocas extra; y miro al que me gana. Sígueme: cada semana, una cosa más de tu ficha.",
+   "hero": "Sígueme:",
+   "top": "question",
+   "data": {
+    "text": "LO QUE ERES · POCAS · MIRA",
+    "sub": "lo que hago yo"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta CATEGORÍA y te mando la chuleta. Venga, humano.",
+   "hero": "CATEGORÍA",
+   "top": "cta"
+  }
+ ],
+ "cameos": true
+}
