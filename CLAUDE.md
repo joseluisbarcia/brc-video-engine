@@ -16,6 +16,8 @@ Referencias: **radar automático de reels (decisión de Jose, 6-dic-2026)**: cad
 
 **Radar → motor (Jose, 7-dic-2026):** `radar/hallazgos.md` es el puente automático. La tarea del radar lo actualiza cada lunes (patrones vigentes de las últimas 4 semanas + cola de ideas adaptadas a BRC con id `R<MMDD>-n`). La tarea diaria de vídeos aplica los patrones a todos los guiones y, en el hueco de recursos gratis / tier list, usa la idea pendiente más antigua que encaje: la marca `usada <fecha> <slug>` en el mismo commit y pone `"radar": "<id>"` en el guion (pilar `recursos+radar` en publicaciones.md). Si la idea no se puede comprobar en fuente oficial, se marca `descartada: <motivo>`.
 
+**Temas aprobados por Jose (7-dic-2026):** ningún vídeo de TikTok se hace sin tema aprobado. Los temas están en el Google Doc «BRC Video · Temas de TikTok» (16NrfiCVehrpPq_fhNZi3FgxZn5ipDupU6J6dBLyGiUM): la tarea de los viernes propone 14 (⏳), Jose los aprueba (✅) y la tarea de vídeos solo hace los ✅ y los marca 🎬. 1 noticia de IA fija a la semana (relevante de verdad, confirmada en la fuente oficial o en 2 medios serios); las urgentes, como vídeo extra a las 15:00 si Jose dice sí. Avisos: 🔴 ALTA al momento, 🟡 MEDIA en el doc «BRC · Avisos del día» (resumen a las 20:30), 🟢 BAJA sin aviso.
+
 El entorno de Claude en la nube no llega a ElevenLabs: la voz de producción se genera en Actions.
 
 ## Formato del guion
