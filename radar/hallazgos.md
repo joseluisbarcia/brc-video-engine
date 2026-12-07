@@ -5,13 +5,13 @@ Puente automático entre el **radar semanal de reels** (lunes) y la tarea **«V�
 
 - **Lo escribe** la tarea «Radar de reels» cada lunes, después de hacer el PDF: rehace «Patrones vigentes»,
   añade las ideas nuevas a la cola y caduca las que tengan más de 4 semanas sin usar.
-- **Lo lee** la tarea de vídeos en cada ejecución:
+- **Lo leen** la tarea «Temas de la semana» (viernes) y la tarea de vídeos:
   - «Patrones vigentes» se aplican a TODOS los guiones (también «Te reviso el negocio») mientras no choquen
     con CLAUDE.md, docs/te-reviso-el-negocio.md o los temas prohibidos. En caso de duda, mandan esos documentos.
-  - En el hueco de **recursos gratis / tier list** (1 de cada 3 vídeos) se usa la idea `pendiente` que encaje:
-    primero las marcadas **foco** (salen de las cuentas de `radar/foco.txt`, como @miriam_lao) y si no, la más antigua. Al usarla se marca `usada AAAA-MM-DD <slug>` en el mismo commit del guion, y el guion lleva
-    `"radar": "<id>"`. Si al comprobarla no se sostiene (dato sin fuente oficial, función que no existe en
-    España, tema prohibido), se marca `descartada: <motivo>` y se pasa a la siguiente.
+  - La «Cola de ideas» solo llega a los vídeos a través de la propuesta de temas de los viernes (primero las
+    **foco**, de las cuentas de `radar/foco.txt`, como @miriam_lao). Jose aprueba (✅) y la tarea de vídeos hace ese
+    tema: marca la idea `usada AAAA-MM-DD <slug>` en el mismo commit del guion y pone `"radar": "<id>"`. Si al
+    comprobarla no se sostiene, se marca `descartada: <motivo>`.
 - Reglas: nunca copiar textos de terceros, solo adaptar la idea; las cifras que dicen los creadores no se usan
   hasta comprobarlas en fuente oficial; nada de capturas de otras herramientas (Jose, 19-nov): todo se cuenta
   con nuestras tarjetas; lo que pida grabar a Jose a cámara queda fuera del motor automático.
