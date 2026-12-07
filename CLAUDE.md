@@ -129,6 +129,7 @@ La mayoría abandona en el primer segundo, así que la escena 0 ya está complet
 - Alta de un recurso: añadir `"<slug>": {"title", "url"}` a `recursos.json` de brcstudio-web y hacer commit con `[skip netlify]` (no gasta deploy).
 
 ## Publicar (Metricool)
+- **Cambio de Jose (7-dic-2026), manda sobre lo de abajo:** TikTok 1 vídeo al día a las 21:00, de 20–30 s («Te reviso» 25–30 s con 2–3 fallos), con la etiqueta de IA ACTIVADA (`tiktokData.isAigc: true`: la voz de IA es realista y TikTok exige marcarla; según TikTok no reduce el alcance). Instagram: 1 al día a las 21:00 con el mejor recursos / tier list / noticia de TikTok; los «Te reviso» ya no van a IG. En IG la etiqueta (`isAiGenerated`) solo va en vídeos con personas generadas (María, avatar), no en las tarjetas. Motivo: desde el 17-nov todos los TikTok se quedaban en ~220 visualizaciones con 4–5 s de media, y en IG los «Te reviso» sacaban 19–47.
 - Marca en Metricool: brandId 4643861 (etiqueta antigua "PsyMorph"; son las cuentas de BRC en IG y TikTok).
 - El usuario deja el vídeo y la portada en Drive, carpeta "Listos para publicar" (1S7lj8Vej2PZGlD1_iuTUx09OQIp5HJ3S). Se programa con createScheduledPost: cada vídeo nuevo, SOLO TikTok (TikTok exige `tiktokData.title`), `videoThumbnailUrl` con la portada, `firstCommentText` con la palabra clave, SIN etiqueta de IA (`isAiGenerated`/`isAigc` en false o sin poner; decisión del usuario).
 - Estrategia desde el 12-nov (decisión del usuario), hora de Madrid, nunca de madrugada:
