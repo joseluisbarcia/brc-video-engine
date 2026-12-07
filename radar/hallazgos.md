@@ -8,8 +8,8 @@ Puente automático entre el **radar semanal de reels** (lunes) y la tarea **«V�
 - **Lo lee** la tarea de vídeos en cada ejecución:
   - «Patrones vigentes» se aplican a TODOS los guiones (también «Te reviso el negocio») mientras no choquen
     con CLAUDE.md, docs/te-reviso-el-negocio.md o los temas prohibidos. En caso de duda, mandan esos documentos.
-  - En el hueco de **recursos gratis / tier list** (1 de cada 3 vídeos) se usa la idea `pendiente` más antigua
-    que encaje. Al usarla se marca `usada AAAA-MM-DD <slug>` en el mismo commit del guion, y el guion lleva
+  - En el hueco de **recursos gratis / tier list** (1 de cada 3 vídeos) se usa la idea `pendiente` que encaje:
+    primero las marcadas **foco** (salen de las cuentas de `radar/foco.txt`, como @miriam_lao) y si no, la más antigua. Al usarla se marca `usada AAAA-MM-DD <slug>` en el mismo commit del guion, y el guion lleva
     `"radar": "<id>"`. Si al comprobarla no se sostiene (dato sin fuente oficial, función que no existe en
     España, tema prohibido), se marca `descartada: <motivo>` y se pasa a la siguiente.
 - Reglas: nunca copiar textos de terceros, solo adaptar la idea; las cifras que dicen los creadores no se usan
