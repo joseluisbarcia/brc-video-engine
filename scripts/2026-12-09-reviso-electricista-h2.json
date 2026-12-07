@@ -1,0 +1,243 @@
+{
+ "type": "explainer",
+ "format": "te-reviso-el-negocio",
+ "label": "TE REVISO EL NEGOCIO · ELECTRICISTA",
+ "chapters": [
+  "FALLO 1",
+  "FALLO 2",
+  "FALLO 3",
+  "FALLO 4"
+ ],
+ "keyword": "REVISA",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "hook_id": "H2",
+ "note": "Caso real anonimizado: BRC Local v2, informe v2-score49-elec (básico, 2-dic). Búsqueda «electricista» en 9 puntos (2×2 km): top 3 solo en su calle (1.º); fuera del top 20 en 3 puntos a 1 km; competidor top 3 en 3 de 9. Abre 24 h. Nota 3,5 con 27 reseñas (10 de 1 estrella) frente a 4,9 con 131; 1 reseña en 90 días y es negativa; 2 reseñas negativas de agosto sin respuesta (quejas: no acude a la cita, deja de coger el teléfono); responde 17 de 20. IA 1 de 9 (ChatGPT 0 de 3, Resumen con IA de Google 1 de 3, Modo IA de Google 0 de 3). En el vídeo, solo «centro de Madrid».",
+ "beats": [
+  {
+   "text": "¿Cuántos clientes pierdes cada mes porque en Google Maps no *apareces*?",
+   "ch": -1,
+   "vis": {
+    "kind": "search",
+    "query": "electricista",
+    "me_at": "apareces",
+    "rows": [
+     [
+      "Electricistas ████",
+      "4,9",
+      0
+     ],
+     [
+      "Este electricista",
+      "3,5",
+      1
+     ]
+    ],
+    "hook": "¿Cuántos clientes pierdes en *Maps*?"
+   }
+  },
+  {
+   "text": "Este electricista del centro de Madrid abre *veinticuatro* horas.",
+   "ch": -1,
+   "vis": {
+    "kind": "gbp",
+    "name": "Electricistas ██████",
+    "cat": "Electricista",
+    "open": "Abierto 24 horas",
+    "rating": "3,5",
+    "n": 27,
+    "rows": [
+     [
+      "pin",
+      "Centro, Madrid",
+      "dir"
+     ],
+     [
+      "phone",
+      "███ ███ ███",
+      "tel"
+     ]
+    ],
+    "fx": [
+     {
+      "t": "24 HORAS",
+      "at": "veinticuatro",
+      "x": 420,
+      "y": 30,
+      "col": "green",
+      "rot": -5
+     }
+    ]
+   }
+  },
+  {
+   "text": "Pero en Maps, top tres en *una* de nueve calles.",
+   "ch": -1,
+   "vis": {
+    "kind": "grid9",
+    "at": "Pero",
+    "reveal_at": "una",
+    "grids": [
+     [
+      "ESTE ELECTRICISTA",
+      [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      "SU COMPETIDOR",
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "cap": "VERDE = TOP 3 · ROJO = FUERA DEL TOP 3"
+   }
+  },
+  {
+   "text": "A un kilómetro, en tres calles ni está en el top *veinte*.",
+   "ch": -1,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "A 1 km,",
+     "en 3 calles:",
+     "*fuera* del top 20."
+    ]
+   }
+  },
+  {
+   "text": "*Cuatro* fallos que se arreglan. El último, casi nadie lo mira.",
+   "ch": -1,
+   "vis": {
+    "kind": "bignum",
+    "n": "4",
+    "at": "cuatro",
+    "tiles_at": "último",
+    "icons": [
+     "heart",
+     "users",
+     "phone",
+     "spark"
+    ]
+   }
+  },
+  {
+   "text": "Uno: nota tres coma cinco. El otro, *cuatro coma nueve*.",
+   "ch": 0,
+   "vis": {
+    "kind": "vs",
+    "at": "cuatro",
+    "left": {
+     "lab": "ESTE ELECTRICISTA",
+     "big": "3,5",
+     "sub": "★ · 27 reseñas",
+     "good": false
+    },
+    "right": {
+     "lab": "SU COMPETIDOR",
+     "big": "4,9",
+     "sub": "★ · 131 reseñas",
+     "good": true
+    }
+   }
+  },
+  {
+   "text": "Dos, gratis: en noventa días, una reseña *nueva*. Y negativa.",
+   "ch": 1,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "red",
+    "lines": [
+     "*1* reseña",
+     "en 90 días.",
+     "Y *negativa.*"
+    ]
+   }
+  },
+  {
+   "text": "Tres: dos quejas por el *teléfono*, sin responder.",
+   "ch": 2,
+   "nocap": true,
+   "gap": 0.05,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "2 quejas:",
+     "no coge el",
+     "*teléfono.*",
+     "Sin *responder.*"
+    ]
+   }
+  },
+  {
+   "text": "Cuatro: ChatGPT no lo nombra *nunca*.",
+   "ch": 3,
+   "vis": {
+    "kind": "ai4",
+    "at": "nunca",
+    "names": [
+     "ChatGPT",
+     "Modo IA de Google"
+    ],
+    "tag": "0 DE 3",
+    "score": "1",
+    "of": "de 9 respuestas de IA lo nombra"
+   }
+  },
+  {
+   "text": "Abre veinticuatro horas. Lo ven en *una* calle.",
+   "ch": 3,
+   "nocap": true,
+   "gap": 0.25,
+   "vis": {
+    "kind": "punch",
+    "lines": [
+     "Abre 24 horas.",
+     "Lo ven en una *calle.*"
+    ]
+   }
+  },
+  {
+   "text": "Comenta tu *sector* y tu ciudad, y reviso el tuyo gratis: Maps, web, reseñas e IA.",
+   "ch": -1,
+   "gap": 0.25,
+   "vis": {
+    "kind": "cta",
+    "post_title": "Te reviso el negocio",
+    "post_sub": "MAPS · WEB · RESEÑAS · IA",
+    "typed": "Peluquería, Sevilla",
+    "cps": 16,
+    "label": "REVISIÓN GRATIS",
+    "pdf": "Maps, web, reseñas e IA, con datos"
+   }
+  }
+ ]
+}
