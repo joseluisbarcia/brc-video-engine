@@ -1,0 +1,129 @@
+{
+ "type": "ugc",
+ "rev": "videos-1",
+ "keyword": "BLOQUES",
+ "format": "plantilla-21nov · tier (versión corta 20-30 s, 7-dic)",
+ "serie": "¿Pagas X? Esto hace lo mismo (6): los vídeos de tu negocio. Tema T1210-21 aprobado por Jose el 8-dic en el chat («¿Pagas por tus vídeos?»: la herramienta gratis, no cómo los hago yo)",
+ "hook_formula": "¿Pagas X? + herramienta gratis + de peor a mejor",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 2,
+  "nota": "P: vídeos de tu negocio sin pagar editor; C: cuál gana en cada tramo; D: el enemigo es pagar cada vídeo o cada mes"
+ },
+ "sources": [
+  "heygen-com/hyperframes en GitHub: «a free, open-source framework (Apache 2.0)» que convierte HTML en vídeo MP4; 96,4k estrellas; funciona con Claude Code, Codex, Cursor y otros agentes con skills; registro de «about 450 ready-made blocks and components»; requisitos Node.js 22.19+ y FFmpeg (github.com/heygen-com/hyperframes, copia del 6-dic-2026)",
+  "Claude Code se usa con el plan Pro o Max de Claude (support.claude.com/en/articles/11145838)",
+  "Editor que cobra por vídeo y suscripción mensual: comparación genérica; orden de peor a mejor: opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Pagas por los vídeos de tu negocio? Hay una herramienta gratis.",
+   "hero": "gratis",
+   "top": "tier",
+   "data": {
+    "cat": "¿Pagas tus vídeos?",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Se llama HyperFrames. De peor a mejor.",
+   "hero": "HyperFrames.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Hacer el vídeo. A mano: horas. Con plantilla: todos iguales. HyperFrames: se lo pides a tu IA.",
+   "hero": "IA.",
+   "top": "tier",
+   "data": {
+    "cat": "Hacer el vídeo",
+    "items": [
+     [
+      "A mano",
+      "horas",
+      "✂"
+     ],
+     [
+      "Plantilla",
+      "todos iguales",
+      "T"
+     ],
+     [
+      "HyperFrames",
+      "se lo pides",
+      "HF"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Y la cara quién la pone? ¿Yo?",
+   "hero": "¿Yo?",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Lo que cuesta. Un editor: cada vídeo. Una suscripción: cada mes. HyperFrames: gratis, y cuatrocientos cincuenta bloques hechos.",
+   "hero": "bloques",
+   "top": "tier",
+   "data": {
+    "cat": "Lo que cuesta",
+    "items": [
+     [
+      "Editor",
+      "cada vídeo",
+      "€"
+     ],
+     [
+      "Suscripción",
+      "cada mes",
+      "€"
+     ],
+     [
+      "HyperFrames",
+      "gratis",
+      "HF"
+     ]
+    ],
+    "colors": [
+     "#E5484D",
+     "#E8B23A",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Ojo: va en el ordenador, con tu plan de Claude. Sígueme para más cosas gratis.",
+   "hero": "Sígueme",
+   "top": "question",
+   "data": {
+    "text": "GRATIS · 450 BLOQUES",
+    "sub": "HyperFrames + tu IA"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta BLOQUES y te mando la chuleta. Venga, humano.",
+   "hero": "BLOQUES",
+   "top": "cta"
+  }
+ ]
+}
