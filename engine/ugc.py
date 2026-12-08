@@ -610,7 +610,8 @@ for i, L in enumerate(lines):
         caps.append(f'<div id="{cid}" class="cap" style="{ctop}">{spans}</div>')
         a = TA[ci]
         b = TA[ci + 1] if ci + 1 < len(chunks) else max(L["end"] - 0.02, a + 0.1)
-        j(f'tl.fromTo("#{cid}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.12,ease:"power3.out"}},{a:.3f});')
+        # the fade must end before the hide: overlapping tweens on one property break when the renderer seeks backwards
+        j(f'tl.fromTo("#{cid}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:{min(0.12, max(0.02, (b - a) * 0.7)):.3f},ease:"power3.out"}},{a:.3f});')
         j(f'tl.set("#{cid}",{{opacity:0}},{b:.3f});')
         for k in ch:
             j(f'tl.fromTo("#{cid}w{k}",{{opacity:{1 if CAPW == 1 else 0.25},scale:{1.25 if CAPW == 1 else 0.9}}},{{opacity:1,scale:1,duration:0.1,ease:"back.out(2)"}},{L["wt"][k]:.3f});')
