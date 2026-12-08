@@ -124,12 +124,18 @@ HOOK_LEAD = 0.15 if cfg.get("hook", {}).get("trick") == "split" else 0.42   # th
 t = HOOK_LEAD
 vg = np.zeros(int(180 * SR)); vb = np.zeros_like(vg)
 for i, L in enumerate(lines):
-    x, al = tts(L["who"], L["text"], lines[i - 1]["text"] if i else "", lines[i + 1]["text"] if i + 1 < len(lines) else "")
+    say = L.get("tts", L["text"])   # "tts": what the voice says when it differs from the caption (numbers, genders)
+    x, al = tts(L["who"], say, lines[i - 1].get("tts", lines[i - 1]["text"]) if i else "",
+                lines[i + 1].get("tts", lines[i + 1]["text"]) if i + 1 < len(lines) else "")
     x, cut = trim(x)
     if i > 0:
         t += 0.04 if lines[i - 1]["who"] == L["who"] else 0.08
     L["start"] = round(t, 3); L["dur"] = round(len(x) / SR, 3)
-    L["wt"] = [round(L["start"] + r, 3) for r in word_times(L["text"], x, al, cut)]
+    _w = word_times(say, x, al, cut)
+    if say != L["text"]:   # map caption words onto the spoken words by position
+        nc, ns = len(L["text"].split()), len(_w)
+        _w = [_w[min(ns - 1, round(k * ns / nc))] for k in range(nc)]
+    L["wt"] = [round(L["start"] + r, 3) for r in _w]
     (vg if L["who"] == "bueno" else vb)[int(t * SR): int(t * SR) + len(x)] += x
     t += len(x) / SR
 TOTAL = round(t + 0.9, 3)
@@ -579,13 +585,14 @@ j(f'tl.fromTo([G,B],{{bob:0}},{{bob:-10,duration:0.7,ease:"sine.inOut",yoyo:true
 
 # ------------------------------------------------------------------ captions (chunks of <=4 words, hero in accent)
 caps = []
+CAPW = int(cfg.get("cap_words", 4))
 for i, L in enumerate(lines):
     if i == 0 and not SPLIT: continue   # the hook line lives in the big hook text
     words = L["text"].split(); hero = L.get("hero", "")
     col = ACC if L["who"] == "bueno" else MAL
     chunks, cur, ln = [], [], 0
     for k, w_ in enumerate(words):   # greedy: one line of caption, never wraps
-        if cur and (ln + len(w_) + 1 > 17 or len(cur) == 4):
+        if cur and (len(cur) >= CAPW or (CAPW > 1 and ln + len(w_) + 1 > 17)):
             chunks.append(cur); cur, ln = [], 0
         cur.append(k); ln += len(w_) + 1
     if cur: chunks.append(cur)
@@ -594,14 +601,15 @@ for i, L in enumerate(lines):
     elif MACH and len(L.get("big", "")) > 12: ctop = "top:520px"   # big text wraps to two lines
     for ci, ch in enumerate(chunks):
         cid = f"c{i}_{ci}"
-        spans = "".join(f'<span id="{cid}w{k}" class="cw" style="{"color:" + col if words[k].strip("¿?¡!.,") .lower() == hero.lower() else ""}">{e(words[k])}</span> ' for k in ch)
+        if CAPW == 1: col = "#FFD23F" if L["who"] == "bueno" else "#FF6B6B"
+        spans = "".join(f'<span id="{cid}w{k}" class="cw" style="{"color:" + col if words[k].strip("¿?¡!.,:…") .lower() == hero.lower() else ""}">{e(words[k].rstrip(",.:;…") if CAPW == 1 else words[k])}</span> ' for k in ch)
         caps.append(f'<div id="{cid}" class="cap" style="{ctop}">{spans}</div>')
         a = max(L["start"] + 0.02, L["wt"][ch[0]] - 0.05)
         b = L["wt"][chunks[ci + 1][0]] - 0.05 if ci + 1 < len(chunks) else L["end"] - 0.02
         j(f'tl.fromTo("#{cid}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.12,ease:"power3.out"}},{a:.3f});')
         j(f'tl.set("#{cid}",{{opacity:0}},{b:.3f});')
         for k in ch:
-            j(f'tl.fromTo("#{cid}w{k}",{{opacity:0.25,scale:0.9}},{{opacity:1,scale:1,duration:0.1,ease:"back.out(2)"}},{L["wt"][k]:.3f});')
+            j(f'tl.fromTo("#{cid}w{k}",{{opacity:{1 if CAPW == 1 else 0.25},scale:{1.25 if CAPW == 1 else 0.9}}},{{opacity:1,scale:1,duration:0.1,ease:"back.out(2)"}},{L["wt"][k]:.3f});')
 
 # ------------------------------------------------------------------ big words (1-3 giant words per idea)
 bigs = []
@@ -770,7 +778,10 @@ def top_scene(i, L):
         for k in range(len(msgs)):
             j(f'tl.fromTo("#{sid}m{k}",{{opacity:0,y:40,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.3,ease:"back.out(2)"}},{st + 0.15 + k * (en - st - 0.4) / max(1, len(msgs)):.3f});')
     else:
-        tops.append(f'<div id="{sid}" class="ts"></div>')
+        import ugc_cards
+        h_ = ugc_cards.build(kind, sid, L, d, {"j": j, "place": place, "pluck": pluck, "thump": thump, "pose": pose, "e": e,
+                                               "ACC": ACC, "GOOD": GOOD, "MAL": MAL, "INK": INK, "i": i})
+        tops.append(h_ if h_ else f'<div id="{sid}" class="ts"></div>')
     if i == 0:
         j(f'tl.set("#{sid}",{{opacity:1}},0);')
     else:
@@ -785,6 +796,32 @@ for i, L in enumerate(lines):
     if i > 0 or SPLIT: top_scene(i, L)
 
 wav(os.path.join(ROOT, "assets/audio/fx.wav"), fx)
+
+# ------------------------------------------------------------------ opt-in layout (8-dic): fixed header, smaller panel, 1-word captions, dark stage
+import ugc_cards
+HDR = cfg.get("header") or []
+HDR_TOP = int(cfg.get("header_top", 200))
+PAN = cfg.get("panel")
+DARK = cfg.get("bg") == "dark"
+HDR_HTML = ('<div id="hdr">' + "".join(f'<div class="hl"><span>{e(t_)}</span></div>' for t_ in HDR) + '</div>') if HDR else ""
+if HDR:
+    j('tl.fromTo("#hdr",{scale:1.08},{scale:1,duration:0.3,ease:"back.out(2)"},0);')
+LAYOUT_CSS = ugc_cards.CSS + '@font-face{font-family:"BRC Serif It";src:url("assets/fonts/iserif-it.woff2") format("woff2");}'
+if HDR:
+    LAYOUT_CSS += (f'#hdr{{position:absolute;left:0;right:0;top:{HDR_TOP}px;z-index:66;display:flex;flex-direction:column;align-items:center;gap:12px;transform-origin:50% 0}}'
+                   f'.hl span{{display:inline-block;background:#fff;color:{INK};font:700 {cfg.get("header_size", 64)}px/1 "BRC Inter";letter-spacing:-.01em;'
+                   f'text-transform:uppercase;padding:12px 26px 14px;border-radius:16px;box-shadow:0 8px 0 #0005}}')
+if PAN:
+    LAYOUT_CSS += (f'#topw{{position:absolute;left:{(1080 - 1020 * PAN.get("scale", 0.75)) / 2:.0f}px;top:{PAN.get("top", 400)}px;width:1020px;height:860px;'
+                   f'transform:scale({PAN.get("scale", 0.75)});transform-origin:0 0;z-index:10}} #top{{left:0;top:0;'
+                   f'{"border-color:" + ACC + ";box-shadow:0 0 0 4px #000,0 22px 0 #0008" if DARK else ""}}}')
+if DARK:
+    LAYOUT_CSS += ('#bg{background:#101114 !important;background-image:linear-gradient(#ffffff08 2px,transparent 2px),'
+                   'linear-gradient(90deg,#ffffff08 2px,transparent 2px) !important;background-size:90px 90px !important}'
+                   'html,body{background:#101114 !important} #grain{mix-blend-mode:screen !important;opacity:.06 !important}')
+if CAPW == 1:
+    LAYOUT_CSS += (f'.cap{{top:{cfg.get("cap_top", 1040)}px !important;font:400 {cfg.get("cap_size", 124)}px/1 "BRC Display" !important;'
+                   f'color:#fff !important;-webkit-text-stroke:12px {INK} !important;paint-order:stroke fill;text-shadow:0 8px 0 {INK}}}')
 
 page = f'''<!doctype html>
 <html lang="es" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width={W}, height={H}" />
@@ -884,12 +921,13 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
 #smoke{{position:absolute;left:{FACE[0] + 105}px;top:{FACE[1] + 95}px;width:1px;height:1px}}
 {EXTRA_CSS}
 {MACH_CSS}
+{LAYOUT_CSS}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
 {OUTER}
 <div id="layer" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
   <div id="bg"></div>
-  <div id="top">{"".join(tops)}</div>
+  <div id="topw"><div id="top">{"".join(tops)}</div></div>
   {MHTML}
   {"".join(bigs)}
   <div id="pole"></div>
@@ -905,6 +943,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
    <path d="M78 44 v70 M132 40 v74 M186 44 v70" fill="none"/>
    <path d="M30 150 q60 -26 120 6" fill="none"/><rect x="40" y="196" width="180" height="30" rx="12" fill="#7C5CFF"/></g></svg>
   <div id="hookt"><span class="hkt">{e(hook.get("text", "¿ESTÁS AHÍ?"))}</span><small>{e(hook.get("sub", ""))}</small></div>
+  {HDR_HTML}
   <div id="grain"></div>
 </div>
 <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>

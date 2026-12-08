@@ -1,0 +1,345 @@
+{
+ "type": "ugc",
+ "id": "autoridad-85-negocios",
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "bg": "dark",
+ "header": [
+  "HE AUDITADO 85 NEGOCIOS",
+  "EN MADRID"
+ ],
+ "header_top": 150,
+ "panel": {
+  "scale": 0.82,
+  "top": 332
+ },
+ "cap_words": 1,
+ "cap_top": 1062,
+ "keyword": "OBRAS",
+ "hook_formula": "Resultado con número + caso real (prueba social)",
+ "pcd": "P2 C2 D1",
+ "radar": "",
+ "sources": [
+  "Recuento 8-dic: 75 negocios reales en BRC Local v1 (brc_local.diagnostics, sin simulaciones ni pruebas) + 16 en v2 (brc_v2.diagnosticos), 85 distintos.",
+  "Caso anonimizado: diagnóstico completo de una empresa de reformas de Madrid (nota 17/100), dic 2026.",
+  "Obras: datos abiertos del Ayuntamiento de Madrid (declaraciones responsables y licencias) hasta oct 2026; Plan Rehabilita 2025."
+ ],
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "He auditado 85 negocios en Madrid. Este sacó un 17.",
+   "tts": "He auditado ochenta y cinco negocios en Madrid. Este sacó un diecisiete.",
+   "hero": "17",
+   "top": "score",
+   "data": {
+    "count": 85,
+    "score": 17,
+    "pick": 43,
+    "top": "85 FICHAS · UNA A UNA",
+    "label": "NOTA DE ESTE NEGOCIO",
+    "stamp": "SUSPENSO"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Un 17? Tendrá clientes igual, listillo.",
+   "tts": "¿Un diecisiete? Tendrá clientes igual, listillo.",
+   "hero": "listillo",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Vamos a verlo. En Maps, top 3 en 0 de 27 puntos.",
+   "tts": "Vamos a verlo. En Maps, top tres en cero de veintisiete puntos.",
+   "hero": "Maps",
+   "top": "grid27",
+   "data": {
+    "ours": {
+     "4": 4
+    },
+    "comp": [
+     0,
+     13,
+     22
+    ],
+    "key_ours": "27",
+    "key_comp": "competidor"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Su competidor sale primero en 3.",
+   "tts": "Su competidor sale primero en tres.",
+   "hero": "primero",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Su ficha, sin reclamar. Sin web, sin horario y 2 fotos.",
+   "tts": "Su ficha, sin reclamar. Sin web, sin horario y dos fotos.",
+   "hero": "reclamar",
+   "top": "gbp",
+   "data": {
+    "cat": "Empresa de reformas · Madrid",
+    "rating": "3,0",
+    "reviews": 2,
+    "rows": [
+     [
+      "Sitio web",
+      "No tiene",
+      "web"
+     ],
+     [
+      "Horario",
+      "No tiene",
+      "horario"
+     ],
+     [
+      "Fotos",
+      "2",
+      "fotos"
+     ]
+    ],
+    "key_stamp": "reclamar",
+    "chip": "Su competidor: 63 fotos",
+    "key_chip": "fotos"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Reseñas: un 3 con 2. Su competidor, un 5 con 25.",
+   "tts": "Reseñas: un tres con dos. Su competidor, un cinco con veinticinco.",
+   "hero": "5",
+   "top": "vsrev",
+   "data": {
+    "a": {
+     "name": "ESTE NEGOCIO",
+     "rating": "3,0",
+     "reviews": 2,
+     "note": "0 en 90 días"
+    },
+    "b": {
+     "name": "SU COMPETIDOR",
+     "rating": "5,0",
+     "reviews": 25,
+     "note": "Responde todas"
+    },
+    "key_a": "3",
+    "key_b": "5",
+    "key_rev": "estrella",
+    "key_stamp": "responder"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y una de 1 estrella, sin responder.",
+   "tts": "Y una de una estrella, sin responder.",
+   "hero": "responder",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Pregunté a 4 IA por su zona. Le nombran 0 de 12.",
+   "tts": "Pregunté a cuatro IA por su zona. Le nombran cero de doce.",
+   "hero": "0",
+   "top": "ai4",
+   "data": {
+    "names": [
+     "ChatGPT",
+     "Gemini",
+     "AI Overview",
+     "AI Mode"
+    ],
+    "q": "¿Qué empresa de reformas me recomiendas?",
+    "key": "0"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Bah. La IA es una moda.",
+   "hero": "moda",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Y su web ni nombra su zona y tarda 3 segundos.",
+   "tts": "Y su web ni nombra su zona y tarda tres segundos.",
+   "hero": "web",
+   "top": "webphone",
+   "data": {
+    "title": "REFORMAS INTEGRALES",
+    "chips": [
+     [
+      "TÍTULO SIN SU ZONA",
+      "zona"
+     ],
+     [
+      "3,0 s EN MÓVIL",
+      "segundos"
+     ],
+     [
+      "VELOCIDAD 67/100",
+      "segundos"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "¿Y si te digo dónde están las obras?",
+   "hero": "obras",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "¿Y SI TE DIGO",
+     "dónde están",
+     "LAS OBRAS?"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "A 1 kilómetro, 571 obras de vivienda en un año.",
+   "tts": "A un kilómetro, quinientas setenta y una obras de vivienda en un año.",
+   "hero": "571",
+   "top": "obras",
+   "data": {
+    "counters": [
+     {
+      "value": 571,
+      "label": "obras de vivienda a 1 km · 12 meses",
+      "key": "571"
+     },
+     {
+      "value": 5471,
+      "label": "a 3 km · 12 meses",
+      "key": "5.000",
+      "ring": 2
+     }
+    ],
+    "chips": [
+     [
+      "108 OBRAS DE COMUNIDADES A 1 KM",
+      "comunidades"
+     ],
+     [
+      "39 EDIFICIOS CON AYUDA · 12,5 M€ OBRA",
+      "39"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "A 3, más de 5.000. 108 comunidades.",
+   "tts": "A tres, más de cinco mil. Ciento ocho comunidades.",
+   "hero": "5.000",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Y 39 edificios con ayudas para rehabilitar.",
+   "tts": "Y treinta y nueve edificios con ayudas para rehabilitar.",
+   "hero": "ayudas",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Y le digo por dónde empezar: ficha, web y reseñas.",
+   "hero": "empezar",
+   "top": "lint",
+   "data": {
+    "title": "POR DÓNDE EMPEZAR",
+    "items": [
+     "Reclamar la ficha",
+     "Enlazar su web",
+     "Pedir reseñas"
+    ],
+    "keys": [
+     "ficha",
+     "web",
+     "reseñas"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Todo esto, en un informe.",
+   "hero": "informe",
+   "top": "bigscreen",
+   "data": {
+    "bg": "green",
+    "lines": [
+     "TODO ESTO",
+     "en un informe"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Maps, ficha, reseñas, web, 4 IA, competidor y obras.",
+   "tts": "Maps, ficha, reseñas, web, cuatro IA, competidor y obras.",
+   "hero": "obras",
+   "top": "offer",
+   "data": {
+    "title": "LO QUE MIRO",
+    "items": [
+     [
+      "Maps punto a punto",
+      "maps"
+     ],
+     [
+      "Tu ficha de Google",
+      "ficha"
+     ],
+     [
+      "Tus reseñas",
+      "reseñas"
+     ],
+     [
+      "Tu web",
+      "web"
+     ],
+     [
+      "4 IA",
+      "ia"
+     ],
+     [
+      "Tu competidor",
+      "competidor"
+     ],
+     [
+      "Obras en tu zona",
+      "obras"
+     ],
+     [
+      "Por dónde empezar",
+      "obras"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "left",
+   "text": "Vale. Pídelo, cobarde.",
+   "hero": "cobarde",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Comenta OBRAS y te analizo el tuyo. Gratis.",
+   "hero": "OBRAS",
+   "top": "cta",
+   "stamp": "GRATIS",
+   "stamp_top": 850
+  }
+ ]
+}
