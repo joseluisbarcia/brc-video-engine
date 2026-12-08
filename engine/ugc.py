@@ -599,13 +599,17 @@ for i, L in enumerate(lines):
     ctop = ""   # MACH: captions sit right under the big text (top of screen, safe from the IG/TikTok UI)
     if MACH and L["who"] == "malo" and L.get("enter") == "top": ctop = "top:1030px" if L.get("enter") == "top" else ""
     elif MACH and len(L.get("big", "")) > 12: ctop = "top:520px"   # big text wraps to two lines
+    TA = []   # chunk start times, strictly increasing (a chunk that starts after its own hide would stay on screen)
+    for ch in chunks:
+        a_ = max(L["start"] + 0.02, L["wt"][ch[0]] - 0.05)
+        TA.append(max(a_, TA[-1] + 0.1) if TA else a_)
     for ci, ch in enumerate(chunks):
         cid = f"c{i}_{ci}"
         if CAPW == 1: col = "#FFD23F" if L["who"] == "bueno" else "#FF6B6B"
         spans = "".join(f'<span id="{cid}w{k}" class="cw" style="{"color:" + col if words[k].strip("¿?¡!.,:…") .lower() == hero.lower() else ""}">{e(words[k].rstrip(",.:;…") if CAPW == 1 else words[k])}</span> ' for k in ch)
         caps.append(f'<div id="{cid}" class="cap" style="{ctop}">{spans}</div>')
-        a = max(L["start"] + 0.02, L["wt"][ch[0]] - 0.05)
-        b = L["wt"][chunks[ci + 1][0]] - 0.05 if ci + 1 < len(chunks) else L["end"] - 0.02
+        a = TA[ci]
+        b = TA[ci + 1] if ci + 1 < len(chunks) else max(L["end"] - 0.02, a + 0.1)
         j(f'tl.fromTo("#{cid}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.12,ease:"power3.out"}},{a:.3f});')
         j(f'tl.set("#{cid}",{{opacity:0}},{b:.3f});')
         for k in ch:
