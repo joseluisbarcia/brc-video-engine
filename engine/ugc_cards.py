@@ -14,6 +14,25 @@ def _low(L):
     return [w.strip("¿?¡!.,:;«»…").lower() for w in L.get("_tx", L["text"]).split()]
 
 
+SR = 24000
+
+
+def impact():  # low boom + muffled crack, nothing above ~4.5 kHz (Jose: no high-pitched sounds)
+    m = int(0.9 * SR); k = np.arange(m) / SR
+    boom = np.sin(2 * np.pi * (42 + 90 * np.exp(-k * 18)) * k) * np.exp(-k / 0.28)
+    rng = np.random.default_rng(3); nz = rng.standard_normal(m)
+    nz = np.convolve(nz, np.ones(6) / 6, "same") * np.exp(-k / 0.05) * 0.5
+    return np.tanh((boom * 1.4 + nz) * np.minimum(k / 0.002, 1) * 1.3) * 0.95
+
+
+def whoosh(d=0.45):  # low swept noise for the single strong transition
+    m = int(d * SR); k = np.arange(m) / SR
+    rng = np.random.default_rng(9); nz = rng.standard_normal(m); out = np.zeros(m)
+    for a in range(0, m, 240):
+        w = int(3 + 30 * (1 - a / m)); out[a:a + 240] = np.convolve(nz[a:a + 240], np.ones(w) / w, "same")
+    return out * np.sin(np.pi * k / d) ** 2 * 1.6
+
+
 def word_at(L, word, default):
     """Tiempo en que la voz dice `word` (primera aparición en la línea y sus 'keep')."""
     low, WT = _low(L), L.get("_wt", L["wt"])
@@ -44,14 +63,32 @@ def build(kind, sid, L, d, X):
             tk = t0 + 0.02 + k * 0.0075
             j(f'tl.fromTo("#{sid}d{k}",{{backgroundColor:"#2a2b31"}},{{backgroundColor:"#ffffff",duration:0.06,immediateRender:false}},{tk:.3f});')
             j(f'tl.to("#{sid}d{k}",{{backgroundColor:"#4a4b55",duration:0.2}},{tk + 0.12:.3f});')
-        for k in range(6): place(pluck((392, 440, 523, 587, 659, 784)[k]), t0 + 0.05 + k * 0.11, 0.12)
         tp = t0 + 0.02 + n * 0.0075 + 0.15
         j(f'tl.to("#{sid}d{pick}",{{backgroundColor:"{MAL}",scale:1.9,zIndex:3,duration:0.18,ease:"back.out(3)"}},{tp:.3f});')
         j(f'tl.to("#{sid}d{pick}",{{boxShadow:"0 0 0 10px {MAL}66",duration:0.3,yoyo:true,repeat:5}},{tp + 0.2:.3f});')
         j(f'tl.fromTo("#{sid}bar",{{width:"0%"}},{{width:"{s}%",duration:0.5,ease:"power2.out",immediateRender:false}},{t0 + 0.1:.3f});')
-        j(f'tl.fromTo("#{sid}st",{{opacity:0,scale:2.4,rotation:-4}},{{opacity:1,scale:1,rotation:-12,duration:0.16,ease:"power4.in",immediateRender:false}},{t0 + 0.35:.3f});')
-        j(f'tl.fromTo("#top",{{x:0}},{{x:10,duration:0.04,yoyo:true,repeat:3,ease:"none"}},{t0 + 0.51:.3f});')
-        place(thump(), t0 + 0.51, 0.8)
+        if i0 and d.get("slam", True):   # option A (8-dic): full-screen stamp + flash + shake + low impact, then punch-in on the red ficha
+            ts = 0.3
+            X["outer"].append(f'<div id="bigslam">{e(d.get("stamp", "SUSPENSO"))}</div><div id="slamfl"></div>')
+            j(f'tl.fromTo("#bigslam",{{opacity:0,scale:2.6,rotation:-4}},{{opacity:1,scale:1,rotation:-12,duration:0.13,ease:"power4.in",immediateRender:false}},{ts - 0.13:.3f});')
+            j(f'tl.fromTo("#slamfl",{{opacity:0}},{{opacity:0.85,duration:0.03,yoyo:true,repeat:1,immediateRender:false}},{ts:.3f});')
+            j(f'tl.fromTo("#root",{{x:0,y:0}},{{x:14,y:10,duration:0.035,yoyo:true,repeat:5,ease:"none",immediateRender:false}},{ts:.3f});')
+            j(f'tl.fromTo("#wG",{{rotation:0}},{{rotation:-7,duration:0.08,yoyo:true,repeat:3,ease:"power2.out",immediateRender:false}},{ts + 0.02:.3f});')
+            pose("G", "sorpresa", ts + 0.01, 0.1)
+            place(impact(), ts, 1.0)
+            # the stamp shrinks onto the panel and the camera punches into the red ficha
+            j('tl.to("#bigslam",{x:193,y:187,scale:0.45,duration:0.28,ease:"power3.in"},1.1);')
+            j('tl.set("#bigslam",{opacity:0},1.38);')
+            j(f'tl.fromTo("#{sid}st",{{opacity:0,scale:1.25,rotation:-12}},{{opacity:1,scale:1,rotation:-12,duration:0.2,ease:"back.out(3)",immediateRender:false}},1.38);')
+            place(thump(), 1.38, 0.55)
+            pose("G", "señalar", 1.45, 0.2)
+            j(f'tl.fromTo("#{sid}",{{scale:1}},{{scale:1.3,transformOrigin:"557px 215px",duration:0.3,ease:"expo.out",immediateRender:false}},1.45);')
+            j(f'tl.to("#{sid}",{{scale:1,duration:0.35,ease:"power3.inOut"}},2.25);')
+            place(whoosh(), 1.38, 0.7)
+        else:
+            j(f'tl.fromTo("#{sid}st",{{opacity:0,scale:2.4,rotation:-4}},{{opacity:1,scale:1,rotation:-12,duration:0.16,ease:"power4.in",immediateRender:false}},{t0 + 0.35:.3f});')
+            j(f'tl.fromTo("#top",{{x:0}},{{x:10,duration:0.04,yoyo:true,repeat:3,ease:"none"}},{t0 + 0.51:.3f});')
+            place(thump(), t0 + 0.51, 0.8)
         return h
 
     if kind == "grid27":   # 3 búsquedas x cuadrícula 3x3 = 27 puntos; luego la vista del competidor
@@ -248,6 +285,8 @@ CSS = """
 .sxn{position:absolute;left:46px;bottom:40px;font:400 330px/0.8 "BRC Display"} .sxn span{font-size:120px;color:#777}
 .sxr{position:absolute;left:520px;right:46px;bottom:96px} .sxt{font:700 40px/1.1 "BRC Inter";color:#fff;margin-bottom:20px}
 .sxb{height:34px;border-radius:17px;background:#2a2b31;overflow:hidden} .sxb i{display:block;height:100%;width:0}
+#bigslam{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:400px;z-index:64;font:400 190px/1 "BRC Display";color:#E5484D;border:22px solid #E5484D;border-radius:40px;padding:6px 44px;background:#141518;opacity:0;box-shadow:0 20px 0 #0008}
+#slamfl{position:absolute;inset:0;background:#fff;opacity:0;z-index:69;pointer-events:none}
 .sxs{position:absolute;right:40px;top:400px;font:400 104px/1 "BRC Display";color:#E5484D;border:10px solid #E5484D;border-radius:22px;padding:4px 26px;opacity:0;background:#141518}
 .g7{justify-content:flex-start;padding-top:34px}
 .g7tabs{display:flex;gap:10px;background:#22232a;border-radius:20px;padding:8px}

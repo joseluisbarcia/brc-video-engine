@@ -639,6 +639,7 @@ for i, L in enumerate(lines):
 
 # ------------------------------------------------------------------ top panel scenes
 tops = []
+CARD_OUTER = []   # screen-level elements that panel cards need (full-screen stamp, flash)
 CAM = '<svg width="64" height="54" viewBox="0 0 64 54"><rect x="3" y="12" width="58" height="39" rx="9" fill="#141518"/><rect x="20" y="4" width="24" height="12" rx="4" fill="#141518"/><circle cx="32" cy="31" r="12" fill="#fff"/><circle cx="32" cy="31" r="6" fill="#141518"/></svg>'
 def top_scene(i, L):
     sid = f"t{i}"; d = L.get("data", {}); kind = L.get("top"); st, en = L["start"], L["end"]
@@ -785,7 +786,7 @@ def top_scene(i, L):
     else:
         import ugc_cards
         h_ = ugc_cards.build(kind, sid, L, d, {"j": j, "place": place, "pluck": pluck, "thump": thump, "pose": pose, "e": e,
-                                               "ACC": ACC, "GOOD": GOOD, "MAL": MAL, "INK": INK, "i": i})
+                                               "ACC": ACC, "GOOD": GOOD, "MAL": MAL, "INK": INK, "i": i, "outer": CARD_OUTER})
         tops.append(h_ if h_ else f'<div id="{sid}" class="ts"></div>')
     if i == 0:
         j(f'tl.set("#{sid}",{{opacity:1}},0);')
@@ -949,6 +950,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
    <path d="M30 150 q60 -26 120 6" fill="none"/><rect x="40" y="196" width="180" height="30" rx="12" fill="#7C5CFF"/></g></svg>
   <div id="hookt"><span class="hkt">{e(hook.get("text", "¿ESTÁS AHÍ?"))}</span><small>{e(hook.get("sub", ""))}</small></div>
   {HDR_HTML}
+  {"".join(CARD_OUTER)}
   <div id="grain"></div>
 </div>
 <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-volume="1"></audio>
