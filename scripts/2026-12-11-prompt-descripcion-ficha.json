@@ -1,0 +1,99 @@
+{
+ "type": "ugc",
+ "rev": "descripcion-1",
+ "keyword": "FICHA",
+ "radar": "R1207-1",
+ "format": "plantilla-21nov · tier + promptcard (versión corta 20-30 s, 7-dic)",
+ "serie": "Recursos gratis (auto, regla de Jose 9-dic: no había tema ✅ para T1211-21). Idea del radar R1207-1: prompt para que la IA escriba la descripción de la ficha de Google",
+ "hook_formula": "Pregunta de dolor + «copia este prompt» + sello con golpe en el fotograma 0",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: la descripción de tu ficha hecha en un minuto con un prompt; C: cuál es la buena y qué pone el prompt; D: el enemigo es dejarla vacía o llenarla de ofertas que Google no quiere"
+ },
+ "sources": [
+  "support.google.com/business/answer/3039617 (Edit your Business Profile): «Do not exceed 750 characters in the description field»; sin URLs ni HTML; centrarse en el negocio y no en promociones, precios u ofertas; qué ofreces, qué te hace especial y desde cuándo",
+  "support.google.com/business/answer/3038177 (Guidelines for representing your business on Google): la descripción no debe centrarse en promociones, precios ni ofertas; «No links of any type are allowed»; nada de caracteres llamativos ni texto sin sentido",
+  "support.google.com/business/answer/13682007: Editar perfil › Descripción; revisar el texto escrito con IA antes de guardarlo",
+  "Orden de peor a mejor y reglas extra del prompt (sin emojis, sin «el mejor»): opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Tu ficha de Google, sin descripción? Copia este prompt.",
+   "hero": "prompt.",
+   "top": "tier",
+   "stamp": "VACÍA",
+   "stamp_top": 95,
+   "data": {
+    "cat": "La descripción de tu ficha",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Primero, de peor a mejor.",
+   "hero": "mejor.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Vacía: no cuenta nada. Con ofertas y precios: Google dice que no. Qué haces y dónde: esa.",
+   "hero": "dónde:",
+   "top": "tier",
+   "data": {
+    "cat": "La descripción",
+    "items": [
+     ["Vacía", "no cuenta nada", "∅"],
+     ["Ofertas y precios", "Google dice no", "%"],
+     ["Qué haces y dónde", "la buena", "✓"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Y quién la escribe? ¿Mi primo?",
+   "hero": "primo?",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "La escribe la IA. Haz captura del prompt.",
+   "hero": "captura",
+   "top": "promptcard",
+   "data": {
+    "title": "PROMPT · DESCRIPCIÓN DE TU FICHA",
+    "rows": [
+     "Escribe la descripción de mi ficha de Google.",
+     "Mi negocio: [qué hago] en [barrio y ciudad], desde [año].",
+     "Máximo 750 caracteres.",
+     "Sin enlaces, sin precios y sin ofertas.",
+     "Sin emojis y sin «el mejor» ni «líder».",
+     "Nombra mis servicios reales y mi barrio."
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Pégalo en Claude o ChatGPT, revísalo y guárdalo. Sígueme para más.",
+   "hero": "Sígueme",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta FICHA y te mando el prompt. Venga, humano.",
+   "hero": "FICHA",
+   "top": "cta"
+  }
+ ]
+}
