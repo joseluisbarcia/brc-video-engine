@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="assets/js/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./assets/js/three/three.module.js","three/addons/":"./assets/js/three/"}}</script>
+<style>
+@font-face{font-family:"Pixel";src:url(assets/fonts/pixel-silk.woff2) format("woff2")}
+@font-face{font-family:"BRC Inter";src:url(assets/fonts/inter700.woff2) format("woff2");font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070c}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#c3{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.hud{position:absolute;left:60px;top:250px;z-index:5}
+.crumb{font:400 22px "Pixel";color:#5fe9ff99;letter-spacing:.12em;margin-bottom:10px}
+.ttl{display:inline-block;font:400 52px "Pixel";color:#fff;border:4px solid #3fe0ff;background:#06121acc;padding:10px 22px;letter-spacing:.08em;box-shadow:0 0 24px #3fe0ff66,inset 0 0 18px #3fe0ff33}
+.ttl b{font-weight:400;color:#3fe0ff}
+.cap{position:absolute;left:0;right:0;top:1180px;text-align:center;z-index:5}
+.cap span{display:inline-block;font:700 60px "BRC Inter";color:#fff;background:#05070ccc;padding:8px 22px;border-radius:10px;text-transform:uppercase}
+.cap i{font-style:normal;color:#3fe0ff}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+<div id="layer" class="clip" data-start="0" data-duration="6" data-track-index="1">
+<canvas id="c3" width="1080" height="1920"></canvas>
+<div class="hud"><div class="crumb">BRC//AGENT.SYS · ESTACIÓN 02</div><div class="ttl">72 <b>AGENTES</b></div></div>
+<div class="cap"><span>UN <i>EQUIPO</i> ENTERO</span></div>
+</div></div>
+<script type="module">
+import * as THREE from "three";
+import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
+import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
+import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
+import {BokehPass} from "three/addons/postprocessing/BokehPass.js";
+import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
+import {RoundedBoxGeometry} from "three/addons/geometries/RoundedBoxGeometry.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+const W=1080,H=1920;
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById("c3"),antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H,false);renderer.setPixelRatio(1);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.72;
+const scene=new THREE.Scene();scene.background=new THREE.Color("#060810");scene.fog=new THREE.Fog("#060810",16,42);
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=0.3;
+const cam=new THREE.PerspectiveCamera(32,W/H,0.1,200);
+scene.add(new THREE.HemisphereLight("#9fd8ff","#120818",0.35));
+const key=new THREE.DirectionalLight("#fff4e8",0.9);key.position.set(5,9,7);scene.add(key);
+const rim=new THREE.DirectionalLight("#3fe0ff",1.6);rim.position.set(-6,4,-8);scene.add(rim);
+const rim2=new THREE.DirectionalLight("#ff5fa8",1.0);rim2.position.set(7,3,-6);scene.add(rim2);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshPhysicalMaterial({color:"#0a0d14",roughness:.35,metalness:.2,clearcoat:.6}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const grid=new THREE.GridHelper(120,120,"#132430","#0f1a24");grid.position.y=0.002;scene.add(grid);
+const COLS=[new THREE.Color("#3fe0ff"),new THREE.Color("#ff5fa8"),new THREE.Color("#5dffb0")];
+const plastic=new THREE.MeshPhysicalMaterial({color:"#dcd8d2",roughness:.3,clearcoat:1,clearcoatRoughness:.12});
+const darkM=new THREE.MeshPhysicalMaterial({color:"#1b1e26",roughness:.35,metalness:.4,clearcoat:.8});
+const glassM=new THREE.MeshPhysicalMaterial({color:"#05060a",roughness:.05,metalness:.1,clearcoat:1,clearcoatRoughness:.02});
+const greyM=new THREE.MeshPhysicalMaterial({color:"#8d93a1",roughness:.3,metalness:.7});
+const glowM=new THREE.MeshBasicMaterial({color:"#ffffff"});
+const hatM=new THREE.MeshPhysicalMaterial({color:"#f0a030",roughness:.25,clearcoat:1});
+const R=72;const PARTS=[];
+function part(geo,mat,count,local,opts={}){const m=new THREE.InstancedMesh(geo,mat,count);m.frustumCulled=false;scene.add(m);PARTS.push({m,local,...opts});return m}
+const rot=(x,y,z)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z));
+const L=(x,y,z,q=new THREE.Quaternion(),s=[1,1,1])=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),q,new THREE.Vector3(...s));
+part(new RoundedBoxGeometry(1.0,0.8,0.82,5,0.22),plastic,R,()=>L(0,1.62,0));
+part(new RoundedBoxGeometry(0.84,0.54,0.12,4,0.12),glassM,R,()=>L(0,1.6,0.37));
+part(new RoundedBoxGeometry(0.9,0.6,0.08,4,0.12),darkM,R,()=>L(0,1.6,0.34));
+const eyeG=new THREE.CapsuleGeometry(0.07,0.12,6,12);
+part(eyeG,glowM,R,()=>L(-0.17,1.6,0.44,rot(0,0,Math.PI/2)),{glow:true});
+part(eyeG,glowM,R,()=>L(0.17,1.6,0.44,rot(0,0,Math.PI/2)),{glow:true});
+const earG=new THREE.CylinderGeometry(0.15,0.15,0.12,24);const earRing=new THREE.TorusGeometry(0.12,0.025,8,24);
+part(earG,greyM,R,()=>L(-0.54,1.62,0,rot(0,0,Math.PI/2)));part(earG,greyM,R,()=>L(0.54,1.62,0,rot(0,0,Math.PI/2)));
+part(earRing,glowM,R,()=>L(-0.61,1.62,0,rot(0,Math.PI/2,0)),{glow:true});part(earRing,glowM,R,()=>L(0.61,1.62,0,rot(0,Math.PI/2,0)),{glow:true});
+part(new THREE.CylinderGeometry(0.025,0.025,0.32,8),greyM,R,()=>L(0.18,2.12,-0.05,rot(0,0,-0.2)));
+part(new THREE.SphereGeometry(0.07,16,16),glowM,R,()=>L(0.215,2.28,-0.05),{glow:true});
+part(new THREE.CylinderGeometry(0.16,0.2,0.16,20),darkM,R,()=>L(0,1.16,0));
+part(new RoundedBoxGeometry(0.82,0.66,0.58,5,0.2),plastic,R,()=>L(0,0.8,0));
+part(new RoundedBoxGeometry(0.86,0.07,0.62,3,0.03),glowM,R,()=>L(0,0.55,0),{glow:true});
+part(new RoundedBoxGeometry(0.4,0.26,0.06,3,0.05),darkM,R,()=>L(0,0.86,0.29));
+part(new THREE.SphereGeometry(0.035,10,10),glowM,R,()=>L(-0.08,0.86,0.33),{glow:true});
+part(new THREE.SphereGeometry(0.035,10,10),glowM,R,()=>L(0.08,0.86,0.33),{glow:true,alt:true});
+const armU=new THREE.CapsuleGeometry(0.1,0.28,6,12),armF=new THREE.CapsuleGeometry(0.085,0.24,6,12),hand=new THREE.SphereGeometry(0.13,20,16);
+for(const sd of [-1,1]){
+  const sw=(r,t)=>Math.sin(t*5+r*0.7+(sd>0?Math.PI:0))*0.45;
+  const sh=(r,t)=>new THREE.Matrix4().compose(new THREE.Vector3(sd*0.5,1.0,0),rot(sw(r,t),0,sd*0.12),new THREE.Vector3(1,1,1));
+  part(new THREE.SphereGeometry(0.13,16,12),greyM,R,(r,t)=>sh(r,t));
+  part(armU,plastic,R,(r,t)=>sh(r,t).multiply(L(0,-0.2,0)));
+  part(armF,darkM,R,(r,t)=>sh(r,t).multiply(L(0,-0.5,0.03)));
+  part(hand,plastic,R,(r,t)=>sh(r,t).multiply(L(0,-0.72,0.05)));
+}
+for(const sd of [-1,1]){
+  const st=(r,t)=>Math.sin(t*5+r*0.7+(sd>0?0:Math.PI))*0.35;
+  const hip=(r,t)=>new THREE.Matrix4().compose(new THREE.Vector3(sd*0.2,0.46,0),rot(st(r,t),0,0),new THREE.Vector3(1,1,1));
+  part(new THREE.CapsuleGeometry(0.1,0.18,6,12),darkM,R,(r,t)=>hip(r,t).multiply(L(0,-0.16,0)));
+  part(new RoundedBoxGeometry(0.24,0.14,0.34,3,0.06),plastic,R,(r,t)=>hip(r,t).multiply(L(0,-0.36,0.05)));
+}
+const HAT=[];for(let r=0;r<R;r++)if((r*7)%5===0)HAT.push(r);
+const hatTop=new THREE.InstancedMesh(new THREE.SphereGeometry(0.5,32,16,0,Math.PI*2,0,Math.PI/2),hatM,HAT.length);
+const hatBrim=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.62,0.62,0.05,32),hatM,HAT.length);
+const hatRidge=new THREE.InstancedMesh(new RoundedBoxGeometry(0.08,0.12,0.9,2,0.03),hatM,HAT.length);
+[hatTop,hatBrim,hatRidge].forEach(m=>{m.frustumCulled=false;scene.add(m)});
+const bots=[];for(let r=0;r<R;r++){const row=Math.floor(r/8),col=r%8;bots.push({x:(col-3.5)*1.55+((row%2)*0.4),z:-row*1.7+2,c:(row*3+col)%3})}
+PARTS.forEach(p=>{if(p.glow)for(let r=0;r<R;r++){p.m.setColorAt(r,COLS[(bots[r].c+(p.alt?1:0))%3].clone().multiplyScalar(2.2))}if(p.m.instanceColor)p.m.instanceColor.needsUpdate=true});
+const bk=new THREE.InstancedMesh(new THREE.BoxGeometry(0.5,0.35,0.05),glowM,140);bk.frustumCulled=false;scene.add(bk);
+let s=11;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};const BK=[];
+for(let i=0;i<140;i++){BK.push([(rnd()-.5)*50,3+rnd()*16,-22-rnd()*20,rnd()]);bk.setColorAt(i,[new THREE.Color("#3fe0ff"),new THREE.Color("#ff5fa8"),new THREE.Color("#ffd28a"),new THREE.Color("#5dffb0")][i%4].clone().multiplyScalar(1.5+rnd()*2))}
+const M=new THREE.Matrix4(),B=new THREE.Matrix4(),TMP=new THREE.Matrix4();
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,cam));
+const bokeh=new BokehPass(scene,cam,{focus:9,aperture:0.0022,maxblur:0.012});composer.addPass(bokeh);
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W/2,H/2),0.5,0.35,0.92));composer.addPass(new OutputPass());
+function draw(t){
+  bots.forEach((b,r)=>{const bob=Math.abs(Math.sin(t*5+r*0.7))*0.06;const z=b.z+t*0.4;
+    B.compose(new THREE.Vector3(b.x,bob,z),new THREE.Quaternion(),new THREE.Vector3(1,1,1));
+    PARTS.forEach(p=>{M.multiplyMatrices(B,p.local(r,t));p.m.setMatrixAt(r,M)});
+    const hi=HAT.indexOf(r);if(hi>=0){hatTop.setMatrixAt(hi,TMP.multiplyMatrices(B,L(0,2.0,0)));hatBrim.setMatrixAt(hi,TMP.multiplyMatrices(B,L(0,2.0,0.06)));hatRidge.setMatrixAt(hi,TMP.multiplyMatrices(B,L(0,2.38,0)));}
+  });
+  PARTS.forEach(p=>p.m.instanceMatrix.needsUpdate=true);[hatTop,hatBrim,hatRidge].forEach(m=>m.instanceMatrix.needsUpdate=true);
+  BK.forEach((q,i)=>{bk.setMatrixAt(i,L(q[0],q[1]+Math.sin(t+q[3]*6)*0.3,q[2],rot(0,q[3],q[3]*0.5)))});bk.instanceMatrix.needsUpdate=true;
+  cam.position.set(2.5-t*0.3,7.5-t*0.2,15.5-t*0.5);cam.lookAt(0,1.0,-1);bokeh.uniforms.focus.value=cam.position.distanceTo(new THREE.Vector3(0,1.4,2+t*0.4));
+  composer.render();
+}
+const tl=gsap.timeline({paused:true});const st={t:0};
+tl.to(st,{t:6,duration:6,ease:"none",onUpdate:()=>draw(st.t)},0);
+tl.fromTo(".ttl",{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(2)"},0.1);
+draw(0);window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
