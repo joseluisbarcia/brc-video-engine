@@ -4,6 +4,16 @@
 
 # brc-video-engine — instrucciones para Claude
 
+## Novedades 8/9-dic-2026 (chat con Jose) — LEER ANTES DE CADA GUION
+- **Reel de autoridad publicado** (8-dic 23:20, TikTok + IG): `scripts/2026-12-09-autoridad-85-negocios.json`, palabra **OBRAS** (ya usada), 50 s. Recuento real: 85 negocios auditados (75 v1 + 16 v2 distintos). Caso anonimizado 17/100. **Pendiente de apuntar en claude/publicaciones.md (proyecto BRC Video):** «2026-12-08 · 23:20 · autoridad · autoridad-85-negocios · OBRAS · https://raw.githubusercontent.com/joseluisbarcia/brc-renders/0dff055c1485a6e23aaaaac0df98a13b4293f602/v/2026-12-09-autoridad-85-negocios.mp4 · …/v/2026-12-09-autoridad-85-negocios.jpg · IG 2026-12-08». La primera tarea que reescriba publicaciones.md añade esta fila y borra esta línea de CLAUDE.md en el mismo commit. La tarea «IG: mejor…» no debe volver a subirlo a IG.
+- **Formato «autoridad» (ugc, opciones nuevas, opt-in)**: `"bg": "dark"`, `"header": [líneas]` (cajas blancas fijas arriba todo el vídeo), `"panel": {"scale", "top"}` (panel superior más pequeño), `"cap_words": 1` + `"cap_top"` (subtítulos de 1 palabra, blancos con borde negro, encima de la cabeza del robot), `"tts"` por línea (lo que dice la voz si difiere del texto: números con género, etc.). Tarjetas nuevas en `engine/ugc_cards.py`: `score` (85 fichas + nota + sellazo SUSPENSO a pantalla completa con golpe grave, flash, temblor y acercón), `grid27`, `gbp`, `vsrev`, `ai4`, `webphone`, `bigscreen`, `obras`, `offer`. Ejemplo completo: el guion de arriba.
+- **Gancho con impacto en los 2-3 primeros segundos (Jose, 8-dic)**: golpe visual grande + sonido de impacto GRAVE (sin agudos) antes de 0,5 s. Barrido grave solo en la primera transición.
+- **Arreglo de subtítulos (8-dic)**: los tiempos de bloque son siempre crecientes y el fundido termina antes de ocultarse; si no, se quedaban palabras «fantasma» al renderizar en Actions.
+- **Plantilla 3D «mundo3d» (EN CONSTRUCCIÓN, no usar en tareas programadas)**: Three.js dentro de HyperFrames (`engine/world3d/`, `engine/assets/js/three/`). Jose quiere MUCHO detalle y realismo (referencia: reels 3D de @miriam_lao): robots BRC con brazos, piernas, visera, LEDs, cascos, plástico con reflejos, ciudad de fondo, hologramas, drones, neón. Render lento (~3-4 min por segundo en local). Hasta que Jose la dé por buena, los temas R1209-1/2/3 de `radar/hallazgos.md` (ECC, MarkItDown, Paperclip) NO se programan con otras plantillas.
+- **Palabras clave**: EQUIPO la usa @miriam_lao → no usarla. Propuestas para la serie 3D: AGENTES, TOKENS, EMPRESA (comprobar antes que no estén usadas).
+- **Reels de prueba de IG**: desde la app hacen falta 200 seguidores (cuenta profesional); programados desde Metricool, 1.000. No usar TRIAL_REEL en Metricool hasta entonces.
+
+
 Motor de reels de BRC Studio (IG + TikTok, 1080×1920). Un reel = un `scripts/*.json`.
 Documento maestro de estrategia: Google Drive → carpeta "BRC Video" (Google Doc "BRC Studio — Estrategia y motor de vídeo con IA").
 
