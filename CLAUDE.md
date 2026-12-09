@@ -11,6 +11,7 @@
 - **Arreglo de subtítulos (8-dic)**: los tiempos de bloque son siempre crecientes y el fundido termina antes de ocultarse; si no, se quedaban palabras «fantasma» al renderizar en Actions.
 - **Plantilla 3D «mundo3d» (EN CONSTRUCCIÓN, no usar en tareas programadas)**: Three.js dentro de HyperFrames (`engine/world3d/`, `engine/assets/js/three/`). Jose quiere MUCHO detalle y realismo (referencia: reels 3D de @miriam_lao): robots BRC con brazos, piernas, visera, LEDs, cascos, plástico con reflejos, ciudad de fondo, hologramas, drones, neón. Render lento (~3-4 min por segundo en local). Hasta que Jose la dé por buena, los temas R1209-1/2/3 de `radar/hallazgos.md` (ECC, MarkItDown, Paperclip) NO se programan con otras plantillas.
 - **Palabras clave**: EQUIPO la usa @miriam_lao → no usarla. Propuestas para la serie 3D: AGENTES, TOKENS, EMPRESA (comprobar antes que no estén usadas).
+- **Si falta tema aprobado (Jose, 9-dic)**: no se deja el hueco vacío; se hace un vídeo de recursos gratis o de skills de Claude (primero ideas «pendiente» del radar que no dependan de la plantilla 3D), apuntado en el doc de temas como «recursos (auto, regla de Jose 9-dic)».
 - **Reels de prueba de IG**: desde la app hacen falta 200 seguidores (cuenta profesional); programados desde Metricool, 1.000. No usar TRIAL_REEL en Metricool hasta entonces.
 
 
