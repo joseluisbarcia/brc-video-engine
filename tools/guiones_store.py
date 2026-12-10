@@ -43,7 +43,7 @@ for r in summ:
 - URL: {r.get('url')}
 - Estado de la descarga: {r.get('status')}{' · ' + r.get('error', '') if r.get('error') else ''}
 - Interacciones (Metricool, al elegirlo): {r.get('interactions')} = {r.get('likes')} me gusta + {r.get('comments')} comentarios{' · 🎣 más comentarios que me gusta (probable «comenta PALABRA»)' if r.get('cebo') else ''}
-- Origen: {'base histórica, puesto ' + str(r.get('rank_hist')) if r.get('mode') == 'hist' else 'altas de la semana'}{' · cuenta foco' if r.get('foco') else ''}
+- Origen: {'base histórica' + (', puesto ' + str(r['rank_hist']) if r.get('rank_hist') else '') if r.get('mode') == 'hist' else 'altas de la semana'}{' · cuenta foco' if r.get('foco') else ''}
 - Duración: {r.get('duration_s')} s · cortes: {r.get('cuts')} (cada {r.get('s_per_cut')} s) · tramos quietos: {r.get('still_count')} ({r.get('still_total_s')} s)
 - Voz: idioma {t.get('language')} · 1.ª palabra en {t.get('first_word_s')} s · {t.get('words_per_s_0_3')} palabras/s en 0–3 s · {t.get('words')} palabras
 - Texto en pantalla del frame 0 (OCR, puede tener errores): {ocr or '—'}
