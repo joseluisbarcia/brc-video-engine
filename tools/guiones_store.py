@@ -23,6 +23,9 @@ summ = json.load(open(os.path.join(src, "summary.json")))
 n = 0
 for r in summ:
     acc = r.get("account", "x").replace("/", "_")
+    ud = (r.get("meta") or {}).get("upload_date")
+    if not r.get("published") and ud:
+        r["published"] = f"{ud[:4]}-{ud[4:6]}-{ud[6:]}"
     d = os.path.join(base, acc, f"{r.get('published') or 'sin-fecha'}-{r['id']}")
     os.makedirs(d, exist_ok=True)
     sd = os.path.join(src, r["id"])
