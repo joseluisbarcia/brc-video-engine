@@ -1085,12 +1085,95 @@ EXTRA_CSS += f"""
 """
 
 
+def V_imgedit(G):
+    """editor de fotos con IA (ilustrativo, sin marcas): seleccionar un objeto y cambiar solo ese, borrar otro y fondo transparente.
+    vis: hook, sel_at, color_at, erase_at, bg_at (palabra o segundos), stamp (sello sobre el objeto cambiado)."""
+    v = G["vis"]; gid = G["id"]; B0 = G["beats"][0]
+    photo = (f'<div class="ie-ph" id="{gid}ph"><div class="ie-chk" id="{gid}chk"></div><div class="ie-wall" id="{gid}wall"></div>'
+             f'<div class="ie-tab" id="{gid}tab"></div><div class="ie-sign" id="{gid}sign"><b>CAFÉ</b><span>desde 1998</span></div>'
+             f'<div class="ie-plant" id="{gid}pl"><i></i><i></i><i></i><em></em></div>'
+             f'<div class="ie-mug" id="{gid}mug"><div class="ie-mb" id="{gid}mb"></div><div class="ie-mh" id="{gid}mh"></div><i></i><i></i></div>'
+             f'<div class="ie-selbox" id="{gid}sel"><span class="mono">TAZA</span></div><div class="ie-cur" id="{gid}cur"></div>'
+             f'<div class="ie-poof" id="{gid}poof"></div></div>')
+    tools = "".join(f'<span class="ie-tl" id="{gid}t{k}">{e(n)}</span>' for k, n in enumerate(["Seleccionar", "Cambiar", "Borrar", "Fondo"]))
+    out = (f'<div class="ie" id="{gid}w"><div class="ie-bar">{ic("spark", 40, ORANGE)}<b>Editor de imágenes</b><span class="mono">IA</span></div>'
+           f'{photo}<div class="ie-tools">{tools}</div></div>')
+    if v.get("hook"):
+        out += f'<div class="hookq ie-hook" id="{gid}hq" style="top:{v.get("hook_top", -160)}px">{em(v["hook"])}</div>'
+        j(f'tl.fromTo("#{gid}hq",{{scale:1}},{{scale:1.05,duration:.5,yoyo:true,repeat:3,ease:"sine.inOut",immediateRender:false}},0.15);')
+        to(f"#{gid}hq", gkt(G, v.get("hook_out", 2.4)), {"opacity": 0, "y": -40}, 0.3, "power2.in")
+    def tool(k, t_):
+        to(f"#{gid}t{k}", t_ - 0.05, {"backgroundColor": INK, "color": "#fff", "scale": 1.08}, 0.2, "back.out(3)")
+        to(f"#{gid}t{k}", t_ + 0.9, {"backgroundColor": "#F1F2F5", "color": INK, "scale": 1}, 0.3)
+        sfx("click", t_ - 0.05, 0.8)
+    ts = gkt(G, v.get("sel_at", 1.0))
+    fr(f"#{gid}cur", ts - 0.35, {"opacity": 0, "x": 160, "y": 140}, {"opacity": 1, "x": 0, "y": 0}, 0.35, "power3.out")
+    to(f"#{gid}cur", ts, {"scale": 0.8}, 0.08, "power1.in"); to(f"#{gid}cur", ts + 0.08, {"scale": 1}, 0.2, "back.out(3)")
+    fr(f"#{gid}sel", ts + 0.02, {"opacity": 0, "scale": 1.25}, {"opacity": 1, "scale": 1}, 0.3, "back.out(2)"); tool(0, ts)
+    j(f'tl.to("#{gid}w .ie-plant, #{gid}w .ie-sign, #{gid}w .ie-tab, #{gid}w .ie-wall",{{filter:"saturate(.35) brightness(.92)",duration:.25}},{ts + 0.05:.3f});')
+    tc = gkt(G, v.get("color_at", 2.0))
+    to(f"#{gid}mb", tc, {"backgroundColor": BLUE}, 0.35, "power2.out"); to(f"#{gid}mh", tc, {"borderColor": BLUE}, 0.35, "power2.out")
+    fr(f"#{gid}mug", tc, {"scale": 1}, {"scale": 1.12}, 0.18, "power2.out"); to(f"#{gid}mug", tc + 0.18, {"scale": 1}, 0.3, "back.out(3)")
+    tool(1, tc); sfx("pop", tc, 1.0)
+    if v.get("stamp"):
+        out += f'<div class="sticker big" id="{gid}stk" style="background:{GREEN};left:560px;top:160px;opacity:0">{e(v["stamp"])}</div>'
+        slam(f"#{gid}stk", tc + 0.15, -7)
+        to(f"#{gid}stk", gkt(G, v.get("erase_at", 4.0)) - 0.3, {"opacity": 0}, 0.2)
+    te = gkt(G, v.get("erase_at", 4.0))
+    to(f"#{gid}sel", te - 0.25, {"opacity": 0}, 0.15)
+    j(f'tl.to("#{gid}w .ie-plant, #{gid}w .ie-sign, #{gid}w .ie-tab, #{gid}w .ie-wall",{{filter:"saturate(1) brightness(1)",duration:.25}},{te - 0.25:.3f});')
+    to(f"#{gid}cur", te - 0.25, {"x": -420, "y": -40}, 0.3, "power3.inOut")
+    tool(2, te)
+    fr(f"#{gid}poof", te + 0.02, {"opacity": 0.9, "scale": 0.4}, {"opacity": 0, "scale": 1.8}, 0.5, "power2.out")
+    to(f"#{gid}pl", te, {"opacity": 0, "scale": 0.6, "filter": "blur(10px)"}, 0.35, "power2.in"); sfx("swoosh", te, 0.7)
+    if v.get("erase_stamp"):
+        out += f'<div class="sticker big" id="{gid}stk2" style="background:{RED};left:90px;top:170px;opacity:0">{e(v["erase_stamp"])}</div>'
+        slam(f"#{gid}stk2", te + 0.2, 6)
+        to(f"#{gid}stk2", gkt(G, v.get("bg_at", 6.0)) - 0.3, {"opacity": 0}, 0.2)
+    tb = gkt(G, v.get("bg_at", 6.0))
+    tool(3, tb); to(f"#{gid}cur", tb - 0.2, {"opacity": 0}, 0.2)
+    j(f'tl.to("#{gid}wall, #{gid}tab, #{gid}sign",{{opacity:0,duration:.45,stagger:.08,ease:"power2.in"}},{tb:.3f});')
+    fr(f"#{gid}chk", tb, {"opacity": 0}, {"opacity": 1}, 0.4, "power2.out"); sfx("swoosh", tb, 0.6)
+    fr(f"#{gid}mug", tb + 0.45, {"y": 0}, {"y": -90, "scale": 1.25}, 0.5, "back.out(1.6)")
+    if v.get("bg_stamp"):
+        out += f'<div class="sticker big" id="{gid}stk3" style="background:{BLUE};left:520px;top:620px;opacity:0">{e(v["bg_stamp"])}</div>'
+        slam(f"#{gid}stk3", tb + 0.55, -5)
+    return f'<div class="stage">{out}</div>'
+
+
+EXTRA_CSS += f"""
+.ie{{position:absolute;left:100px;top:10px;width:880px;border-radius:40px;background:#fff;border:2px solid {LINE};box-shadow:0 34px 80px rgba(20,30,80,.18);overflow:hidden}}
+.ie-bar{{display:flex;align-items:center;gap:16px;padding:24px 32px;border-bottom:2px solid #F1F2F5}} .ie-bar b{{font-size:38px;letter-spacing:-.02em}}
+.ie-bar .mono{{margin-left:auto;font-size:24px;background:{LAV};color:{BLUE};padding:8px 16px;border-radius:12px}}
+.ie-ph{{position:relative;margin:24px 32px 0;height:560px;border-radius:26px;overflow:hidden}}
+.ie-chk{{position:absolute;inset:0;opacity:0;background-color:#fff;background-image:linear-gradient(45deg,#D9DBE3 25%,transparent 25%,transparent 75%,#D9DBE3 75%),linear-gradient(45deg,#D9DBE3 25%,transparent 25%,transparent 75%,#D9DBE3 75%);background-size:56px 56px;background-position:0 0,28px 28px}}
+.ie-wall{{position:absolute;inset:0;background:linear-gradient(180deg,#F4D9B8,#E9C39A)}}
+.ie-tab{{position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(180deg,#9A6B47,#7B5236)}}
+.ie-sign{{position:absolute;left:56px;top:60px;width:250px;padding:26px 20px;border-radius:18px;background:#2B2D33;color:#F4E7D2;text-align:center;transform:rotate(-3deg)}}
+.ie-sign b{{display:block;font-size:56px;letter-spacing:.08em}} .ie-sign span{{font-size:24px;opacity:.75}}
+.ie-plant{{position:absolute;left:96px;bottom:150px;width:190px;height:250px}}
+.ie-plant em{{position:absolute;left:45px;bottom:0;width:100px;height:96px;background:#C8643C;border-radius:8px 8px 28px 28px}}
+.ie-plant i{{position:absolute;bottom:80px;width:70px;height:150px;border-radius:50%;background:#3E8E5A}}
+.ie-plant i:nth-child(1){{left:20px;transform:rotate(-28deg)}} .ie-plant i:nth-child(2){{left:60px;height:180px;background:#4FA36B}} .ie-plant i:nth-child(3){{left:100px;transform:rotate(28deg)}}
+.ie-mug{{position:absolute;left:470px;bottom:140px;width:230px;height:230px}}
+.ie-mb{{position:absolute;left:0;bottom:0;width:170px;height:190px;border-radius:14px 14px 40px 40px;background:{RED}}}
+.ie-mh{{position:absolute;left:146px;bottom:50px;width:80px;height:96px;border:24px solid {RED};border-radius:50%;box-sizing:border-box}}
+.ie-mug i{{position:absolute;bottom:200px;width:16px;height:70px;border-radius:8px;background:rgba(255,255,255,.75)}} .ie-mug i:nth-child(3){{left:50px}} .ie-mug i:nth-child(4){{left:100px;height:50px}}
+.ie-selbox{{position:absolute;left:440px;top:150px;width:300px;height:290px;border:5px dashed {BLUE};border-radius:22px;background:rgba(47,91,234,.08);opacity:0}}
+.ie-selbox span{{position:absolute;left:-5px;top:-48px;background:{BLUE};color:#fff;font-size:24px;padding:6px 14px;border-radius:10px}}
+.ie-cur{{position:absolute;left:640px;top:330px;width:64px;height:64px;border-radius:50%;background:rgba(18,18,20,.18);border:5px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;z-index:5}}
+.ie-poof{{position:absolute;left:120px;top:200px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.6) 45%,transparent 70%);opacity:0}}
+.ie-tools{{display:flex;gap:14px;padding:22px 32px 28px}} .ie-tl{{flex:1;text-align:center;font-size:28px;font-weight:700;padding:16px 0;border-radius:18px;background:#F1F2F5;color:{INK}}}
+.ie-hook{{font-size:96px;line-height:1.02;padding:30px 34px}} .ie-hook em{{font-size:104px}}
+"""
+
+
 NEON = cfg.get("theme") == "neon"   # tema oscuro con brillos (anuncio 2 de María, 4-dic); sin "theme" no cambia nada
 exec(open(os.path.join(ROOT, "neon_cards.py"), encoding="utf-8").read())
 BUILD = {"vs": V_vs, "search": V_search, "grid9": V_grid9, "weberr": V_weberr, "reviews": V_reviews, "tokens": V_tokens, "meter": V_meter, "exam": V_exam, "wall": V_wall, "calendar": V_calendar, "window": V_window, "intern": V_intern, "bignum": V_bignum,
          "checklist": V_checklist, "compare": V_compare, "punch": V_punch, "cta": V_cta,
          "gbp": V_gbp, "rev1": V_rev1, "ai4": V_ai4, "calls": V_calls, "phone": V_phone, "endcard": V_endcard, "ring": V_ring, "gauge": V_gauge, "big": V_big,
-         "rank": V_rank, "audit": V_audit, "growth": V_growth, "notif": V_notif, "searchtype": V_searchtype}
+         "rank": V_rank, "audit": V_audit, "growth": V_growth, "notif": V_notif, "searchtype": V_searchtype, "imgedit": V_imgedit}
 
 group_html = []
 for gi, G in enumerate(groups):

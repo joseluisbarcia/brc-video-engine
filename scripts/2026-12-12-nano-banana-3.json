@@ -1,0 +1,161 @@
+{
+ "type": "explainer",
+ "format": "noticia",
+ "label": "NOTICIA IA · 8 DIC",
+ "chapters": [
+  "QUÉ HACE",
+  "GRATIS",
+  "PRUÉBALO"
+ ],
+ "keyword": "—",
+ "domain": "brcstudio.es",
+ "voice": "hyKxCTlAqtnW188CgltM",
+ "voice_settings": {
+  "stability": 0.5,
+  "style": 0.25,
+  "speed": 1.0
+ },
+ "rev": 1,
+ "topic_id": "T1212-21",
+ "hook_formula": "Noticia + «ya es gratis» + sello NUEVO con golpe grave en el fotograma 0",
+ "pcd": "P2 C2 D1",
+ "note": "Noticia N1209 (Nano Banana 3, 8-dic-2026) reconfirmada el 10-dic en blog.google y TechRadar. El 8K solo lo cuenta un medio (9to5Google) y no sale en el blog oficial: no se usa. El editor de la tarjeta es ilustrativo, sin marcas.",
+ "sources": [
+  "blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/ (8-dic-2026): todos los usuarios de Gemini de 18 años o más, límites según suscripción, hasta 4 imágenes por petición (10 en Google AI Pro y Ultra), editar objetos sueltos (cambiar, reestilar, redimensionar, borrar), fondos transparentes, marca SynthID",
+  "techradar.com (8-dic-2026): despliegue global desde el 8-dic para todos los usuarios de Gemini mayores de 18; gratis hasta 4 imágenes a la vez; seleccionar un objeto y cambiar solo esa parte; quitar objetos; fondos transparentes",
+  "9to5google.com/2026/12/08/nano-banana-3-launch/: fondos transparentes, herramientas Restyle, Select, Resize y Erase en la app de Gemini"
+ ],
+ "beats": [
+  {
+   "text": "Google acaba de sacar Nano Banana 3: editar fotos con IA, *gratis*.",
+   "ch": -1,
+   "vis": {
+    "kind": "imgedit",
+    "hook": "Edita tus fotos *gratis* con IA",
+    "hook_top": 330,
+    "hook_out": "editar",
+    "sel_at": "tocas",
+    "color_at": "solo",
+    "erase_at": "borras",
+    "bg_at": "transparente",
+    "stamp": "SOLO ESO",
+    "erase_stamp": "FUERA",
+    "bg_stamp": "SIN FONDO",
+    "fx": [
+     {
+      "t": "NUEVO",
+      "at": 0.12,
+      "x": 640,
+      "y": -40,
+      "col": "red",
+      "rot": -8
+     }
+    ]
+   }
+  },
+  {
+   "text": "Tocas un objeto de la foto… y cambia *solo* ese.",
+   "ch": 0
+  },
+  {
+   "text": "¿Y lo que sobra? Lo *borras*.",
+   "ch": 0
+  },
+  {
+   "text": "Y fondo *transparente*, para tu logo o tu carta.",
+   "ch": 0
+  },
+  {
+   "text": "¿Gratis *de verdad*?",
+   "ch": -1,
+   "nocap": true,
+   "vis": {
+    "kind": "big",
+    "bg": "ink",
+    "lines": [
+     "¿Gratis",
+     "*de verdad?*"
+    ]
+   }
+  },
+  {
+   "text": "Sí: *cuatro* imágenes a la vez, para mayores de dieciocho y con límites.",
+   "ch": 1,
+   "vis": {
+    "kind": "bignum",
+    "n": "4",
+    "at": "cuatro",
+    "icons": [
+     "spark",
+     "spark",
+     "spark",
+     "spark"
+    ],
+    "tiles_at": "imágenes",
+    "fx": [
+     {
+      "t": "Mayores de 18",
+      "chip": true,
+      "x": 110,
+      "y": 830,
+      "at": "mayores",
+      "col": "blue"
+     },
+     {
+      "t": "Con límites",
+      "chip": true,
+      "x": 600,
+      "y": 830,
+      "at": "límites",
+      "col": "orange"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Pruébalo: abre *Gemini*, sube tu foto y pide el cambio.",
+   "ch": 2,
+   "vis": {
+    "kind": "checklist",
+    "head": "PRUÉBALO HOY",
+    "title": "3 pasos",
+    "items": [
+     [
+      "spark",
+      "Abre la app de Gemini",
+      "gemini"
+     ],
+     [
+      "doc",
+      "Sube la foto de tu producto",
+      "sube"
+     ],
+     [
+      "chat",
+      "Pide el cambio en una frase",
+      "pide"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Sígueme para no perderte la *próxima*.",
+   "ch": -1,
+   "gap": 0.25,
+   "vis": {
+    "kind": "endcard",
+    "kicker": "FUENTE · BLOG.GOOGLE · 8-DIC-2026",
+    "title": "Sígueme para la *próxima*",
+    "items": [
+     "Gratis",
+     "+18",
+     "4 a la vez"
+    ],
+    "button": "Seguir",
+    "arrow": "up",
+    "at": "sígueme",
+    "note": "Confirmado también en TechRadar"
+   }
+  }
+ ]
+}
