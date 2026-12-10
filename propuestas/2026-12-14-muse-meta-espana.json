@@ -1,0 +1,153 @@
+{
+ "type": "ugc",
+ "rev": "muse-1",
+ "topic_id": "T1214-21",
+ "keyword": "MUSE",
+ "format": "plantilla-21nov · question + chat + tier (versión corta 20-30 s, 7-dic)",
+ "serie": "Noticia de IA de la semana del 14-dic: Meta trae Muse, su agente de IA gratis, a la UE (7-dic-2026)",
+ "noticia": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+ "ref": "miguebaenaia/DTS1SKYAcpM",
+ "ref_interacciones": 40150,
+ "ref_estructura": "noticia + marca + gratis (gancho) → qué es / qué lo hace distinto → ejemplo de uso → lo que más importa → dónde se usa → cierre «gratis» + «comenta PALABRA y te mando…». Solo estructura y tipo de gancho; ninguna frase copiada.",
+ "hook_formula": "Noticia + marca grande + «gratis» (gancho de noticia de la biblioteca), con sello NUEVO y golpe grave en el fotograma 0",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: un agente de IA gratis que hace gestiones por ti; C: qué hace de verdad y si es seguro; D: no contesta como un chat, actúa (y el malo teme por su banco)"
+ },
+ "sources": [
+  "about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/ (7-dic-2026): disponible desde hoy en la UE para mayores de 18; app iOS y Android, muse.ai y directamente en WhatsApp; «free to use for most of what people need, with subscription plans»; ejemplos: enviar un email, reservar viajes, reclamar un reembolso, vender un coche, reducir una factura; conectar email, calendario e Instagram; «asks for your go-ahead before important actions, like sending an email or making a purchase»; «can't see your passwords or card details»",
+  "9to5mac.com/2026/12/07/metas-muse-ai-agent-expands-to-the-eu-following-us-charm-hardware-release/ (7-dic-2026): llega a la UE, gratis con suscripciones opcionales, 18+, app, web y WhatsApp",
+  "xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes (8-dic-2026): accesible desde España, requiere cuenta de Meta, no hace falta pagar para empezar, las compras necesitan autorización",
+  "Conversación del chat de la tarjeta: ilustrativa (ejemplo de reclamar un reembolso del anuncio oficial)"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Meta acaba de traer a España un agente de IA gratis.",
+   "hero": "gratis.",
+   "top": "question",
+   "stamp": "NUEVO",
+   "stamp_top": 95,
+   "data": {
+    "text": "NUEVO EN ESPAÑA",
+    "sub": "Muse · el agente de IA de Meta"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Se llama Muse. No solo contesta: hace cosas.",
+   "tts": "Se llama Mius. No solo contesta: hace cosas.",
+   "hero": "hace",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Le pides reclamar un reembolso… y lo gestiona él.",
+   "hero": "reembolso…",
+   "top": "chat",
+   "data": {
+    "msgs": [
+     "Reclama el reembolso de mi pedido",
+     "Tengo el correo listo. ¿Lo envío?",
+     "Sí, envíalo",
+     "Enviado ✓"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Y me vacía el banco, o qué?",
+   "hero": "banco,",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Tranquilo: antes de enviar o comprar, te pide permiso. Y no ve tus contraseñas.",
+   "hero": "permiso.",
+   "top": "tier",
+   "data": {
+    "cat": "¿Es seguro?",
+    "items": [
+     [
+      "Enviar o comprar",
+      "te pide permiso",
+      "✋"
+     ],
+     [
+      "Contraseñas",
+      "no las ve",
+      "🔒"
+     ],
+     [
+      "Tu tarjeta",
+      "no la ve",
+      "💳"
+     ]
+    ],
+    "colors": [
+     "#2fb36d",
+     "#2fb36d",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "¿Dónde está? En su app, en la web o dentro de WhatsApp.",
+   "hero": "WhatsApp.",
+   "top": "tier",
+   "data": {
+    "cat": "Dónde lo usas",
+    "items": [
+     [
+      "App",
+      "iPhone y Android",
+      "📱"
+     ],
+     [
+      "Web",
+      "muse.ai",
+      "🌐"
+     ],
+     [
+      "WhatsApp",
+      "en el chat",
+      "💬"
+     ]
+    ],
+    "colors": [
+     "#9aa0ff",
+     "#9aa0ff",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Gratis para casi todo, solo para mayores de edad. Sígueme.",
+   "hero": "Sígueme",
+   "top": "question",
+   "data": {
+    "text": "GRATIS · +18",
+    "sub": "Muse de Meta · en la UE desde el 7-dic"
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta MUSE y te mando la guía para empezar. Venga, humano.",
+   "tts": "Comenta MIUS y te mando la guía para empezar. Venga, humano.",
+   "hero": "MUSE",
+   "top": "cta"
+  }
+ ]
+}
