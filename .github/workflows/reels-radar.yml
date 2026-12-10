@@ -39,9 +39,26 @@ jobs:
           echo "queue=$q" >> "$GITHUB_OUTPUT"
           echo "name=radar-$(basename "$q" .json)" >> "$GITHUB_OUTPUT"
           python3 tools/reel_teardown.py "$q" radar/out | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Biblioteca de guiones (repo privado)
+        # Colas guiones-*.json (Jose, 10-dic-2026): todos los reels nuevos de la competencia.
+        # Las transcripciones son textos de terceros: van SOLO al repo privado brc-radar, nunca al log
+        # ni a este repo público.
+        if: contains(steps.run.outputs.queue, 'guiones-')
+        env:
+          RADAR_TOKEN: ${{ secrets.RADAR_TOKEN }}
+        run: |
+          if [ -z "$RADAR_TOKEN" ]; then echo "::error::Falta el secreto RADAR_TOKEN (acceso al repo privado joseluisbarcia/brc-radar)"; exit 1; fi
+          git clone -q --depth 1 "https://x-access-token:${RADAR_TOKEN}@github.com/joseluisbarcia/brc-radar.git" /tmp/brc-radar
+          python3 tools/guiones_store.py radar/out /tmp/brc-radar
+          cd /tmp/brc-radar
+          git config user.name "brc-radar-bot"; git config user.email "radar@brcstudio.es"
+          git add -A && git commit -q -m "Guiones $(basename '${{ steps.run.outputs.queue }}' .json)" || { echo "Nada nuevo"; exit 0; }
+          for i in 1 2 3; do git pull -q --rebase origin HEAD && git push -q origin HEAD && break; sleep 5; done
+          echo "GUIONES_OK $(python3 -c "import json;s=json.load(open('$GITHUB_WORKSPACE/radar/out/summary.json'));print(sum(x.get('status')=='ok' for x in s),'/',len(s))")"
       - name: Volcar para Claude
         # La sesión de Claude no llega al almacén de artifacts (dominio bloqueado por su proxy),
         # pero sí al log: se vuelcan los ficheros pequeños en base64 entre marcas.
+        if: ${{ !contains(steps.run.outputs.queue, 'guiones-') }}
         run: |
           cd radar/out
           for f in summary.json */metrics.json */transcript.json */frame0.jpg */hook3s.jpg */sheet_*.jpg; do
@@ -49,6 +66,7 @@ jobs:
             echo "BEGIN_FILE $f"; base64 -w 76 "$f"; echo "END_FILE $f"
           done
       - uses: actions/upload-artifact@v4
+        if: ${{ !contains(steps.run.outputs.queue, 'guiones-') }}
         with:
           name: ${{ steps.run.outputs.name }}
           path: radar/out
