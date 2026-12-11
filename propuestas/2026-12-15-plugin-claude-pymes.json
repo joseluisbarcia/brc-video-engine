@@ -1,0 +1,117 @@
+{
+ "type": "ugc",
+ "rev": "plugin-1",
+ "topic_id": "T1215-21",
+ "keyword": "PLUGIN",
+ "format": "plantilla-21nov · question + keep + tier 1-2-3 + tier + promptcard (versión corta 20-30 s, 7-dic)",
+ "serie": "Skills de Claude: el plugin oficial «Claude for Small Business» que ya trae el plan Pro",
+ "radar": "R1211-1",
+ "ref": "sin referencia de la biblioteca (brc-radar no estaba disponible en la sesión): idea R1211-1 de radar/hallazgos.md, sustituye al guion LOGO a petición de Jose (11-dic)",
+ "hook_formula": "Contrario + número: «ya lo pagas y no lo usas» con cifra oficial (15) en texto grande y sello con golpe grave en el fotograma 0",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: 15 tareas de negocio hechas por Claude; C: qué es y dónde está; D: ya lo pagas y no lo sabes (el malo lo desprecia)"
+ },
+ "sources": [
+  "https://www.anthropic.com/news/claude-for-small-business — 13-may-2026: «15 ready-to-run agentic workflows» y 15 skills; ejemplos: invoice chaser, month-end prepper, contract reviewer, lead triager…; conectores QuickBooks, PayPal, HubSpot, Canva, Docusign, Google Workspace, Microsoft 365",
+  "https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin — Customize → Plugins → Discover → Small Business → Add; requiere «a Pro, Max, Ultra, Team, or Enterprise plan»; en la web o en la app de escritorio",
+  "Sin comprobar y por eso NO se dice: que funcione con programas de contabilidad españoles ni que reclame facturas sin conectar QuickBooks/PayPal/Stripe/Xero"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Pagas Claude? Tienes 15 tareas de negocio sin estrenar.",
+   "tts": "¿Pagas Claude? Tienes quince tareas de negocio sin estrenar.",
+   "hero": "15",
+   "top": "question",
+   "stamp": "OFICIAL",
+   "stamp_top": 95,
+   "data": {
+    "text": "CLAUDE PARA PYMES",
+    "sub": "plugin oficial · 15 tareas"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Anthropic sacó un plugin para pequeños negocios.",
+   "tts": "Ánthropic sacó un plugin para pequeños negocios.",
+   "hero": "negocios.",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "Otro cacharro de IA. Paso.",
+   "hero": "cacharro",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Revisa contratos, persigue facturas y te prepara el cierre de mes.",
+   "hero": "mes.",
+   "top": "tier",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300,
+   "data": {
+    "cat": "3 que te ahorran horas",
+    "labels": [["1", "#9aa0ff"], ["2", "#9aa0ff"], ["3", "#2fb36d"]],
+    "items": [
+     ["Contratos", "subes el PDF", "📄"],
+     ["Facturas", "las que te deben", "💶"],
+     ["Cierre", "resumen del mes", "📊"]
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "¿Y cuánto me cuesta eso?",
+   "hero": "cuesta",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Va incluido desde el plan Pro. En el gratis, no.",
+   "hero": "Pro.",
+   "top": "tier",
+   "data": {
+    "cat": "La letra pequeña",
+    "items": [
+     ["Plan Pro", "incluido", "✅"],
+     ["Plan gratis", "no", "❌"],
+     ["Facturas", "conecta tu contabilidad", "🔌"]
+    ],
+    "colors": ["#2fb36d", "#e5484d", "#9aa0ff"]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Haz captura: Customize, Plugins, Small Business, Add.",
+   "tts": "Haz captura: cástomais, plaguins, smol bísnes, ad.",
+   "hero": "captura:",
+   "top": "promptcard",
+   "data": {
+    "title": "DÓNDE ESTÁ",
+    "rows": [
+     "Customize → Plugins",
+     "Discover → Small Business",
+     "→ Add"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta PLUGIN y te mando los pasos. Venga, humano.",
+   "tts": "Comenta PLAGUIN y te mando los pasos. Venga, humano.",
+   "hero": "PLUGIN",
+   "top": "cta"
+  }
+ ]
+}
