@@ -1,0 +1,99 @@
+{
+ "type": "ugc",
+ "rev": "manual-1",
+ "keyword": "MANUAL",
+ "format": "plantilla-21nov · tier + promptcard (versión corta 20-30 s, como prompt-descripcion-ficha)",
+ "serie": "Recursos gratis. Tema [T1213-21] ✅ de Jose: «Dale el manual a la IA» (sin archivo en propuestas/: guion escrito por la tarea de vídeos el 11-dic)",
+ "hook_formula": "Pregunta de dolor cotidiano + solución en la misma frase + sello con golpe en el fotograma 0",
+ "pcd": {
+  "P": 2,
+  "C": 2,
+  "D": 1,
+  "nota": "P: saber qué revisar antes de llamar al técnico, gratis; C: cuál es la buena y qué pone el prompt; D: el enemigo es preguntar a la IA a pelo o buscar en Google sin tu modelo"
+ },
+ "sources": [
+  "help.openai.com/articles/8555545 (Uploading files to ChatGPT): subida de documentos en Free y de pago; «Free users are limited to 3 file uploads per day» (comprobado 11-dic-2026)",
+  "support.google.com/gemini/answer/14903178 (Upload & analyze files in Gemini Apps): hasta 10 archivos por pregunta, 100 MB; límites más altos con un plan de pago. Subida gratis de documentos desde feb-2025 (9to5Google, 25-feb-2025)",
+  "support.claude.com/en/articles/8241126 (Upload files to Claude): 500 MB por archivo, hasta 20 archivos por chat, PDF de hasta 1.000 páginas; sin restricción por plan en la página (comprobado 11-dic-2026)",
+  "Gancho del Jeep de 1994 (The Drive): la historia va de conectar el coche a ChatGPT/Claude, no de subir un manual; no se usa",
+  "Orden de peor a mejor y las reglas del prompt (citar la página, avisar si no está, técnico si es gas o electricidad): opinión de BRC"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Se te ha roto la caldera? Dale el manual a la IA.",
+   "hero": "manual",
+   "top": "tier",
+   "stamp": "AVERÍA",
+   "stamp_top": 95,
+   "data": {
+    "cat": "Cuando algo se estropea",
+    "items": []
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Primero, de peor a mejor.",
+   "hero": "mejor.",
+   "top": "keep",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300
+  },
+  {
+   "who": "bueno",
+   "text": "Buscarlo en Google: genérico. Preguntar a la IA a pelo: se lo inventa. Subirle el manual: esa.",
+   "hero": "manual:",
+   "top": "tier",
+   "data": {
+    "cat": "Cuando algo se estropea",
+    "items": [
+     ["Buscar en Google", "genérico", "G"],
+     ["La IA a pelo", "se lo inventa", "?"],
+     ["Subirle el manual", "tu modelo", "✓"]
+    ],
+    "colors": ["#E5484D", "#E8B23A", "#2fb36d"]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "bottom",
+   "text": "¿Y el manual? ¿Lo saco del cajón?",
+   "hero": "cajón?",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Del cajón o de la web del fabricante. Haz captura del prompt.",
+   "hero": "captura",
+   "top": "promptcard",
+   "data": {
+    "title": "PROMPT · DALE EL MANUAL A LA IA",
+    "rows": [
+     "Te paso el manual de mi [caldera, TPV, cafetera].",
+     "Modelo: [el de la etiqueta]. Falla: [qué hace].",
+     "Dime qué revisar primero, paso a paso.",
+     "En cada paso, cita la página del manual.",
+     "Si no está en el manual, dímelo.",
+     "Si es gas, electricidad o abrirlo: técnico."
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Gratis en ChatGPT, Gemini o Claude. Sígueme para más.",
+   "hero": "Sígueme",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta MANUAL y te mando el prompt. Venga, humano.",
+   "hero": "MANUAL",
+   "top": "cta"
+  }
+ ]
+}
