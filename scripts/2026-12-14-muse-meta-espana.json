@@ -35,7 +35,7 @@
    "stamp": "NUEVO",
    "stamp_top": 95,
    "data": {
-    "text": "NUEVO EN ESPAÑA",
+    "text": "EN ESPAÑA",
     "sub": "Muse · el agente de IA de Meta"
    }
   },
@@ -97,6 +97,20 @@
      "#2fb36d",
      "#2fb36d",
      "#2fb36d"
+    ],
+    "labels": [
+     [
+      "1",
+      "#2fb36d"
+     ],
+     [
+      "2",
+      "#2fb36d"
+     ],
+     [
+      "3",
+      "#2fb36d"
+     ]
     ]
    }
   },
@@ -128,6 +142,20 @@
      "#9aa0ff",
      "#9aa0ff",
      "#2fb36d"
+    ],
+    "labels": [
+     [
+      "1",
+      "#9aa0ff"
+     ],
+     [
+      "2",
+      "#9aa0ff"
+     ],
+     [
+      "3",
+      "#2fb36d"
+     ]
     ]
    }
   },
