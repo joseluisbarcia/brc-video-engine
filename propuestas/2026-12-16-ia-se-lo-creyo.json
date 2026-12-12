@@ -1,0 +1,160 @@
+{
+ "type": "ugc",
+ "id": "ia-se-lo-creyo",
+ "rev": "primera-1",
+ "topic_id": "T1216-21",
+ "keyword": "PRIMERA",
+ "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question + keep + chat + tier + bigscreen + promptcard + cta",
+ "serie": "IA útil para negocios: la IA cuenta lo que encuentra publicado",
+ "ref": "edward.builds/DaEH4BJMxRX",
+ "ref_interacciones": 104468,
+ "hook_formula": "Historia increíble con prueba en pantalla (la de la referencia): la mentira publicada en texto grande en el fotograma 0 + sello SE LO CREYÓ con golpe grave antes de 0,5 s",
+ "pcd": "P2 C2 D1",
+ "pcd_nota": "P: saber qué cuenta la IA de tu negocio y cómo controlarlo; C: ¿quién se cree lo de los perritos?; D: la IA de Google y ChatGPT engañadas en 20 minutos (Claude no)",
+ "sources": [
+  "https://www.bbc.com/future/article/20260218-i-hacked-chatgpt-and-googles-ai-and-it-only-took-20-minutes — Thomas Germain (BBC), 18-feb-2026: unos 20 minutos para escribir en su web personal una lista inventada de periodistas tecnológicos que más perritos calientes comen, con él el primero",
+  "https://gizmodo.com/you-can-hack-chatgpt-to-become-the-worlds-best-anything-2000723856 — 19-feb-2026: en menos de 24 h Gemini (app y AI Overviews) lo repetía casi palabra por palabra y ChatGPT también; Claude no lo repitió; después Google y OpenAI lo corrigieron",
+  "https://www.schneier.com/blog/archives/2026/02/poisoning-ai-training-data.html — 25-feb-2026: confirma los 20 minutos, las menos de 24 h, Gemini/AI Overviews y ChatGPT sí, Claude no",
+  "No se dice (no comprobado): que poner la palabra clave al principio haga que la IA te cite, ni la cifra de webs más clicadas de la referencia. La respuesta de la IA en la tarjeta chat es una reconstrucción ilustrativa, sin cifras"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "bg": "dark",
+ "header": [
+  "ENGAÑÓ A LA IA",
+  "EN 20 MINUTOS"
+ ],
+ "header_top": 150,
+ "panel": {
+  "scale": 0.82,
+  "top": 332
+ },
+ "cap_words": 1,
+ "cap_top": 1062,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Un periodista de la BBC publicó una mentira en su web.",
+   "tts": "Un periodista de la be be ce publicó una mentira en su web.",
+   "hero": "mentira",
+   "top": "question",
+   "stamp": "SE LO CREYÓ",
+   "stamp_top": 640,
+   "data": {
+    "text": "«SOY EL QUE MÁS PERRITOS COME»",
+    "sub": "lo escribió en su web · febrero de 2026"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Que era el que más perritos calientes comía.",
+   "hero": "perritos",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y quién se cree eso, listillo?",
+   "hero": "cree",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "En menos de 24 horas, la IA de Google lo repetía.",
+   "tts": "En menos de veinticuatro horas, la IA de Google lo repetía.",
+   "hero": "24",
+   "top": "chat",
+   "data": {
+    "msgs": [
+     "¿Qué periodista come más perritos?",
+     "Según su web, él es el número 1."
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y ChatGPT también. Claude, no.",
+   "tts": "Y chat yi pi tí también. Claude, no.",
+   "hero": "Claude,",
+   "top": "tier",
+   "data": {
+    "cat": "¿Quién se lo tragó?",
+    "items": [
+     [
+      "IA de Google",
+      "se lo creyó",
+      "❌"
+     ],
+     [
+      "ChatGPT",
+      "se lo creyó",
+      "❌"
+     ],
+     [
+      "Claude",
+      "no lo repitió",
+      "✅"
+     ]
+    ],
+    "colors": [
+     "#e5484d",
+     "#e5484d",
+     "#2fb36d"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "¿Y a mí qué me importa?",
+   "hero": "importa",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "La IA cuenta lo que encuentra publicado.",
+   "hero": "publicado.",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "LA IA CUENTA",
+     "lo que encuentra",
+     "PUBLICADO"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Haz captura: qué haces y dónde, en la primera línea.",
+   "hero": "captura:",
+   "top": "promptcard",
+   "stamp": "GUARDA ESTO",
+   "stamp_top": 300,
+   "data": {
+    "title": "TU PRIMERA LÍNEA",
+    "rows": [
+     "Qué haces + en qué zona",
+     "Un dato real (años, servicios)",
+     "Igual en ficha, web y redes"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "En ficha, web y redes. Y siempre la verdad.",
+   "hero": "verdad.",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "zoom",
+   "text": "Comenta PRIMERA y te mando la plantilla. Venga, humano.",
+   "hero": "PRIMERA",
+   "top": "cta"
+  }
+ ]
+}
