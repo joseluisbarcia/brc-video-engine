@@ -696,7 +696,7 @@ def top_scene(i, L):
         nr = len(d.get("rows", []))
         for k in range(nr):
             j(f'tl.fromTo("#{sid}r{k}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.18,ease:"power3.out"}},{st + 0.1 + k * 0.22:.3f});')
-        sh = L["wt"][[w.strip("¿?¡!.,").lower() for w in L["text"].split()].index("captura")] if "captura" in L["text"].lower() else st + 1.5
+        sh = L["wt"][[w.strip("¿?¡!.,:;").lower() for w in L["text"].split()].index("captura")] if "captura" in L["text"].lower() else st + 1.5
         j(f'tl.fromTo("#{sid}shot",{{scale:0,rotation:-12}},{{scale:1,rotation:-4,duration:0.35,ease:"back.out(3)"}},{sh - 0.15:.3f});')
         j(f'tl.fromTo("#{sid}fl",{{opacity:0}},{{opacity:0.9,duration:0.05,yoyo:true,repeat:1}},{sh + 0.25:.3f});')
         j(f'tl.to("#{sid}shot",{{scale:1.08,duration:0.25,yoyo:true,repeat:{max(1, int((en - sh) / 0.5))},ease:"sine.inOut"}},{sh + 0.3:.3f});')

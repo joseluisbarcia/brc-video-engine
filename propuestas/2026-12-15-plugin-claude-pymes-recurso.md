@@ -3,9 +3,9 @@
 PALABRA CLAVE: PLUGIN
 
 ## Qué es
-«Claude for Small Business»: plugin oficial de Anthropic (13-may-2026) con 15 flujos de trabajo listos y 15 skills para finanzas, operaciones, ventas, marketing, RR. HH. y atención al cliente.
+«Claude for Small Business»: plugin oficial de Anthropic (13-may-2026) que salió con 15 flujos de trabajo listos y desde el 15-sep-2026 ya trae 43 para finanzas, operaciones, ventas, marketing, RR. HH. y atención al cliente.
 
-## Qué necesitas (comprobado el 11-dic-2026)
+## Qué necesitas (comprobado el 13-dic-2026)
 - Plan Pro, Max, Ultra, Team o Enterprise de Claude. En el plan gratis no aparece.
 - Claude en la web o la app de escritorio.
 - Algunas tareas necesitan conectar tus herramientas (QuickBooks, PayPal, HubSpot, Canva, Docusign, Google Workspace, Microsoft 365).
@@ -24,4 +24,4 @@ PALABRA CLAVE: PLUGIN
 - Revisa siempre lo que prepara antes de enviarlo: los correos quedan como borrador hasta que tú lo apruebas.
 - No es asesoría legal ni fiscal.
 
-Fuentes: anthropic.com/news/claude-for-small-business · academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin
+Fuentes: anthropic.com/news/claude-for-small-business · academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin  · claude.com/plugins/small-business

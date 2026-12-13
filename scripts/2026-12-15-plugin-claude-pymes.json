@@ -7,15 +7,16 @@
  "serie": "Skills de Claude: el plugin oficial «Claude for Small Business» que ya trae el plan Pro",
  "radar": "R1211-1",
  "ref": "sin referencia de la biblioteca (brc-radar no estaba disponible en la sesión): idea R1211-1 de radar/hallazgos.md, sustituye al guion LOGO a petición de Jose (11-dic)",
- "hook_formula": "Contrario + número: «ya lo pagas y no lo usas» con cifra oficial (15) en texto grande y sello con golpe grave en el fotograma 0",
+ "hook_formula": "Contrario + número: «ya lo pagas y no lo usas» con cifra oficial (43) en texto grande y sello con golpe grave en el fotograma 0",
  "pcd": {
   "P": 2,
   "C": 2,
   "D": 1,
-  "nota": "P: 15 tareas de negocio hechas por Claude; C: qué es y dónde está; D: ya lo pagas y no lo sabes (el malo lo desprecia)"
+  "nota": "P: 43 tareas de negocio hechas por Claude; C: qué es y dónde está; D: ya lo pagas y no lo sabes (el malo lo desprecia)"
  },
  "sources": [
   "https://www.anthropic.com/news/claude-for-small-business — 13-may-2026: «15 ready-to-run agentic workflows» y 15 skills; ejemplos: invoice chaser, month-end prepper, contract reviewer, lead triager…; conectores QuickBooks, PayPal, HubSpot, Canva, Docusign, Google Workspace, Microsoft 365",
+  "https://claude.com/plugins/small-business + https://claude.com/changelog/claude-for-small-business-27-integrations — 15-sep-2026: el plugin pasa a 43 workflows; «available on every paid Claude plan» (recomprobado 13-dic-2026: la cifra 15 de mayo ya no vale, se cambia a 43)",
   "https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin — Customize → Plugins → Discover → Small Business → Add; requiere «a Pro, Max, Ultra, Team, or Enterprise plan»; en la web o en la app de escritorio",
   "Sin comprobar y por eso NO se dice: que funcione con programas de contabilidad españoles ni que reclame facturas sin conectar QuickBooks/PayPal/Stripe/Xero"
  ],
@@ -26,15 +27,15 @@
  "lines": [
   {
    "who": "bueno",
-   "text": "¿Pagas Claude? Tienes 15 tareas de negocio sin estrenar.",
-   "tts": "¿Pagas Claude? Tienes quince tareas de negocio sin estrenar.",
-   "hero": "15",
+   "text": "¿Pagas Claude? Tienes 43 tareas de negocio sin estrenar.",
+   "tts": "¿Pagas Claude? Tienes cuarenta y tres tareas de negocio sin estrenar.",
+   "hero": "43",
    "top": "question",
    "stamp": "OFICIAL",
    "stamp_top": 95,
    "data": {
     "text": "CLAUDE PARA PYMES",
-    "sub": "plugin oficial · 15 tareas"
+    "sub": "plugin oficial · 43 tareas"
    }
   },
   {
@@ -60,11 +61,36 @@
    "stamp_top": 300,
    "data": {
     "cat": "3 que te ahorran horas",
-    "labels": [["1", "#9aa0ff"], ["2", "#9aa0ff"], ["3", "#2fb36d"]],
+    "labels": [
+     [
+      "1",
+      "#9aa0ff"
+     ],
+     [
+      "2",
+      "#9aa0ff"
+     ],
+     [
+      "3",
+      "#2fb36d"
+     ]
+    ],
     "items": [
-     ["Contratos", "subes el PDF", "📄"],
-     ["Facturas", "las que te deben", "💶"],
-     ["Cierre", "resumen del mes", "📊"]
+     [
+      "Contratos",
+      "en PDF",
+      "📄"
+     ],
+     [
+      "Facturas",
+      "pendientes",
+      "💶"
+     ],
+     [
+      "Cierre",
+      "del mes",
+      "📊"
+     ]
     ]
    }
   },
@@ -83,11 +109,41 @@
    "data": {
     "cat": "La letra pequeña",
     "items": [
-     ["Plan Pro", "incluido", "✅"],
-     ["Plan gratis", "no", "❌"],
-     ["Facturas", "conecta tu contabilidad", "🔌"]
+     [
+      "Pro",
+      "incluido",
+      "✅"
+     ],
+     [
+      "Gratis",
+      "no",
+      "❌"
+     ],
+     [
+      "Facturas",
+      "conectar",
+      "🔌"
+     ]
     ],
-    "colors": ["#2fb36d", "#e5484d", "#9aa0ff"]
+    "colors": [
+     "#2fb36d",
+     "#e5484d",
+     "#9aa0ff"
+    ],
+    "labels": [
+     [
+      "SÍ",
+      "#2fb36d"
+     ],
+     [
+      "NO",
+      "#e5484d"
+     ],
+     [
+      "OJO",
+      "#9aa0ff"
+     ]
+    ]
    }
   },
   {
