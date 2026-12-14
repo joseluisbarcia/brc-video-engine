@@ -41,7 +41,7 @@
    "hero": "mentira",
    "top": "question",
    "stamp": "SE LO CREYÓ",
-   "stamp_top": 640,
+   "stamp_top": 850,
    "data": {
     "text": "«SOY EL QUE MÁS PERRITOS COME»",
     "sub": "lo escribió en su web · febrero de 2026"
@@ -102,6 +102,20 @@
      "#e5484d",
      "#e5484d",
      "#2fb36d"
+    ],
+    "labels": [
+     [
+      "SÍ",
+      "#e5484d"
+     ],
+     [
+      "SÍ",
+      "#e5484d"
+     ],
+     [
+      "NO",
+      "#2fb36d"
+     ]
     ]
    }
   },
@@ -133,7 +147,7 @@
    "hero": "captura:",
    "top": "promptcard",
    "stamp": "GUARDA ESTO",
-   "stamp_top": 300,
+   "stamp_top": 830,
    "data": {
     "title": "TU PRIMERA LÍNEA",
     "rows": [
