@@ -16,18 +16,23 @@ Puente automático entre el **radar semanal de reels** (lunes) y la tarea **«V�
   hasta comprobarlas en fuente oficial; nada de capturas de otras herramientas (Jose, 19-nov): todo se cuenta
   con nuestras tarjetas; lo que pida grabar a Jose a cámara queda fuera del motor automático.
 
-## Patrones vigentes (últimas 4 semanas; actualizado 2026-12-07)
+## Patrones vigentes (últimas 4 semanas; actualizado 2026-12-14)
 
-1. **Un solo truco concreto, paso a paso** (una web, un prompt, un ajuste). Los pasos se repiten en el copy para
-   que la gente guarde el vídeo. (6-dic y 7-dic)
-2. **Gancho de esfuerzo mínimo + gratis**: «tarda 30 segundos», «es solo un interruptor», «copia este prompt».
-   La promesa tiene que ser verdad para nuestro caso. (7-dic)
-3. **Prueba visible con fuente**: el dato o el anuncio oficial en pantalla (en una tarjeta nuestra) y la fuente
-   nombrada. Sin fuente comprobada, no se usa. (6-dic y 7-dic)
-4. **Tema que mueve a la competencia: salir en las respuestas de la IA** (ChatGPT, Gemini, IA de Google) y en
-   Google. Encaja con el fallo «ninguna IA lo recomienda» de «Te reviso el negocio». (6-dic y 7-dic)
-5. **Frase directa al espectador en el segundo 0, escrita y dicha** (advertencia, ruego o «última hora»). El motor
-   ya lo hace; mantenerlo. (6-dic)
+Fuente: brc-radar `guiones/PATRONES.md` (51 reels, 47 analizados con voz) y los análisis del 7 al 14-dic.
+
+1. **La marca o la herramienta en la primera frase, con «ya puede…» o «existe una IA que…»** (Claude, Google, Meta):
+   31 de 47 reels lo hacen y las 11 altas de esta semana, todas. En nuestro gancho: herramienta + lo que hace por un
+   negocio, en el fotograma 0.
+2. **Herramienta en 2-4 pasos con re-gancho a mitad** («pero lo bueno es…», «el tercero es el más bestia») y lo mejor
+   al final. Recortar autoridad, instalación y extras para quedarse en 20–30 s.
+3. **Lo copiable, en pantalla**: el prompt, los encargos o el filtro (regex) en una tarjeta `claude`/`code` para hacer
+   captura; y, si se puede, el remate «pídele que lo repita cada lunes» (convierte el truco en sistema).
+4. **Prueba o dinero visible desde el segundo 0**: una factura, un dato o una respuesta de IA en una tarjeta nuestra
+   con cifras ilustrativas o comprobadas. Nunca cifras de autoridad («X horas», «me pagaban X») que no podamos probar.
+5. **Salir en las respuestas de la IA y en Google** sigue moviendo a la competencia (la IA de Google ya responde como
+   un chat y cita reseñas, prensa y redes). Encaja con los reels de autoridad.
+6. **CTA «comenta PALABRA» con una guía paso a paso** como premio: es lo que hacen todos los 🎣 (sus interacciones
+   salen infladas por los comentarios; para comparar, mirar los me gusta).
 
 ## Cola de ideas
 
@@ -48,3 +53,20 @@ Puente automático entre el **radar semanal de reels** (lunes) y la tarea **«V�
 | R1211-1 | 2026-12-11 | recursos | «Claude trae un plugin oficial para pequeños negocios»: 3 cosas que te hace (facturas pendientes, respuestas a reseñas, resumen del mes), contadas como «empleados gratis» con tarjetas `claude` y prompt capturable. | En la fuente oficial de Anthropic: que el plugin exista, qué incluye, en qué plan va y si funciona en España; no prometer «gratis» si exige plan de pago. | usada 2026-12-15 plugin-claude-pymes |
 | R1211-2 | 2026-12-11 | recursos | «Aprende IA en 10 minutos al día y gratis»: microcursos de Google con credencial, elegidos los 3 más útiles para el dueño de un negocio (prompts, NotebookLM, Gems). | Que la plataforma de Google siga activa, gratis y en español o accesible desde España; nombres exactos de las lecciones en la web oficial. | pendiente |
 | R1211-3 | 2026-12-11 | recursos (formato «un truco, una toma») | Truco de SEO local de un paso: buscar en Google tu web + el servicio entre comillas para ver qué páginas lo mencionan y enlazarlas a la página de ese servicio. Robot malo pregunta, bueno lo cuenta, 15-20 s. | Que el operador de búsqueda funcione así (documentación de Google Search Central) y que el consejo de enlazado interno esté en la guía oficial de SEO de Google. | pendiente |
+| R1214-1 | 2026-12-14 | foco @miriam_lao · recursos | «Pon una IA gratis a vigilar a tus 3 competidores cada lunes»: según @miriam_lao, Muse (el agente de Meta) investiga perfiles por encargo, también por WhatsApp. Para un negocio local: 3 encargos (qué publican, qué preguntan sus clientes, qué ofertas sacan) en tarjeta `chat` capturable y remate «que lo repita cada lunes». | En fuente oficial de Meta: que Muse exista, sea gratis, funcione en España y qué puede mirar de verdad. Si no se sostiene, descartar. | pendiente |
+| R1214-2 | 2026-12-14 | foco @miriam_lao · recursos (lista de temporada) | «3 cosas que tu negocio puede dejar hechas con Claude antes de Reyes»: respuestas a reseñas, un «segundo cerebro» con tarifas y documentos al que preguntar, y el resumen de la semana. Lista con «la 3 es la mejor» y prompt capturable. | Qué se puede hacer con Proyectos de Claude en el plan gratis (ayuda oficial de Anthropic). Publicar antes del 6-ene. | pendiente |
+| R1214-3 | 2026-12-14 | recursos | «Claude se olvida de tu negocio en cada chat»: el robot malo repite lo mismo cada día; el bueno enseña cómo dejar fijas las instrucciones y los datos del negocio (Proyectos de Claude) para no explicarlo nunca más. | En la ayuda oficial de Anthropic: qué hacen Proyectos y memoria y qué entra en el plan gratis. | pendiente |
+
+## Anuncios de Meta de cuentas foco (actualizado 2026-12-14)
+
+- **@miriam_lao · página «MKT Hackers»** (Biblioteca de anuncios, España): 30 anuncios leídos; **ninguno activo** hoy y
+  **ninguno nuevo** en los últimos 30 días (los últimos se pararon entre el 26-nov y el 2-dic).
+- Todo va al mismo sitio: inscripción a un **directo gratis** (página «optin») para vender su formación de IA. Los que
+  más le han durado: plantillas dinámicas con muchas versiones activas de abril a 1-dic (hasta 19 versiones) y una
+  tanda de sep-2025 a ene-2026.
+- Ganchos de los que tienen texto: resultado con cifras de alumnos y facturación «sin programar» (sin comprobar),
+  miedo a quedarse atrás («los sueldos en IA suben, los tuyos no»), «lo monto en directo, sin cortes» y «esperar años
+  ya no es el único plan». Formato vídeo o plantilla dinámica; botón «Registrarte».
+- Para BRC (sin copiar anuncios): el ángulo «lo hago en directo delante de ti» se puede llevar a un reel de autoridad
+  (arreglar una ficha de Google ilustrativa de principio a fin con tarjetas) y el de «quedarse atrás» a la noticia
+  semanal de IA, siempre con dato comprobado.
