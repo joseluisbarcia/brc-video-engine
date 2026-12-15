@@ -29,23 +29,23 @@
  "cap_words": 1,
  "cap_top": 1062,
  "lines": [
-  {"who": "bueno", "text": "Todavía flipo con el truco gratis que me pasaste.", "hero": "truco", "top": "question", "stamp": "GRATIS", "stamp_top": 640,
+  {"who": "bueno", "text": "Todavía flipo con el truco gratis que me pasaste.", "hero": "truco", "top": "question", "stamp": "GRATIS", "stamp_top": 850,
    "data": {"text": "¿QUÉ TRUCO?", "sub": "legal · gratis · cinco minutos"}},
   {"who": "malo", "enter": "right", "text": "Bah, tampoco es para tanto.", "hero": "tanto.", "top": "keep"},
   {"who": "bueno", "text": "Que sí. Ves todos los anuncios activos de tu competencia.", "hero": "anuncios", "top": "bigscreen",
    "data": {"bg": "ink", "lines": ["TODOS SUS", "anuncios", "A LA VISTA"], "key": 1}},
   {"who": "bueno", "text": "Uno: entra gratis en la Biblioteca de anuncios de Meta.", "tts": "Uno: entra gratis en la biblioteca de anuncios de Meta.", "hero": "Biblioteca", "top": "tier",
    "data": {"cat": "Espía en 3 pasos", "labels": [["1", "#2BB3D9"], ["2", "#E8B23A"], ["3", "#22C55E"]],
-            "items": [["Biblioteca", "de anuncios de Meta", "📚"], ["Nombre", "de tu competidor", "🔎"], ["Fecha", "desde cuándo sale", "📅"]],
+            "items": [["Biblioteca", "de Meta", "📚"], ["Nombre", "del rival", "🔎"], ["Fecha", "de inicio", "📅"]],
             "colors": ["#2BB3D9", "#E8B23A", "#22C55E"]}},
   {"who": "bueno", "text": "Dos: elige España y escribe el nombre de tu competidor.", "hero": "nombre", "top": "keep"},
-  {"who": "malo", "enter": "zoom", "text": "¿Y eso para qué me sirve, listillo?", "hero": "sirve,", "top": "keep"},
+  {"who": "malo", "enter": "right", "text": "¿Y eso para qué me sirve, listillo?", "hero": "sirve,", "top": "keep"},
   {"who": "bueno", "text": "Tres: mira la fecha de cada anuncio.", "hero": "fecha", "top": "keep"},
   {"who": "bueno", "text": "Si lleva meses pagándolo, es buena pista de que funciona.", "hero": "funciona.", "top": "bigscreen",
    "data": {"bg": "green", "lines": ["MESES PAGÁNDOLO", "buena pista de", "QUE FUNCIONA"], "key": 1}},
-  {"who": "bueno", "text": "Y el extra: haz captura de este prompt para ChatGPT o Claude.", "tts": "Y el extra: haz captura de este prompt para chat yi pi tí o Claude.", "hero": "captura", "top": "promptcard", "stamp": "GUARDA ESTO", "stamp_top": 300,
+  {"who": "bueno", "text": "Y el extra: haz captura de este prompt para ChatGPT o Claude.", "tts": "Y el extra: haz captura de este prompt para chat yi pi tí o Claude.", "hero": "captura", "top": "promptcard",
    "data": {"title": "PROMPT ESPÍA", "rows": ["Estos son los anuncios de mi competencia: [pega los textos].", "¿Qué prometen todos?", "Dame 3 ideas de anuncio que ninguno use."]}},
   {"who": "bueno", "text": "Te dice qué prometen todos y qué hueco queda libre.", "hero": "hueco", "top": "keep"},
-  {"who": "malo", "enter": "zoom", "text": "Comenta ESPÍA y te mando los pasos y el prompt.", "tts": "Comenta espía y te mando los pasos y el prompt.", "hero": "ESPÍA", "top": "cta"}
+  {"who": "malo", "enter": "right", "text": "Comenta ESPÍA y te mando los pasos y el prompt.", "tts": "Comenta espía y te mando los pasos y el prompt.", "hero": "ESPÍA", "top": "cta"}
  ]
 }
