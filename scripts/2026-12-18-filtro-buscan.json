@@ -27,24 +27,24 @@
  "cap_words": 1,
  "cap_top": 1062,
  "lines": [
-  {"who": "bueno", "text": "Casi nadie usa este truco gratis de Google.", "hero": "truco", "top": "secret", "stamp": "GRATIS", "stamp_top": 640,
+  {"who": "bueno", "text": "Casi nadie usa este truco gratis de Google.", "hero": "truco", "top": "secret", "stamp": "GRATIS", "stamp_top": 905,
    "data": {"text": "EL FILTRO QUE NADIE USA"}},
   {"who": "bueno", "text": "Uno: abre Search Console, gratis si tienes web.", "tts": "Uno: abre serch cónsol, gratis si tienes web.", "hero": "Search", "top": "tier",
    "data": {"cat": "Filtro en 3 pasos", "labels": [["1", "#2BB3D9"], ["2", "#E8B23A"], ["3", "#22C55E"]],
-            "items": [["Search Console", "gratis, con tu web", "🔎"], ["Rendimiento", "filtro de consulta", "📊"], ["Expresión regular", "pega el filtro", "🧩"]],
+            "items": [["Search Console", "gratis", "🔎"], ["Rendimiento", "añade filtro", "📊"], ["Expresión regular", "pega el filtro", "🧩"]],
             "colors": ["#2BB3D9", "#E8B23A", "#22C55E"]}},
   {"who": "bueno", "text": "Dos: entra en Rendimiento y añade un filtro de consulta.", "hero": "Rendimiento", "top": "keep"},
   {"who": "bueno", "text": "Tres: elige expresión regular.", "hero": "expresión", "top": "keep"},
-  {"who": "bueno", "text": "Pega este filtro. Haz captura.", "hero": "captura.", "top": "code", "stamp": "HAZ CAPTURA", "stamp_top": 300,
-   "data": {"file": "filtro-preguntas", "code": ["^(cómo|como|qué|que|", "cuánto|cuanto|dónde|donde)\\s"]}},
+  {"who": "bueno", "text": "Pega este filtro. Haz captura.", "hero": "captura.", "top": "code", "stamp": "HAZ CAPTURA", "stamp_top": 790,
+   "data": {"file": "filtro-preguntas", "code": ["<span style='font-size:60px'>^(cómo|como|qué|que|</span>", "<span style='font-size:60px'>cuánto|cuanto|</span>", "<span style='font-size:60px'>dónde|donde)\\s</span>"]}},
   {"who": "bueno", "text": "Verás qué preguntas te traen visitas desde Google.", "hero": "preguntas", "top": "bigscreen",
    "data": {"bg": "ink", "lines": ["LAS", "preguntas", "DE TUS CLIENTES"], "key": 1}},
-  {"who": "malo", "enter": "zoom", "text": "¿Y con eso qué gano yo?", "hero": "gano", "top": "keep"},
+  {"who": "malo", "enter": "right", "text": "¿Y con eso qué gano yo?", "hero": "gano", "top": "keep"},
   {"who": "bueno", "text": "Respondes esas dudas en tu web y en tu ficha.", "hero": "dudas", "top": "keep"},
   {"who": "bueno", "text": "Y ahora cambia el filtro por este otro.", "hero": "cambia", "top": "code",
-   "data": {"file": "filtro-compra", "code": ["(precio|presupuesto|cerca|", "barato|urgente)"]}},
+   "data": {"file": "filtro-compra", "code": ["<span style='font-size:60px'>(precio|presupuesto|</span>", "<span style='font-size:60px'>cerca|barato|</span>", "<span style='font-size:60px'>urgente)</span>"]}},
   {"who": "bueno", "text": "Verás quién busca precio, presupuesto o algo urgente.", "hero": "precio,", "top": "bigscreen",
    "data": {"bg": "green", "lines": ["QUIÉN BUSCA", "precio", "Y PRESUPUESTO"], "key": 1}},
-  {"who": "malo", "enter": "zoom", "text": "Comenta BUSCAN y te mando los dos filtros.", "tts": "Comenta buscan y te mando los dos filtros.", "hero": "BUSCAN", "top": "cta"}
+  {"who": "malo", "enter": "right", "text": "Comenta BUSCAN y te mando los dos filtros.", "tts": "Comenta buscan y te mando los dos filtros.", "hero": "BUSCAN", "top": "cta"}
  ]
 }
