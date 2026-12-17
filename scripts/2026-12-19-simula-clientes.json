@@ -27,13 +27,13 @@
  "cap_words": 1,
  "cap_top": 1062,
  "lines": [
-  {"who": "bueno", "text": "Esta IA se inventa clientes para que critiquen tu idea.", "hero": "inventa", "top": "question", "stamp": "CÓDIGO ABIERTO", "stamp_top": 850,
+  {"who": "bueno", "text": "Esta IA se inventa clientes para que critiquen tu idea.", "hero": "inventa", "top": "question", "stamp": "CÓDIGO ABIERTO", "stamp_top": 880, "stamp_size": 90,
    "data": {"text": "¿TE COMPRARÍAN?", "sub": "pregúntaselo a gente que no existe"}},
   {"who": "bueno", "text": "¿Su nombre? MiroFish, más de 88.000 estrellas en GitHub.", "tts": "¿Su nombre? Mirofish, más de ochenta y ocho mil estrellas en guit jab.", "hero": "MiroFish,", "top": "keep"},
   {"who": "bueno", "text": "Imagina que quieres abrir tu peluquería los domingos.", "hero": "domingos.", "top": "bigscreen",
    "data": {"bg": "ink", "lines": ["¿ABRO LOS", "domingos", "O NO?"], "key": 1}},
   {"who": "bueno", "text": "Crea vecinos falsos, cada uno con su carácter, y los pone a discutir.", "hero": "falsos,", "top": "chat",
-   "data": {"msgs": ["¡Por fin! Yo trabajo entre semana.", "¿Y me vas a cobrar más?", "Yo el domingo no me muevo."]}},
+   "data": {"size": 52, "msgs": ["¡Por fin! Yo trabajo entre semana.", "¿Y me vas a cobrar más?", "Yo el domingo no me muevo."]}},
   {"who": "bueno", "text": "Y al final te escribe un informe.", "hero": "informe.", "top": "keep"},
   {"who": "malo", "enter": "right", "text": "¿Y eso acierta, listillo?", "hero": "acierta,", "top": "question",
    "data": {"text": "¿Y ESO ACIERTA?", "sub": "buena pregunta"}},
@@ -41,7 +41,7 @@
    "data": {"bg": "red", "lines": ["SON PERSONAJES", "no clientes", "DE VERDAD"], "key": 1}},
   {"who": "bueno", "text": "Hay que instalarlo, y la IA que usa va aparte.", "hero": "aparte.", "top": "keep"},
   {"who": "bueno", "text": "¿Mucho lío? Haz captura de este prompt para ChatGPT o Claude.", "tts": "¿Mucho lío? Haz captura de este prompt para chat yi pi tí o Claude.", "hero": "captura", "top": "promptcard",
-   "data": {"title": "PROMPT CLIENTES", "rows": ["Haz de 5 clientes distintos de mi [negocio] en [zona].", "Mi idea: [escríbela].", "Cada uno: su mayor pega y qué le convencería."]}},
+   "data": {"title": "PROMPT CLIENTES", "rows": ["<span style='font-size:44px'>Haz de 5 clientes distintos de mi [negocio] en [zona].</span>", "<span style='font-size:44px'>Mi idea: [escríbela].</span>", "<span style='font-size:44px'>Cada uno: su mayor pega y qué le convencería.</span>"]}},
   {"who": "bueno", "text": "Úsalo para encontrar pegas, no para decidir.", "hero": "pegas,", "top": "keep"},
   {"who": "malo", "enter": "right", "text": "Comenta SIMULA y te mando el prompt y la guía.", "tts": "Comenta simula y te mando el prompt y la guía.", "hero": "SIMULA", "top": "cta"}
  ]

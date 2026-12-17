@@ -630,7 +630,7 @@ for i, L in enumerate(lines):
 # ------------------------------------------------------------------ oblique stomp stamp ("stamp" on a line; on line 0 it reads at frame 0)
 for i, L in enumerate(lines):
     if not L.get("stamp"): continue
-    bigs.append(f'<div class="stx" id="sx{i}" style="top:{int(L.get("stamp_top", 690))}px">{e(L["stamp"])}</div>')
+    bigs.append(f'<div class="stx" id="sx{i}" style="top:{int(L.get("stamp_top", 690))}px{";font-size:%dpx" % int(L["stamp_size"]) if L.get("stamp_size") else ""}">{e(L["stamp"])}</div>')
     t0 = 0 if i == 0 else L["start"] - 0.05
     j(f'tl.fromTo("#sx{i}",{{opacity:1,scale:1.35,rotation:-4}},{{opacity:1,scale:1,rotation:-11,duration:0.14,ease:"power4.in",immediateRender:{"true" if i == 0 else "false"}}},{t0:.3f});')
     if i == 0:   # hook stamp (Jose, 8-dic): big low impact + strong shake before 0.5 s, no highs
@@ -784,7 +784,7 @@ def top_scene(i, L):
         j(f'tl.fromTo("#{sid}q",{{x:-6}},{{x:6,duration:0.06,yoyo:true,repeat:5,ease:"steps(1)"}},{st + 0.35:.3f});')
     elif kind == "chat":        # asking Claude for changes like you would ask an editor
         msgs = d.get("msgs", [])
-        rows = "".join(f'<div class="bub {"me" if k % 2 == 0 else "cl"}" id="{sid}m{k}">{e(m)}</div>' for k, m in enumerate(msgs))
+        rows = "".join(f'<div class="bub {"me" if k % 2 == 0 else "cl"}" id="{sid}m{k}"{" style='font-size:%dpx'" % int(d["size"]) if d.get("size") else ""}>{e(m)}</div>' for k, m in enumerate(msgs))
         tops.append(f'<div id="{sid}" class="ts ch">{rows}</div>')
         for k in range(len(msgs)):
             j(f'tl.fromTo("#{sid}m{k}",{{opacity:0,y:40,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.3,ease:"back.out(2)"}},{st + 0.15 + k * (en - st - 0.4) / max(1, len(msgs)):.3f});')
