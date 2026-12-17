@@ -1,0 +1,179 @@
+{
+ "type": "ugc",
+ "id": "espia-anuncios-g2",
+ "rev": "espia-g2-1",
+ "topic_id": "T1217-21",
+ "keyword": "ESPÍA",
+ "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question + keep + bigscreen + tier 1/2/3 + promptcard + cta",
+ "serie": "recursos gratis para negocios: ver los anuncios de la competencia",
+ "radar": "R1210-1",
+ "ref": "heytony.agency/DJNM0eQSuqW",
+ "ref_interacciones": 77720,
+ "ref_estructura": "sketch de dos (0-4 s: «qué bueno tu truco» / «no es para tanto» / «que sí, cuéntalo») → pasos del truco (4-28 s) → extra «si quieres ir más allá» (28-35 s). Recortado a ~26 s. Plataforma cambiada (Reddit casi no se usa en España, lo dice la ficha) por la Biblioteca de anuncios de Meta",
+ "hook_formula": "Marca en la primera palabra + dato que sorprende (patrón 1 de radar/hallazgos.md)",
+ "pcd": "P2 C1 D2",
+ "pcd_nota": "Variante de gancho para reels de prueba de IG (Jose, 17-dic): solo cambian las primeras frases, la cabecera y el sello; el cuerpo es idéntico",
+ "sources": [
+  "https://transparency.meta.com/en-gb/researchtools/ad-library-tools/ — Meta: la Biblioteca de anuncios es una base de datos pública y buscable; «People can search for all active ads running across products from Meta»; más información para anuncios que se ven en la UE",
+  "https://about.fb.com/news/2019/03/a-better-way-to-learn-about-ads/ — Meta: la biblioteca recoge «all active ads any Page is running»",
+  "https://developers.facebook.com/docs/graph-api/reference/archived-ad/ — Meta: cada anuncio de la biblioteca guarda la fecha de inicio de emisión (ad_delivery_start_time)",
+  "Comprobado en nuestra propia consulta a la Biblioteca (Apify, 1-dic-2026, anuncios activos en España con su fecha de inicio): ver claude/BRC_Local_Marketing_maestro.md del proyecto",
+  "No se dice (no comprobado): que haga falta o no cuenta de Facebook, ni la etiqueta exacta de la fecha en la interfaz en español. «Meses activo = funciona» se cuenta como pista, no como prueba"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "bg": "dark",
+ "header": [
+  "META LO ENSEÑA",
+  "Y ES LEGAL"
+ ],
+ "header_top": 150,
+ "panel": {
+  "scale": 0.82,
+  "top": 332
+ },
+ "cap_words": 1,
+ "cap_top": 1062,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Meta te enseña gratis los anuncios de tu competencia. Y es legal.",
+   "hero": "Meta",
+   "top": "question",
+   "stamp": "ES LEGAL",
+   "stamp_top": 850,
+   "data": {
+    "text": "TODOS SUS ANUNCIOS",
+    "sub": "a la vista de cualquiera"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Ves todos los anuncios que tiene activos ahora mismo.",
+   "hero": "anuncios",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "TODOS SUS",
+     "anuncios",
+     "A LA VISTA"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Uno: entra gratis en la Biblioteca de anuncios de Meta.",
+   "tts": "Uno: entra gratis en la biblioteca de anuncios de Meta.",
+   "hero": "Biblioteca",
+   "top": "tier",
+   "data": {
+    "cat": "Espía en 3 pasos",
+    "labels": [
+     [
+      "1",
+      "#2BB3D9"
+     ],
+     [
+      "2",
+      "#E8B23A"
+     ],
+     [
+      "3",
+      "#22C55E"
+     ]
+    ],
+    "items": [
+     [
+      "Biblioteca",
+      "de Meta",
+      "📚"
+     ],
+     [
+      "Nombre",
+      "del rival",
+      "🔎"
+     ],
+     [
+      "Fecha",
+      "de inicio",
+      "📅"
+     ]
+    ],
+    "colors": [
+     "#2BB3D9",
+     "#E8B23A",
+     "#22C55E"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Dos: elige España y escribe el nombre de tu competidor.",
+   "hero": "nombre",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y eso para qué me sirve, listillo?",
+   "hero": "sirve,",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Tres: mira la fecha de cada anuncio.",
+   "hero": "fecha",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Si lleva meses pagándolo, es buena pista de que funciona.",
+   "hero": "funciona.",
+   "top": "bigscreen",
+   "data": {
+    "bg": "green",
+    "lines": [
+     "MESES PAGÁNDOLO",
+     "buena pista de",
+     "QUE FUNCIONA"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y el extra: haz captura de este prompt para ChatGPT o Claude.",
+   "tts": "Y el extra: haz captura de este prompt para chat yi pi tí o Claude.",
+   "hero": "captura",
+   "top": "promptcard",
+   "data": {
+    "title": "PROMPT ESPÍA",
+    "rows": [
+     "Estos son los anuncios de mi competencia: [pega los textos].",
+     "¿Qué prometen todos?",
+     "Dame 3 ideas de anuncio que ninguno use."
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Te dice qué prometen todos y qué hueco queda libre.",
+   "hero": "hueco",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Comenta ESPÍA y te mando los pasos y el prompt.",
+   "tts": "Comenta espía y te mando los pasos y el prompt.",
+   "hero": "ESPÍA",
+   "top": "cta"
+  }
+ ],
+ "variante_de": "2026-12-17-espia-anuncios",
+ "variante": "g2"
+}
