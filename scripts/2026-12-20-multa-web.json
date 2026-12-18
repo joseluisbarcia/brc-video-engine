@@ -19,7 +19,7 @@
   "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2022-N-612?hl=true — LG München I, 20-ene-2022, 3 O 17493/20: 100 € a un visitante porque la web pasó su IP a Google al cargar Google Fonts sin consentimiento",
   "https://www.it-recht-kanzlei.de/bgh-eugh-abmahnungen-google-fonts.html — la cuestión de las IP y Google Fonts está en el Tribunal de Justicia de la UE desde agosto de 2025 (BGH VI ZR 258/24); a octubre de 2025, sin resolver",
   "https://innovatech.legal/normativa-digital/cookies-omnibus-digital/ — 28-oct-2026: los cambios de cookies del Ómnibus digital aún no están en vigor; siguen el art. 22.2 LSSI y la guía de la AEPD",
-  "Recomprobar el día de fabricarlo: si el TJUE ha decidido sobre Google Fonts y si sigue sin entrar en vigor el Ómnibus digital",
+  "Recomprobado el 18-dic-2026: LSSI (texto consolidado en dominios.es) y sentencia de Múnich (gesetze-bayern.de), sin cambios; el TJUE (C-654/25) aún no ha fallado, pero el Abogado General concluyó el 5-nov-2026 que no hay indemnización para quien provoca las visitas a propósito para reclamar (it-recht-kanzlei.de, 10-nov-2026): va en el PDF; Ómnibus digital, sin entrar en vigor",
   "No se dice: que la multa sea automática, que lo normal sea pagar el máximo («hasta»), que en España se haya multado por Google Fonts ni que la IA sustituya a un abogado"
  ],
  "hook": {"trick": "split"},
@@ -44,7 +44,7 @@
   {"who": "malo", "enter": "right", "text": "¿Y ahora pago a un abogado?", "hero": "abogado?", "top": "question",
    "data": {"text": "¿Y AHORA QUÉ?", "sub": "primero, revísala tú"}},
   {"who": "bueno", "text": "Antes, haz captura de este prompt para ChatGPT o Claude.", "tts": "Antes, haz captura de este prompt para chat yi pi tí o Claude.", "hero": "captura", "top": "promptcard",
-   "data": {"title": "PROMPT MULTA", "rows": ["Revisa mi web: [enlace].", "¿Hay aviso legal, privacidad y botón de rechazar cookies?", "¿Carga Google Fonts desde Google?", "Si algo no lo puedes ver, dímelo."]}},
+   "data": {"title": "PROMPT MULTA", "rows": ["<span style='font-size:44px'>Revisa mi web: [enlace].</span>", "<span style='font-size:44px'>¿Hay aviso legal, privacidad y botón de rechazar cookies?</span>", "<span style='font-size:44px'>¿Carga Google Fonts desde Google?</span>", "<span style='font-size:44px'>Si algo no lo puedes ver, dímelo.</span>"]}},
   {"who": "bueno", "text": "Te dice qué mirar. Las dudas, a un profesional.", "hero": "mirar.", "top": "keep"},
   {"who": "malo", "enter": "right", "text": "Comenta MULTA y te mando la lista y el prompt.", "tts": "Comenta multa y te mando la lista y el prompt.", "hero": "MULTA", "top": "cta"}
  ]
