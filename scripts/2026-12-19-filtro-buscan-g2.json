@@ -1,7 +1,7 @@
 {
  "type": "ugc",
  "id": "filtro-buscan-g2",
- "rev": "buscan-g2-1",
+ "rev": "buscan-g2-2",
  "topic_id": "T1218-21",
  "keyword": "BUSCAN",
  "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · secret + tier 1/2/3 + code ×2 + bigscreen ×2 + cta",
@@ -44,7 +44,7 @@
    "stamp": "ES OFICIAL",
    "data": {
     "text": "SUS PALABRAS EXACTAS",
-    "sub": "herramienta gratis de Google"
+    "sub": "gratis · de Google"
    }
   },
   {
