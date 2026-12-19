@@ -19,6 +19,7 @@
   "https://boe.es/buscar/pdf/1991/BOE-A-1991-628-consolidado.pdf — Ley de Competencia Desleal, art. 27.7 y 27.8: prohibido añadir o encargar reseñas falsas, distorsionarlas o decir que son de clientes reales sin medidas razonables para comprobarlo",
   "https://www.comunidad.madrid/consumo/resenas-online-cuidado-resenas-falsas — hay que informar de si se garantiza que las reseñas son de clientes reales y cómo se tratan; Ley 10/2025: compras o usos de los 30 días naturales anteriores a la publicación de la reseña (va en el PDF)",
   "https://developers.google.com/search/docs/appearance/structured-data/review-snippet — las reseñas de un negocio en su propia web no dan derecho a estrellas en Google (va en el PDF)",
+  "Recomprobado el 19-dic-2026: ayuda de OpenAI (help-lb.openai.com 9237897 y developers.openai.com/api/docs/bots: OAI-SearchBot), Google Search Central (enlaces y reseñas), art. 27.7 y 27.8 de la Ley 3/1991 y comunidad.madrid (30 días naturales), sin cambios; varias se leyeron en copia guardada",
   "No se dice (no comprobado o no garantizado): qué palabras exactas busca ChatGPT, que siempre busque, que la página te haga salir ni que «ya lo hace todo el mundo» (lo dice la referencia). La búsqueda de la tarjeta chat es un ejemplo ilustrativo nuestro"
  ],
  "hook": {"trick": "split"},
@@ -35,7 +36,7 @@
   {"who": "bueno", "text": "Se llama opiniones, con el nombre de tu negocio.", "hero": "opiniones,", "top": "keep"},
   {"who": "malo", "enter": "right", "text": "¿Otra página más, listillo? ¿Para qué?", "hero": "página", "top": "keep"},
   {"who": "bueno", "text": "Imagina que alguien le pregunta a ChatGPT si eres de fiar.", "tts": "Imagina que alguien le pregunta a chat yi pi tí si eres de fiar.", "hero": "fiar.", "top": "chat",
-   "data": {"size": 50, "msgs": ["¿Es de fiar [tu negocio]?", "Buscando: [tu negocio] opiniones…"]}},
+   "data": {"size": 41, "msgs": ["¿Es de fiar [tu negocio]?", "Buscando: [tu negocio] opiniones…"]}},
   {"who": "bueno", "text": "Si busca en internet, contesta con lo que encuentra.", "hero": "encuentra.", "top": "keep"},
   {"who": "bueno", "text": "Y si no hay nada tuyo, hablan otros por ti.", "hero": "otros", "top": "bigscreen",
    "data": {"bg": "ink", "lines": ["SI NO HAY", "nada tuyo", "HABLAN OTROS"], "key": 1}},
