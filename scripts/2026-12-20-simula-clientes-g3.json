@@ -1,0 +1,156 @@
+{
+ "type": "ugc",
+ "id": "simula-clientes-g3",
+ "rev": "simula-g3-1",
+ "topic_id": "T1219-21",
+ "keyword": "SIMULA",
+ "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question ×2 + keep + bigscreen ×2 + chat + promptcard + cta",
+ "serie": "IA útil para negocios: probar una idea con clientes inventados",
+ "ref": "miriamlaoreels/Df98bJyMU-C",
+ "ref_interacciones": 67438,
+ "ref_estructura": "«existe X que hace Y» (0-5 s) → nombre y prueba social en GitHub (5-12 s) → ejemplo de negocio cotidiano y cómo funciona (12-35 s) → qué te da (35-46 s) → giro honesto con el «pero» (56-68 s) → para qué usarlo → CTA. Recortado de 79 s a ~29 s: fuera la historia del autor y la inversión; añadida una versión fácil (prompt capturable) para quien no quiera instalar nada",
+ "hook_formula": "Aviso de error antes de lanzar (contrario, aversión a la pérdida)",
+ "pcd": "P2 C1 D2",
+ "pcd_nota": "Variante de gancho para reels de prueba de IG (Jose, 17-dic): solo cambian la primera frase, la cabecera, la tarjeta y el sello; el cuerpo es idéntico",
+ "sources": [
+  "https://github.com/666ghj/MiroFish — leído el 15-dic-2026: 88,2k estrellas, licencia AGPL-3.0; miles de agentes con personalidad propia que interactúan entre sí; al final entrega un informe y se puede hablar con los agentes; exige una clave de API de un modelo de IA (avisa de consumo alto) y otra de Zep Cloud, además de Node.js y Python o Docker",
+  "https://cms.research.wpp.com/?p=1700 — WPP Research, prueba del 14-may-2026: pidieron 100 agentes y salieron unos 25; falló la predicción de bolsa; una sola prueba completa, unos 1 $ de gasto",
+  "https://pasqualepillitteri.it/en/news/21443/does-mirofish-really-work-agent-swarm-alternatives — oct-2026: el README no publica métricas de acierto; el software es gratuito pero el modelo de IA va aparte",
+  "No se dice (no comprobado): que sea gratis del todo, que acierte, cuántos «vecinos» crea en un caso real ni que lo hayamos probado nosotros. La conversación de la tarjeta chat es un ejemplo ilustrativo nuestro. Recomprobar las estrellas el día de fabricarlo"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "bg": "dark",
+ "header": [
+  "ANTES DE LANZAR",
+  "TU IDEA"
+ ],
+ "header_top": 150,
+ "panel": {
+  "scale": 0.82,
+  "top": 332
+ },
+ "cap_words": 1,
+ "cap_top": 1062,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "No lances tu idea sin que la critiquen. Esta IA se inventa los clientes.",
+   "hero": "lances",
+   "top": "question",
+   "stamp": "¡PARA!",
+   "stamp_top": 850,
+   "data": {
+    "text": "NO LA LANCES AÚN",
+    "sub": "primero, que la critiquen"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "¿Su nombre? MiroFish, más de 88.000 estrellas en GitHub.",
+   "tts": "¿Su nombre? Mirofish, más de ochenta y ocho mil estrellas en guit jab.",
+   "hero": "MiroFish,",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Imagina que quieres abrir tu peluquería los domingos.",
+   "hero": "domingos.",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "¿ABRO LOS",
+     "domingos",
+     "O NO?"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Crea vecinos falsos, cada uno con su carácter, y los pone a discutir.",
+   "hero": "falsos,",
+   "top": "chat",
+   "data": {
+    "size": 52,
+    "msgs": [
+     "¡Por fin! Yo trabajo entre semana.",
+     "¿Y me vas a cobrar más?",
+     "Yo el domingo no me muevo."
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y al final te escribe un informe.",
+   "hero": "informe.",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y eso acierta, listillo?",
+   "hero": "acierta,",
+   "top": "question",
+   "data": {
+    "text": "¿Y ESO ACIERTA?",
+    "sub": "buena pregunta"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Ojo: no publica pruebas de que acierte. Son personajes de IA.",
+   "hero": "pruebas",
+   "top": "bigscreen",
+   "data": {
+    "bg": "red",
+    "lines": [
+     "SON PERSONAJES",
+     "no clientes",
+     "DE VERDAD"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Hay que instalarlo, y la IA que usa va aparte.",
+   "hero": "aparte.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "¿Mucho lío? Haz captura de este prompt para ChatGPT o Claude.",
+   "tts": "¿Mucho lío? Haz captura de este prompt para chat yi pi tí o Claude.",
+   "hero": "captura",
+   "top": "promptcard",
+   "data": {
+    "title": "PROMPT CLIENTES",
+    "rows": [
+     "<span style='font-size:44px'>Haz de 5 clientes distintos de mi [negocio] en [zona].</span>",
+     "<span style='font-size:44px'>Mi idea: [escríbela].</span>",
+     "<span style='font-size:44px'>Cada uno: su mayor pega y qué le convencería.</span>"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Úsalo para encontrar pegas, no para decidir.",
+   "hero": "pegas,",
+   "top": "keep"
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Comenta SIMULA y te mando el prompt y la guía.",
+   "tts": "Comenta simula y te mando el prompt y la guía.",
+   "hero": "SIMULA",
+   "top": "cta"
+  }
+ ],
+ "variante_de": "2026-12-19-simula-clientes",
+ "variante": "g3"
+}
