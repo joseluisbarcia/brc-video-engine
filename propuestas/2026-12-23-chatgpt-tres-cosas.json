@@ -38,7 +38,7 @@
   {"who": "bueno", "text": "Pues atento a la dos: sube tus precios a un Proyecto.", "hero": "precios", "top": "bigscreen",
    "data": {"bg": "ink", "lines": ["SUBE TUS", "precios", "A UN PROYECTO"], "key": 1}},
   {"who": "bueno", "text": "Le preguntas y los consulta, sin volver a pegárselos.", "hero": "consulta,", "top": "chat",
-   "data": {"size": 54, "msgs": ["¿Cuánto es corte y barba?", "Según tu lista de precios: 22 €"]}},
+   "data": {"size": 46, "msgs": ["¿Cuánto es corte y barba?", "Según tu lista de precios: 22 €"]}},
   {"who": "malo", "enter": "right", "text": "Vale, ¿y la tres?", "hero": "tres?", "top": "keep"},
   {"who": "bueno", "text": "La mejor: te trabaja solo cada lunes.", "hero": "solo", "top": "bigscreen",
    "data": {"bg": "green", "lines": ["CADA LUNES", "trabaja solo", "SIN PEDÍRSELO"], "key": 1}},
