@@ -1,7 +1,7 @@
 {
  "type": "ugc",
  "id": "simula-clientes-g3",
- "rev": "simula-g3-1",
+ "rev": "simula-g3-2",
  "topic_id": "T1219-21",
  "keyword": "SIMULA",
  "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question ×2 + keep + bigscreen ×2 + chat + promptcard + cta",
@@ -41,11 +41,12 @@
    "hero": "lances",
    "top": "question",
    "stamp": "¡PARA!",
-   "stamp_top": 850,
+   "stamp_top": 885,
    "data": {
-    "text": "NO LA LANCES AÚN",
+    "text": "TODAVÍA NO",
     "sub": "primero, que la critiquen"
-   }
+   },
+   "stamp_size": 92
   },
   {
    "who": "bueno",
