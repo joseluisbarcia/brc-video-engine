@@ -1,0 +1,179 @@
+{
+ "type": "ugc",
+ "id": "google-notebook",
+ "rev": "cuaderno-1",
+ "topic_id": "T1224-21",
+ "keyword": "CUADERNO",
+ "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question ×2 + bigscreen ×4 + chat + promptcard + cta",
+ "serie": "Herramienta de IA gratis para negocios: Gemini Notebook (antes NotebookLM) convierte tu lista de precios en un cartel y en una presentación",
+ "ref": "heytony.agency/DTV4ayrEgke",
+ "ref_interacciones": 35289,
+ "ref_estructura": "gancho de enemigo con marcas conocidas (0-2 s) → qué es y primer paso (2-6 s) → subes tus fuentes (6-19 s) → re-gancho «esto no es lo mejor» (22 s) → función 1: infografía (23-30 s) → función 2: presentación (30-36 s) → por qué fiarse: usa tus fuentes (36-41 s) → CTA con palabra. Recortado de 44 s a ~27 s (fuera la demo de pasos y YouTube). Solo estructura y tipo de gancho; ninguna frase copiada. Se suaviza el «ha destruido a» porque no es comprobable, y se añade «revísalo» porque Google avisa de errores",
+ "hook_formula": "Enemigo: marca gigante contra dos marcas conocidas (la de la referencia) + pregunta grande «¿ADIÓS, CANVA?» y sello GRATIS con golpe grave antes de 0,5 s",
+ "pcd": "P2 C1 D2",
+ "pcd_nota": "P: un cartel y una presentación de tu negocio gratis; C: ¿adiós, Canva? y «lo bueno viene ahora»; D: Google contra Canva y ChatGPT, con el escéptico diciendo que se inventa los precios",
+ "sources": [
+  "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/ — Google, 16-jul-2026: NotebookLM pasa a llamarse Gemini Notebook y sigue siendo un producto independiente (leído el 20-dic-2026)",
+  "https://support.google.com/gemininotebook/answer/16758265 — ayuda de Google: infografía desde el panel Studio, con idioma, orientación, estilo y prompt; se descarga en PNG; solo mayores de 18; «may contain visual or factual inaccuracies»",
+  "https://support.google.com/gemininotebook/answer/16757456 — ayuda de Google: presentación desde las fuentes; se descarga en PDF o PowerPoint (.pptx); solo mayores de 18; puede contener errores",
+  "https://support.google.com/notebooklm/answer/16213268 — ayuda de Google, planes: sin plan de IA, 100 cuadernos y 50 fuentes por cuaderno; sin opción de quitar la marca de agua visible; límites sujetos a cambios",
+  "https://blog.google/innovation-and-ai/models-and-research/google-labs/8-ways-to-make-the-most-out-of-slide-decks-in-notebooklm — Google: presentaciones para todos los usuarios mayores de 18",
+  "https://elephas.app/blog/notebooklm-free-vs-plus — prueba del 30-nov y 1-dic-2026 con cuenta gratis: hizo infografía y presentación sin pagar, las dos con un logo pequeño (Elephas vende un producto rival; una sola cuenta). Segunda confirmación: https://www.kortex-notebooklm.com/blog/is-notebooklm-free (15-nov-2026)",
+  "https://support.google.com/gemininotebook/answer/16164461?hl=en&co=GENIE.Platform%3DDesktop — admite PDF, webs, YouTube, audio, Google Docs y Slides; no entrena con tus datos salvo que mandes comentarios; puede equivocarse",
+  "https://inteligencias.es/guias-y-tutoriales/gemini-notebook/ (10-dic-2026) y https://www.marketingandweb.es/marketing/notebooklm/ (14-dic-2026) — usado desde España; infografías en español",
+  "No se dice en el vídeo: cuántas infografías al día (Google no publica la cifra; hay cuota que se renueva cada 5 horas y tope semanal) ni que sustituya a Canva en todo. En el copy: «sale con un logo pequeño de Gemini Notebook; mayores de 18». RECOMPROBAR el día de fabricarlo que siga gratis. El archivo de la tarjeta es un ejemplo nuestro"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "bg": "dark",
+ "header": [
+  "GOOGLE CONTRA",
+  "CANVA Y CHATGPT"
+ ],
+ "header_top": 150,
+ "panel": {
+  "scale": 0.82,
+  "top": 332
+ },
+ "cap_words": 1,
+ "cap_top": 1062,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "Google ya planta cara a Canva y a ChatGPT. Y gratis.",
+   "tts": "Google ya planta cara a Canva y a chat yi pi tí. Y gratis.",
+   "hero": "gratis.",
+   "top": "question",
+   "stamp": "GRATIS",
+   "stamp_top": 880,
+   "stamp_size": 100,
+   "data": {
+    "text": "¿ADIÓS, CANVA?",
+    "sub": "mira lo que hace con tus precios"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Se llama Gemini Notebook. ¿Aún no te suena?",
+   "tts": "Se llama Yémini nóutbuk. ¿Aún no te suena?",
+   "hero": "Notebook.",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "GEMINI",
+     "Notebook",
+     "EX NOTEBOOKLM"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Creas un cuaderno y subes tu lista de precios.",
+   "hero": "precios.",
+   "top": "chat",
+   "data": {
+    "size": 50,
+    "wrap": true,
+    "msgs": [
+     "📄 mis-precios.pdf",
+     "Listo. Ya trabajo con tu lista de precios"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y ya está? Pues vaya cosa.",
+   "hero": "cosa.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Atento, que falta lo bueno: pídele una infografía.",
+   "hero": "infografía.",
+   "top": "bigscreen",
+   "data": {
+    "bg": "green",
+    "lines": [
+     "TUS PRECIOS",
+     "en un cartel",
+     "EN MINUTOS"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Haz captura: copia esto y te hace el cartel.",
+   "hero": "captura:",
+   "top": "promptcard",
+   "data": {
+    "title": "PROMPT DEL CARTEL",
+    "rows": [
+     "<span style='font-size:48px'>Infografía vertical, en español, con mis 3 servicios principales y sus precios. No añadas nada que no esté en mi lista.</span>"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y para enseñárselo a un cliente?",
+   "hero": "cliente?",
+   "top": "question",
+   "data": {
+    "text": "¿Y PARA UN CLIENTE?",
+    "sub": "también lo hace"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Mira: pídele una presentación y bájatela en PowerPoint.",
+   "tts": "Mira: pídele una presentación y bájatela en páuer point.",
+   "hero": "PowerPoint.",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "PRESENTACIÓN",
+     "en PowerPoint",
+     "O EN PDF"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Seguro que se inventa los precios.",
+   "hero": "inventa",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Usa lo que tú subes. Pero revísalo siempre.",
+   "hero": "revísalo",
+   "top": "bigscreen",
+   "data": {
+    "bg": "red",
+    "lines": [
+     "ANTES DE",
+     "publicar",
+     "REVÍSALO"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Comenta CUADERNO y te mando los pasos y los prompts.",
+   "tts": "Comenta cuaderno y te mando los pasos y los prompts.",
+   "hero": "CUADERNO",
+   "top": "cta"
+  }
+ ]
+}
