@@ -20,6 +20,7 @@
   "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone — ayuda de OpenAI: ChatGPT vuelve a estar en WhatsApp en el EEE, contacto verificado 1-800-CHATGPT (+1-800-242-8478), sin cuenta, con límites de uso, mayores de 13; depende del prefijo del número y puede llegar poco a poco",
   "https://www.xataka.com/basics/como-usar-chatgpt-whatsapp-vuelve-a-estar-disponible-union-europea (13-jul-2026) y https://www.que.es/2026/07/14/chatgpt-vuelve-whatsapp-europa/ — gratis y sin registro; texto, audios y fotos",
   "Ojo: ChatGPT ya salió de WhatsApp fuera de Europa el 15-ene-2026; lo del 14-dic afecta a otras IA (Instinct; Twin, hasta el 4-ene). Por eso la voz dice «otras IA» y no «ChatGPT». La versión en español de la ayuda de OpenAI conserva un aviso antiguo de enero: manda la inglesa",
+  "Recomprobado el 20-dic-2026, sin cambios (en copia guardada): ayuda de OpenAI 10193193 (EEE, contacto verificado, sin cuenta, límites, mayores de 13, despliegue gradual), Notebookcheck (14-dic; Europa, Brasil y Turquía exentas; recurso T-521/26 pendiente) y agenciasinc.es (medida provisional de la Comisión, acceso gratuito)",
   "RECOMPROBAR el día de fabricarlo: que la ayuda de OpenAI siga diciendo que está disponible en el EEE. Los chats de las tarjetas son ejemplos ilustrativos nuestros"
  ],
  "hook": {
@@ -66,6 +67,7 @@
    "top": "chat",
    "data": {
     "size": 46,
+    "wrap": true,
     "msgs": [
      "Contesta a un cliente enfadado por un retraso",
      "«Sentimos el retraso. ¿Te va bien mañana a las 10?»"
@@ -123,7 +125,7 @@
     "rows": [
      "<span style='font-size:58px'>+1 800 242 8478</span>",
      "<span style='font-size:44px'>Contacto verificado: 1-800-CHATGPT</span>",
-     "<span style='font-size:44px'>Oficial de OpenAI · con límites de uso</span>"
+     "<span style='font-size:37px'>Oficial de OpenAI · con límites de uso</span>"
     ]
    }
   },

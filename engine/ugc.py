@@ -784,7 +784,7 @@ def top_scene(i, L):
         j(f'tl.fromTo("#{sid}q",{{x:-6}},{{x:6,duration:0.06,yoyo:true,repeat:5,ease:"steps(1)"}},{st + 0.35:.3f});')
     elif kind == "chat":        # asking Claude for changes like you would ask an editor
         msgs = d.get("msgs", [])
-        rows = "".join(f'<div class="bub {"me" if k % 2 == 0 else "cl"}" id="{sid}m{k}"{" style='font-size:%dpx'" % int(d["size"]) if d.get("size") else ""}>{e(m)}</div>' for k, m in enumerate(msgs))
+        rows = "".join(f'<div class="bub {"me" if k % 2 == 0 else "cl"}" id="{sid}m{k}"{" style='%s%s'" % ("font-size:%dpx;" % int(d["size"]) if d.get("size") else "", "white-space:normal;" if d.get("wrap") else "") if d.get("size") or d.get("wrap") else ""}>{e(m)}</div>' for k, m in enumerate(msgs))
         tops.append(f'<div id="{sid}" class="ts ch">{rows}</div>')
         for k in range(len(msgs)):
             j(f'tl.fromTo("#{sid}m{k}",{{opacity:0,y:40,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.3,ease:"back.out(2)"}},{st + 0.15 + k * (en - st - 0.4) / max(1, len(msgs)):.3f});')
