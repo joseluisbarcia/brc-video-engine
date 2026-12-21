@@ -1,0 +1,167 @@
+{
+ "type": "ugc",
+ "id": "deepseek-trampa",
+ "rev": "trampa-1",
+ "topic_id": "T1225-21",
+ "keyword": "TRAMPA",
+ "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question ×2 + bigscreen ×4 + chat + promptcard + cta",
+ "serie": "Herramienta de IA gratis explicada con sus pegas: DeepSeek Harness, el agente de código abierto con más estrellas que Claude Code",
+ "radar": "R1221-1",
+ "ref": "miriamlaoreels/DhBLoVOsOx6",
+ "ref_interacciones": 29794,
+ "ref_estructura": "noticia con número récord (0-8 s) → ya adelanta al líder de pago (8-10 s) → qué es y que se instala como un programa cualquiera (10-18 s) → ejemplo de negocio: una web (20-25 s) → más capacidades en escalera (25-34 s) → cuánto cuesta de verdad (34-40 s) → CTA con palabra. Recortado de 46 s a ~29 s. Añadido el robot malo preguntando por la trampa y dos pegas reales. Solo estructura y tipo de gancho; ninguna frase copiada",
+ "ref_motivo": "No se usa la nº 23 del ranking (35.244, Google contra Duolingo): su ficha dice que el tema no es de negocio local y su gancho repetiría el de la víspera (Google contra marca conocida). Las nº 16, 18, 20, 26, 27 y 28 quedan fuera por tema ya hecho, prohibido o fuera de BRC, o por ser la misma cuenta que la víspera",
+ "hook_formula": "Noticia + número récord: el gratis que adelanta al de pago (la de la referencia) + pregunta grande «¿GRATIS Y GANA?» y sello GRATIS con golpe grave antes de 0,5 s",
+ "pcd": "P2 C2 D1",
+ "pcd_nota": "P: un agente de IA que te hace una web y te resume el Excel; C: ¿gratis y gana? y ¿dónde está la trampa?; D: el gratuito adelanta al famoso y el propio vídeo cuenta las pegas",
+ "sources": [
+  "https://github.com/deepseek-ai/deepseek-harness — repo oficial: licencia MIT, «developer preview»; 272,9k estrellas en la copia leída, del 5-nov-2026",
+  "https://github.com/RyanAlberts/best-of-Agent-Harnesses/releases/tag/digest-2026-12-20 — recuento del 20-dic-2026: 298k estrellas (de un tercero, coherente con la cifra oficial de noviembre)",
+  "https://github.com/anthropics/claude-code — repo oficial: 159,3k estrellas (copia del 15-dic-2026)",
+  "https://www.deepseek.com/en/harness/ — página oficial (copia del 21-dic-2026): vista previa pública mundial; app para Windows de 64 bits y Mac con chip de Apple; documentos, hojas de cálculo, código y tareas programadas",
+  "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md — aviso oficial: experimental, sin auditoría de seguridad, no tratar como seguro ni listo para producción; puede modificar o borrar archivos y revelar datos",
+  "https://api-docs.deepseek.com/quick_start/pricing — precios oficiales (copia del 20-dic-2026): deepseek-flash 0,15/0,30 $ por millón de tokens de entrada y 0,60/1,20 $ de salida (fuera de pico/pico); se descuenta del saldo",
+  "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html — política del 10-feb-2026: los datos se guardan en China y pueden usarse para entrenar",
+  "https://uncoverai.co/guides/deepseek-harness/ y https://www.marktechpost.com/2026/10/03/deepseek-harness-v0-2-brings-official-desktop-apps-to-its-open-source-agent-harness/ — pasos de la app; crea Word, Excel, PDF y HTML desde una carpeta de trabajo",
+  "No se dice en el vídeo: que sea mejor que Claude Code (solo tiene más estrellas), que sea ilimitado, que salga a 0 € con un modelo en tu PC (la documentación admite un servidor propio, sin probar), récords por día, ni que lo hayamos probado. La conversación del taller es un ejemplo nuestro. RECOMPROBAR el día de fabricarlo las estrellas (298k y 159k) y que siga en vista previa"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "bg": "dark",
+ "header": [
+  "EL GRATIS QUE ADELANTA",
+  "AL FAMOSO"
+ ],
+ "header_top": 150,
+ "panel": {
+  "scale": 0.82,
+  "top": 332
+ },
+ "cap_words": 1,
+ "cap_top": 1062,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "DeepSeek regala su agente de IA y adelanta a Claude Code.",
+   "tts": "Dip sik regala su agente de IA y adelanta a Claude Code.",
+   "hero": "regala",
+   "top": "question",
+   "stamp": "GRATIS",
+   "stamp_top": 880,
+   "stamp_size": 100,
+   "data": {
+    "text": "¿GRATIS Y GANA?",
+    "sub": "en estrellas de GitHub, sí"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "¿Cuántas estrellas? Casi 300.000, contra 159.000.",
+   "tts": "¿Cuántas estrellas? Casi trescientas mil, contra ciento cincuenta y nueve mil.",
+   "hero": "300.000,",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "298.000 ★",
+     "contra",
+     "159.000 ★"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "¿Y qué hace? Le escribes y trabaja en tu ordenador.",
+   "hero": "trabaja",
+   "top": "bigscreen",
+   "data": {
+    "bg": "green",
+    "lines": [
+     "LE ESCRIBES",
+     "y trabaja",
+     "EN TU PC"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "¿Tienes un taller? Pídele una web y la monta.",
+   "hero": "web",
+   "top": "chat",
+   "data": {
+    "size": 50,
+    "wrap": true,
+    "msgs": [
+     "Hazme una web para mi taller, con horario y teléfono",
+     "Hecha. ¿La abrimos y la revisas?"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y falta lo mejor: haz captura y te resume tu Excel.",
+   "hero": "Excel.",
+   "top": "promptcard",
+   "data": {
+    "title": "PROMPT DEL EXCEL",
+    "rows": [
+     "<span style='font-size:46px'>Lee este Excel de ventas. Dime qué servicio deja más, qué mes flojea y 3 ideas. Guárdalo en un Word de una página. No inventes datos.</span>"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Gratis? ¿Y dónde está la trampa?",
+   "hero": "trampa?",
+   "top": "question",
+   "data": {
+    "text": "¿Y LA TRAMPA?",
+    "sub": "hay dos"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Una: el programa es gratis, pero la IA se paga por uso.",
+   "tts": "Una: el programa es gratis, pero la IA se paga por uso.",
+   "hero": "paga",
+   "top": "bigscreen",
+   "data": {
+    "bg": "red",
+    "lines": [
+     "LA IA",
+     "se paga",
+     "POR USO"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Dos: está en pruebas y puede borrarte archivos. Usa copias.",
+   "hero": "borrarte",
+   "top": "bigscreen",
+   "data": {
+    "bg": "red",
+    "lines": [
+     "USA COPIAS",
+     "sin datos",
+     "DE CLIENTES"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Comenta TRAMPA y te mando la guía para probarlo sin sustos.",
+   "tts": "Comenta trampa y te mando la guía para probarlo sin sustos.",
+   "hero": "TRAMPA",
+   "top": "cta"
+  }
+ ]
+}
