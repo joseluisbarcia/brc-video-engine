@@ -16,23 +16,22 @@ Puente automático entre el **radar semanal de reels** (lunes) y la tarea **«V�
   hasta comprobarlas en fuente oficial; nada de capturas de otras herramientas (Jose, 19-nov): todo se cuenta
   con nuestras tarjetas; lo que pida grabar a Jose a cámara queda fuera del motor automático.
 
-## Patrones vigentes (últimas 4 semanas; actualizado 2026-12-14)
+## Patrones vigentes (últimas 4 semanas; actualizado 2026-12-21)
 
-Fuente: brc-radar `guiones/PATRONES.md` (51 reels, 47 analizados con voz) y los análisis del 7 al 14-dic.
+Fuente: brc-radar `guiones/PATRONES.md` (63 reels, 59 analizados con voz) y los análisis del 10 al 21-dic.
 
-1. **La marca o la herramienta en la primera frase, con «ya puede…» o «existe una IA que…»** (Claude, Google, Meta):
-   31 de 47 reels lo hacen y las 11 altas de esta semana, todas. En nuestro gancho: herramienta + lo que hace por un
-   negocio, en el fotograma 0.
-2. **Herramienta en 2-4 pasos con re-gancho a mitad** («pero lo bueno es…», «el tercero es el más bestia») y lo mejor
-   al final. Recortar autoridad, instalación y extras para quedarse en 20–30 s.
-3. **Lo copiable, en pantalla**: el prompt, los encargos o el filtro (regex) en una tarjeta `claude`/`code` para hacer
-   captura; y, si se puede, el remate «pídele que lo repita cada lunes» (convierte el truco en sistema).
-4. **Prueba o dinero visible desde el segundo 0**: una factura, un dato o una respuesta de IA en una tarjeta nuestra
-   con cifras ilustrativas o comprobadas. Nunca cifras de autoridad («X horas», «me pagaban X») que no podamos probar.
-5. **Salir en las respuestas de la IA y en Google** sigue moviendo a la competencia (la IA de Google ya responde como
-   un chat y cita reseñas, prensa y redes). Encaja con los reels de autoridad.
-6. **CTA «comenta PALABRA» con una guía paso a paso** como premio: es lo que hacen todos los 🎣 (sus interacciones
-   salen infladas por los comentarios; para comparar, mirar los me gusta).
+1. **Lo gratis contra lo de siempre, con la marca en la primera frase**: es lo que más ha sacado esta semana. En nuestro
+   gancho: las dos marcas o herramientas enfrentadas en el fotograma 0 (que se entienda sin sonido) y qué gana un negocio.
+2. **Un ejemplo de negocio concreto antes del segundo 15** («40 correos → los 3 que importan», «una web para tu
+   taller»). Las mismas fórmulas, contadas en abstracto, sacan mucho menos.
+3. **Giro a mitad del vídeo** («y eso no es lo mejor», «esto es lo fácil; ahora lo bueno»), entre el 35 y el 60 %, que abre
+   el mejor punto. En 20–30 s, hacia el segundo 10–15.
+4. **La pega, en boca del robot malo** («eso será para programadores») y resuelta en una frase. Vale una sola o tres
+   numeradas.
+5. **Lo copiable, en pantalla**: prompt o filtro en tarjeta `claude`/`code` para hacer captura. Salir recomendado en
+   ChatGPT y en la IA de Google sigue funcionando sin pedir comentarios; encaja con autoridad.
+6. **CTA «comenta PALABRA» con guía paso a paso**, como todos los 🎣 (para comparar, mirar los me gusta). Sin cifras de
+   autoridad («X horas», «me pagaban X»): el molde que las repite está bajando.
 
 ## Cola de ideas
 
@@ -56,17 +55,18 @@ Fuente: brc-radar `guiones/PATRONES.md` (51 reels, 47 analizados con voz) y los 
 | R1214-1 | 2026-12-14 | foco @miriam_lao · recursos | «Pon una IA gratis a vigilar a tus 3 competidores cada lunes»: según @miriam_lao, Muse (el agente de Meta) investiga perfiles por encargo, también por WhatsApp. Para un negocio local: 3 encargos (qué publican, qué preguntan sus clientes, qué ofertas sacan) en tarjeta `chat` capturable y remate «que lo repita cada lunes». | En fuente oficial de Meta: que Muse exista, sea gratis, funcione en España y qué puede mirar de verdad. Si no se sostiene, descartar. | pendiente |
 | R1214-2 | 2026-12-14 | foco @miriam_lao · recursos (lista de temporada) | «3 cosas que tu negocio puede dejar hechas con Claude antes de Reyes»: respuestas a reseñas, un «segundo cerebro» con tarifas y documentos al que preguntar, y el resumen de la semana. Lista con «la 3 es la mejor» y prompt capturable. | Qué se puede hacer con Proyectos de Claude en el plan gratis (ayuda oficial de Anthropic). Publicar antes del 6-ene. | pendiente |
 | R1214-3 | 2026-12-14 | recursos | «Claude se olvida de tu negocio en cada chat»: el robot malo repite lo mismo cada día; el bueno enseña cómo dejar fijas las instrucciones y los datos del negocio (Proyectos de Claude) para no explicarlo nunca más. | En la ayuda oficial de Anthropic: qué hacen Proyectos y memoria y qué entra en el plan gratis. | pendiente |
+| R1221-1 | 2026-12-21 | foco @miriam_lao · recursos | «El agente de IA gratis que ha adelantado al de pago»: DeepSeek ha abierto su agente (según @miriamlaoreels). Duelo `vsrev` en el fotograma 0, un ejemplo de negocio (una web sencilla para un taller) y el robot malo preguntando dónde está la trampa. | En el repo oficial: que exista, licencia, estrellas del día, Windows/Mac y qué cuesta de verdad el modelo. Avisar de no meter datos de clientes sin mirar la política de datos. Si no se sostiene, descartar. | pendiente |
+| R1221-2 | 2026-12-21 | autoridad | «¿A quién recomienda ChatGPT en tu ciudad?»: preguntas por tu oficio y tu ciudad, miras qué webs cita y le pasas la respuesta a Claude con un prompt que te dice dónde tienes que aparecer. 3 pasos con tarjetas `ai4`/`chat` y prompt capturable. | Que ChatGPT enseñe las fuentes en la versión gratis (ayuda oficial de OpenAI) y probar el prompt con un negocio ilustrativo. No prometer que te va a recomendar. | pendiente |
+| R1221-3 | 2026-12-21 | recursos (prompt + PDF) | «40 correos sin leer: que la IA te diga los 3 que importan» (presupuestos, quejas, facturas), cada mañana. Bandeja de entrada que se vacía en tarjeta nuestra, prompt capturable y remate «y mañana, solo». | En la ayuda oficial de Anthropic: conector de Gmail y tareas programadas, en qué plan van y si funcionan en España. Alternativa a comprobar: OpenJarvis (Stanford), en su repo. | pendiente |
 
-## Anuncios de Meta de cuentas foco (actualizado 2026-12-14)
+## Anuncios de Meta de cuentas foco (actualizado 2026-12-21)
 
-- **@miriam_lao · página «MKT Hackers»** (Biblioteca de anuncios, España): 30 anuncios leídos; **ninguno activo** hoy y
-  **ninguno nuevo** en los últimos 30 días (los últimos se pararon entre el 26-nov y el 2-dic).
-- Todo va al mismo sitio: inscripción a un **directo gratis** (página «optin») para vender su formación de IA. Los que
-  más le han durado: plantillas dinámicas con muchas versiones activas de abril a 1-dic (hasta 19 versiones) y una
-  tanda de sep-2025 a ene-2026.
-- Ganchos de los que tienen texto: resultado con cifras de alumnos y facturación «sin programar» (sin comprobar),
-  miedo a quedarse atrás («los sueldos en IA suben, los tuyos no»), «lo monto en directo, sin cortes» y «esperar años
-  ya no es el único plan». Formato vídeo o plantilla dinámica; botón «Registrarte».
-- Para BRC (sin copiar anuncios): el ángulo «lo hago en directo delante de ti» se puede llevar a un reel de autoridad
-  (arreglar una ficha de Google ilustrativa de principio a fin con tarjetas) y el de «quedarse atrás» a la noticia
-  semanal de IA, siempre con dato comprobado.
+- **@miriam_lao · página «MKT Hackers»** (Biblioteca de anuncios, España): **ninguno activo** hoy (comprobado también
+  filtrando solo activos). Leídos 60 del histórico: ninguno empezó en los últimos 30 días; el más reciente es del 4-sep.
+- Los últimos en pararse (9-dic, tras casi 4 meses) son tres vídeos: montar una agencia de IA en directo «sin cortes»,
+  si apagas el móvil un día, ¿tu negocio sigue facturando?, y los sueldos que suben en IA mientras el tuyo no.
+- Los que más le han durado: vídeo y plantillas dinámicas del 27/30-abr al 1/2-dic (unos 7 meses; una de ellas, con 19
+  versiones). Casi todo lleva a la inscripción en un directo gratis; botón «Registrarte».
+- Sus cifras de facturación y alumnos siguen **sin comprobar**: no se usan.
+- Para BRC (sin copiar anuncios): «apaga el móvil un día: ¿quién contesta a tus clientes?» es un buen gancho para un
+  reel de autoridad o de recursos (respuestas automáticas, ficha y web que trabajan solas).
