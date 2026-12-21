@@ -9,7 +9,7 @@ Las tres funcionan con una cuenta gratis de ChatGPT. Cambia lo que va entre corc
 2. Escribe: «Haz un GIF con esta foto: que [el producto] gire despacio, con la cámara fija y el fondo igual.»
 3. Descárgalo en .gif. Si se mueve raro, pídele: «Más lento y sin cambiar la forma del producto.»
 
-El número de imágenes que puedes crear depende de tu plan. Comprueba que el producto sale como es de verdad antes de publicarlo.
+El número de imágenes que puedes crear depende de tu plan, y los GIF han ido llegando poco a poco desde noviembre: si aún no te sale, prueba en unos días. Comprueba que el producto sale como es de verdad antes de publicarlo.
 
 ## 2. Mete tus precios en un Proyecto
 1. Crea un Proyecto y ponle el nombre de tu negocio.
@@ -33,6 +33,6 @@ Pega esto en un chat:
 - Subir nombres, teléfonos o datos de tus clientes.
 - Publicar sin leer.
 
-Fuentes (consultadas el 19-dic-2026): ayuda de OpenAI (artículos 10291617, 10169521 y notas de versión 6825453), Tom's Guide y ADSLZone (5-nov-2026). Las condiciones del plan gratis pueden cambiar.
+Fuentes (consultadas el 19 y el 21-dic-2026): ayuda de OpenAI (artículos 10291617, 10169521 y notas de versión 6825453), Tom's Guide y ADSLZone (5-nov-2026). Las condiciones del plan gratis pueden cambiar.
 
 brcstudio.es
