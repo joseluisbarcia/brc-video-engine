@@ -138,7 +138,7 @@ for i, L in enumerate(lines):
     L["wt"] = [round(L["start"] + r, 3) for r in _w]
     (vg if L["who"] == "bueno" else vb)[int(t * SR): int(t * SR) + len(x)] += x
     t += len(x) / SR
-TOTAL = round(t + 0.9, 3)
+TOTAL = round(t + float(cfg.get("end_tail", 0.9)), 3)   # "end_tail": seconds held after the last word
 n = int(TOTAL * SR); vg, vb = vg[:n], vb[:n]
 for i, L in enumerate(lines):
     L["end"] = lines[i + 1]["start"] if i + 1 < len(lines) else TOTAL

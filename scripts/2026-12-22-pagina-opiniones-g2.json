@@ -1,7 +1,8 @@
 {
  "type": "ugc",
  "id": "pagina-opiniones-g2",
- "rev": "fama-g2-1",
+ "rev": "fama-g2-2",
+ "end_tail": 0.4,
  "topic_id": "T1221-21",
  "keyword": "FAMA",
  "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question ×2 + keep + chat + bigscreen ×3 + promptcard + cta",
