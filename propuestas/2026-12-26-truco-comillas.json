@@ -1,0 +1,160 @@
+{
+ "type": "ugc",
+ "id": "truco-comillas",
+ "rev": "comillas-1",
+ "topic_id": "T1226-21",
+ "keyword": "COMILLAS",
+ "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question ×2 + bigscreen ×5 + promptcard + cta",
+ "serie": "Un truco de Google gratis para la web de un negocio, en una toma y sin relleno (sketch de los dos robots)",
+ "radar": "R1211-3",
+ "ref": "heytony.agency/DIBx-AvOArB",
+ "ref_interacciones": 30226,
+ "ref_estructura": "escena cotidiana: uno le pide al otro que cuente el truco (0-5 s) → truco en 2 pasos: buscar tu web + la palabra entre comillas (5-12 s) y enlazar esas páginas a la que quieres posicionar (12-18 s) → «ya está» (19 s). La referencia dura 20 s y no tiene CTA: aquí se añade la pregunta del malo como re-gancho, el texto del enlace según la guía de Google, el aviso de que subir no está garantizado y el CTA con palabra. Solo estructura y tipo de gancho; ninguna frase copiada",
+ "ref_motivo": "Por interacciones irían antes la nº 16 (Biblioteca de anuncios de Meta: tema ya hecho el 17-dic con ESPÍA) y la nº 23 (Google contra Duolingo: su fórmula, gigante contra marca conocida + gratis, ya se usó el 24-dic con ¿ADIÓS, CANVA?, dentro de los 7 días). Las 🎣 se saltan y la nº 26 y la nº 27 están fuera de tema. La víspera (25-dic) es de @miriamlaoreels, otra cuenta",
+ "hook_formula": "Escena cotidiana / curiosidad: un robot le pide al otro que cuente el truco (la de la referencia) + pregunta grande «¿2 COMILLAS?» y sello TRUCO con golpe grave antes de 0,5 s",
+ "pcd": "P2 C2 D1",
+ "pcd_nota": "P: un truco gratis de 1 minuto para que Google entienda la página de tu servicio; C: ¿qué hacen dos comillas por tu web?; D: sketch del malo escéptico y el «no pongas pincha aquí»",
+ "sources": [
+  "https://support.google.com/websearch/answer/2466433 — ayuda oficial de Google (Refine Google searches): comillas = coincidencia exacta; «site:» delante de un sitio o dominio; sin espacios entre el operador y el término",
+  "https://developers.google.cn/search/docs/monitor-debug/search-operators/all-search-site?hl=en — Google Search Central: site: se combina con palabras (ejemplo site:… tsukemen); los resultados no son exhaustivos y pueden faltar páginas indexadas",
+  "https://developers.google.com/search/docs/crawling-indexing/links-crawlable — Google Search Central: los enlaces internos ayudan a Google a entender la web y son señal de relevancia; cada página importante debe tener al menos un enlace desde otra; texto del enlace descriptivo y conciso, «haz clic aquí» es mal ejemplo; no meter palabras clave a la fuerza (spam)",
+  "No se dice en el vídeo: que vayas a subir puestos, cifras de tráfico ni plazos. La web «tuweb.es» y el servicio «reforma de baños» son un ejemplo nuestro"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "bg": "dark",
+ "header": [
+  "EL TRUCO DE GOOGLE",
+  "DE LAS 2 COMILLAS"
+ ],
+ "header_top": 150,
+ "panel": {
+  "scale": 0.82,
+  "top": 332
+ },
+ "cap_words": 1,
+ "cap_top": 1062,
+ "lines": [
+  {
+   "who": "malo",
+   "text": "¿Dos comillas en Google ayudan a tu web? Cuéntalo.",
+   "hero": "comillas",
+   "top": "question",
+   "stamp": "TRUCO",
+   "stamp_top": 880,
+   "stamp_size": 100,
+   "data": {
+    "text": "¿2 COMILLAS?",
+    "sub": "un truco gratis de Google"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Escribe en Google: site, dos puntos, y tu web.",
+   "tts": "Escribe en Google: sait, dos puntos, y tu web.",
+   "hero": "site,",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "site:",
+     "tuweb.es"
+    ],
+    "key": 0
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Detrás, tu servicio entre comillas. Haz captura.",
+   "hero": "comillas.",
+   "top": "promptcard",
+   "data": {
+    "title": "ESCRIBE EN GOOGLE",
+    "rows": [
+     "<span style='font-size:52px'>site:tuweb.es \"reforma de baños\"</span>"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Salen las páginas de tu web que lo nombran.",
+   "hero": "páginas",
+   "top": "bigscreen",
+   "data": {
+    "bg": "green",
+    "lines": [
+     "TUS PÁGINAS",
+     "que dicen",
+     "«REFORMA DE BAÑOS»"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y eso para qué me sirve?",
+   "hero": "sirve?",
+   "top": "question",
+   "data": {
+    "text": "¿Y AHORA QUÉ?",
+    "sub": "aquí está el truco"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Desde cada una, enlaza a tu página de ese servicio.",
+   "hero": "enlaza",
+   "top": "bigscreen",
+   "data": {
+    "bg": "acc",
+    "lines": [
+     "ENLAZA",
+     "cada una",
+     "A TU PÁGINA"
+    ],
+    "key": 0
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Con texto claro: «reforma de baños», nunca «pincha aquí».",
+   "tts": "Con texto claro: reforma de baños. Nunca: pincha aquí.",
+   "hero": "claro:",
+   "top": "bigscreen",
+   "data": {
+    "bg": "red",
+    "lines": [
+     "SÍ: reforma de baños",
+     "NO: pincha aquí"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Así Google entiende cuál es tu página buena. Ya está.",
+   "hero": "entiende",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "GOOGLE ENTIENDE",
+     "tu página",
+     "(subir no está garantizado)"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Comenta COMILLAS y te mando el truco paso a paso.",
+   "tts": "Comenta comillas y te mando el truco paso a paso.",
+   "hero": "COMILLAS",
+   "top": "cta"
+  }
+ ]
+}
