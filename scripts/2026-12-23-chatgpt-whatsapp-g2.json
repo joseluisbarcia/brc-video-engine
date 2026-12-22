@@ -1,0 +1,181 @@
+{
+ "type": "ugc",
+ "id": "chatgpt-whatsapp-g2",
+ "rev": "contacto-g2-1",
+ "topic_id": "T1222-21",
+ "keyword": "CONTACTO",
+ "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question ×2 + chat ×2 + bigscreen ×4 + promptcard + cta",
+ "serie": "Noticia de IA de la semana del 21-dic: WhatsApp corta a las IA rivales en casi todo el mundo (14-dic-2026), pero en España siguen y ChatGPT funciona dentro",
+ "noticia": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+ "ref": "miguebaenaia/DRhXXr2jXzi",
+ "ref_interacciones": 121002,
+ "ref_estructura": "«esto no es lo que crees» + qué es (0-6 s) → prueba en acción (6-13 s) → la clave / el dato (13-20 s) → ya se puede usar hoy (20-25 s) → la pega (25-29 s) → cierre. Es el reel de noticia de IA con más interacciones de la biblioteca; de su tema (biocomputación) no se usa nada. Recortado de 52 s y con CTA añadido (la referencia no tiene). Solo estructura y tipo de gancho; ninguna frase copiada",
+ "hook_formula": "Marca conocida en la primera palabra (patrón 1 de radar/hallazgos.md) + es un contacto más",
+ "pcd": "P2 C1 D2",
+ "pcd_nota": "Variante de gancho para reels de prueba de IG (Jose, 17-dic): solo cambian las primeras frases, la cabecera, la tarjeta y el sello; el cuerpo es idéntico",
+ "sources": [
+  "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/ — leído el 18-dic-2026: Instinct sale de WhatsApp el 14-dic salvo en Europa, Brasil y Turquía; Twin dice que Meta le dio 30 días (aviso del 5-dic)",
+  "https://www.notebookcheck.net/WhatsApp-drops-rival-AI-agents-on-December-14-except-in-Europe.1476825.0.html e https://www.infobae.com/tecno/2026/12/13/meta-bloqueara-desde-el-14-de-diciembre-a-asistentes-de-ia-rivales-en-whatsapp-en-la-mayoria-de-los-paises/ — segunda y tercera confirmación; los bots de atención al cliente de las empresas no están afectados; Meta ha recurrido la orden europea (T-521/26)",
+  "https://europa.eu/newsroom/ecpc-failover/pdf/ip-26-1276_en.pdf — Comisión Europea, 9-jun-2026: medidas provisionales; Meta tiene que devolver el acceso gratis a WhatsApp a las IA de terceros en el EEE hasta la decisión final",
+  "https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone — ayuda de OpenAI: ChatGPT vuelve a estar en WhatsApp en el EEE, contacto verificado 1-800-CHATGPT (+1-800-242-8478), sin cuenta, con límites de uso, mayores de 13; depende del prefijo del número y puede llegar poco a poco",
+  "https://www.xataka.com/basics/como-usar-chatgpt-whatsapp-vuelve-a-estar-disponible-union-europea (13-jul-2026) y https://www.que.es/2026/07/14/chatgpt-vuelve-whatsapp-europa/ — gratis y sin registro; texto, audios y fotos",
+  "Ojo: ChatGPT ya salió de WhatsApp fuera de Europa el 15-ene-2026; lo del 14-dic afecta a otras IA (Instinct; Twin, hasta el 4-ene). Por eso la voz dice «otras IA» y no «ChatGPT». La versión en español de la ayuda de OpenAI conserva un aviso antiguo de enero: manda la inglesa",
+  "Recomprobado el 20-dic-2026, sin cambios (en copia guardada): ayuda de OpenAI 10193193 (EEE, contacto verificado, sin cuenta, límites, mayores de 13, despliegue gradual), Notebookcheck (14-dic; Europa, Brasil y Turquía exentas; recurso T-521/26 pendiente) y agenciasinc.es (medida provisional de la Comisión, acceso gratuito)",
+  "RECOMPROBAR el día de fabricarlo: que la ayuda de OpenAI siga diciendo que está disponible en el EEE. Los chats de las tarjetas son ejemplos ilustrativos nuestros"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "bg": "dark",
+ "header": [
+  "CHATGPT EN WHATSAPP",
+  "GRATIS Y SIN CUENTA"
+ ],
+ "header_top": 150,
+ "panel": {
+  "scale": 0.82,
+  "top": 332
+ },
+ "cap_words": 1,
+ "cap_top": 1062,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "ChatGPT ya contesta en tu WhatsApp. Es un contacto más.",
+   "tts": "Chat yi pi tí ya contesta en tu WhatsApp. Es un contacto más.",
+   "hero": "ChatGPT",
+   "top": "question",
+   "stamp": "GRATIS",
+   "stamp_top": 885,
+   "stamp_size": 92,
+   "data": {
+    "text": "¿LO TIENES?",
+    "sub": "un contacto nuevo en tu WhatsApp"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Gratis, sin instalar nada y sin crear cuenta.",
+   "hero": "Gratis,",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Mira: le pides que conteste una queja y te la escribe.",
+   "hero": "queja",
+   "top": "chat",
+   "data": {
+    "size": 46,
+    "wrap": true,
+    "msgs": [
+     "Contesta a un cliente enfadado por un retraso",
+     "«Sentimos el retraso. ¿Te va bien mañana a las 10?»"
+    ]
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y atento: WhatsApp está echando a otras IA en casi todo el mundo.",
+   "hero": "echando",
+   "top": "bigscreen",
+   "data": {
+    "bg": "red",
+    "lines": [
+     "WHATSAPP ECHA",
+     "a otras IA",
+     "DESDE EL 14-DIC"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y aquí también?",
+   "hero": "aquí",
+   "top": "question",
+   "data": {
+    "text": "¿Y EN ESPAÑA?",
+    "sub": "la pregunta buena"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Aquí no: Europa obligó a Meta a dejarlas entrar.",
+   "hero": "Europa",
+   "top": "bigscreen",
+   "data": {
+    "bg": "green",
+    "lines": [
+     "EN ESPAÑA",
+     "siguen",
+     "DENTRO"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Haz captura: guarda este número y escríbele.",
+   "hero": "captura:",
+   "top": "promptcard",
+   "data": {
+    "title": "CHATGPT EN WHATSAPP",
+    "rows": [
+     "<span style='font-size:58px'>+1 800 242 8478</span>",
+     "<span style='font-size:44px'>Contacto verificado: 1-800-CHATGPT</span>",
+     "<span style='font-size:37px'>Oficial de OpenAI · con límites de uso</span>"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Le paso los datos de mis clientes?",
+   "hero": "datos",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Ni se te ocurra: ni nombres ni teléfonos.",
+   "hero": "nombres",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "SIN DATOS",
+     "de clientes",
+     "NUNCA"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Y aprovecha ya: la medida europea es provisional.",
+   "hero": "provisional.",
+   "top": "bigscreen",
+   "data": {
+    "bg": "red",
+    "lines": [
+     "OJO:",
+     "es provisional",
+     "PUEDE CAMBIAR"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Comenta CONTACTO y te mando cinco mensajes para copiar.",
+   "tts": "Comenta contacto y te mando cinco mensajes para copiar.",
+   "hero": "CONTACTO",
+   "top": "cta"
+  }
+ ],
+ "end_tail": 0.4,
+ "variante_de": "2026-12-22-chatgpt-whatsapp",
+ "variante": "g2"
+}
