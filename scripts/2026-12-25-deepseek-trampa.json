@@ -23,7 +23,8 @@
   "https://api-docs.deepseek.com/quick_start/pricing — precios oficiales (copia del 20-dic-2026): deepseek-flash 0,15/0,30 $ por millón de tokens de entrada y 0,60/1,20 $ de salida (fuera de pico/pico); se descuenta del saldo",
   "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html — política del 10-feb-2026: los datos se guardan en China y pueden usarse para entrenar",
   "https://uncoverai.co/guides/deepseek-harness/ y https://www.marktechpost.com/2026/10/03/deepseek-harness-v0-2-brings-official-desktop-apps-to-its-open-source-agent-harness/ — pasos de la app; crea Word, Excel, PDF y HTML desde una carpeta de trabajo",
-  "No se dice en el vídeo: que sea mejor que Claude Code (solo tiene más estrellas), que sea ilimitado, que salga a 0 € con un modelo en tu PC (la documentación admite un servidor propio, sin probar), récords por día, ni que lo hayamos probado. La conversación del taller es un ejemplo nuestro. RECOMPROBAR el día de fabricarlo las estrellas (298k y 159k) y que siga en vista previa"
+  "No se dice en el vídeo: que sea mejor que Claude Code (solo tiene más estrellas), que sea ilimitado, que salga a 0 € con un modelo en tu PC (la documentación admite un servidor propio, sin probar), récords por día, ni que lo hayamos probado. La conversación del taller es un ejemplo nuestro. RECOMPROBAR el día de fabricarlo las estrellas (298k y 159k) y que siga en vista previa",
+  "Recomprobado 23-dic-2026 (tarea de vídeos): star-history.com 298,8k estrellas de deepseek-harness (22-dic) y 160k de claude-code (21-dic) → cifra de Claude Code actualizada de 159.000 a 160.000; precios de api-docs.deepseek.com sin cambios (copia del 22-dic); repo sigue en «developer preview»"
  ],
  "hook": {
   "trick": "split"
@@ -58,8 +59,8 @@
   },
   {
    "who": "bueno",
-   "text": "¿Cuántas estrellas? Casi 300.000, contra 159.000.",
-   "tts": "¿Cuántas estrellas? Casi trescientas mil, contra ciento cincuenta y nueve mil.",
+   "text": "¿Cuántas estrellas? Casi 300.000, contra 160.000.",
+   "tts": "¿Cuántas estrellas? Casi trescientas mil, contra ciento sesenta mil.",
    "hero": "300.000,",
    "top": "bigscreen",
    "data": {
@@ -67,7 +68,7 @@
     "lines": [
      "298.000 ★",
      "contra",
-     "159.000 ★"
+     "160.000 ★"
     ],
     "key": 1
    }
