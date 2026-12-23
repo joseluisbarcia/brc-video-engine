@@ -1,0 +1,174 @@
+{
+ "type": "ugc",
+ "id": "web-corchetes",
+ "rev": "corchetes-1",
+ "topic_id": "T1227-21",
+ "keyword": "CORCHETES",
+ "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question ×3 + bigscreen ×5 + promptcard + cta",
+ "serie": "3 fallos de una web hecha con IA que pueden salir caros, con un caso real en cada uno y un prompt para revisarla (sketch de los dos robots)",
+ "ref": "adilet.fndr/Ddi5_OkoiDa",
+ "ref_interacciones": 28634,
+ "ref_estructura": "gancho de miedo con condición «si…» (0-4 s) → lista de riesgos, cada uno con su caso o cifra y cada uno como re-gancho (la referencia da 5 en 50 s; aquí 3 en ~18 s) → solución en una frase: pasárselo a Claude (aquí con el prompt en pantalla) → CTA (aquí «Comenta CORCHETES»). Solo estructura y tipo de gancho; ninguna frase copiada. Las cifras del original (EE. UU.) no se usan: cada riesgo lleva una fuente comprobada hoy",
+ "ref_motivo": "Por interacciones irían antes: nº 1 sin guion (no descargado), nº 6/8/13/17 son 🎣, nº 10/11/18/20/26 tienen tema prohibido o fuera de público, nº 12 solo vale como formato con un dato nuestro que no tenemos, nº 16 (anuncios de Meta) ya se hizo el 17-dic y es @heytony.agency como la víspera (26-dic), nº 23 repetiría la fórmula del 24-dic, y la nº 27 (fotos a 3D) está fuera de negocio local. La nº 30 es la primera válida (análisis: «Referencia 20-30 s: sí» con 3 riesgos)",
+ "hook_formula": "Miedo/pérdida con condición («¿Tu web la hizo una IA?») de la referencia + pregunta grande «¿WEB HECHA CON IA?» y sello OJO con golpe grave antes de 0,5 s",
+ "pcd": "P2 C2 D1",
+ "pcd_nota": "P: 3 comprobaciones gratis para que la web no te cueste dinero; C: ¿cuáles son y cuál es la más cara?; D: la IA que te ahorró la web te puede costar dinero + el malo que pregunta si las opiniones también las escribió la IA",
+ "sources": [
+  "https://www.aepd.es/documento/pa-00022-2025.pdf — AEPD, expediente EXP202415232: formulario web (nombre, email, teléfono) con política de privacidad que no identificaba al responsable (solo un texto de relleno), sin plazo de conservación ni todos los derechos; infracción del art. 13 RGPD; terminó en apercibimiento (sin multa) aunque lo corrigió después. El denunciado es un profesional inmobiliario (persona física)",
+  "https://www.cuatrecasas.com/es/spain/propiedad-intelectual/art/resenas-reventa-entradas-nuevos-tipos-art-27-lcd — art. 27 de la Ley de Competencia Desleal (puntos 7 y 8, añadidos por el RDL 24/2021): añadir o encargar reseñas falsas de consumidores es práctica engañosa",
+  "https://portal-cec.consumo.gob.es/es/comunicacion/noticias/2022/en-vigor-el-decreto-que-persigue-las-resenas-falsas-en-internet — Ministerio de Consumo: publicar reseñas falsas es práctica desleal, en vigor desde el 28-may-2022",
+  "https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling — Global News (15-feb-2024): el chatbot de la web de Air Canada dijo que se podía pedir la tarifa por duelo después del viaje; el tribunal civil de Columbia Británica le obligó a pagar algo más de 650 dólares canadienses de daños",
+  "https://www.kiplinger.com/personal-finance/travel/air-canada-to-pay-a-partial-refund-for-chatbot-error — Kiplinger: decisión del 14-feb-2024, 812,02 $ en total con intereses y tasas; el tribunal dijo que el chatbot es parte de la web y que la empresa responde de todo lo que hay en ella",
+  "No se dice en el vídeo: cuantías de multas en España, que la IA haga siempre estos fallos ni que el prompt sustituya a un abogado. «tuweb.es» y el texto entre corchetes son un ejemplo nuestro"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "bg": "dark",
+ "header": [
+  "¿TU WEB LA HIZO",
+  "UNA IA? MIRA ESTO"
+ ],
+ "header_top": 150,
+ "panel": {
+  "scale": 0.82,
+  "top": 332
+ },
+ "cap_words": 1,
+ "cap_top": 1062,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Tu web la hizo una IA? Revisa estas tres cosas.",
+   "tts": "¿Tu web la hizo una IA? Revisa estas tres cosas.",
+   "hero": "IA?",
+   "top": "question",
+   "stamp": "OJO",
+   "stamp_top": 880,
+   "stamp_size": 100,
+   "data": {
+    "text": "¿WEB HECHA CON IA?",
+    "sub": "3 fallos que salen caros"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Uno: busca corchetes en tu política de privacidad.",
+   "hero": "corchetes",
+   "top": "bigscreen",
+   "data": {
+    "bg": "red",
+    "lines": [
+     "[NOMBRE DE",
+     "TU EMPRESA]",
+     "¿sigue ahí?"
+    ],
+    "key": 0
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "A un profesional le abrieron expediente por un hueco así.",
+   "hero": "expediente",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "PROTECCIÓN DE DATOS",
+     "le abrió",
+     "EXPEDIENTE"
+    ],
+    "key": 2
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y si la IA también escribió mis opiniones?",
+   "hero": "opiniones?",
+   "top": "question",
+   "data": {
+    "text": "¿OPINIONES DE IA?",
+    "sub": "esta es peor"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Dos: opiniones inventadas son competencia desleal. Bórralas.",
+   "hero": "inventadas",
+   "top": "bigscreen",
+   "data": {
+    "bg": "red",
+    "lines": [
+     "OPINIONES FALSAS",
+     "=",
+     "COMPETENCIA DESLEAL"
+    ],
+    "key": 0
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y la tres? ¿Cuánto me cuesta esa?",
+   "hero": "cuesta",
+   "top": "question",
+   "data": {
+    "text": "¿LA MÁS CARA?",
+    "sub": "atento a la tres"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Tres: lo que promete tu chatbot, lo pagas tú.",
+   "hero": "promete",
+   "top": "bigscreen",
+   "data": {
+    "bg": "acc",
+    "lines": [
+     "LO QUE PROMETE",
+     "TU CHATBOT",
+     "LO PAGAS TÚ"
+    ],
+    "key": 2
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Air Canada pagó más de 650 dólares por su chatbot.",
+   "tts": "Er Canadá pagó más de seiscientos cincuenta dólares por su chatbot.",
+   "hero": "pagó",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "AIR CANADA",
+     "pagó +650 $ CAD",
+     "por lo que dijo su chatbot"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Pega el texto de tu web con este prompt. Haz captura.",
+   "hero": "prompt.",
+   "top": "promptcard",
+   "data": {
+    "title": "PÉGALO EN CLAUDE O CHATGPT",
+    "rows": [
+     "<span style='font-size:44px'>Revisa este texto de mi web. Señala: huecos entre [corchetes], opiniones sin cliente real y promesas que no puedo cumplir.</span>"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Comenta CORCHETES y te mando el prompt entero.",
+   "tts": "Comenta corchetes y te mando el prompt entero.",
+   "hero": "CORCHETES",
+   "top": "cta"
+  }
+ ]
+}
