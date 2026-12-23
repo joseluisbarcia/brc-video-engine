@@ -1,0 +1,19 @@
+{
+ "tts": {
+  "voice_id": "hyKxCTlAqtnW188CgltM",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.38,
+   "similarity_boost": 0.8,
+   "style": 0.42
+  },
+  "texts": {
+   "a-gancho": "Esta reforma... todavía no existe.",
+   "b-plano": "Empieza con un boceto a boli. Lo pasamos a plano, y marcamos lo que cambia: fuera el pasillo, y fuera el tabique de la cocina. El salón pasa de dieciocho, a treinta y cinco metros.",
+   "c-3d": "Lo levantamos entero en tres de. Y tu cliente lo recorre antes de empezar la obra: la cocina, el baño, el dormitorio.",
+   "d-pagina": "Lo recibe en su propia página, junto con tu presupuesto.",
+   "e-cierre": "Comenta boceto, y te enseñamos el tuyo.",
+   "z-todo": "Esta reforma... todavía no existe. Empieza con un boceto a boli. Lo pasamos a plano, y marcamos lo que cambia: fuera el pasillo, y fuera el tabique de la cocina. El salón pasa de dieciocho, a treinta y cinco metros. Lo levantamos entero en tres de. Y tu cliente lo recorre antes de empezar la obra: la cocina, el baño, el dormitorio. Lo recibe en su propia página, junto con tu presupuesto. Comenta boceto, y te enseñamos el tuyo."
+  }
+ }
+}
