@@ -1,0 +1,173 @@
+{
+ "type": "ugc",
+ "id": "chatgpt-tres-cosas-g1",
+ "rev": "lunes-g1-1",
+ "topic_id": "T1223-21",
+ "keyword": "LUNES",
+ "format": "autoridad (bg dark + header fijo + panel pequeño + subtítulos de 1 palabra) · question + chat ×2 + bigscreen ×3 + promptcard + cta",
+ "serie": "IA útil para negocios: tres funciones gratis de ChatGPT, la mejor al final",
+ "ref": "el_hipster/DcTE6SQoYTa",
+ "ref_interacciones": 35645,
+ "ref_estructura": "gancho de curiosidad con la marca (0-5 s) → truco 1 con ejemplo → aviso de que viene otro → truco 2 con ejemplo → «falta el mejor» (re-gancho) → el mejor truco, con lo que hay que escribir → CTA con palabra. Recortado de 69 s y 4 trucos a ~28 s y 3 trucos; cambiados los trucos (los de la referencia son comandos de imágenes sin comprobar) por tres funciones documentadas y útiles para un negocio. Solo estructura y tipo de gancho; ninguna frase copiada",
+ "hook_formula": "Pregunta directa al dueño + tres cosas más",
+ "pcd": "P2 C2 D1",
+ "pcd_nota": "Variante de gancho para reels de prueba de IG (Jose, 17-dic): solo cambian las primeras frases, la cabecera, la tarjeta y el sello; el cuerpo es idéntico",
+ "sources": [
+  "https://help-lb.openai.com/en/articles/10291617-tasks-in-chatgpt — ayuda de OpenAI, leída el 19-dic-2026 (copia guardada): las cuentas gratis pueden tener 3 tareas programadas activas, de una vez o repetidas como mucho una vez al día, en franjas (mañana, tarde o noche); se crean pidiéndolo en el chat o en «Scheduled» en la web; avisan por push o correo",
+  "https://help-lb.openai.com/en/articles/6825453-chatgpt-release-notes — OpenAI, 25-ago-2026: «Free users can create up to three active scheduled tasks»",
+  "https://help-lb.openai.com/en/articles/10169521-projects-in-chatgpt — ayuda de OpenAI, leída el 19-dic-2026 (copia guardada): proyectos con instrucciones y archivos (PDF, hojas de cálculo, documentos, imágenes) que ChatGPT usa para contestar; plan gratis, 5 archivos por proyecto",
+  "https://www.tomsguide.com/ai/chatgpt-can-now-turn-your-photos-into-gifs-and-free-users-get-the-upgrade-too (5-nov-2026) y https://www.adslzone.net/noticias/ia/chatgpt-crear-gif-animados-gratis-images/ (5-nov-2026) — ChatGPT Images 2.6 convierte una foto subida o un texto en GIF, también en el plan gratis; se descarga en .gif",
+  "https://community.openai.com/t/images-upgraded-introducing-chatgpt-images-2-6/1412901 — comunidad de OpenAI: «turn a prompt or image into an animated GIF»",
+  "Recomprobado el 21-dic-2026, sin cambios (parte en copia guardada): ayuda de OpenAI 10291617 (3 tareas en Free y Go, como mucho una vez al día, franjas mañana/tarde/noche, avisos push o correo) y 10169521 (5 archivos por proyecto en Free); GIF en el plan gratis y descarga en .gif según ADSLZone. TechRepublic dice que los GIF se están desplegando poco a poco (noviembre): se avisa en el copy y en el PDF. Tom's Guide y las notas de versión no se pudieron abrir ese día",
+  "Ojo: ninguna fuente pone restricción para España, pero tampoco la nombra. La página francesa de OpenAI conserva reglas antiguas de las tareas (según everydayaitech.com): manda la inglesa. RECOMPROBAR el día de fabricarlo",
+  "No se dice (no comprobado): cuántas imágenes o GIF al día da el plan gratis (depende del plan), que el GIF venda más ni que acierte siempre con los precios. Los chats de las tarjetas (tarta, 22 €) son ejemplos ilustrativos nuestros"
+ ],
+ "hook": {
+  "trick": "split"
+ },
+ "cameos": true,
+ "bg": "dark",
+ "header": [
+  "¿USAS CHATGPT?",
+  "3 COSAS GRATIS"
+ ],
+ "header_top": 150,
+ "panel": {
+  "scale": 0.82,
+  "top": 332
+ },
+ "cap_words": 1,
+ "cap_top": 1062,
+ "lines": [
+  {
+   "who": "bueno",
+   "text": "¿Usas ChatGPT gratis en tu negocio? Te hace tres cosas más.",
+   "tts": "¿Usas chat yi pi tí gratis en tu negocio? Te hace tres cosas más.",
+   "hero": "negocio?",
+   "top": "question",
+   "stamp": "GRATIS",
+   "stamp_top": 885,
+   "stamp_size": 92,
+   "data": {
+    "text": "¿LAS CONOCES?",
+    "sub": "la tres trabaja sola"
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Uno: convierte la foto de tu producto en un GIF.",
+   "tts": "Uno: convierte la foto de tu producto en un guif.",
+   "hero": "GIF.",
+   "top": "chat",
+   "data": {
+    "size": 54,
+    "msgs": [
+     "📷 Haz un GIF con esta foto: que la tarta gire despacio",
+     "🎂 Aquí tienes tu GIF"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Bah, eso es un juguete.",
+   "hero": "juguete.",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Pues atento a la dos: sube tus precios a un Proyecto.",
+   "hero": "precios",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "SUBE TUS",
+     "precios",
+     "A UN PROYECTO"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Le preguntas y los consulta, sin volver a pegárselos.",
+   "hero": "consulta,",
+   "top": "chat",
+   "data": {
+    "size": 46,
+    "msgs": [
+     "¿Cuánto es corte y barba?",
+     "Según tu lista de precios: 22 €"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Vale, ¿y la tres?",
+   "hero": "tres?",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "La mejor: te trabaja solo cada lunes.",
+   "hero": "solo",
+   "top": "bigscreen",
+   "data": {
+    "bg": "green",
+    "lines": [
+     "CADA LUNES",
+     "trabaja solo",
+     "SIN PEDÍRSELO"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "bueno",
+   "text": "Haz captura: se lo escribes una vez y lo repite.",
+   "hero": "captura:",
+   "top": "promptcard",
+   "data": {
+    "title": "PROMPT DE LOS LUNES",
+    "rows": [
+     "<span style='font-size:48px'>Crea una tarea: cada lunes por la mañana, recuérdame contestar las reseñas y escribe un post para la ficha de mi [negocio].</span>"
+    ]
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "¿Y eso cuánto cuesta, listillo?",
+   "hero": "cuesta,",
+   "top": "keep"
+  },
+  {
+   "who": "bueno",
+   "text": "Nada: tienes hasta tres tareas en el plan gratis.",
+   "hero": "Nada:",
+   "top": "bigscreen",
+   "data": {
+    "bg": "ink",
+    "lines": [
+     "0 EUROS",
+     "hasta 3 tareas",
+     "PLAN GRATIS"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "who": "malo",
+   "enter": "right",
+   "text": "Comenta LUNES y te mando los prompts para copiar.",
+   "tts": "Comenta lunes y te mando los prompts para copiar.",
+   "hero": "LUNES",
+   "top": "cta"
+  }
+ ],
+ "variante_de": "2026-12-23-chatgpt-tres-cosas",
+ "variante": "g1",
+ "end_tail": 0.4
+}
