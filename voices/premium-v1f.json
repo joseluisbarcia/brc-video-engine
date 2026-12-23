@@ -1,0 +1,21 @@
+{
+ "tts": {
+  "voice_id": "SDVJaMLoJa7wc3s2sn7d",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.8,
+   "style": 0.25
+  },
+  "texts": {
+   "a-plano": "Solo un plano.",
+   "b-marmol": "Mármol.",
+   "c-roble": "Roble.",
+   "d-laton": "Latón.",
+   "e-luz": "La luz de la tarde.",
+   "f-antes": "Antes de empezar la obra.",
+   "g-noche": "De noche.",
+   "h-realidad": "Hecho realidad."
+  }
+ }
+}

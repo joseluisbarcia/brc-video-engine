@@ -1,0 +1,21 @@
+{
+ "tts": {
+  "voice_id": "hyKxCTlAqtnW188CgltM",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.38,
+   "similarity_boost": 0.8,
+   "style": 0.42
+  },
+  "texts": {
+   "a-gancho": "Esto... empezó siendo solo un plano.",
+   "b-plano": "Un salón con cocina abierta. Setenta metros, y todo un frente de cristal a la terraza.",
+   "c-3d": "Lo levantamos en tres de, con las medidas del plano.",
+   "d-materiales": "Le ponemos los materiales: mármol, roble y latón.",
+   "e-luz": "Y encendemos la luz de la tarde.",
+   "f-recorre": "Tu cliente lo recorre antes de empezar la obra: la isla, la chimenea, la terraza.",
+   "g-noche": "Y de noche... también.",
+   "h-cierre": "Comenta plano, y te enseñamos el tuyo."
+  }
+ }
+}
